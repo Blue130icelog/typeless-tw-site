@@ -8,11 +8,11 @@
     "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.1.0/TypelessTW.exe"
   },
   "android": {
-    "version": "1.7.0",
-    "notes": "• 長錄音自動大檔上傳（最高 200 MB）＋ 👥 會議紀錄模式（自動區分講者 A／B 與決議待辦）\n• 🕵 一鍵無痕語音模式（懸浮球選單 1 秒開關，不留歷史紀錄與前後文）\n• 全面改用 GitHub Releases 永久直連載點",
+    "version": "1.7.1",
+    "notes": "• 介面文案精簡優化（移除多餘括號說明）\n• 長錄音自動大檔上傳（最高 200 MB）＋ 👥 會議紀錄模式（自動區分講者 A／B 與決議待辦）\n• 🕵 一鍵無痕語音模式（懸浮球選單 1 秒開關，不留歷史紀錄與前後文）\n• 全面改用 GitHub Releases 永久直連載點",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.1.0/TypelessTW_Android_v1.7.0.apk",
-    "apk_size": 5407239,
-    "apk_sha256": "4e3814e5985c19eb4e7b71b09a339df8d7405e67b56971cf1c537070db827cfe"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.1.0/TypelessTW_Android_v1.7.1.apk",
+    "apk_size": 5407187,
+    "apk_sha256": "e68a48a5b4eedaf03f3d1092e330105ee796666d51d42eaa5f4d573064917dc8"
   }
 }
