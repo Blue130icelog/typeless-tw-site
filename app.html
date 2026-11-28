@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Typeless TW">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>Typeless TW Web — 跨平台免安裝 AI 語音輸入與口譯（支援 Mac／iPhone）</title>
+  <style>
+    :root { --bg:#f4f6fa; --card:#ffffff; --border:#dce3ee; --text:#0f172a; --muted:#475569; --primary:#4f46e5; --teal:#0d9488; --rose:#e11d48; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .topbar { background: linear-gradient(90deg, #eef2ff, #ffffff 55%, #f0fdfa); border-bottom: 1px solid var(--border); padding: 14px 18px; position: sticky; top: 0; z-index: 20; }
+    .topbar-inner { max-width: 820px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .brand { font-size: 19px; font-weight: 800; color: #312e81; display: flex; align-items: center; gap: 8px; }
+    .pill { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; }
+    .wrap { max-width: 820px; margin: 20px auto 48px; padding: 0 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(15,23,42,.05); margin-bottom: 16px; }
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 16px; background: #e9eef6; padding: 5px; border-radius: 12px; }
+    .tab { border: none; background: transparent; padding: 9px 6px; border-radius: 9px; font-weight: 700; font-size: 13px; color: #475569; cursor: pointer; transition: all .18s ease; }
+    .tab.active { background: #ffffff; color: #4338ca; box-shadow: 0 2px 8px rgba(15,23,42,.08); }
+    .section { display: none; animation: fadeIn .2s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    label { display: block; font-size: 12.5px; font-weight: 700; color: #334155; margin: 10px 0 4px; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; font-family: inherit; background: #fff; color: var(--text); }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79,70,229,.12); }
+    textarea { min-height: 150px; resize: vertical; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .row > * { flex: 1; min-width: 140px; }
+    .btn { border: none; border-radius: 12px; padding: 12px 16px; font-size: 14.5px; font-weight: 700; cursor: pointer; transition: transform .12s ease, opacity .15s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn:active { transform: scale(.97); }
+    .btn-primary { background: linear-gradient(135deg, #4f46e5, #6366f1); color: #fff; }
+    .btn-rec { background: linear-gradient(135deg, #f43f5e, #e11d48); color: #fff; animation: pulse 1.3s infinite; }
+    .btn-teal { background: linear-gradient(135deg, #0d9488, #14b8a6); color: #fff; }
+    .btn-sec { background: #f8fafc; color: #1e293b; border: 1px solid #cbd5e1; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(244,63,94,.45); } 70% { box-shadow: 0 0 0 14px rgba(244,63,94,0); } 100% { box-shadow: 0 0 0 0 rgba(244,63,94,0); } }
+    .status { font-size: 13px; color: var(--muted); background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 12px; margin: 10px 0; }
+    .check-row { display: flex; gap: 14px; flex-wrap: wrap; margin: 10px 0; }
+    .check-row label { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-weight: 600; cursor: pointer; }
+    .check-row input[type=checkbox] { width: auto; }
+    .chat-list { display: flex; flex-direction: column; gap: 10px; max-height: 360px; overflow-y: auto; margin: 12px 0; }
+    .bubble { padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); }
+    .bubble.me { background: #eef2ff; border-color: #c7d2fe; }
+    .bubble.other { background: #f0fdfa; border-color: #99f6e4; }
+    .bubble .src { font-size: 12.5px; color: #475569; margin-bottom: 4px; }
+    .bubble .dst { font-size: 16px; font-weight: 700; color: #0f172a; }
+    .hint { font-size: 12.5px; color: #64748b; }
+    a { color: var(--primary); font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">Typeless TW <span class="pill">跨平台網頁版 PWA</span></div>
+      <div class="hint">Mac / iPhone / iPad 免安裝即用 ｜ <a href="./downloads.html">電腦與 Android 下載中心</a></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('voice', this)">🎙 語音輸入／翻譯</button>
+      <button class="tab" onclick="switchTab('interp', this)">🌐 雙向口譯</button>
+      <button class="tab" onclick="switchTab('file', this)">📁 音檔／會議</button>
+      <button class="tab" onclick="switchTab('settings', this)">⚙️ 金鑰與詞庫</button>
+    </div>
+
+    <!-- 1. 語音輸入與 14 語系翻譯（支援即時邊講邊出字＋Gemini SSE 串流精修） -->
+    <div id="tab-voice" class="section active">
+      <div class="card">
+        <div class="row">
+          <div>
+            <label>模式</label>
+            <select id="voiceMode">
+              <option value="dictate">台灣繁體中文語音輸入</option>
+              <option value="translate">多語言語音翻譯（14 語系）</option>
+              <option value="summary">長篇口述重點摘要</option>
+            </select>
+          </div>
+          <div>
+            <label>翻譯目標語言</label>
+            <select id="targetLang"></select>
+          </div>
+        </div>
+        <div class="check-row">
+          <label><input type="checkbox" id="chkBilingual"> 雙語對照輸出</label>
+          <label><input type="checkbox" id="chkLiveBrowser" checked> ⚡ 邊講邊出字即時字幕</label>
+          <label><input type="checkbox" id="chkIncognito"> 🕵 無痕模式</label>
+        </div>
+        <div class="row" style="margin-top:12px;">
+          <button id="btnRec" class="btn btn-primary" onclick="toggleVoiceRecord()">🎙 點擊開始說話</button>
+        </div>
+        <div id="voiceStatus" class="status">就緒：支援 Mac / iPhone / Android 瀏覽器直接錄音（無須填金鑰亦可即時辨識；填入 Gemini Key 可享 AI 精修與 14 語系翻譯）。</div>
+        <textarea id="voiceOutput" placeholder="辨識與 AI 串流精修結果將即時浮現在這裡..."></textarea>
+        <div class="row" style="margin-top:10px;">
+          <button class="btn btn-sec" onclick="copyEl('voiceOutput')">📋 一鍵複製</button>
+          <button class="btn btn-teal" onclick="speakText(document.getElementById('voiceOutput').value, document.getElementById('voiceMode').value==='translate'?document.getElementById('targetLang').value:'zh_tw')">🔊 語音朗讀</button>
+          <button class="btn btn-sec" onclick="document.getElementById('voiceOutput').value=''">清除</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 面對面雙向即時口譯 -->
+    <div id="tab-interp" class="section">
+      <div class="card">
+        <label>對方語言</label>
+        <select id="interpLang"></select>
+        <div class="row" style="margin-top:12px;">
+          <button id="btnInterpMe" class="btn btn-primary" onclick="toggleInterp('me')">🎙 我說中文 → 譯外語</button>
+          <button id="btnInterpOther" class="btn btn-teal" onclick="toggleInterp('other')">🎙 對方說話 → 譯繁中</button>
+        </div>
+        <div id="interpStatus" class="status">按任一方按鈕說話，說完再按一次立即翻譯並朗讀。</div>
+        <div id="interpList" class="chat-list"></div>
+      </div>
+    </div>
+
+    <!-- 3. 錄音檔轉逐字稿／重點摘要／會議紀錄（講者區分） -->
+    <div id="tab-file" class="section">
+      <div class="card">
+        <label>選擇錄音檔（支援 MP3 / M4A / WAV / OGG / WEBM）</label>
+        <input type="file" id="audioFileInput" accept="audio/*">
+        <div class="row" style="margin-top:12px;">
+          <button class="btn btn-primary" onclick="processAudioFile('dictate')">📝 繁中逐字稿</button>
+          <button class="btn btn-sec" onclick="processAudioFile('summary')">📌 重點摘要</button>
+          <button class="btn btn-teal" onclick="processAudioFile('meeting')">👥 會議紀錄（講者區分）</button>
+        </div>
+        <div id="fileStatus" class="status">可直接從 iPhone「檔案」、LINE 儲存的語音或 Mac 選取音檔。</div>
+        <textarea id="fileOutput" placeholder="音檔轉錄或會議紀錄結果會顯示在這裡..."></textarea>
+        <div class="row" style="margin-top:10px;">
+          <button class="btn btn-sec" onclick="copyEl('fileOutput')">📋 複製全文</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. API Key 與自訂詞庫（只存在本機瀏覽器 localStorage，不經任何第三方伺服器） -->
+    <div id="tab-settings" class="section">
+      <div class="card">
+        <label>Google Gemini API Key（只儲存在您的裝置瀏覽器中）</label>
+        <input type="password" id="apiKeyInput" placeholder="貼上 AIza... 金鑰">
+        <label>Gemini 模型</label>
+        <select id="modelSelect">
+          <option value="gemini-flash-latest">gemini-flash-latest（推薦：最新穩定高速）</option>
+          <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+          <option value="gemini-flash-lite-latest">gemini-flash-lite-latest（極速省額度）</option>
+        </select>
+        <label>個人專有名詞詞庫（每行一筆，例如：子癇前症 | 子癲前症）</label>
+        <textarea id="vocabInput" style="min-height:110px;" placeholder="每行一筆專有名詞..."></textarea>
+        <div class="row" style="margin-top:12px;">
+          <button class="btn btn-primary" onclick="saveSettings()">💾 儲存設定到本機瀏覽器</button>
+        </div>
+        <div id="settingsStatus" class="status">提示：在 iPhone Safari 點底部「分享 → 加入主畫面」，即可像原生 App 一樣一鍵啟動！</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+const LANGS = [
+  { id:'en', label:'英文 (English)', tts:'en-US', prompt:'natural American English' },
+  { id:'ja', label:'日文 (日本語)', tts:'ja-JP', prompt:'natural Japanese' },
+  { id:'ko', label:'韓文 (한국어)', tts:'ko-KR', prompt:'natural Korean' },
+  { id:'id', label:'印尼文 (Bahasa Indonesia)', tts:'id-ID', prompt:'natural Bahasa Indonesia' },
+  { id:'vi', label:'越南文 (Tiếng Việt)', tts:'vi-VN', prompt:'natural Vietnamese' },
+  { id:'th', label:'泰文 (ภาษาไทย)', tts:'th-TH', prompt:'natural Thai' },
+  { id:'tl', label:'菲律賓文 (Tagalog)', tts:'fil-PH', prompt:'natural Tagalog' },
+  { id:'hi', label:'印度文 (हिन्दी)', tts:'hi-IN', prompt:'natural Hindi (Devanagari)' },
+  { id:'taiwanese', label:'台語／閩南語', tts:'zh-TW', prompt:'natural Taiwanese Hokkien Hanzi' },
+  { id:'es', label:'西班牙文 (Español)', tts:'es-ES', prompt:'natural Spanish' },
+  { id:'fr', label:'法文 (Français)', tts:'fr-FR', prompt:'natural French' },
+  { id:'de', label:'德文 (Deutsch)', tts:'de-DE', prompt:'natural German' },
+  { id:'zh_tw', label:'繁體中文 (台灣)', tts:'zh-TW', prompt:'Traditional Chinese (Taiwan zh-TW)' },
+  { id:'zh_cn', label:'簡體中文', tts:'zh-CN', prompt:'Simplified Chinese' }
+];
+
+const targetLangSel = document.getElementById('targetLang');
+const interpLangSel = document.getElementById('interpLang');
+LANGS.forEach(l => {
+  targetLangSel.add(new Option(l.label, l.id));
+  if (l.id !== 'zh_tw') interpLangSel.add(new Option(l.label, l.id));
+});
+targetLangSel.value = localStorage.getItem('ttw_lang') || 'en';
+interpLangSel.value = localStorage.getItem('ttw_interp_lang') || 'ja';
+document.getElementById('apiKeyInput').value = localStorage.getItem('ttw_key') || '';
+document.getElementById('modelSelect').value = localStorage.getItem('ttw_model') || 'gemini-flash-latest';
+document.getElementById('vocabInput').value = localStorage.getItem('ttw_vocab') || '';
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function saveSettings() {
+  localStorage.setItem('ttw_key', document.getElementById('apiKeyInput').value.trim());
+  localStorage.setItem('ttw_model', document.getElementById('modelSelect').value);
+  localStorage.setItem('ttw_vocab', document.getElementById('vocabInput').value);
+  localStorage.setItem('ttw_lang', targetLangSel.value);
+  localStorage.setItem('ttw_interp_lang', interpLangSel.value);
+  document.getElementById('settingsStatus').textContent = '✅ 已儲存在本機瀏覽器！';
+}
+
+function copyEl(id) {
+  const txt = document.getElementById(id).value.trim();
+  if (!txt) return;
+  navigator.clipboard.writeText(txt).then(() => alert('已複製到剪貼簿！'));
+}
+
+function speakText(text, langId) {
+  if (!text || !('speechSynthesis' in window)) return;
+  const info = LANGS.find(l => l.id === langId) || { tts: 'zh-TW' };
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = info.tts;
+  speechSynthesis.speak(u);
+}
+
+function blobToBase64(blob) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onloadend = () => resolve(String(r.result).split(',')[1] || '');
+    r.onerror = reject;
+    r.readAsDataURL(blob);
+  });
+}
+
+async function callGeminiStream(parts, systemPrompt, onDelta) {
+  const key = (localStorage.getItem('ttw_key') || '').trim();
+  const model = localStorage.getItem('ttw_model') || 'gemini-flash-latest';
+  if (!key) throw new Error('請先到「⚙️ 金鑰與詞庫」填入 Google Gemini API Key。');
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`;
+  const resp = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+    body: JSON.stringify({
+      contents: [{ role: 'user', parts }],
+      systemInstruction: { parts: [{ text: systemPrompt }] },
+      generationConfig: { temperature: 0.2 }
+    })
+  });
+  if (!resp.ok) throw new Error(`Gemini API 錯誤 (HTTP ${resp.status})`);
+  const reader = resp.body.getReader();
+  const dec = new TextDecoder('utf-8');
+  let buf = '', full = '';
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    const lines = buf.split('\n');
+    buf = lines.pop() || '';
+    for (const raw of lines) {
+      const line = raw.trim();
+      if (!line.startsWith('data:')) continue;
+      const d = line.slice(5).trim();
+      if (!d || d === '[DONE]') continue;
+      try {
+        const obj = JSON.parse(d);
+        const t = (obj.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
+        if (t) { full += t; if (onDelta) onDelta(full); }
+      } catch {}
+    }
+  }
+  return full.trim();
+}
+
+function vocabNote() {
+  const v = (localStorage.getItem('ttw_vocab') || '').trim();
+  return v ? `\n\n## 自訂專有名詞詞庫（務必優先採用）\n${v}` : '';
+}
+
+let mediaRec = null, chunks = [], liveRec = null, liveTranscript = '', isVoiceRec = false;
+
+async function toggleVoiceRecord() {
+  const btn = document.getElementById('btnRec');
+  const st = document.getElementById('voiceStatus');
+  const out = document.getElementById('voiceOutput');
+  if (isVoiceRec) {
+    isVoiceRec = false;
+    btn.className = 'btn btn-primary';
+    btn.textContent = '🎙 點擊開始說話';
+    if (liveRec) { try { liveRec.stop(); } catch {} liveRec = null; }
+    if (mediaRec && mediaRec.state !== 'inactive') mediaRec.stop();
+    return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    chunks = []; liveTranscript = '';
+    mediaRec = new MediaRecorder(stream);
+    mediaRec.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+    mediaRec.onstop = async () => {
+      stream.getTracks().forEach(t => t.stop());
+      const blob = new Blob(chunks, { type: mediaRec.mimeType || 'audio/webm' });
+      const key = (localStorage.getItem('ttw_key') || '').trim();
+      if (!key) {
+        if (liveTranscript) { out.value = liveTranscript; st.textContent = '✅ 已透過瀏覽器即時辨識完成（填入 Gemini Key 可開啟 AI 精修與翻譯）。'; }
+        else st.textContent = '尚未填入 Gemini API Key，請到「⚙️ 金鑰與詞庫」設定。';
+        return;
+      }
+      st.textContent = '⚡ AI 串流精修中...';
+      try {
+        const b64 = await blobToBase64(blob);
+        const mode = document.getElementById('voiceMode').value;
+        const lang = LANGS.find(l => l.id === targetLangSel.value) || LANGS[0];
+        const bi = document.getElementById('chkBilingual').checked;
+        let sys = '你是台灣繁體中文語音輸入精修引擎。去除口語贅詞與口誤，補上自然標點，一律使用台灣繁體中文（zh-TW），只輸出最終文字。' + vocabNote();
+        let prompt = '請將這段語音整理成乾淨流暢的台灣繁體中文文字。';
+        if (mode === 'translate') {
+          sys = `Translate spoken input directly into ${lang.prompt}. Strip fillers/self-corrections. ${bi ? 'Output cleaned Traditional Chinese first, then a new line with the translation (no parentheses).' : 'Output ONLY the translation.'}` + vocabNote();
+          prompt = `Listen and translate into ${lang.prompt}.`;
+        } else if (mode === 'summary') {
+          sys = '你是台灣繁體中文重點摘要專家，請整理為【核心結論】【重點條列】【待辦事項】，只輸出結果。' + vocabNote();
+          prompt = '請整理這段語音的重點摘要。';
+        }
+        const mime = (blob.type || 'audio/webm').split(';')[0];
+        const res = await callGeminiStream([{ inlineData: { mimeType: mime, data: b64 } }, { text: prompt }], sys, partial => { out.value = partial; });
+        out.value = res;
+        st.textContent = '✅ 完成！可直接複製或朗讀。';
+      } catch (err) {
+        st.textContent = '❌ 錯誤：' + err.message;
+      }
+    };
+    mediaRec.start();
+    isVoiceRec = true;
+    btn.className = 'btn btn-rec';
+    btn.textContent = '⏹ 說完了・點擊送出';
+    st.textContent = '🎙 聆聽中... 請開始說話';
+
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SR && document.getElementById('chkLiveBrowser').checked) {
+      liveRec = new SR();
+      liveRec.lang = 'zh-TW';
+      liveRec.interimResults = true;
+      liveRec.continuous = true;
+      liveRec.onresult = e => {
+        let t = '';
+        for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
+        liveTranscript = t.trim();
+        if (liveTranscript) out.value = liveTranscript;
+      };
+      try { liveRec.start(); } catch {}
+    }
+  } catch (err) {
+    st.textContent = '❌ 無法取得麥克風權限：' + err.message;
+  }
+}
+
+let interpRec = null, interpChunks = [], interpSide = null;
+async function toggleInterp(side) {
+  const st = document.getElementById('interpStatus');
+  const bMe = document.getElementById('btnInterpMe');
+  const bOt = document.getElementById('btnInterpOther');
+  if (interpSide) {
+    const finishedSide = interpSide;
+    interpSide = null;
+    bMe.className = 'btn btn-primary'; bMe.textContent = '🎙 我說中文 → 譯外語';
+    bOt.className = 'btn btn-teal'; bOt.textContent = '🎙 對方說話 → 譯繁中';
+    if (interpRec && interpRec.state !== 'inactive') interpRec.stop();
+    return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    interpChunks = []; interpSide = side;
+    interpRec = new MediaRecorder(stream);
+    interpRec.ondataavailable = e => { if (e.data.size > 0) interpChunks.push(e.data); };
+    interpRec.onstop = async () => {
+      stream.getTracks().forEach(t => t.stop());
+      const blob = new Blob(interpChunks, { type: interpRec.mimeType || 'audio/webm' });
+      const lang = LANGS.find(l => l.id === interpLangSel.value) || LANGS[1];
+      st.textContent = '⚡ 即時翻譯中...';
+      try {
+        const b64 = await blobToBase64(blob);
+        const mime = (blob.type || 'audio/webm').split(';')[0];
+        const targetPrompt = side === 'me' ? lang.prompt : 'Traditional Chinese (Taiwan zh-TW)';
+        const targetId = side === 'me' ? lang.id : 'zh_tw';
+        const sys = `You are a face-to-face interpreter. Output line 1 as cleaned original transcript, line 2 as natural translation in ${targetPrompt}. No labels or quotes.` + vocabNote();
+        const res = await callGeminiStream([{ inlineData: { mimeType: mime, data: b64 } }, { text: 'Interpret this speech.' }], sys);
+        const lines = res.split('\n').map(s => s.trim()).filter(Boolean);
+        const src = lines[0] || '', dst = lines.slice(1).join('\n') || src;
+        const div = document.createElement('div');
+        div.className = 'bubble ' + side;
+        div.innerHTML = `<div class="src">${src}</div><div class="dst">${dst}</div>`;
+        div.onclick = () => speakText(dst, targetId);
+        document.getElementById('interpList').prepend(div);
+        speakText(dst, targetId);
+        st.textContent = '✅ 翻譯完成（點對話卡片可重播語音）';
+      } catch (err) { st.textContent = '❌ 翻譯失敗：' + err.message; }
+    };
+    interpRec.start();
+    if (side === 'me') { bMe.className = 'btn btn-rec'; bMe.textContent = '⏹ 說完了・送出翻譯'; }
+    else { bOt.className = 'btn btn-rec'; bOt.textContent = '⏹ 對方說完了・送出翻譯'; }
+    st.textContent = '🎙 聆聽中...';
+  } catch (err) { st.textContent = '❌ 無法開啟麥克風：' + err.message; }
+}
+
+async function processAudioFile(mode) {
+  const input = document.getElementById('audioFileInput');
+  const st = document.getElementById('fileStatus');
+  const out = document.getElementById('fileOutput');
+  if (!input.files || !input.files[0]) { st.textContent = '請先選擇一個錄音檔。'; return; }
+  const file = input.files[0];
+  st.textContent = `⚡ 正在處理 ${file.name}（${(file.size/1048576).toFixed(1)} MB）...`;
+  try {
+    const b64 = await blobToBase64(file);
+    let sys = '你是台灣繁體中文逐字稿整理專家，只輸出乾淨流暢的台灣繁體中文。' + vocabNote();
+    let prompt = '請將這段錄音檔整理成台灣繁體中文逐字稿。';
+    if (mode === 'summary') {
+      sys = '你是台灣繁體中文重點摘要專家，輸出【核心結論】【重點條列】【待辦事項】。' + vocabNote();
+      prompt = '請整理這段錄音檔的重點摘要。';
+    } else if (mode === 'meeting') {
+      sys = '你是台灣繁體中文會議秘書，請區分不同說話者（講者 A／講者 B），輸出【會議摘要】【講者對話整理】【重要決議】【待辦事項與負責人】。' + vocabNote();
+      prompt = '請聆聽這段會議錄音並區分講者整理完整會議紀錄。';
+    }
+    const mime = file.type || 'audio/mp4';
+    const res = await callGeminiStream([{ inlineData: { mimeType: mime, data: b64 } }, { text: prompt }], sys, partial => { out.value = partial; });
+    out.value = res;
+    st.textContent = `✅ 已完成 ${file.name} 處理！`;
+  } catch (err) { st.textContent = '❌ 處理失敗：' + err.message; }
+}
+</script>
+</body>
+</html>

@@ -1,18 +1,20 @@
 {
-  "updated_at": "2026-11-29T01:13:00+08:00",
+  "updated_at": "2026-11-29T01:29:00+08:00",
+  "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.2.0",
-    "notes": "• 🔍 全域快捷鍵快速搜尋歷史／片語浮動窗（Ctrl+Shift+H，Enter 直接貼上）\n• ✨ AI 詞庫智慧推薦（自動從近期歷史分析高頻專有名詞供批次加入）\n• 全面精簡設定頁、系統匣與懸浮選單文案，介面更清爽直覺",
+    "version": "2.3.0",
+    "notes": "• ⚡ AI 串流即時預覽（SSE Streaming，文字一邊生成一邊浮現）\n• ✈️ 純離線語音模式 ＋ 斷網自動降級（支援本機 Whisper／Windows 原生離線語音＋本機詞庫替換）\n• 60fps 懸浮動態微動畫 ＋ 現代化品牌漸層標頭（內建跨平台網頁版入口）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.2.0/TypelessTW_Setup_v2.2.0.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.2.0/TypelessTW.exe"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.3.0/TypelessTW_Setup_v2.3.0.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.3.0/TypelessTW.exe",
+    "installer_sha256": "02a1189711eadfa11c262de519f5d8e3fb0f3d92d4962ce71c0fd168ee211018"
   },
   "android": {
-    "version": "1.8.0",
-    "notes": "• ⬇ App 內直接下載新版 APK（帶進度條）並自動喚起系統安裝，免跳瀏覽器\n• ✨ AI 詞庫智慧推薦（自動分析近期歷史紀錄，多選批次加入詞庫）\n• 全面精簡設定頁與各卡片文案，畫面更乾淨俐落",
+    "version": "1.9.0",
+    "notes": "• ✈️ Android 原生離線語音（邊講邊出字）＋ 斷網自動切換，並套用本機詞庫與片語\n• ⚡ Gemini SSE 串流即時預覽（文字一邊生成一邊即時浮現）\n• 60fps 懸浮球脈衝呼吸光環 ＋ 柔和頁面轉場動畫與漸層標頭",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.2.0/TypelessTW_Android_v1.8.0.apk",
-    "apk_size": 5418547,
-    "apk_sha256": "331bec2d14bdbd1713d0c9969e7bb0dc1f01a180f3551428488b2928ac4ad2a2"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.3.0/TypelessTW_Android_v1.9.0.apk",
+    "apk_size": 5424499,
+    "apk_sha256": "f85c139049212d2bab360a48412210b735f4912b7f3b4f330ae6167336a8dfdf"
   }
 }
