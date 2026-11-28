@@ -1,20 +1,18 @@
 {
-  "updated_at": "2026-11-29T00:28:00+08:00",
+  "updated_at": "2026-11-29T00:50:00+08:00",
   "windows": {
-    "version": "2.0.0",
-    "notes": "• 前後文語境記憶（3 分鐘內延續人名／專有名詞）\n• 桌面面對面 14 語系雙向即時口譯視窗 ＋ 語音朗讀（TTS）\n• 匯入錄音檔（MP3／M4A／WAV／OGG）轉繁中逐字稿與摘要\n• 歷史紀錄多選 → AI 彙整成完整文章 ＋ 匯出 .md/.txt\n• ⚡ 跨裝置剪貼簿接力（背景自動接收手機文字）\n• 親友友善：同步可選是否含 API Key ＋ 全機完整備份／還原 JSON\n• 一鍵檢查更新",
-    "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html"
+    "version": "2.1.0",
+    "notes": "• 軟體內一鍵下載新版安裝程式並自動啟動安裝 ＋ 系統匣開機自動啟動開關\n• 長錄音自動大檔上傳（最高 200 MB）＋ 👥 會議紀錄模式（自動區分講者 A／B 與決議待辦）\n• 🎯 App-Aware 依目前軟體自動切換風格／語言升級（支援編輯規則與自動翻譯模式）\n• 🕵 一鍵無痕語音模式（不留歷史紀錄、不上傳歷史、不留前後文）\n• 全面改用 GitHub Releases 永久直連載點",
+    "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.1.0/TypelessTW_Setup_v2.1.0.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.1.0/TypelessTW.exe"
   },
   "android": {
-    "version": "1.6.0",
-    "notes": "• 前後文語境記憶（3 分鐘內延續專有名詞與譯名）\n• LINE 語音／錄音檔分享匯入轉繁中逐字稿與重點摘要\n• 歷史紀錄多選 → AI 彙整成完整文章 ＋ 匯出 .md\n• ⚡ 跨裝置剪貼簿接力（一鍵傳送文字給電腦／接收電腦文字）\n• 親友友善：同步可選是否含 API Key ＋ 全機完整備份／還原 JSON\n• App 內一鍵檢查更新",
+    "version": "1.7.0",
+    "notes": "• 長錄音自動大檔上傳（最高 200 MB）＋ 👥 會議紀錄模式（自動區分講者 A／B 與決議待辦）\n• 🕵 一鍵無痕語音模式（懸浮球選單 1 秒開關，不留歷史紀錄與前後文）\n• 全面改用 GitHub Releases 永久直連載點",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "apk_size": 5403079,
-    "apk_sha256": "c107f06c1dd16104887354d21e78854088bef95e2c481b3086af8bec5c4cfb77",
-    "direct_mirrors": [
-      "https://buzzheavier.com/rwwgdo66511m",
-      "https://gofile.io/d/0PYJC62y",
-      "https://tmpfiles.org/wQAf3mVJ58wL/typelesstw_android_v1.6.0.apk"
-    ]
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.1.0/TypelessTW_Android_v1.7.0.apk",
+    "apk_size": 5407239,
+    "apk_sha256": "4e3814e5985c19eb4e7b71b09a339df8d7405e67b56971cf1c537070db827cfe"
   }
 }
