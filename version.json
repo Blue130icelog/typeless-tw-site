@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-11-29T01:55:00+08:00",
+  "updated_at": "2026-11-29T07:05:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.4.0",
-    "notes": "• ⚡ 真正的「講到一半、邊講邊出字」即時字幕（錄音中動態膠囊與測試台即時顯示文字，講完再 AI 完整精修貼上）\n• 支援繁中輸入、14 語系翻譯、語音改寫與長篇摘要錄音期間滾動辨識（靜音自動略過、不浪費額度）\n• 加寬錄音動態膠囊與亮青色即時字幕捲動顯示，邊講邊看超清晰",
+    "version": "2.5.0",
+    "notes": "• ✍ 錄音中「邊講邊直接輸出文字到游標處」（不只預覽！透過 Win32 Unicode 即時差分上字，講完再 AI 原地精修，不重複輸出）\n• ⚡ 保留加寬高對比動態膠囊即時字幕與說完 SSE 串流\n• 取消錄音自動撤回即時草稿，語音改寫模式自動保護反白選取文字",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.4.0/TypelessTW_Setup_v2.4.0.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.4.0/TypelessTW.exe",
-    "installer_sha256": "a0f2c87121db89d495a83de02ab8d37b401d511676ec145ab08bffa304d003f1"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.5.0/TypelessTW_Setup_v2.5.0.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.5.0/TypelessTW.exe",
+    "installer_sha256": "a0ef1a23afbc9f086fb3d5b60ff51d47e721510800550b3f3b19220848ba5784"
   },
   "android": {
-    "version": "1.10.0",
-    "notes": "• ⚡ 真正的「講到一半、邊講邊出字」即時字幕（懸浮按鈕、語音鍵盤、雙向口譯機與測試台全面支援）\n• 🔇 錄音時自動暫停背景音樂／YouTube／Podcast 播放，講完自動恢復\n• ✨ 全面修正按鈕文字較多時邊框被截斷／不完整的版面問題，各列按鈕整齊等高",
+    "version": "1.11.0",
+    "notes": "• ✈️ 內建獨立 Sherpa-ONNX 離線語音引擎（徹底根治錯誤代碼 12！完全不靠 Google 服務，App 內一鍵下載 25～76 MB 模型＋內建 OpenCC 台灣繁中轉換）\n• ✍ 錄音中「邊講邊直接輸出文字到輸入框」（懸浮按鈕與語音鍵盤皆即時上字，講完原地精修零重複）\n• 🔇 錄音時自動暫停背景音樂／媒體播放 ＋ 全面修正按鈕邊框版面",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.4.0/TypelessTW_Android_v1.10.0.apk",
-    "apk_size": 5433331,
-    "apk_sha256": "67706b183e2df802e65d0abfdfdfbe51618d787fb1ac5656c05dfb9a0deeac3d"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.5.0/TypelessTW_Android_v1.11.0.apk",
+    "apk_size": 23271246,
+    "apk_sha256": "e37850b491a02a7f32a9ff04c2ee384812d7955e25b7b73e6379b7ccb59575ae"
   }
 }
