@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-11-29T00:50:00+08:00",
+  "updated_at": "2026-11-29T01:13:00+08:00",
   "windows": {
-    "version": "2.1.0",
-    "notes": "• 軟體內一鍵下載新版安裝程式並自動啟動安裝 ＋ 系統匣開機自動啟動開關\n• 長錄音自動大檔上傳（最高 200 MB）＋ 👥 會議紀錄模式（自動區分講者 A／B 與決議待辦）\n• 🎯 App-Aware 依目前軟體自動切換風格／語言升級（支援編輯規則與自動翻譯模式）\n• 🕵 一鍵無痕語音模式（不留歷史紀錄、不上傳歷史、不留前後文）\n• 全面改用 GitHub Releases 永久直連載點",
+    "version": "2.2.0",
+    "notes": "• 🔍 全域快捷鍵快速搜尋歷史／片語浮動窗（Ctrl+Shift+H，Enter 直接貼上）\n• ✨ AI 詞庫智慧推薦（自動從近期歷史分析高頻專有名詞供批次加入）\n• 全面精簡設定頁、系統匣與懸浮選單文案，介面更清爽直覺",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.1.0/TypelessTW_Setup_v2.1.0.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.1.0/TypelessTW.exe"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.2.0/TypelessTW_Setup_v2.2.0.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.2.0/TypelessTW.exe"
   },
   "android": {
-    "version": "1.7.1",
-    "notes": "• 介面文案精簡優化（移除多餘括號說明）\n• 長錄音自動大檔上傳（最高 200 MB）＋ 👥 會議紀錄模式（自動區分講者 A／B 與決議待辦）\n• 🕵 一鍵無痕語音模式（懸浮球選單 1 秒開關，不留歷史紀錄與前後文）\n• 全面改用 GitHub Releases 永久直連載點",
+    "version": "1.8.0",
+    "notes": "• ⬇ App 內直接下載新版 APK（帶進度條）並自動喚起系統安裝，免跳瀏覽器\n• ✨ AI 詞庫智慧推薦（自動分析近期歷史紀錄，多選批次加入詞庫）\n• 全面精簡設定頁與各卡片文案，畫面更乾淨俐落",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.1.0/TypelessTW_Android_v1.7.1.apk",
-    "apk_size": 5407187,
-    "apk_sha256": "e68a48a5b4eedaf03f3d1092e330105ee796666d51d42eaa5f4d573064917dc8"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.2.0/TypelessTW_Android_v1.8.0.apk",
+    "apk_size": 5418547,
+    "apk_sha256": "331bec2d14bdbd1713d0c9969e7bb0dc1f01a180f3551428488b2928ac4ad2a2"
   }
 }
