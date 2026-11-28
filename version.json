@@ -1,0 +1,20 @@
+{
+  "updated_at": "2026-11-29T00:28:00+08:00",
+  "windows": {
+    "version": "2.0.0",
+    "notes": "• 前後文語境記憶（3 分鐘內延續人名／專有名詞）\n• 桌面面對面 14 語系雙向即時口譯視窗 ＋ 語音朗讀（TTS）\n• 匯入錄音檔（MP3／M4A／WAV／OGG）轉繁中逐字稿與摘要\n• 歷史紀錄多選 → AI 彙整成完整文章 ＋ 匯出 .md/.txt\n• ⚡ 跨裝置剪貼簿接力（背景自動接收手機文字）\n• 親友友善：同步可選是否含 API Key ＋ 全機完整備份／還原 JSON\n• 一鍵檢查更新",
+    "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html"
+  },
+  "android": {
+    "version": "1.6.0",
+    "notes": "• 前後文語境記憶（3 分鐘內延續專有名詞與譯名）\n• LINE 語音／錄音檔分享匯入轉繁中逐字稿與重點摘要\n• 歷史紀錄多選 → AI 彙整成完整文章 ＋ 匯出 .md\n• ⚡ 跨裝置剪貼簿接力（一鍵傳送文字給電腦／接收電腦文字）\n• 親友友善：同步可選是否含 API Key ＋ 全機完整備份／還原 JSON\n• App 內一鍵檢查更新",
+    "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
+    "apk_size": 5403079,
+    "apk_sha256": "c107f06c1dd16104887354d21e78854088bef95e2c481b3086af8bec5c4cfb77",
+    "direct_mirrors": [
+      "https://buzzheavier.com/rwwgdo66511m",
+      "https://gofile.io/d/0PYJC62y",
+      "https://tmpfiles.org/wQAf3mVJ58wL/typelesstw_android_v1.6.0.apk"
+    ]
+  }
+}
