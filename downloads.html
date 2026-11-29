@@ -50,39 +50,39 @@
     </div>
 
     <div class="card">
-      <h2>💻 Windows 電腦版 <span class="badge">v2.6.1 最新版</span><span class="badge-perm">永久直連</span></h2>
+      <h2>💻 Windows 電腦版 <span class="badge">v2.6.2 最新版</span><span class="badge-perm">永久直連</span></h2>
       <p style="margin: 0; color: #475569; font-size: 14px;">支援 Windows 10 / 11（64 位元）｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.6.1/TypelessTW_Setup_v2.6.1.exe">⬇ 下載標準安裝程式（43.4 MB・推薦）</a>
-        <a class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.6.1/TypelessTW.exe">⬇ 下載免安裝可攜版（61.2 MB）</a>
+        <a class="btn btn-primary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.6.2/TypelessTW_Setup_v2.6.2.exe">⬇ 下載標準安裝程式（43.4 MB・推薦）</a>
+        <a class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.6.2/TypelessTW.exe">⬇ 下載免安裝可攜版（61.2 MB）</a>
       </div>
       <ul>
-        <li><strong>🔧 重要修復（v2.6.1）</strong>：修復 v2.6.0 啟動崩潰問題，並新增 <strong>Win32 <code>WM_MOUSEACTIVATE</code> 不搶焦點攔截</strong>與目標視窗焦點自動還原，讓點擊懸浮球穩定輸出不漏字。</li>
-        <li><strong>🛡️ 徹底消滅邊講邊出字幻覺文字</strong>：升級 20ms 音框實質人聲 VAD 閘門（過濾點擊與底噪）、自動裁切首尾靜音、禁止無語音時誤降級與過濾幻覺字幕／提示詞回音。</li>
-        <li><strong>✍ 邊講邊直接輸出文字 ＋ 台灣全形標點符號</strong>：講話進行中即透過 Win32 Unicode 即時差分把文字與「，。？！、：」直接打進游標處（不影響剪貼簿），講完再由 AI 原地精修（零重複）。</li>
-        <li><strong>✈️ 內建一鍵下載 Whisper.cpp 本機離線模型 ＋ 60fps 流光微動畫</strong>：提供 Base (60 MB) / Small (190 MB) / Large-v3-Turbo (574 MB) 一鍵下載、流光邊框、雙層聲波漣漪與完整 14 語翻譯／會議紀錄。</li>
+        <li><strong>🔧 徹底修復按確認後變亂碼（v2.6.2）</strong>：強制 Gemini SSE 串流以原始 UTF-8 bytes 解碼，根治 <code>requests</code> 預設 ISO-8859-1 造成最終繁中變亂碼的問題。</li>
+        <li><strong>⚡ 徹底修復邊講邊打字卡死與文字亂序</strong>：升級穩定前綴鎖定＋尾端重疊接續（長句永不在 45 字卡住），全面改用原子 <code>CF_UNICODETEXT</code> <code>Ctrl+V</code>（100% 免疫微軟注音 IME 干擾與亂碼）＋ 溫和節奏退格鍵絕不漏刪。</li>
+        <li><strong>✈️ 修復離線 Whisper.cpp 繁體中文輸出</strong>：純 ASCII 參數＋UTF-8 檔案輸出＋內建 OpenCC 簡轉台灣繁體，徹底避開繁中 Windows CP950 亂碼。</li>
+        <li>完整內建 20ms 人聲防幻覺閘門、<code>WM_MOUSEACTIVATE</code> 懸浮球絕不搶焦點、一鍵下載 Whisper 離線模型、60fps 流光微動畫與 14 語翻譯／會議紀錄。</li>
       </ul>
       <div class="meta">
-        Setup SHA-256：<code>858994d4cf3334214fe6ace747cfe7458a224d8d52df0851eaf62a62a17539ea</code><br>
-        Portable SHA-256：<code>3d00a9d2db78edc3be2d6bf41bdc77c2620825f3acefeff2a856c3a26df43208</code>
+        Setup SHA-256：<code>9fda879b8ffb037448ee7bc3825e58eebc731199008544f7e877ba8fedc91853</code><br>
+        Portable SHA-256：<code>b4541789ad7984b0d20ca16c2b8b864f56f9cc3490a1bf9f3b9035cbe647a2ef</code>
       </div>
     </div>
 
     <div class="card">
-      <h2>📱 Android 手機版 <span class="badge">v1.12.1 最新版</span><span class="badge-perm">永久直連</span></h2>
-      <p style="margin: 0; color: #475569; font-size: 14px;">檔案大小：22.2 MB（23,276,710 bytes，含獨立 Sherpa-ONNX 離線引擎）｜ 支援 Android 8 以上 ｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
+      <h2>📱 Android 手機版 <span class="badge">v1.12.2 最新版</span><span class="badge-perm">永久直連</span></h2>
+      <p style="margin: 0; color: #475569; font-size: 14px;">檔案大小：22.2 MB（23,279,030 bytes，含獨立 Sherpa-ONNX 離線引擎）｜ 支援 Android 8 以上 ｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
       <div class="btn-row">
-        <a class="btn btn-teal" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.6.1/TypelessTW_Android_v1.12.1.apk">⬇ 下載 Android APK（GitHub 永久直連）</a>
-        <a class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/tag/v2.6.1" target="_blank" rel="noopener">查看完整 Release 列表</a>
+        <a class="btn btn-teal" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.6.2/TypelessTW_Android_v1.12.2.apk">⬇ 下載 Android APK（GitHub 永久直連）</a>
+        <a class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/tag/v2.6.2" target="_blank" rel="noopener">查看完整 Release 列表</a>
       </div>
       <ul>
-        <li><strong>🎯 全面修復懸浮球偶爾無法輸出（v1.12.1）</strong>：無障礙服務自動記憶最近焦點輸入框（支援 LINE／Chrome WebView／Compose）、過濾 placeholder 提示字（不誤串接「輸入訊息」）、自動重試＋雙重備援貼上，並修正離線模式懸浮球誤縮邊。</li>
+        <li><strong>⚡ 雙軌懸浮球即時輸出引擎（v1.12.2）</strong>：徹底解決「有看到預覽但沒即時輸出」！優先使用 <code>ACTION_SET_TEXT</code> 並偵測靜默忽略陷阱，遇到 Chrome／WebView／ChatGPT／Notion／Compose 等拒絕直接設字的輸入框，自動切換為<strong>「增量 <code>ACTION_PASTE</code> 串流上字」</strong>！</li>
+        <li><strong>🎯 點球第一時間鎖定輸入框與狀態提示</strong>：保留目標節點參考（<code>nodeRef</code>）＋智慧避開頂部網址列；膠囊即時顯示 <code>⚡</code>（已寫入）或 <code>👁</code>（僅預覽／若系統重設無障礙會主動提醒）。</li>
         <li><strong>🛡️ 徹底消滅邊講邊出字幻覺文字</strong>：雲端升級 20ms 人聲能量 VAD 閘門與裁切靜音、禁止 <code>[[NO_SPEECH]]</code> 誤降級；Sherpa 離線新增 300ms 預緩衝靜音閘門，沒說話絕不亂吐字。</li>
-        <li><strong>✍ 邊講邊直接輸出文字 ＋ 台灣全形標點 ＋ 60fps 彈性微動畫</strong>：雲端與離線皆即時輸出「，。？！」，搭配音量感應雙層漣漪、流光旋轉光環與液態漸層聲波。</li>
-        <li><strong>✈️ 內建獨立 Sherpa-ONNX 離線引擎（25～76 MB 一鍵下載）</strong>＋ 🔇 錄音自動暫停背景音樂 ＋ App 內一鍵更新。</li>
+        <li><strong>✈️ 內建獨立 Sherpa-ONNX 離線引擎（25～76 MB 一鍵下載）</strong>＋ 60fps 彈性微動畫 ＋ 🔇 錄音自動暫停背景音樂 ＋ App 內一鍵更新。</li>
       </ul>
       <div class="meta">
-        Android APK SHA-256：<code>2ee3878f08f312378039556e1959aec720a6e7f3a7ad31b9078ba874984416e8</code>
+        Android APK SHA-256：<code>f8d36e735651d4afbde24054e9a0adc1ba4c419a772a61bca3f25423ebf86c66</code>
       </div>
     </div>
 

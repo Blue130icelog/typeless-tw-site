@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-11-29T07:55:00+08:00",
+  "updated_at": "2026-11-29T08:13:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.6.1",
-    "notes": "• 🔧 修復 v2.6.0 安裝後啟動時 _select_combo_data 遺漏導致無法開啟的緊急問題\n• 🛡️ 徹底修正「邊講邊出字出現未說過的幻覺文字」：升級 20ms 音框實質人聲 VAD 閘門（過濾點擊聲與底噪）、裁切首尾靜音、禁止 [[NO_SPEECH]] 誤降級、加入幻覺／提示詞回音與語速守門\n• 🎯 修正懸浮球點擊偶發無法順利輸出：攔截 Win32 WM_MOUSEACTIVATE (MA_NOACTIVATE) 絕不搶焦點，並自動鎖定還原目標視窗焦點與異常自動回退草稿",
+    "version": "2.6.2",
+    "notes": "• 🔧 徹底修復按確認後整段變亂碼的致命 Bug：強制 Gemini SSE 串流以原始 UTF-8 解碼（解決 requests 誤用 ISO-8859-1 造成繁中亂碼）\n• ⚡ 徹底修復邊講邊打字到一半卡死與文字越打越怪：鎖定穩定前綴＋尾端重疊對齊接續（不再於 45 字卡住）、全改用原子 CF_UNICODETEXT Ctrl+V 免疫微軟注音 IME 干擾，並溫和節奏送出退格鍵絕不漏刪\n• ✈️ 修復 Windows 離線 Whisper.cpp 繁體中文輸出：移除非 ASCII 命令參數避免 Big5 污染，改用 UTF-8 檔輸出＋內建 OpenCC 簡轉台灣繁體",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.6.1/TypelessTW_Setup_v2.6.1.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.6.1/TypelessTW.exe",
-    "installer_sha256": "858994d4cf3334214fe6ace747cfe7458a224d8d52df0851eaf62a62a17539ea"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.6.2/TypelessTW_Setup_v2.6.2.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.6.2/TypelessTW.exe",
+    "installer_sha256": "9fda879b8ffb037448ee7bc3825e58eebc731199008544f7e877ba8fedc91853"
   },
   "android": {
-    "version": "1.12.1",
-    "notes": "• 🎯 全面修復懸浮球偶發無法輸出：無障礙服務自動記憶最後焦點輸入框（支援 LINE／Chrome／Compose）、自動過濾 placeholder 提示字、失敗自動重試與雙重備援貼上，並修正離線模式懸浮球誤縮邊\n• 🛡️ 徹底修正邊講邊輸出出現未講話的幻覺內容：升級 20ms 人聲能量 VAD 閘門＋裁切首尾靜音、Sherpa 離線加入 300ms 預緩衝靜音閘門、禁止 [[NO_SPEECH]] 誤降級與過濾幻覺字幕\n• 🧹 靜音／過短／無有效語音時自動還原輸入框，不殘留草稿",
+    "version": "1.12.2",
+    "notes": "• ⚡ 雙軌懸浮球即時輸出引擎（徹底解決「有看到預覽但沒即時輸出」）：優先使用 ACTION_SET_TEXT 並偵測靜默無效陷阱，遇到 Chrome／WebView／ChatGPT／Notion／Compose 等拒絕 SET_TEXT 的 App 自動無縫切換「增量 ACTION_PASTE 串流上字」\n• 🎯 點球瞬間第一時間鎖定焦點輸入框與節點參考（nodeRef）＋ 多輸入框智慧避開網址列，並於頂部膠囊即時顯示 ⚡（已寫入）或 👁（僅預覽／無障礙未開提示）\n• 🛡️ 完整保留 20ms 人聲 VAD 閘門、Sherpa 300ms 靜音閘門與防幻覺過濾",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.6.1/TypelessTW_Android_v1.12.1.apk",
-    "apk_size": 23276710,
-    "apk_sha256": "2ee3878f08f312378039556e1959aec720a6e7f3a7ad31b9078ba874984416e8"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.6.2/TypelessTW_Android_v1.12.2.apk",
+    "apk_size": 23279030,
+    "apk_sha256": "f8d36e735651d4afbde24054e9a0adc1ba4c419a772a61bca3f25423ebf86c66"
   }
 }
