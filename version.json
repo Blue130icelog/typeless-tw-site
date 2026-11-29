@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T08:19:00+08:00",
+  "updated_at": "2026-11-29T08:31:30+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.6.2",
@@ -10,11 +10,11 @@
     "installer_sha256": "9fda879b8ffb037448ee7bc3825e58eebc731199008544f7e877ba8fedc91853"
   },
   "android": {
-    "version": "1.12.3",
-    "notes": "• 🔧 徹底根治懸浮球「有時輸出一次、有時連續輸出兩次」的重複輸出 Bug：修正 ACTION_SET_TEXT 非同步更新誤判補貼第二份的競態問題，並於收尾精修嚴格禁止在已有即時草稿時重複呼叫 pasteOrInsertText\n• ⚡ 保留零重複雙軌即時輸出引擎（支援 LINE／Chrome／ChatGPT／WebView）、輸入框尾端去重保險與 stopAndProcess 防重入鎖\n• 🛡️ 完整保留 20ms 人聲 VAD 閘門、Sherpa 300ms 靜音閘門與防幻覺過濾",
+    "version": "1.13.0",
+    "notes": "• 🏆 新增 3 款真正旗艦級本機離線語音模型（設定頁一鍵下載與切換，共 5 檔任選）：\n  1. SenseVoice 5語旗艦版（2025-09 最新版 226 MB・中英日韓粵混講＋原生標點與數字 ITN・綜合辨識率最高）\n  2. Paraformer 中英雙語串流旗艦（226 MB・100ms 逐字零延遲＋中英夾雜極準）\n  3. Zipformer 中英雙語大模型串流（189 MB・次世代低延遲雙語引擎）\n• 🔧 完整承襲 v1.12.3 零重複雙軌懸浮球即時輸出、防幻覺靜音閘門與 60fps 微動畫",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.6.2/TypelessTW_Android_v1.12.3.apk",
-    "apk_size": 23279426,
-    "apk_sha256": "602dfacce56a6844e998f68ca50b4c6656b616604100e5820f9e1f4371765319"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.6.2/TypelessTW_Android_v1.13.0.apk",
+    "apk_size": 23283814,
+    "apk_sha256": "64bd32449e30c08b98790ac1062bd5f261eddd6a618b7a0214a8a016c670a29c"
   }
 }
