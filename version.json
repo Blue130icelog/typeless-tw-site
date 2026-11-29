@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-11-29T10:30:00+08:00",
+  "updated_at": "2026-11-29T11:06:30+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.6.4",
-    "notes": "• 🛡️ 徹底根治偶發語音輸出兩次：即時打字改為剪貼簿原子準備（先鎖寫成功再退格貼上）、焦點還原緩衝升級至 85ms、嚴禁已有草稿時回退補貼第二份、移除長句前綴盲目切片重複，並新增單次錄音工作階段防重複鎖與 250ms 懸浮球防誤連點\n• ✨ 自動清除中文字之間與全形標點旁的不正常空格（同時完整保留英文單字空白與換行），邊講邊輸出與最終精修皆乾淨俐落\n• 🌐 完整承襲 v2.6.3 翻譯模式講完一次貼上、懸浮球右鍵與設定頂部列一鍵檢查更新",
+    "version": "2.7.0",
+    "notes": "• 🧠 螢幕／前文上下文感知（Wispr Flow 等級）：錄音時無干擾讀取前景視窗標題與游標前文字（自動略過密碼欄與無痕模式），免先建詞庫也能自動對齊人名、英文專有名詞與對話語氣\n• ✨ 講完 4 秒快修浮動小工具列：靈動島完成貼上後直接提供「↩ 復原」「✨ 更正式」「🌐 翻譯」「✏️ 學詞彙」一鍵原地改寫與復原\n• 📈 越用越準自動學習個人詞庫：偵測剛貼上文字的手動修改（或點「✏️ 學詞彙」），自動比對差異跳出一鍵「✅ 記住進詞庫」\n• ⚡ WebSocket 超低延遲即時串流（0.2s 出字）：支援 Gemini Live API 與選填 Deepgram Nova-3，異常自動無縫回退快照預覽\n• 🔒 100% 本機離線 AI 潤飾小模型（llama.cpp + Qwen2.5 GGUF）：設定頁一鍵下載 1.5B / 3B 量化模型，斷網也能享受本機 AI 去贅詞與專業潤飾\n• 🎬 螢幕即時翻譯字幕條（WASAPI 系統音訊內錄＋麥克風）：看外語 YouTube、醫學研討會或開 Zoom 會議時，螢幕下方浮出 Netflix 風格即時繁中雙語字幕並支援匯出逐字稿",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.6.4/TypelessTW_Setup_v2.6.4.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.6.4/TypelessTW.exe",
-    "installer_sha256": "af591f3ff05022f7f998da77b5b541852ed2bfc5d6be26797a39d61f797f7026"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.0/TypelessTW_Setup_v2.7.0.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.0/TypelessTW.exe",
+    "installer_sha256": "fc40b5e364fb00a45ef06466e612b31ce3464956cde87bbe363419f62d762f4a"
   },
   "android": {
-    "version": "1.13.2",
-    "notes": "• 🛡️ 徹底根治手機懸浮球與自訂鍵盤偶發輸出兩次：\n  1. 強制每次選取替換前以 node.refresh() 實測驗證選取區間生效（解決 WebView／LINE 假選取導致 ACTION_PASTE 變附加第二份）\n  2. ACTION_SET_TEXT 狀態切換新增 850ms 延遲與收尾禁止切換保護（杜絕非同步繪製誤切貼上）\n  3. 非即時貼上重試前先檢查畫面是否已貼入；鍵盤模式自動偵測並清除被目標 App 私下提交的組字草稿；離線 Sherpa 引擎新增 AtomicBoolean 確保收尾只觸發一次\n• ✨ 自動清除中文字之間與全形標點旁的不正常空格（雲端即時／精修與 5 檔離線模型同步套用，完整保留英文單字空白與換行）",
+    "version": "1.14.0",
+    "notes": "• 🎬 手機螢幕即時雙語翻譯字幕條（YouTube／線上會議／外語課程神器）：支援 Android 10+ 內部音訊擷取（MediaProjection）與麥克風雙模式，螢幕下方浮出 Netflix 風格即時繁體中文翻譯字幕，可拖曳、調字體、暫停與一鍵複製全文\n• 🧠 螢幕／前文上下文感知：自動讀取目前對話畫面與游標前文字（略過密碼欄與無痕模式），免先建詞庫自動對齊人名、專有名詞與語氣\n• ✨ 講完 4 秒快修浮動小工具列：狀態條直接提供「↩ 復原」「✨ 更正式」「🌐 翻譯」「📋 複製」一鍵原地替換\n• 📈 自動學習個人詞庫：14 秒內偵測你在輸入框手動改字，自動跳出「💡 記住 A → B？」一鍵永久加入詞庫\n• ⚡ WebSocket 超低延遲即時串流（0.2s 出字）：內建 OkHttp 原生 Gemini Live / Deepgram WebSocket，異常自動平滑回退",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.6.4/TypelessTW_Android_v1.13.2.apk",
-    "apk_size": 23287018,
-    "apk_sha256": "76357a5aae74feb814c4692af8f77ba74689c335c1107cc11507b5fbf887d4e8"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.0/TypelessTW_Android_v1.14.0.apk",
+    "apk_size": 23313014,
+    "apk_sha256": "f9beabb24ce75852b68895ec00540b416e896cbc9d1a5ecba1e2d9a565565952"
   }
 }
