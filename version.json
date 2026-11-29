@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-11-29T08:31:30+08:00",
+  "updated_at": "2026-11-29T09:38:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.6.2",
-    "notes": "• 🔧 徹底修復按確認後整段變亂碼的致命 Bug：強制 Gemini SSE 串流以原始 UTF-8 解碼（解決 requests 誤用 ISO-8859-1 造成繁中亂碼）\n• ⚡ 徹底修復邊講邊打字到一半卡死與文字越打越怪：鎖定穩定前綴＋尾端重疊對齊接續（不再於 45 字卡住）、全改用原子 CF_UNICODETEXT Ctrl+V 免疫微軟注音 IME 干擾，並溫和節奏送出退格鍵絕不漏刪\n• ✈️ 修復 Windows 離線 Whisper.cpp 繁體中文輸出：移除非 ASCII 命令參數避免 Big5 污染，改用 UTF-8 檔輸出＋內建 OpenCC 簡轉台灣繁體",
+    "version": "2.6.3",
+    "notes": "• 🌐 翻譯模式體驗優化：翻譯時停止邊講邊往游標輸入（避免外語句型反覆跳動改寫），改於靈動島膠囊內乾淨預覽，講完後一次貼上最精準自然的完整譯文；一般中文語音打字維持完整「邊講邊打字」極速體驗\n• 🔔 版本號與更新檢查全面可見：懸浮圓球右鍵選單與設定視窗頂部列直接顯示目前版本並新增一鍵「🔄 檢查新版本更新」，啟動偵測到新版時亦於靈動島即時提示，並加上免快取參數確保即時抓到最新版\n• 🔧 完整承襲 v2.6.2 UTF-8 SSE 零亂碼、防卡住原子 Ctrl+V 輸出與離線 Whisper 繁體中文",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.6.2/TypelessTW_Setup_v2.6.2.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.6.2/TypelessTW.exe",
-    "installer_sha256": "9fda879b8ffb037448ee7bc3825e58eebc731199008544f7e877ba8fedc91853"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.6.3/TypelessTW_Setup_v2.6.3.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.6.3/TypelessTW.exe",
+    "installer_sha256": "16fb9508071c7420b36f72e6ff3ccf63817bc6877ae3d4bd24732dd5fa24f47a"
   },
   "android": {
-    "version": "1.13.0",
-    "notes": "• 🏆 新增 3 款真正旗艦級本機離線語音模型（設定頁一鍵下載與切換，共 5 檔任選）：\n  1. SenseVoice 5語旗艦版（2025-09 最新版 226 MB・中英日韓粵混講＋原生標點與數字 ITN・綜合辨識率最高）\n  2. Paraformer 中英雙語串流旗艦（226 MB・100ms 逐字零延遲＋中英夾雜極準）\n  3. Zipformer 中英雙語大模型串流（189 MB・次世代低延遲雙語引擎）\n• 🔧 完整承襲 v1.12.3 零重複雙軌懸浮球即時輸出、防幻覺靜音閘門與 60fps 微動畫",
+    "version": "1.13.1",
+    "notes": "• 🌐 翻譯模式體驗優化（懸浮球＋鍵盤同步）：翻譯時停止邊講邊往輸入框反覆刪改，改於懸浮預覽條乾淨檢視進度，講完後一次送出最終精修譯文；一般語音打字維持完整零重複「邊講邊出字」\n• 🏆 完整內建 5 檔本機離線語音模型（含 SenseVoice 5語旗艦版 226 MB、Paraformer 雙語串流 226 MB、Zipformer 雙語大模型 189 MB）與 60fps 微動畫",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.6.2/TypelessTW_Android_v1.13.0.apk",
-    "apk_size": 23283814,
-    "apk_sha256": "64bd32449e30c08b98790ac1062bd5f261eddd6a618b7a0214a8a016c670a29c"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.6.3/TypelessTW_Android_v1.13.1.apk",
+    "apk_size": 23284114,
+    "apk_sha256": "fec33fe8c245be7e5f7c7455c2a259e9e5817735c2faff7bcffe86305c8ae726"
   }
 }
