@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-11-29T11:06:30+08:00",
+  "updated_at": "2026-12-02T06:36:30+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.7.0",
-    "notes": "• 🧠 螢幕／前文上下文感知（Wispr Flow 等級）：錄音時無干擾讀取前景視窗標題與游標前文字（自動略過密碼欄與無痕模式），免先建詞庫也能自動對齊人名、英文專有名詞與對話語氣\n• ✨ 講完 4 秒快修浮動小工具列：靈動島完成貼上後直接提供「↩ 復原」「✨ 更正式」「🌐 翻譯」「✏️ 學詞彙」一鍵原地改寫與復原\n• 📈 越用越準自動學習個人詞庫：偵測剛貼上文字的手動修改（或點「✏️ 學詞彙」），自動比對差異跳出一鍵「✅ 記住進詞庫」\n• ⚡ WebSocket 超低延遲即時串流（0.2s 出字）：支援 Gemini Live API 與選填 Deepgram Nova-3，異常自動無縫回退快照預覽\n• 🔒 100% 本機離線 AI 潤飾小模型（llama.cpp + Qwen2.5 GGUF）：設定頁一鍵下載 1.5B / 3B 量化模型，斷網也能享受本機 AI 去贅詞與專業潤飾\n• 🎬 螢幕即時翻譯字幕條（WASAPI 系統音訊內錄＋麥克風）：看外語 YouTube、醫學研討會或開 Zoom 會議時，螢幕下方浮出 Netflix 風格即時繁中雙語字幕並支援匯出逐字稿",
+    "version": "2.7.1",
+    "notes": "• 🧠 UI Automation 升級：電腦版「螢幕／前文上下文感知」與「自動學習個人詞庫」改為優先透過 Windows UI Automation 讀取游標前文字，正式支援 Chrome、Edge、Word、LINE、Teams 與新版記事本（自動略過密碼欄）\n• ⚡ Gemini Live WebSocket 真實模型修正：改用實測驗證通過的 gemini-3.5-transcribe-live（備援 gemini-3.8-live）並支援 interim／final 雙軌即時串流與個人詞庫 customVocabulary，真正實現低延遲出字\n• 🔒 修復本機離線 AI 潤飾小模型（llama.cpp b12843）：修正薄型啟動器檢查邏輯並改用 --no-conversation --no-warmup --simple-io，不再出現解壓失敗或互動模式卡死逾時\n• 🛡 更安全的快修原地覆蓋：點擊「✨ 更正式」「🌐 翻譯」前先驗證游標位置，若使用者已切換視窗或移動游標則改為安全複製到剪貼簿，絕不誤刪其他文字\n• 🧹 依使用者回饋移除高延遲的「螢幕即時翻譯字幕條」功能與相關背景元件",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.0/TypelessTW_Setup_v2.7.0.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.0/TypelessTW.exe",
-    "installer_sha256": "fc40b5e364fb00a45ef06466e612b31ce3464956cde87bbe363419f62d762f4a"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.1/TypelessTW_Setup_v2.7.1.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.1/TypelessTW.exe",
+    "installer_sha256": "82563787019a007aea5de8577e8fedfdaf22c530ac04604cc9c22a7fe75b4210"
   },
   "android": {
-    "version": "1.14.0",
-    "notes": "• 🎬 手機螢幕即時雙語翻譯字幕條（YouTube／線上會議／外語課程神器）：支援 Android 10+ 內部音訊擷取（MediaProjection）與麥克風雙模式，螢幕下方浮出 Netflix 風格即時繁體中文翻譯字幕，可拖曳、調字體、暫停與一鍵複製全文\n• 🧠 螢幕／前文上下文感知：自動讀取目前對話畫面與游標前文字（略過密碼欄與無痕模式），免先建詞庫自動對齊人名、專有名詞與語氣\n• ✨ 講完 4 秒快修浮動小工具列：狀態條直接提供「↩ 復原」「✨ 更正式」「🌐 翻譯」「📋 複製」一鍵原地替換\n• 📈 自動學習個人詞庫：14 秒內偵測你在輸入框手動改字，自動跳出「💡 記住 A → B？」一鍵永久加入詞庫\n• ⚡ WebSocket 超低延遲即時串流（0.2s 出字）：內建 OkHttp 原生 Gemini Live / Deepgram WebSocket，異常自動平滑回退",
+    "version": "1.14.1",
+    "notes": "• ⚡ Gemini Live WebSocket 真實模型修正：改用實測驗證通過的 gemini-3.5-transcribe-live（備援 gemini-3.8-live），支援 interimInputTranscription／inputTranscription 雙軌累積與個人詞庫 customVocabulary\n• 🛡 隱私保護強化：手機版「螢幕／前文上下文感知」改為預設關閉（避免診間或私密對話內容自動送出），需要時可隨時在設定頁手動開啟\n• 🧹 依使用者回饋完整移除高延遲的「螢幕即時翻譯字幕條」服務、背景錄音權限與介面按鈕",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.0/TypelessTW_Android_v1.14.0.apk",
-    "apk_size": 23313014,
-    "apk_sha256": "f9beabb24ce75852b68895ec00540b416e896cbc9d1a5ecba1e2d9a565565952"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.1/TypelessTW_Android_v1.14.1.apk",
+    "apk_size": 23303922,
+    "apk_sha256": "4638a863d5687dd91d434a38d5d763c32eb99607d006d1811c34ec03ec25f25a"
   }
 }

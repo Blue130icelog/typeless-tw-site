@@ -50,39 +50,39 @@
     </div>
 
     <div class="card">
-      <h2>💻 Windows 電腦版 <span class="badge">v2.7.0 旗艦大改版</span><span class="badge-perm">永久直連</span></h2>
+      <h2>💻 Windows 電腦版 <span class="badge">v2.7.1 實測精修版</span><span class="badge-perm">永久直連</span></h2>
       <p style="margin: 0; color: #475569; font-size: 14px;">支援 Windows 10 / 11（64 位元）｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.0/TypelessTW_Setup_v2.7.0.exe">⬇ 下載標準安裝程式（43.8 MB・推薦）</a>
-        <a class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.0/TypelessTW.exe">⬇ 下載免安裝可攜版（61.7 MB）</a>
+        <a class="btn btn-primary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.1/TypelessTW_Setup_v2.7.1.exe">⬇ 下載標準安裝程式（44.1 MB・推薦）</a>
+        <a class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.1/TypelessTW.exe">⬇ 下載免安裝可攜版（61.9 MB）</a>
       </div>
       <ul>
-        <li><strong>🎬 螢幕即時翻譯字幕條（WASAPI 系統音訊內錄＋麥克風）</strong>：看英文／日文 YouTube 醫學研討會、外語課程或開 Zoom 會議時，右鍵懸浮球一鍵浮出 Netflix 風格即時繁中雙語字幕條（支援拖曳、調字體、匯出逐字稿）。</li>
-        <li><strong>🧠 螢幕／前文上下文感知 ＋ ✨ 講完 4 秒快修工具列 ＋ 📈 自動學習詞庫</strong>：自動讀取前景視窗與游標前文字對齊專有名詞；貼上後靈動島直接顯示 <code>↩ 復原</code>／<code>✨ 更正式</code>／<code>🌐 翻譯</code>／<code>✏️ 學詞彙</code>；偵測手動改字立即彈出一鍵永久記住提示。</li>
-        <li><strong>⚡ WebSocket 超低延遲串流（0.2 秒出字）</strong>：內建 Gemini Live API 與選填 Deepgram Nova-3 WebSocket 串流，異常時自動無縫回退快照預覽。</li>
-        <li><strong>🔒 100% 本機離線 AI 潤飾小模型（llama.cpp + Qwen2.5 GGUF）</strong>：設定頁一鍵下載 1.5B (940 MB)／3B (1.8 GB) 量化模型，完全斷網也能享有本機 AI 去贅詞與專業潤飾，資料絕不出電腦。</li>
+        <li><strong>🧠 UI Automation 螢幕／前文上下文感知 ＋ 📈 自動學習詞庫</strong>：升級為 Windows UI Automation 讀取游標前文字，正式支援 Chrome、Edge、Word、LINE、Teams 與新版記事本（自動略過密碼欄與無痕模式）；偵測手動改字立即彈出一鍵永久記住提示。</li>
+        <li><strong>✨ 更安全的講完 4 秒快修工具列</strong>：點擊 <code>✨ 更正式</code>／<code>🌐 翻譯</code> 前會先驗證游標位置，若已切換視窗或移動游標則改為安全複製到剪貼簿，絕不誤刪其他文字。</li>
+        <li><strong>⚡ Gemini Live WebSocket 真實低延遲串流</strong>：改用實測驗證通過的 <code>gemini-3.5-transcribe-live</code>（備援 <code>gemini-3.8-live</code>）＋個人詞庫 <code>customVocabulary</code>，並支援 Deepgram Nova-3。</li>
+        <li><strong>🔒 100% 本機離線 AI 潤飾小模型（llama.cpp + Qwen2.5 GGUF）</strong>：修復 <code>llama.cpp b12843</code> 薄型啟動器檢查與非互動模式參數（<code>--no-conversation --no-warmup --simple-io</code>），斷網穩定運作不逾時。</li>
       </ul>
       <div class="meta">
-        Setup SHA-256：<code>fc40b5e364fb00a45ef06466e612b31ce3464956cde87bbe363419f62d762f4a</code><br>
-        Portable SHA-256：<code>d69e10ea7cb7096567e7c6915b6fae8b869f69fd762276b4f18e7c5b778c1c1a</code>
+        Setup SHA-256：<code>82563787019a007aea5de8577e8fedfdaf22c530ac04604cc9c22a7fe75b4210</code><br>
+        Portable SHA-256：<code>74e717dc6ae7bd905dc683ec195d672a78c2445b5b3e6f5d312e24eaefbc0778</code>
       </div>
     </div>
 
     <div class="card">
-      <h2>📱 Android 手機版 <span class="badge">v1.14.0 旗艦大改版</span><span class="badge-perm">永久直連</span></h2>
-      <p style="margin: 0; color: #475569; font-size: 14px;">檔案大小：22.2 MB（23,313,014 bytes，含多架構 Sherpa-ONNX 旗艦引擎）｜ 支援 Android 8 以上 ｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
+      <h2>📱 Android 手機版 <span class="badge">v1.14.1 實測精修版</span><span class="badge-perm">永久直連</span></h2>
+      <p style="margin: 0; color: #475569; font-size: 14px;">檔案大小：22.2 MB（23,303,922 bytes，含多架構 Sherpa-ONNX 旗艦引擎）｜ 支援 Android 8 以上 ｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
       <div class="btn-row">
-        <a class="btn btn-teal" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.0/TypelessTW_Android_v1.14.0.apk">⬇ 下載 Android APK（GitHub 永久直連）</a>
-        <a class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/tag/v2.7.0" target="_blank" rel="noopener">查看完整 Release 列表</a>
+        <a class="btn btn-teal" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.1/TypelessTW_Android_v1.14.1.apk">⬇ 下載 Android APK（GitHub 永久直連）</a>
+        <a class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/tag/v2.7.1" target="_blank" rel="noopener">查看完整 Release 列表</a>
       </div>
       <ul>
-        <li><strong>🎬 手機螢幕即時雙語翻譯字幕條（v1.14.0）</strong>：支援 Android 10+ 內部媒體音訊擷取（YouTube／Zoom／影片／Podcast）與麥克風雙模式，螢幕下方浮出 Netflix 風格即時繁中雙語字幕，可拖曳、調字體、暫停與一鍵複製全文。</li>
-        <li><strong>🧠 螢幕／前文上下文感知 ＋ ✨ 講完 4 秒快修工具列 ＋ 📈 自動學習詞庫</strong>：自動讀取目前對話畫面與游標前文字（跳過密碼欄與無痕模式）；狀態條直接提供 <code>↩ 復原</code>／<code>✨ 更正式</code>／<code>🌐 翻譯</code>／<code>📋 複製</code> 一鍵原地替換；14 秒內偵測你在輸入框手動改字立即彈出一鍵記住進詞庫！</li>
-        <li><strong>⚡ WebSocket 超低延遲即時串流（0.2 秒出字）</strong>：內建 OkHttp 原生 Gemini Live / Deepgram WebSocket 串流，異常時無縫回退。</li>
+        <li><strong>⚡ Gemini Live WebSocket 真實低延遲串流（v1.14.1）</strong>：升級為實測驗證通過的 <code>gemini-3.5-transcribe-live</code>（備援 <code>gemini-3.8-live</code>），支援 <code>interimInputTranscription</code>／<code>inputTranscription</code> 雙軌累積與個人詞庫，異常時無縫回退。</li>
+        <li><strong>🛡 隱私預設強化 ＋ ✨ 講完 4 秒快修工具列 ＋ 📈 自動學習詞庫</strong>：手機版「螢幕／前文上下文感知」改為預設關閉（保護私密／醫療對話），需要時可於設定頁開啟；狀態條直接提供 <code>↩ 復原</code>／<code>✨ 更正式</code>／<code>🌐 翻譯</code>／<code>📋 複製</code> 一鍵原地替換，14 秒內偵測手動改字自動學習詞庫。</li>
+        <li><strong>🧹 精簡移除高延遲字幕條</strong>：完整移除「螢幕即時翻譯字幕條」服務與 MediaProjection 權限，讓 App 更輕量省電。</li>
         <li>完整承襲 <strong>零重複雙軌懸浮球輸出</strong>、<strong>自動清除中文字異常空格</strong>、<strong>5 檔本機離線語音旗艦模型</strong>（含 SenseVoice 226 MB、Paraformer 226 MB、Zipformer 189 MB）與 App 內一鍵更新。</li>
       </ul>
       <div class="meta">
-        Android APK SHA-256：<code>f9beabb24ce75852b68895ec00540b416e896cbc9d1a5ecba1e2d9a565565952</code>
+        Android APK SHA-256：<code>4638a863d5687dd91d434a38d5d763c32eb99607d006d1811c34ec03ec25f25a</code>
       </div>
     </div>
 
