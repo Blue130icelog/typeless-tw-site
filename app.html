@@ -83,7 +83,7 @@
   <div class="header">
     <h1>🎙 Typeless TW <span class="ver-pill">Web v2.7.2</span></h1>
     <div class="header-actions">
-      <button id="hdrGoogleBtn" class="header-btn" onclick="switchTab('sync', document.getElementById('tabBtnSync'))">☁️ 未登入雲端</button>
+      <button id="hdrGoogleBtn" class="header-btn" onclick="onHeaderGoogleClick()">☁️ 一鍵登入 Google 同步</button>
       <a href="./downloads.html">⬇ 下載 Win／Android 版</a>
     </div>
   </div>
@@ -268,13 +268,9 @@
           <button id="btnGoogleLogout" class="btn btn-outline" style="display:none;" onclick="googleSignOut()">登出</button>
         </div>
         <details style="margin-top:6px;">
-          <summary style="cursor:pointer;font-size:12.5px;color:#475569;font-weight:600;">⚙ Google Web OAuth Client ID 設定（首次網頁版登入說明）</summary>
+          <summary style="cursor:pointer;font-size:12px;color:#94a3b8;">進階：自架站專用 OAuth Client ID（一般使用者完全免填）</summary>
           <div style="margin-top:8px;">
-            <input type="text" id="googleClientIdInput" placeholder="填入 Google Cloud「網頁應用程式」OAuth 用戶端 ID（*.apps.googleusercontent.com）" />
-            <p class="hint">
-              瀏覽器安全規範要求網頁版使用 Google Cloud 的「網頁應用程式 (Web application)」OAuth 用戶端 ID，並在「已授權的 JavaScript 來源」填入：
-              <span class="kbd">https://blue130icelog.github.io</span>。資料僅存取你個人 Google Drive 隱藏 <code>appDataFolder</code>（<code>typeless_tw_sync_v1.json</code> / <code>typeless_tw_relay_v1.json</code>），與電腦／手機版完全同一個檔案。
-            </p>
+            <input type="text" id="googleClientIdInput" placeholder="已內建 Typeless TW Web 專用憑證，留空即可直接一鍵登入" />
           </div>
         </details>
       </div>
@@ -362,16 +358,22 @@ const SYNC_RELAY_FILENAME = 'typeless_tw_relay_v1.json';
 const DRIVE_FILES_URL = 'https://www.googleapis.com/drive/v3/files';
 const DRIVE_UPLOAD_URL = 'https://www.googleapis.com/upload/drive/v3/files';
 const GOOGLE_SCOPES = 'https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile';
-const DEFAULT_GOOGLE_CLIENT_ID = '879841775357-rfthgl8r8f56krr2uh68tfbid3od9tui.apps.googleusercontent.com';
+const OLD_DESKTOP_CLIENT_ID = '879841775357-rfthgl8r8f56krr2uh68tfbid3od9tui.apps.googleusercontent.com';
+const DEFAULT_GOOGLE_CLIENT_ID = '879841775357-9ed20q5rigk525tahr0cvd07bnk9mofr.apps.googleusercontent.com';
 
 // ---------- State & Storage ----------
+function loadWebGoogleClientId() {
+  const saved = (localStorage.getItem('ttw_google_client_id') || '').trim();
+  if (!saved || saved === OLD_DESKTOP_CLIENT_ID) return DEFAULT_GOOGLE_CLIENT_ID;
+  return saved;
+}
 let state = {
   apiKey: localStorage.getItem('ttw_api_key') || '',
   model: localStorage.getItem('ttw_model') || 'gemini-flash-latest',
   style: localStorage.getItem('ttw_style') || 'natural',
   targetLang: localStorage.getItem('ttw_lang') || 'en',
   customInst: localStorage.getItem('ttw_custom_inst') || '',
-  googleClientId: localStorage.getItem('ttw_google_client_id') || DEFAULT_GOOGLE_CLIENT_ID,
+  googleClientId: loadWebGoogleClientId(),
   deviceId: localStorage.getItem('ttw_device_id') || ('WebApp-' + Math.random().toString(16).slice(2, 10)),
   vocab: loadJson('ttw_vocab_v2', migrateOldVocab()),
   snippets: loadJson('ttw_snippets_v2', []),
@@ -1159,8 +1161,13 @@ function importBackupJson(ev) {
 
 // ---------- Google Drive AppData Sync & Cross-Device Relay ----------
 let tokenClient = null;
+function onHeaderGoogleClick() {
+  if (!state.googleToken) { googleSignIn(); }
+  else { switchTab('sync', document.getElementById('tabBtnSync')); }
+}
 function googleSignIn() {
-  state.googleClientId = document.getElementById('googleClientIdInput').value.trim() || DEFAULT_GOOGLE_CLIENT_ID;
+  const rawId = (document.getElementById('googleClientIdInput').value || '').trim();
+  state.googleClientId = (!rawId || rawId === OLD_DESKTOP_CLIENT_ID) ? DEFAULT_GOOGLE_CLIENT_ID : rawId;
   saveState();
   if (!window.google?.accounts?.oauth2) {
     document.getElementById('googleStatus').className = 'status err';
@@ -1199,7 +1206,7 @@ function googleSignOut() {
 }
 function updateGoogleUi() {
   const ok = !!state.googleToken;
-  document.getElementById('hdrGoogleBtn').textContent = ok ? `☁️ ${state.googleEmail}` : '☁️ 未登入雲端';
+  document.getElementById('hdrGoogleBtn').textContent = ok ? `☁️ ${state.googleEmail}` : '☁️ 一鍵登入 Google 同步';
   document.getElementById('btnGoogleLogin').style.display = ok ? 'none' : 'inline-flex';
   document.getElementById('btnGoogleSync').style.display = ok ? 'inline-flex' : 'none';
   document.getElementById('btnPollRelay').style.display = ok ? 'inline-flex' : 'none';
