@@ -10,11 +10,11 @@
     "installer_sha256": "5c01a1bdfa3bc43c787b073bfc541cc81b6f08d9ee1b78d6834e454373d3e679"
   },
   "android": {
-    "version": "1.14.2",
-    "notes": "• 💡 自動學習個人詞庫清楚顯示校正內容：狀態條改以 14sp 翠綠粗體最多 3 行清楚標示「原辨識『A』 ➔ 改為『B』」，按鈕直接顯示「✅ 記住『B』進詞庫」與「❌ 略過」，並延長顯示時間至 12 秒讓你先確認再決定",
+    "version": "1.14.3",
+    "notes": "• 🔋 防自動貼上被系統自動關閉：首頁新增「4. 電池無限制保護」狀態燈與一鍵申請按鈕（REQUEST_IGNORE_BATTERY_OPTIMIZATIONS），防止系統省電休眠殺背景導致無障礙服務被取消\n• 🛡 無障礙服務防崩潰護盾：TypelessAccessibilityService 全面加裝全域防呆捕捉，絕不因第三方 App 畫面節點異常而被 Android 判故障自動停用\n• ⚙ 斷線一鍵重開：懸浮球偵測到自動貼上被系統關閉時，狀態條直接顯示「⚙ 一鍵重開自動貼上」按鈕直達無障礙設定頁\n• 💡 完整承襲 v1.14.2 亮眼粗體顯示「原辨識『A』 ➔ 改為『B』」自動學習詞庫提示",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.2/TypelessTW_Android_v1.14.2.apk",
-    "apk_size": 23304218,
-    "apk_sha256": "adcdf271943c404c52520978204a670aff087af4e5a9e1c549203ba04bc23f49"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.2/TypelessTW_Android_v1.14.3.apk",
+    "apk_size": 23305774,
+    "apk_sha256": "dc09b1d41f7af54262c2076e3b717b446cb63cb3453e45cc68d3c32f0fa1af0d"
   }
 }
