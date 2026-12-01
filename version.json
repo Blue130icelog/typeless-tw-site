@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-02T06:36:30+08:00",
+  "updated_at": "2026-12-02T06:51:45+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.7.1",
-    "notes": "• 🧠 UI Automation 升級：電腦版「螢幕／前文上下文感知」與「自動學習個人詞庫」改為優先透過 Windows UI Automation 讀取游標前文字，正式支援 Chrome、Edge、Word、LINE、Teams 與新版記事本（自動略過密碼欄）\n• ⚡ Gemini Live WebSocket 真實模型修正：改用實測驗證通過的 gemini-3.5-transcribe-live（備援 gemini-3.8-live）並支援 interim／final 雙軌即時串流與個人詞庫 customVocabulary，真正實現低延遲出字\n• 🔒 修復本機離線 AI 潤飾小模型（llama.cpp b12843）：修正薄型啟動器檢查邏輯並改用 --no-conversation --no-warmup --simple-io，不再出現解壓失敗或互動模式卡死逾時\n• 🛡 更安全的快修原地覆蓋：點擊「✨ 更正式」「🌐 翻譯」前先驗證游標位置，若使用者已切換視窗或移動游標則改為安全複製到剪貼簿，絕不誤刪其他文字\n• 🧹 依使用者回饋移除高延遲的「螢幕即時翻譯字幕條」功能與相關背景元件",
+    "version": "2.7.2",
+    "notes": "• 🔒 強化 100% 本機離線 AI 潤飾小模型下載器：新增 HTTP Range 斷點續傳、最多 6 次自動重試、HuggingFace 鏡像自動備援（hf-mirror.com）、進度條節流防卡頓、修正下載開始時狀態列誤被覆蓋的問題，並於失敗時寫入診斷紀錄\n• 💡 自動學習個人詞庫清楚顯示校正內容：靈動島彈出提示改為高對比亮黃色粗體清楚標示「原辨識『A』 ➔ 改為『B』」、按鈕直接顯示「✅ 記住『B』進詞庫」，動態加寬視窗不截斷、延長顯示至 12 秒（滑鼠移入自動暫停倒數），讓你先看清楚再決定要不要同意",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.1/TypelessTW_Setup_v2.7.1.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.1/TypelessTW.exe",
-    "installer_sha256": "82563787019a007aea5de8577e8fedfdaf22c530ac04604cc9c22a7fe75b4210"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.2/TypelessTW_Setup_v2.7.2.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.2/TypelessTW.exe",
+    "installer_sha256": "5c01a1bdfa3bc43c787b073bfc541cc81b6f08d9ee1b78d6834e454373d3e679"
   },
   "android": {
-    "version": "1.14.1",
-    "notes": "• ⚡ Gemini Live WebSocket 真實模型修正：改用實測驗證通過的 gemini-3.5-transcribe-live（備援 gemini-3.8-live），支援 interimInputTranscription／inputTranscription 雙軌累積與個人詞庫 customVocabulary\n• 🛡 隱私保護強化：手機版「螢幕／前文上下文感知」改為預設關閉（避免診間或私密對話內容自動送出），需要時可隨時在設定頁手動開啟\n• 🧹 依使用者回饋完整移除高延遲的「螢幕即時翻譯字幕條」服務、背景錄音權限與介面按鈕",
+    "version": "1.14.2",
+    "notes": "• 💡 自動學習個人詞庫清楚顯示校正內容：狀態條改以 14sp 翠綠粗體最多 3 行清楚標示「原辨識『A』 ➔ 改為『B』」，按鈕直接顯示「✅ 記住『B』進詞庫」與「❌ 略過」，並延長顯示時間至 12 秒讓你先確認再決定",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.1/TypelessTW_Android_v1.14.1.apk",
-    "apk_size": 23303922,
-    "apk_sha256": "4638a863d5687dd91d434a38d5d763c32eb99607d006d1811c34ec03ec25f25a"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.2/TypelessTW_Android_v1.14.2.apk",
+    "apk_size": 23304218,
+    "apk_sha256": "adcdf271943c404c52520978204a670aff087af4e5a9e1c549203ba04bc23f49"
   }
 }
