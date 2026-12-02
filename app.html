@@ -146,6 +146,7 @@
           <button class="btn btn-sm btn-ghost" onclick="quickRewrite('casual')">😊 更親切</button>
           <button class="btn btn-sm btn-ghost" onclick="quickRewrite('bullets')">📝 條列重點</button>
           <button class="btn btn-sm btn-ghost" onclick="quickRewrite('translate')">🌐 譯目標語</button>
+          <button class="btn btn-sm btn-warn" onclick="speakVoiceOutput()">🔊 朗讀／播台語</button>
           <button class="btn btn-sm btn-ok" onclick="copyEl('voiceOutput')">📋 複製</button>
           <button class="btn btn-sm btn-teal" onclick="sendRelayFromEl('voiceOutput')">📡 送到電腦貼上</button>
           <button class="btn btn-sm btn-outline" onclick="clearVoiceOutput()">🗑 清空</button>
@@ -321,6 +322,7 @@
 
 <script>
 const LANGUAGES = [
+  { id: 'nan_tw', label: '🇹🇼 台灣台語 (媠聲真人發音)', bcp47: 'nan-TW', prompt: 'natural colloquial Taiwanese Hokkien (台灣台語). Output TWO lines ONLY: Line 1 is standard MOE Taiwanese Hanzi (教育部台灣台語漢字); Line 2 is the exact corresponding MOE Tâi-lô Romanization (臺羅拼音 with tone diacritics) for SuiSiann TTS.' },
   { id: 'en', label: '英文 (English)', bcp47: 'en-US', prompt: 'natural idiomatic English' },
   { id: 'ja', label: '日文 (日本語)', bcp47: 'ja-JP', prompt: 'natural polite Japanese' },
   { id: 'ko', label: '韓文 (한국어)', bcp47: 'ko-KR', prompt: 'natural polite Korean' },
@@ -496,8 +498,50 @@ function downloadTextFile(filename, content) {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
+let currentSuiSiannAudio = null;
+function extractTailoForTts(text) {
+  const lines = String(text || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  for (let i = lines.length - 1; i >= 0; i--) {
+    if (/[A-Za-z]/.test(lines[i])) return lines[i].replace(/^[^A-Za-z0-9]+/, '').trim();
+  }
+  return '';
+}
+function playSuiSiannTailo(tailoText) {
+  const clean = (tailoText || '').trim();
+  if (!clean) return showToast('找不到臺羅拼音，請先選擇「🇹🇼 台灣台語」翻譯再播放');
+  if (currentSuiSiannAudio) { try { currentSuiSiannAudio.pause(); } catch {} currentSuiSiannAudio = null; }
+  const chunks = clean.split(/(?<=[.?!;。？！；])\s+/).filter(Boolean);
+  const queue = chunks.length ? chunks : [clean];
+  let idx = 0;
+  showToast('🔊 正在以「媠聲」播放台語發音...');
+  const playNext = () => {
+    if (idx >= queue.length) return;
+    const url = `https://hapsing.ithuan.tw/bangtsam?taibun=${encodeURIComponent(queue[idx++])}`;
+    const a = new Audio(url);
+    currentSuiSiannAudio = a;
+    a.onended = playNext;
+    a.onerror = () => showToast('❌ 媠聲語音暫時無法播放，請稍後再試');
+    a.play().catch(() => showToast('❌ 瀏覽器阻擋自動播放，請再點一次朗讀'));
+  };
+  playNext();
+}
+function speakVoiceOutput() {
+  const txt = (document.getElementById('voiceOutput').value || '').trim();
+  if (!txt) return showToast('目前沒有可朗讀的文字');
+  const langId = document.getElementById('targetLang').value;
+  if (langId === 'nan_tw') {
+    const tailo = extractTailoForTts(txt);
+    if (tailo) return playSuiSiannTailo(tailo);
+  }
+  speakText(txt, langId);
+}
 function speakText(text, langId) {
-  if (!text || !('speechSynthesis' in window)) return;
+  if (!text) return;
+  if (langId === 'nan_tw') {
+    const tailo = extractTailoForTts(text) || text.trim();
+    return playSuiSiannTailo(tailo);
+  }
+  if (!('speechSynthesis' in window)) return;
   const info = LANGUAGES.find(l => l.id === langId) || LANGUAGES[0];
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text.trim());
