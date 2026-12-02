@@ -103,7 +103,7 @@
         <div class="row">
           <select id="voiceMode" style="flex:1.2;min-width:155px;">
             <option value="dictate">✨ 繁體中文精修</option>
-            <option value="translate">🌐 語音即時翻譯（14 語）</option>
+            <option value="translate">🌐 語音即時翻譯（21 語）</option>
             <option value="edit">🎙 語音改寫（依下方文字下指令）</option>
             <option value="summary">📝 重點條列摘要</option>
             <option value="soap">🏥 醫療 SOAP 病歷整理</option>
@@ -117,6 +117,11 @@
             <option value="medical">風格：醫療專業</option>
           </select>
           <select id="targetLang" style="flex:0.95;min-width:125px;"></select>
+          <select id="audioSourceSelect" style="flex:1;min-width:155px;" title="電腦瀏覽器支援錄製分頁或系統聲音（請勾選分享音訊）">
+            <option value="mic">🎤 僅錄麥克風</option>
+            <option value="system">🔊 僅錄分頁／系統音</option>
+            <option value="both">🎙️ 麥克風＋系統音混音</option>
+          </select>
         </div>
         <div class="row" style="margin-bottom:8px;">
           <label class="check-lbl"><input type="checkbox" id="chkLiveWs" checked> ⚡ Gemini Live 0.3s 即時串流</label>
@@ -783,12 +788,44 @@ async function toggleVoiceRecord() {
     return;
   }
   try {
-    mediaStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+    const srcMode = (document.getElementById('audioSourceSelect') || {}).value || 'mic';
+    let extraStreams = [];
+    let mixCtx = null;
+    if (srcMode === 'mic') {
+      mediaStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+    } else {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+        throw new Error('目前瀏覽器（如手機 Safari）不支援擷取系統聲音，請切換回「🎤 僅錄麥克風」或改用電腦版 Chrome / Edge。');
+      }
+      const dispStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
+      extraStreams.push(dispStream);
+      const dispAudioTracks = dispStream.getAudioTracks();
+      if (!dispAudioTracks.length) {
+        dispStream.getTracks().forEach(t => t.stop());
+        throw new Error('未偵測到系統音訊！請在瀏覽器分享視窗中務必勾選「分享分頁音訊」或「分享系統音訊」。');
+      }
+      if (srcMode === 'system') {
+        mediaStream = new MediaStream(dispAudioTracks);
+      } else {
+        const micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+        extraStreams.push(micStream);
+        mixCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const dest = mixCtx.createMediaStreamDestination();
+        mixCtx.createMediaStreamSource(new MediaStream(dispAudioTracks)).connect(dest);
+        mixCtx.createMediaStreamSource(micStream).connect(dest);
+        mediaStream = dest.stream;
+      }
+    }
+    mediaStream._cleanupExtra = () => {
+      extraStreams.forEach(s => { try { s.getTracks().forEach(t => t.stop()); } catch {} });
+      if (mixCtx) { try { mixCtx.close(); } catch {} }
+    };
     chunks = []; liveTranscript = ''; isCancelled = false; isPaused = false; recStartMs = Date.now();
     const mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : '';
     mediaRec = mime ? new MediaRecorder(mediaStream, { mimeType: mime }) : new MediaRecorder(mediaStream);
     mediaRec.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
     mediaRec.onstop = async () => {
+      if (mediaStream && mediaStream._cleanupExtra) mediaStream._cleanupExtra();
       if (isCancelled) { st.className = 'status'; st.textContent = '已取消錄音。'; return; }
       const durSec = ((Date.now() - recStartMs) / 1000).toFixed(1);
       const blob = new Blob(chunks, { type: mediaRec.mimeType || 'audio/webm' });
