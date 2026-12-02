@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-03T02:11:00+08:00",
+  "updated_at": "2026-12-03T02:24:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.8.1",
-    "notes": "• ⏱ 翻譯完成後「🔊 重播」按鈕停留時間延長至 18 秒（每次點擊重播皆重新倒數 18 秒）。\n• ✕ 新增「提早關閉」功能：靈動島完成框新增 ✕ 按鈕，且點擊對話框空白處亦可立即關閉。",
+    "version": "2.8.2",
+    "notes": "• ⚡ 檢查更新改為直連 raw.githubusercontent.com，0 秒即時生效、不再受 GitHub Pages 每小時部署次數上限影響。\n• ⏱ 保留 18 秒重播（點一下重計）、✕ 隨時提早關閉對話框、電腦系統音（WASAPI）雙錄與 21 語系。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.8.1/TypelessTW_Setup_v2.8.1.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.8.1/TypelessTW.exe",
-    "installer_sha256": "13539f01189cceb31f3e545abfdeba9a4c4443933d354ae9badfd30dd64833a1"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.8.2/TypelessTW_Setup_v2.8.2.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.8.2/TypelessTW.exe",
+    "installer_sha256": "6da1af8e95e8a74ead284fb36c9cd8abc9cb77cf3e59d3c8825d91886ddb9e96"
   },
   "android": {
-    "version": "1.15.1",
-    "notes": "• ⏱ 翻譯完成後「🔊 重播」按鈕停留時間延長至 18 秒（每次點擊重播皆重新倒數 18 秒）。\n• ✕ 新增「提早關閉」功能：浮動狀態條右上角新增 ✕ 關閉按鈕，且點擊狀態條空白處亦可立即關閉。",
+    "version": "1.15.2",
+    "notes": "• ⚡ 檢查更新改為直連 raw.githubusercontent.com，0 秒即時生效、不再受 GitHub Pages 每小時部署次數上限影響。\n• ⏱ 保留 18 秒重播（點一下重計）、✕ 隨時提早關閉狀態條、手機系統音雙錄與 21 語系。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.8.1/TypelessTW_Android_v1.15.1.apk",
-    "apk_size": 23318898,
-    "apk_sha256": "4b222cddbb8d42a9e7310b4a238f6b080c16f53dcabf53a6531d8d3ff5a847be"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.8.2/TypelessTW_Android_v1.15.2.apk",
+    "apk_size": 23318882,
+    "apk_sha256": "ca5dd8d495bfad69a502e3e338c409539cdfd3e5a560f0ca5380b42015a28c1e"
   }
 }
