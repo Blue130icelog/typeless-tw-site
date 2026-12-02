@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-03T01:26:30+08:00",
+  "updated_at": "2026-12-03T01:36:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.7.8",
-    "notes": "• 🧹 依使用者回饋移除無法精準查詢帳戶餘額的「API 額度剩餘估算」區塊，保留清爽的語音生產力統計。\n• 🌐 保留 21 種台灣常用語系、12 秒重播（點一下重計）與台語媠聲真人發音。",
+    "version": "2.7.9",
+    "notes": "• 🇹🇼 修復 Windows 翻譯成台語時未附臺羅拼音導致媠聲無法自動播放發音的問題。\n• 🔊 修復歷史紀錄分頁「重播發音」按鈕無法播放的問題，外語與台語媠聲皆可正常重播。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.8/TypelessTW_Setup_v2.7.8.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.8/TypelessTW.exe",
-    "installer_sha256": "476acd6d99ff78dfe5864a636d3c171a10444a18fed0b4a34cc89018641b1ab0"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.9/TypelessTW_Setup_v2.7.9.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.9/TypelessTW.exe",
+    "installer_sha256": "f1706793902f0cebd35d42fe14ff84640fbb6d8f965f2d4378c3d2caf73f50d4"
   },
   "android": {
     "version": "1.14.11",
