@@ -304,29 +304,6 @@
       </div>
 
       <div class="card">
-        <h2>📊 API Key 額度與剩餘用量估算</h2>
-        <div class="row">
-          <span style="font-size:13px;font-weight:700;">額度基準：</span>
-          <select id="quotaPlanSelect" style="max-width:300px;" onchange="localStorage.setItem('ttw_quota_plan', this.value); renderHistory();">
-            <option value="free_flash">Gemini 免費版 Flash（約 250 次／日）</option>
-            <option value="free_lite">Gemini 免費版 Flash-Lite（約 1,000 次／日）</option>
-            <option value="paid_5">付費方案 · 月預算 $5 USD（約 8,000 次／月）</option>
-            <option value="paid_10">付費方案 · 月預算 $10 USD（約 16,000 次／月）</option>
-          </select>
-        </div>
-        <div style="background:#e2e8f0;border-radius:999px;height:12px;overflow:hidden;margin:6px 0 8px;">
-          <div id="quotaBarFill" style="height:100%;width:0%;background:linear-gradient(90deg,#10b981,#4f46e5);transition:.25s;"></div>
-        </div>
-        <div id="quotaSummaryText" style="font-size:13.5px;font-weight:700;color:#1e293b;margin-bottom:8px;"></div>
-        <div class="stat-grid">
-          <div class="stat-box"><div id="quotaPct" class="stat-num">0%</div><div class="stat-lbl">已使用百分比</div></div>
-          <div class="stat-box"><div id="quotaRemTime" class="stat-num">--</div><div class="stat-lbl">預估還可講多久</div></div>
-          <div class="stat-box"><div id="quotaRemChars" class="stat-num">--</div><div class="stat-lbl">預估還可產出字數</div></div>
-        </div>
-        <p class="hint">註：Google 未提供直接查詢帳戶餘額的 API，此為依你本機實際口述次數、平均字數／秒數與官方費率即時估算（免費版額度每日午夜自動重置）。</p>
-      </div>
-
-      <div class="card">
         <h2>📜 語音輸入歷史紀錄與統計</h2>
         <div class="stat-grid">
           <div class="stat-box"><div id="statCount" class="stat-num">0</div><div class="stat-lbl">累計口述次數</div></div>
@@ -1199,46 +1176,8 @@ function replayHistoryItem(idx) {
   const langId = m.startsWith('translate:') ? m.slice('translate:'.length) : 'zh_tw';
   speakText(h.output_text, langId);
 }
-function renderQuotaEstimator() {
-  const sel = document.getElementById('quotaPlanSelect');
-  if (!sel) return;
-  const plan = localStorage.getItem('ttw_quota_plan') || 'free_flash';
-  sel.value = plan;
-  const plans = {
-    free_flash: { limit: 250, period: '今日', isDaily: true },
-    free_lite: { limit: 1000, period: '今日', isDaily: true },
-    paid_5: { limit: 8000, period: '本月', isDaily: false },
-    paid_10: { limit: 16000, period: '本月', isDaily: false }
-  };
-  const cfg = plans[plan] || plans.free_flash;
-  const now = new Date();
-  const todayStr = now.toLocaleDateString('zh-TW');
-  const monthPrefix = `${now.getFullYear()}/${now.getMonth() + 1}/`;
-  const usedItems = state.history.filter(h => {
-    const t = String(h.created_at || '');
-    return cfg.isDaily ? t.startsWith(todayStr) : t.startsWith(monthPrefix);
-  });
-  const usedCalls = usedItems.length;
-  const pct = Math.min(100, (usedCalls / cfg.limit) * 100);
-  const remCalls = Math.max(0, cfg.limit - usedCalls);
-  const avgSec = state.history.length ? Math.max(5, state.history.reduce((s, h) => s + (Number(h.duration_sec) || 12), 0) / state.history.length) : 12;
-  const avgChars = state.history.length ? Math.max(18, state.history.reduce((s, h) => s + (h.output_text || '').length, 0) / state.history.length) : 45;
-  const remMin = Math.round((remCalls * avgSec) / 60);
-  const remChars = Math.round(remCalls * avgChars);
-  const dailyRate = Math.max(1, usedCalls / (cfg.isDaily ? 1 : Math.max(1, now.getDate())));
-  const remDays = cfg.isDaily ? '明日重置' : `約可用 ${Math.round(remCalls / dailyRate)} 天`;
-
-  document.getElementById('quotaPct').textContent = `${pct.toFixed(1)}%`;
-  document.getElementById('quotaRemTime').textContent = remMin >= 60 ? `${(remMin / 60).toFixed(1)} 小時` : `${remMin} 分鐘`;
-  document.getElementById('quotaRemChars').textContent = `${remChars.toLocaleString()} 字`;
-  const fill = document.getElementById('quotaBarFill');
-  fill.style.width = `${Math.max(pct, usedCalls > 0 ? 2 : 0)}%`;
-  fill.style.background = pct >= 85 ? '#dc2626' : (pct >= 60 ? '#d97706' : 'linear-gradient(90deg,#10b981,#4f46e5)');
-  document.getElementById('quotaSummaryText').textContent = `${cfg.period}已使用 ${usedCalls} / ${cfg.limit.toLocaleString()} 次（剩餘 ${remCalls.toLocaleString()} 次 · ${remDays}）`;
-}
 
 function renderHistory() {
-  renderQuotaEstimator();
   const q = (document.getElementById('histSearch').value || '').trim().toLowerCase();
   const list = state.history.filter(h => !q || (h.output_text || '').toLowerCase().includes(q));
   const totalChars = state.history.reduce((s, h) => s + (h.output_text || '').length, 0);
