@@ -10,11 +10,11 @@
     "installer_sha256": "73c723963fe2512310c533e793174b9307f602fa4c595f424d5209e8f67442c7"
   },
   "android": {
-    "version": "1.14.6",
-    "notes": "• 🔊 修復 Android 11+ 翻譯自動朗讀無聲問題：補上 AndroidManifest.xml 必要之 TTS_SERVICE <queries> 宣告、加入媒體喇叭 AudioAttributes 與 TTS 初始化排隊機制，現在英文／日文／韓文等外語與台語媠聲真人發音皆可正常自動朗讀！",
+    "version": "1.14.7",
+    "notes": "• 🇹🇼 徹底修復 Android 台語自動發音無聲問題：移除 PromptBuilder 內會阻擋臺羅拼音輸出的舊版「僅輸出漢字」規則，現在選台語翻譯會穩定輸出「教育部台語漢字＋臺羅拼音」並立即透過媠聲（SuiSiann）播報真人台語女聲！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.4/TypelessTW_Android_v1.14.6.apk",
-    "apk_size": 23311194,
-    "apk_sha256": "ced58da07369b4c4f45a0bef19a500f9e5ab7d178f5dce22b057ab320dd0b4ad"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.4/TypelessTW_Android_v1.14.7.apk",
+    "apk_size": 23311362,
+    "apk_sha256": "b91a1223b5d887919b6b63dcc36522033506e555e081b59c89d8c7916202a47f"
   }
 }
