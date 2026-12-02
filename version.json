@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-03T01:36:00+08:00",
+  "updated_at": "2026-12-03T01:55:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.7.9",
-    "notes": "• 🇹🇼 修復 Windows 翻譯成台語時未附臺羅拼音導致媠聲無法自動播放發音的問題。\n• 🔊 修復歷史紀錄分頁「重播發音」按鈕無法播放的問題，外語與台語媠聲皆可正常重播。",
+    "version": "2.8.0",
+    "notes": "• 🔊 新增「電腦系統聲音錄音（WASAPI Loopback）」與「麥克風＋電腦系統聲音混音」模式！開 Zoom／Google Meet／Teams 或聽 YouTube 演講時可直接錄製對方聲音與自己聲音轉文字／會議紀錄。\n• 🇹🇼 保留 21 種語系、台語媠聲真人發音、12 秒重播與歷史紀錄重播。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.9/TypelessTW_Setup_v2.7.9.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.9/TypelessTW.exe",
-    "installer_sha256": "f1706793902f0cebd35d42fe14ff84640fbb6d8f965f2d4378c3d2caf73f50d4"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.8.0/TypelessTW_Setup_v2.8.0.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.8.0/TypelessTW.exe",
+    "installer_sha256": "b2218db367a54e11648e925886f60a7968da15e0dec8ad9061bc51b1bac15836"
   },
   "android": {
-    "version": "1.14.11",
-    "notes": "• 🧹 移除「API 額度剩餘估算」顯示，維持清爽的語音生產力統計。\n• 🌐 保留 21 種台灣常用語系、12 秒重播（點一下重計）與台語媠聲真人發音。",
+    "version": "1.15.0",
+    "notes": "• 🔊 新增「手機系統聲音錄音（Android 10+ AudioPlaybackCapture）」與「麥克風＋手機系統音混音」模式！授權後即可直接錄製 YouTube／Meet／語音訊息轉文字或摘要。\n• 🇹🇼 保留 21 種語系、台語媠聲真人發音、12 秒重播與歷史紀錄重播。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.8/TypelessTW_Android_v1.14.11.apk",
-    "apk_size": 23314278,
-    "apk_sha256": "1119758e729c9403e3b7e41119df57ea1b5f0a927306f7011c975fb17a719aa4"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.8.0/TypelessTW_Android_v1.15.0.apk",
+    "apk_size": 23318966,
+    "apk_sha256": "31cd6bad127e2a2479bb70240fa7d4fe77ed9a7dad7f06c46591033eec5ad7de"
   }
 }
