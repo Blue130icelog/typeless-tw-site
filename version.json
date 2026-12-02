@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-03T00:45:40+08:00",
+  "updated_at": "2026-12-03T01:06:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.7.5",
-    "notes": "• 🔊 譯文重播＋歷史紀錄重播發音按鈕：翻譯完成後靈動島快修列直接提供「🔊 重播」按鈕，歷史紀錄分頁亦新增「🔊 重播發音」按鈕，外語與台語媠聲皆可隨時反覆聽發音練習！",
+    "version": "2.7.6",
+    "notes": "• ⏱ 重播按鈕延長顯示 12 秒（每次點擊重播自動重新倒數 12 秒），學外語或台語聽寫更從容！\n• 📊 新增 API Key 額度與剩餘用量估算儀表板：於歷史紀錄分頁即時顯示今日已用百分比、預估還可再講幾分鐘與約略字數。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.5/TypelessTW_Setup_v2.7.5.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.5/TypelessTW.exe",
-    "installer_sha256": "97c904f117a778970cbab11aecb872b47f22b743fa7f00cbc17269593c6011da"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.6/TypelessTW_Setup_v2.7.6.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.6/TypelessTW.exe",
+    "installer_sha256": "0be02127b47e42c1f6230db7cfb5248ef93d35bba94d2a67bd0aed63f2a803b4"
   },
   "android": {
-    "version": "1.14.8",
-    "notes": "• 🔊 譯文重播＋歷史紀錄重播發音按鈕：翻譯完成後狀態條直接顯示「🔊 重播」按鈕，歷史紀錄每張卡片亦新增「🔊 重播」按鈕，隨時反覆聽英文／日文／韓文或台語媠聲真人女聲學語言！",
+    "version": "1.14.9",
+    "notes": "• ⏱ 重播按鈕延長顯示 12 秒（每次點擊重播自動重新倒數 12 秒），學外語或台語聽寫更從容！\n• 🔋 新增 API Key 額度與剩餘用量估算：於歷史紀錄統計列即時顯示今日已用百分比、預估今日還可再講幾分鐘與約略字數。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.5/TypelessTW_Android_v1.14.8.apk",
-    "apk_size": 23313162,
-    "apk_sha256": "4c6c6ab1d8b33e2afab1bdc94a7c0d8185862409700295cc25edecb885a8dc62"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.6/TypelessTW_Android_v1.14.9.apk",
+    "apk_size": 23313922,
+    "apk_sha256": "adf85e00d1809b328e10668ba054805998adcd3b3ba7f85452ef7b0fe660edb3"
   }
 }
