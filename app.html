@@ -121,6 +121,7 @@
         <div class="row" style="margin-bottom:8px;">
           <label class="check-lbl"><input type="checkbox" id="chkLiveWs" checked> ⚡ Gemini Live 0.3s 即時串流</label>
           <label class="check-lbl"><input type="checkbox" id="chkBilingual"> 雙語對照</label>
+          <label class="check-lbl"><input type="checkbox" id="chkAutoSpeak" onchange="localStorage.setItem('ttw_auto_speak', this.checked ? '1' : '0')"> 🔊 翻譯後自動朗讀（學外語／台語）</label>
           <label class="check-lbl"><input type="checkbox" id="chkCtxMemory" checked> 🧠 延續前文上下文</label>
           <label class="check-lbl"><input type="checkbox" id="chkIncognito"> 🕵 無痕模式</label>
         </div>
@@ -173,6 +174,7 @@
         <div class="row">
           <span style="font-weight:700;">對方語言：</span>
           <select id="interpLang" style="max-width:240px;"></select>
+          <label class="check-lbl"><input type="checkbox" id="chkInterpAutoSpeak" checked> 🔊 口譯完成自動朗讀</label>
           <span class="hint" style="margin:0;">面對面輪流點擊各自麥克風，自動翻譯並可朗讀。</span>
         </div>
         <div class="interp-grid">
@@ -830,6 +832,12 @@ async function toggleVoiceRecord() {
           return;
         }
         applyFinalVoiceOutput(finalTxt, mode, Number(durSec));
+        if (mode === 'translate' && document.getElementById('chkAutoSpeak').checked) {
+          const toSpeak = (lang.id === 'nan_tw')
+            ? (extractTailoForTts(finalTxt) || finalTxt)
+            : (bi ? (finalTxt.split('\n').map(s => s.trim()).filter(Boolean).slice(1).join('\n') || finalTxt) : finalTxt);
+          speakText(toSpeak, lang.id);
+        }
         st.className = 'status ok';
         st.textContent = `✅ 完成（${durSec}s）· 下方可一鍵快修或直接送到電腦貼上！`;
       } catch (err) {
@@ -979,7 +987,12 @@ async function quickRewrite(action) {
       `你是台灣繁體中文文字快修專家，只輸出改寫後的最終文字。${buildVocabPrompt()}`,
       p => { out.value = p; }
     );
-    if (res) { state.lastOutput = res; out.value = res; st.className = 'status ok'; st.textContent = '✅ 快修完成（可點「↩ 復原」回到上一版）'; }
+    if (res) {
+      state.lastOutput = res; out.value = res; st.className = 'status ok'; st.textContent = '✅ 快修完成（可點「↩ 復原」回到上一版）';
+      if (action === 'translate' && document.getElementById('chkAutoSpeak').checked) {
+        speakText(res, lang.id);
+      }
+    }
   } catch (err) { st.className = 'status err'; st.textContent = '❌ ' + err.message; }
 }
 
@@ -1045,7 +1058,13 @@ async function toggleInterp(side) {
           p => { outEl.value = p; }
         );
         const lines = res.split('\n').map(s => s.trim()).filter(Boolean);
-        outEl.dataset.trans = lines.length >= 2 ? lines.slice(1).join('\n') : res;
+        const transPart = (side === 'A' && target.id === 'nan_tw')
+          ? (extractTailoForTts(res) || res)
+          : (lines.length >= 2 ? lines.slice(1).join('\n') : res);
+        outEl.dataset.trans = transPart;
+        if (document.getElementById('chkInterpAutoSpeak').checked) {
+          speakText(transPart, side === 'A' ? target.id : 'zh_tw');
+        }
         st.className = 'status ok'; st.textContent = '✅ 口譯完成！';
       } catch (err) { st.className = 'status err'; st.textContent = '❌ ' + err.message; }
     };
@@ -1390,6 +1409,7 @@ function syncUiFromState() {
   document.getElementById('targetLang').value = state.targetLang;
   document.getElementById('customInstInput').value = state.customInst;
   document.getElementById('googleClientIdInput').value = state.googleClientId;
+  document.getElementById('chkAutoSpeak').checked = localStorage.getItem('ttw_auto_speak') === '1';
 }
 
 // Populate languages
