@@ -10,11 +10,11 @@
     "installer_sha256": "73c723963fe2512310c533e793174b9307f602fa4c595f424d5209e8f67442c7"
   },
   "android": {
-    "version": "1.14.5",
-    "notes": "• 🔊 語音翻譯完成自動朗讀開關（學外語／台語神器）：設定頁新增「🔊 語音翻譯完成後自動朗讀譯文」勾選框，開啟後用懸浮球講一句中文翻譯，就會自動播放該外語發音（或以媠聲播放道地台灣台語女聲），邊講邊學外語超方便！\n• 🇹🇼 完整承襲 v1.14.4 台灣台語媠聲真人發音與 v1.14.3 防無障礙關閉保護",
+    "version": "1.14.6",
+    "notes": "• 🔊 修復 Android 11+ 翻譯自動朗讀無聲問題：補上 AndroidManifest.xml 必要之 TTS_SERVICE <queries> 宣告、加入媒體喇叭 AudioAttributes 與 TTS 初始化排隊機制，現在英文／日文／韓文等外語與台語媠聲真人發音皆可正常自動朗讀！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.4/TypelessTW_Android_v1.14.5.apk",
-    "apk_size": 23310890,
-    "apk_sha256": "1774c59d6eeed8a4dee4b8c48441af60573db0fea1a1299ba427abdd7ee388cb"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.4/TypelessTW_Android_v1.14.6.apk",
+    "apk_size": 23311194,
+    "apk_sha256": "ced58da07369b4c4f45a0bef19a500f9e5ab7d178f5dce22b057ab320dd0b4ad"
   }
 }
