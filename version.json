@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-03T00:17:45+08:00",
+  "updated_at": "2026-12-03T00:45:40+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.7.4",
-    "notes": "• 🔊 語音翻譯完成自動朗讀開關（學外語／台語神器）：設定頁新增「🔊 語音翻譯完成後自動朗讀譯文」勾選框，開啟後講一句中文翻譯，系統就會自動唸出英文／日文／韓文等外語或以「媠聲」播報台語真人發音！關閉則保持靜音只貼字\n• 🇹🇼 完整承襲 v2.7.3 台灣台語翻譯＋媠聲（SuiSiann）真人發音",
+    "version": "2.7.5",
+    "notes": "• 🔊 譯文重播＋歷史紀錄重播發音按鈕：翻譯完成後靈動島快修列直接提供「🔊 重播」按鈕，歷史紀錄分頁亦新增「🔊 重播發音」按鈕，外語與台語媠聲皆可隨時反覆聽發音練習！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.4/TypelessTW_Setup_v2.7.4.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.4/TypelessTW.exe",
-    "installer_sha256": "73c723963fe2512310c533e793174b9307f602fa4c595f424d5209e8f67442c7"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.5/TypelessTW_Setup_v2.7.5.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.5/TypelessTW.exe",
+    "installer_sha256": "97c904f117a778970cbab11aecb872b47f22b743fa7f00cbc17269593c6011da"
   },
   "android": {
-    "version": "1.14.7",
-    "notes": "• 🇹🇼 徹底修復 Android 台語自動發音無聲問題：移除 PromptBuilder 內會阻擋臺羅拼音輸出的舊版「僅輸出漢字」規則，現在選台語翻譯會穩定輸出「教育部台語漢字＋臺羅拼音」並立即透過媠聲（SuiSiann）播報真人台語女聲！",
+    "version": "1.14.8",
+    "notes": "• 🔊 譯文重播＋歷史紀錄重播發音按鈕：翻譯完成後狀態條直接顯示「🔊 重播」按鈕，歷史紀錄每張卡片亦新增「🔊 重播」按鈕，隨時反覆聽英文／日文／韓文或台語媠聲真人女聲學語言！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.4/TypelessTW_Android_v1.14.7.apk",
-    "apk_size": 23311362,
-    "apk_sha256": "b91a1223b5d887919b6b63dcc36522033506e555e081b59c89d8c7916202a47f"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.5/TypelessTW_Android_v1.14.8.apk",
+    "apk_size": 23313162,
+    "apk_sha256": "4c6c6ab1d8b33e2afab1bdc94a7c0d8185862409700295cc25edecb885a8dc62"
   }
 }

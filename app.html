@@ -939,10 +939,11 @@ function applyFinalVoiceOutput(text, mode, durSec) {
   state.lastOutput = finalOut;
   out.value = finalOut;
   if (!document.getElementById('chkIncognito').checked) {
+    const langId = document.getElementById('targetLang').value;
     state.history.unshift({
       id: Date.now().toString(36),
       created_at: new Date().toLocaleString('zh-TW'),
-      mode,
+      mode: mode === 'translate' ? `translate:${langId}` : mode,
       output_text: finalOut,
       duration_sec: durSec || 0,
       model: state.apiKey ? `gemini:${state.model}` : 'browser:speech'
@@ -1162,6 +1163,13 @@ function renderVocabAndSnippets() {
 function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
 
 // ---------- History & Backup JSON ----------
+function replayHistoryItem(idx) {
+  const h = state.history[idx];
+  if (!h || !h.output_text) return;
+  const m = String(h.mode || '');
+  const langId = m.startsWith('translate:') ? m.slice('translate:'.length) : 'zh_tw';
+  speakText(h.output_text, langId);
+}
 function renderHistory() {
   const q = (document.getElementById('histSearch').value || '').trim().toLowerCase();
   const list = state.history.filter(h => !q || (h.output_text || '').toLowerCase().includes(q));
@@ -1170,9 +1178,10 @@ function renderHistory() {
   document.getElementById('statChars').textContent = totalChars.toLocaleString();
   document.getElementById('statSaved').textContent = `${Math.round(totalChars / 45)} 分`;
   const box = document.getElementById('historyList');
-  box.innerHTML = list.length ? list.slice(0, 40).map((h, i) =>
-    `<div class="hist-item"><div class="hist-meta"><span>${esc(h.created_at)} · ${esc(h.mode)}</span><button class="btn btn-sm btn-outline" style="padding:2px 8px;" onclick="navigator.clipboard.writeText(state.history[${state.history.indexOf(h)}].output_text).then(()=>showToast('✅ 已複製'))">複製</button></div><div style="white-space:pre-wrap;font-size:13.5px;">${esc(h.output_text)}</div></div>`
-  ).join('') : '<p class="hint">尚無歷史紀錄。</p>';
+  box.innerHTML = list.length ? list.slice(0, 40).map((h) => {
+    const idx = state.history.indexOf(h);
+    return `<div class="hist-item"><div class="hist-meta"><span>${esc(h.created_at)} · ${esc(h.mode)}</span><span style="display:flex;gap:5px;"><button class="btn btn-sm btn-warn" style="padding:2px 8px;" onclick="replayHistoryItem(${idx})">🔊 重播</button><button class="btn btn-sm btn-outline" style="padding:2px 8px;" onclick="navigator.clipboard.writeText(state.history[${idx}].output_text).then(()=>showToast('✅ 已複製'))">複製</button></span></div><div style="white-space:pre-wrap;font-size:13.5px;">${esc(h.output_text)}</div></div>`;
+  }).join('') : '<p class="hint">尚無歷史紀錄。</p>';
 }
 function exportHistoryMd() {
   const txt = state.history.map(h => `### ${h.created_at} (${h.mode})\n${h.output_text}`).join('\n\n');
