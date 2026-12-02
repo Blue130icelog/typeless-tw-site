@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-03T01:06:00+08:00",
+  "updated_at": "2026-12-03T01:17:30+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.7.6",
-    "notes": "• ⏱ 重播按鈕延長顯示 12 秒（每次點擊重播自動重新倒數 12 秒），學外語或台語聽寫更從容！\n• 📊 新增 API Key 額度與剩餘用量估算儀表板：於歷史紀錄分頁即時顯示今日已用百分比、預估還可再講幾分鐘與約略字數。",
+    "version": "2.7.7",
+    "notes": "• 🔧 緊急修復啟動時若已有歷史紀錄可能發生 AttributeError ('created_at') 無法開啟之問題。\n• 🌐 完整擴充至 21 種台灣常用語系：新增 🇭🇰 粵語（廣東話）、🇲🇾 馬來文、🇲🇲 緬甸文、🇰🇭 柬埔寨文（高棉語）、🇮🇹 義大利文、🇵🇹 葡萄牙文、🇷🇺 俄文，皆支援即時翻譯與語音朗讀。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.6/TypelessTW_Setup_v2.7.6.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.6/TypelessTW.exe",
-    "installer_sha256": "0be02127b47e42c1f6230db7cfb5248ef93d35bba94d2a67bd0aed63f2a803b4"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.7/TypelessTW_Setup_v2.7.7.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.7/TypelessTW.exe",
+    "installer_sha256": "4d05aa167a776396a43a6f6129f9748ec1a0e8f39b4bf48d608cba35b2a03eab"
   },
   "android": {
-    "version": "1.14.9",
-    "notes": "• ⏱ 重播按鈕延長顯示 12 秒（每次點擊重播自動重新倒數 12 秒），學外語或台語聽寫更從容！\n• 🔋 新增 API Key 額度與剩餘用量估算：於歷史紀錄統計列即時顯示今日已用百分比、預估今日還可再講幾分鐘與約略字數。",
+    "version": "1.14.10",
+    "notes": "• 🌐 完整擴充至 21 種台灣常用語系：新增 🇭🇰 粵語（廣東話）、🇲🇾 馬來文、🇲🇲 緬甸文、🇰🇭 柬埔寨文（高棉語）、🇮🇹 義大利文、🇵🇹 葡萄牙文、🇷🇺 俄文，面對面口譯與懸浮球翻譯皆支援！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.6/TypelessTW_Android_v1.14.9.apk",
-    "apk_size": 23313922,
-    "apk_sha256": "adf85e00d1809b328e10668ba054805998adcd3b3ba7f85452ef7b0fe660edb3"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.7/TypelessTW_Android_v1.14.10.apk",
+    "apk_size": 23315354,
+    "apk_sha256": "7068b771191a8f27abac10081cf7602a129bc1c7d604254a7bc6ce3afc0aad39"
   }
 }
