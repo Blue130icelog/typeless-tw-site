@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-03T00:02:10+08:00",
+  "updated_at": "2026-12-03T00:17:45+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.7.3",
-    "notes": "• 🇹🇼 強化台灣台語翻譯＋媠聲（SuiSiann）真人發音：選取「台語／台灣閩南語（媠聲真人發音）」後，講國語會自動翻譯為「教育部標準台語漢字＋臺羅拼音」，並在面對面雙向口譯機中直接透過媠聲合成道地台灣台語女聲播放給長輩聽！",
+    "version": "2.7.4",
+    "notes": "• 🔊 語音翻譯完成自動朗讀開關（學外語／台語神器）：設定頁新增「🔊 語音翻譯完成後自動朗讀譯文」勾選框，開啟後講一句中文翻譯，系統就會自動唸出英文／日文／韓文等外語或以「媠聲」播報台語真人發音！關閉則保持靜音只貼字\n• 🇹🇼 完整承襲 v2.7.3 台灣台語翻譯＋媠聲（SuiSiann）真人發音",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.3/TypelessTW_Setup_v2.7.3.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.3/TypelessTW.exe",
-    "installer_sha256": "82a68fa9222ab4bd9abeeaf7edf504e20c7be31970e5cd981f0780f4a090013a"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.4/TypelessTW_Setup_v2.7.4.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.4/TypelessTW.exe",
+    "installer_sha256": "73c723963fe2512310c533e793174b9307f602fa4c595f424d5209e8f67442c7"
   },
   "android": {
-    "version": "1.14.4",
-    "notes": "• 🇹🇼 強化台灣台語翻譯＋媠聲（SuiSiann）真人發音：面對面雙向口譯機與翻譯語系選取「台語／台灣閩南語（媠聲真人發音）」後，講國語自動轉成「教育部台語漢字＋臺羅拼音」，並直接以媠聲合成自然道地的台灣台語發音播給長輩／病人聽！\n• 🔋 完整承襲 v1.14.3 電池無限制防無障礙關閉保護、防崩潰護盾與斷線一鍵重開",
+    "version": "1.14.5",
+    "notes": "• 🔊 語音翻譯完成自動朗讀開關（學外語／台語神器）：設定頁新增「🔊 語音翻譯完成後自動朗讀譯文」勾選框，開啟後用懸浮球講一句中文翻譯，就會自動播放該外語發音（或以媠聲播放道地台灣台語女聲），邊講邊學外語超方便！\n• 🇹🇼 完整承襲 v1.14.4 台灣台語媠聲真人發音與 v1.14.3 防無障礙關閉保護",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.3/TypelessTW_Android_v1.14.4.apk",
-    "apk_size": 23308786,
-    "apk_sha256": "42c693463ca484ca12aadef0baea4969dd1c6414bfb01cbaf9dbfdf252a1ac8b"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.7.4/TypelessTW_Android_v1.14.5.apk",
+    "apk_size": 23310890,
+    "apk_sha256": "1774c59d6eeed8a4dee4b8c48441af60573db0fea1a1299ba427abdd7ee388cb"
   }
 }
