@@ -921,7 +921,7 @@ async function toggleVoiceRecord() {
       const styleDesc = STYLE_MAP[document.getElementById('stylePreset').value] || STYLE_MAP.natural;
       let sys = '', userTxt = '';
       if (mode === 'dictate') {
-        sys = `你是台灣繁體中文語音輸入精修引擎。去除口語贅詞與口誤，補上自然全形標點，一律使用台灣繁體中文（zh-TW），只輸出最終文字。風格：${styleDesc}${buildVocabPrompt()}${buildContextPrompt()}${buildCustomInst()}`;
+        sys = `你是台灣繁體中文語音輸入精修引擎。去除口語贅詞與口誤，補上自然全形標點，一律使用台灣繁體中文（zh-TW），只輸出最終文字。數字規範：描述性、慣用語、成語、概數、星期與口語虛指用中文數字（如：一心一意、一般來說、等一下、這兩天、兩三次、星期三、週五）；精確計量、單位、醫學數值與劑量、日期時間、年齡金額、編號電話與條列序號用阿拉伯數字（如：37.5°C、500 mg、28 週、15 分鐘、30%、一天 3 次每次 1 顆、下午 3:30、32 歲、1,500 元、第 3 診間）；大數字可採阿拉伯＋中文單位混寫（如：3 萬 5 千元、120 萬）。風格：${styleDesc}${buildVocabPrompt()}${buildContextPrompt()}${buildCustomInst()}`;
         userTxt = '請將這段語音轉為乾淨流暢的台灣繁體中文。';
       } else if (mode === 'translate') {
         sys = `Translate spoken input directly into ${lang.prompt}. Strip fillers/self-corrections. ${bi ? 'Output cleaned Traditional Chinese (Taiwan) first, then a newline, then the translation.' : 'Output ONLY the translation.'}${buildVocabPrompt()}${buildCustomInst()}`;
