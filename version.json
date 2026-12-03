@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-03T10:37:00+08:00",
+  "updated_at": "2026-12-03T10:49:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.9.1",
-    "notes": "• ✅ 改為「浮動框即時預覽，講完後一次精準貼上 AI 潤飾最終版」，徹底根治草稿殘留與內容不一致問題。\n• 📐 靈動島完成框加寬至 520px（預覽字數倍增），潤飾與翻譯結果看得更完整。",
+    "version": "2.9.2",
+    "notes": "• 🧹 移除「看螢幕／看圖口述」設定選項，介面更精簡清爽。\n• ✅ 保留精準一次貼上 AI 潤飾最終版、AI 口述生成、會議分講者紀錄、跟讀評分與動態變數範本。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.9.1/TypelessTW_Setup_v2.9.1.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.9.1/TypelessTW.exe",
-    "installer_sha256": "df33cf7a0fc74379c3a0494df4b7adca87fee96e6b06483bc271c1afcc218f70"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.9.2/TypelessTW_Setup_v2.9.2.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.9.2/TypelessTW.exe",
+    "installer_sha256": "cc9297089be49c73ea9bbce0a7b0a0139df2640c6d66baef36684cd14da63fc3"
   },
   "android": {
-    "version": "1.16.1",
-    "notes": "• ✅ 改為「浮動框即時預覽，講完後一次精準貼上 AI 潤飾最終版」，徹底根治草稿殘留與內容不一致問題。\n• 📐 浮動狀態條改為動態高度（最多 5 行、160 字），講越多字自動長高顯示更完整！",
+    "version": "1.16.3",
+    "notes": "• 📐 浮動框全面重新排版：文字顯示區移至按鈕列正下方並吃滿 100% 寬度，動態長高最多 12 行（500～600 字），講長篇文章也能完整預覽！\n• 🧹 移除「看圖口述／附上截圖」按鈕，維持清爽介面。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.9.1/TypelessTW_Android_v1.16.1.apk",
-    "apk_size": 23322822,
-    "apk_sha256": "8add4437bc04995a5c8040f1a17052aebe17da34f9f92091d27128fa33b283ca"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.9.2/TypelessTW_Android_v1.16.3.apk",
+    "apk_size": 23322918,
+    "apk_sha256": "9d2194d11f346300982e71511b1fcdc678a8ba738aa58f994e0fdbab5baf0075"
   }
 }
