@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T16:27:00+08:00",
+  "updated_at": "2026-12-03T16:42:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.11.0",
@@ -10,11 +10,11 @@
     "installer_sha256": "9985d6b7ca83cad695ecf4e90f06ed4622b22e1e22a6b7e20bc3aeadb89c526e"
   },
   "android": {
-    "version": "1.18.3",
-    "notes": "• ↔️ 全鍵盤支援「空白鍵左右滑動移動游標」（含觸覺回饋與游標方向提示）！\n• 🛡️ 新增「廠商防殺後台／自啟動白名單」一鍵跳轉（三星／小米／OPPO／vivo／華碩），懸浮球長駐不斷線！\n• 💻 新增「語音輸出自動同步到電腦剪貼簿」開關，手機講完自動同步至 Windows 電腦剪貼簿！",
+    "version": "1.18.4",
+    "notes": "• 🔤 符號頁新增「全形✓／半形✓」一鍵切換，完整補齊 32 個標準半形英文標點與常用符號（, . ? ! : ; ' \" ( ) [ ] { } < > _ ~ \\ | ^ ` 等）！\n• ↔️ 全鍵盤支援「空白鍵左右滑動移動游標」＋ 🛡️ 廠商防殺後台白名單 ＋ 💻 語音自動同步電腦剪貼簿！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.0/TypelessTW_Android_v1.18.3.apk",
-    "apk_size": 23541980,
-    "apk_sha256": "6dec9635264507bffb8b259b09788b4d2f98a98d3d074e7ec96ad6feceb9e068"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.0/TypelessTW_Android_v1.18.4.apk",
+    "apk_size": 23542220,
+    "apk_sha256": "aac6d928901d3fadd6ea763e78d8666ffb1e5c19e877c4822145b033267f9be5"
   }
 }
