@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Typeless TW Web v2.7 — 跨平台 AI 語音輸入、口譯與雲端接力</title>
+  <title>Typeless TW Web v2.10.1 — 跨平台 AI 語音輸入、口譯與雲端接力</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -81,7 +81,7 @@
 </head>
 <body>
   <div class="header">
-    <h1>🎙 Typeless TW <span class="ver-pill">Web v2.7.2</span></h1>
+    <h1>🎙 Typeless TW <span class="ver-pill">Web v2.10.1</span></h1>
     <div class="header-actions">
       <button id="hdrGoogleBtn" class="header-btn" onclick="onHeaderGoogleClick()">☁️ 一鍵登入 Google 同步</button>
       <a href="./downloads.html">⬇ 下載 Win／Android 版</a>
@@ -105,10 +105,6 @@
             <option value="dictate">✨ 繁體中文精修</option>
             <option value="translate">🌐 語音即時翻譯（21 語）</option>
             <option value="edit">🎙 語音改寫（依下方文字下指令）</option>
-            <option value="command">🪄 AI 口述生成（直接幫你寫信／衛教／貼文）</option>
-            <option value="meeting">🎙️ 會議／演講紀錄（分講者＋時間軸＋待辦）</option>
-            <option value="coach">🗣️ 外語跟讀評分教練（比對下方譯文發音）</option>
-            <option value="calendar">📅 口述排程 → 一鍵加入 Google 日曆</option>
             <option value="summary">📝 重點條列摘要</option>
             <option value="soap">🏥 醫療 SOAP 病歷整理</option>
             <option value="email">📧 商務正式 Email</option>
@@ -158,7 +154,6 @@
           <button class="btn btn-sm btn-ghost" onclick="quickRewrite('bullets')">📝 條列重點</button>
           <button class="btn btn-sm btn-ghost" onclick="quickRewrite('translate')">🌐 譯目標語</button>
           <button class="btn btn-sm btn-warn" onclick="speakVoiceOutput()">🔊 朗讀／播台語</button>
-          <button class="btn btn-sm btn-ghost" onclick="startShadowingCoach()">🗣️ 跟讀評分</button>
           <button class="btn btn-sm btn-ok" onclick="copyEl('voiceOutput')">📋 複製</button>
           <button class="btn btn-sm btn-teal" onclick="sendRelayFromEl('voiceOutput')">📡 送到電腦貼上</button>
           <button class="btn btn-sm btn-outline" onclick="clearVoiceOutput()">🗑 清空</button>
@@ -224,7 +219,6 @@
         <div class="row">
           <button class="btn btn-primary" onclick="processAudioFile('transcript')">📝 完整繁中逐字稿</button>
           <button class="btn btn-ghost" onclick="processAudioFile('summary')">📌 重點與待辦事項</button>
-          <button class="btn btn-teal" onclick="processAudioFile('meeting')">👥 會議紀錄（講者區分）</button>
           <button class="btn btn-warn" onclick="processAudioFile('soap')">🏥 醫療問診 SOAP</button>
         </div>
         <div id="fileStatus" class="status">支援 .m4a / .mp3 / .wav / .ogg / .webm（建議單檔 20 MB 以內）。</div>
@@ -389,9 +383,14 @@ function loadWebGoogleClientId() {
   if (!saved || saved === OLD_DESKTOP_CLIENT_ID) return DEFAULT_GOOGLE_CLIENT_ID;
   return saved;
 }
+const VALID_WEB_MODELS = new Set(['gemini-flash-latest', 'gemini-3.8-flash', 'gemini-flash-lite-latest', 'gemini-pro-latest']);
+function normalizeWebModel(m) {
+  const clean = String(m || '').trim();
+  return VALID_WEB_MODELS.has(clean) ? clean : 'gemini-flash-latest';
+}
 let state = {
   apiKey: localStorage.getItem('ttw_api_key') || '',
-  model: (localStorage.getItem('ttw_model') === 'gemini-2.5-flash' ? 'gemini-flash-latest' : localStorage.getItem('ttw_model')) || 'gemini-flash-latest',
+  model: normalizeWebModel(localStorage.getItem('ttw_model')),
   style: localStorage.getItem('ttw_style') || 'natural',
   targetLang: localStorage.getItem('ttw_lang') || 'en',
   customInst: localStorage.getItem('ttw_custom_inst') || '',
@@ -440,7 +439,7 @@ function normalizeCjkSpacing(text) {
     s = s.replace(new RegExp(`(${cjkPunct})[ \\t\\u3000]+(${cjk}|${cjkPunct})`, 'g'), '$1$2');
     s = s.replace(new RegExp(`(${cjk}|${cjkPunct})[ \\t\\u3000]+(${cjkPunct})`, 'g'), '$1$2');
   }
-  return s.replace(/[ \t]{2,}/g, ' ').trim();
+  return s.replace(/([^\n \t])[ \t]{2,}/g, '$1 ').trim();
 }
 
 function filterHallucination(text) {
@@ -522,23 +521,23 @@ let currentSuiSiannAudio = null;
 function extractTailoForTts(text) {
   const lines = String(text || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
   for (let i = lines.length - 1; i >= 0; i--) {
-    if (/[A-Za-z]/.test(lines[i])) return lines[i].replace(/^[^A-Za-z0-9]+/, '').trim();
+    if (/[A-Za-z]/.test(lines[i])) return lines[i].replace(/^[0-9.\-•*)\]\s：:、，]+/, '').trim();
   }
   return '';
 }
 function playSuiSiannTailo(tailoText) {
   const clean = (tailoText || '').trim();
   if (!clean) return showToast('找不到臺羅拼音，請先選擇「🇹🇼 台灣台語」翻譯再播放');
-  if (currentSuiSiannAudio) { try { currentSuiSiannAudio.pause(); } catch {} currentSuiSiannAudio = null; }
-  const chunks = clean.split(/(?<=[.?!;。？！；])\s+/).filter(Boolean);
-  const queue = chunks.length ? chunks : [clean];
+  if (currentSuiSiannAudio) { try { currentSuiSiannAudio.pause(); } catch {} }
+  const matched = clean.match(/[^.?!;。？！；]+[.?!;。？！；]*/g);
+  const queue = (matched ? matched.map(s => s.trim()).filter(Boolean) : []).length ? matched.map(s => s.trim()).filter(Boolean) : [clean];
   let idx = 0;
   showToast('🔊 正在以「媠聲」播放台語發音...');
+  const a = currentSuiSiannAudio || new Audio();
+  currentSuiSiannAudio = a;
   const playNext = () => {
     if (idx >= queue.length) return;
-    const url = `https://hapsing.ithuan.tw/bangtsam?taibun=${encodeURIComponent(queue[idx++])}`;
-    const a = new Audio(url);
-    currentSuiSiannAudio = a;
+    a.src = `https://hapsing.ithuan.tw/bangtsam?taibun=${encodeURIComponent(queue[idx++])}`;
     a.onended = playNext;
     a.onerror = () => showToast('❌ 媠聲語音暫時無法播放，請稍後再試');
     a.play().catch(() => showToast('❌ 瀏覽器阻擋自動播放，請再點一次朗讀'));
@@ -548,8 +547,9 @@ function playSuiSiannTailo(tailoText) {
 function speakVoiceOutput() {
   const txt = (document.getElementById('voiceOutput').value || '').trim();
   if (!txt) return showToast('目前沒有可朗讀的文字');
-  const langId = document.getElementById('targetLang').value;
-  if (langId === 'nan_tw') {
+  const mode = document.getElementById('voiceMode').value;
+  const langId = mode === 'translate' ? document.getElementById('targetLang').value : 'zh_tw';
+  if (langId === 'nan_tw' || langId === 'taiwanese') {
     const tailo = extractTailoForTts(txt);
     if (tailo) return playSuiSiannTailo(tailo);
   }
@@ -557,7 +557,7 @@ function speakVoiceOutput() {
 }
 function speakText(text, langId) {
   if (!text) return;
-  if (langId === 'nan_tw') {
+  if (langId === 'nan_tw' || langId === 'taiwanese') {
     const tailo = extractTailoForTts(text) || text.trim();
     return playSuiSiannTailo(tailo);
   }
@@ -767,7 +767,11 @@ function cleanupAudioGraph() {
   if (liveRec) { try { liveRec.stop(); } catch {} liveRec = null; }
   if (scriptNode) { try { scriptNode.disconnect(); } catch {} scriptNode = null; }
   if (audioCtx) { try { audioCtx.close(); } catch {} audioCtx = null; }
-  if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
+  if (mediaStream) {
+    if (mediaStream._cleanupExtra) { try { mediaStream._cleanupExtra(); } catch {} mediaStream._cleanupExtra = null; }
+    try { mediaStream.getTracks().forEach(t => t.stop()); } catch {}
+    mediaStream = null;
+  }
   analyser = null;
   document.getElementById('waveWrap').classList.remove('active');
   document.getElementById('btnVoicePause').style.display = 'none';
@@ -794,16 +798,17 @@ async function toggleVoiceRecord() {
     st.textContent = '請先在下方文字框貼上要改寫的原文，再點錄音下達語音指令！';
     return;
   }
+  let extraStreams = [];
+  let mixCtx = null;
   try {
     const srcMode = (document.getElementById('audioSourceSelect') || {}).value || 'mic';
     const whisperOn = !!(document.getElementById('chkWhisperMode') || {}).checked;
-    let extraStreams = [];
-    let mixCtx = null;
     if (srcMode === 'mic') {
       const rawMic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: !whisperOn, autoGainControl: true } });
       if (whisperOn) {
         extraStreams.push(rawMic);
         mixCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (mixCtx.state === 'suspended') { try { await mixCtx.resume(); } catch {} }
         const dest = mixCtx.createMediaStreamDestination();
         const gain = mixCtx.createGain();
         gain.gain.value = 3.2;
@@ -829,28 +834,43 @@ async function toggleVoiceRecord() {
       if (srcMode === 'system') {
         mediaStream = new MediaStream(dispAudioTracks);
       } else {
-        const micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+        const micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: !whisperOn, autoGainControl: true } });
         extraStreams.push(micStream);
         mixCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (mixCtx.state === 'suspended') { try { await mixCtx.resume(); } catch {} }
         const dest = mixCtx.createMediaStreamDestination();
         mixCtx.createMediaStreamSource(new MediaStream(dispAudioTracks)).connect(dest);
-        mixCtx.createMediaStreamSource(micStream).connect(dest);
+        const micNode = mixCtx.createMediaStreamSource(micStream);
+        if (whisperOn) {
+          const gain = mixCtx.createGain();
+          gain.gain.value = 3.2;
+          const comp = mixCtx.createDynamicsCompressor();
+          micNode.connect(gain);
+          gain.connect(comp);
+          comp.connect(dest);
+        } else {
+          micNode.connect(dest);
+        }
         mediaStream = dest.stream;
       }
     }
-    mediaStream._cleanupExtra = () => {
+    const cleanupExtraFn = () => {
       extraStreams.forEach(s => { try { s.getTracks().forEach(t => t.stop()); } catch {} });
-      if (mixCtx) { try { mixCtx.close(); } catch {} }
+      extraStreams = [];
+      if (mixCtx) { try { mixCtx.close(); } catch {} mixCtx = null; }
     };
+    mediaStream._cleanupExtra = cleanupExtraFn;
     chunks = []; liveTranscript = ''; isCancelled = false; isPaused = false; recStartMs = Date.now();
     const mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : '';
-    mediaRec = mime ? new MediaRecorder(mediaStream, { mimeType: mime }) : new MediaRecorder(mediaStream);
-    mediaRec.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
-    mediaRec.onstop = async () => {
-      if (mediaStream && mediaStream._cleanupExtra) mediaStream._cleanupExtra();
+    const recInstance = mime ? new MediaRecorder(mediaStream, { mimeType: mime }) : new MediaRecorder(mediaStream);
+    mediaRec = recInstance;
+    recInstance.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+    recInstance.onstop = async () => {
+      cleanupExtraFn();
       if (isCancelled) { st.className = 'status'; st.textContent = '已取消錄音。'; return; }
       const durSec = ((Date.now() - recStartMs) / 1000).toFixed(1);
-      const blob = new Blob(chunks, { type: mediaRec.mimeType || 'audio/webm' });
+      const actualMime = (recInstance.mimeType || 'audio/webm').split(';')[0] || 'audio/webm';
+      const blob = new Blob(chunks, { type: actualMime });
       if (!state.apiKey) {
         if (liveTranscript) {
           applyFinalVoiceOutput(normalizeCjkSpacing(liveTranscript), mode, Number(durSec));
@@ -870,27 +890,10 @@ async function toggleVoiceRecord() {
         const bi = document.getElementById('chkBilingual').checked;
         const styleDesc = STYLE_MAP[document.getElementById('stylePreset').value] || STYLE_MAP.natural;
         let sys = '';
-        let parts = [{ inlineData: { mimeType: (blob.type || 'audio/webm').split(';')[0], data: b64 } }];
-        if (window._visionImgData && window._visionImgMime) {
-          parts.push({ inlineData: { mimeType: window._visionImgMime, data: window._visionImgData } });
-        }
+        let parts = [{ inlineData: { mimeType: actualMime, data: b64 } }];
         if (mode === 'dictate') {
-          sys = `你是台灣繁體中文語音輸入精修引擎。去除口語贅詞與口誤，補上自然全形標點，一律使用台灣繁體中文（zh-TW），只輸出最終文字。若有附圖，請參考圖片內容準確辨識專有名詞或數據。風格：${styleDesc}${buildVocabPrompt()}${buildContextPrompt()}${buildCustomInst()}`;
+          sys = `你是台灣繁體中文語音輸入精修引擎。去除口語贅詞與口誤，補上自然全形標點，一律使用台灣繁體中文（zh-TW），只輸出最終文字。風格：${styleDesc}${buildVocabPrompt()}${buildContextPrompt()}${buildCustomInst()}`;
           parts.push({ text: '請將這段語音轉為乾淨流暢的台灣繁體中文。' });
-        } else if (mode === 'command') {
-          sys = `你是台灣繁體中文 AI 寫作與臨床助理。請直接執行使用者語音中的指令（例如寫信、寫衛教訊息、回覆客戶、解釋附圖報告），直接輸出可貼上的最終成品，不要加開場白或解釋。若有附圖，請仔細閱讀圖片內容來完成指令。${buildVocabPrompt()}${buildCustomInst()}`;
-          parts.push({ text: '請直接執行這段語音指令並輸出最終成品。' });
-        } else if (mode === 'meeting') {
-          sys = `你是台灣繁體中文專業會議與演講紀錄整理專家。請將音訊整理為結構化紀錄：\n1. 【核心結論】\n2. 【分講者時間軸重點】（以「講者 A / 講者 B」或「我方 / 對方」標示並附約略時間軸如 [00:30]）\n3. 【待辦事項 Action Items】\n一律使用台灣繁體中文。${buildVocabPrompt()}${buildCustomInst()}`;
-          parts.push({ text: '請將這段會議／演講音訊整理為分講者時間軸紀錄與待辦事項。' });
-        } else if (mode === 'calendar') {
-          const nowIso = new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Taipei' }).replace(' ', 'T');
-          sys = `你是台灣繁體中文個人行程秘書。現在台灣時間是 ${nowIso}。請從語音中擷取行程資訊，嚴格只輸出 JSON（不要加 markdown 圍欄）：{"title":"事件標題","start":"YYYYMMDDTHHmmSS","end":"YYYYMMDDTHHmmSS","details":"備註與待辦事項","location":"地點(無則空字串)"}。若未指定結束時間，預設開始後 1 小時。`;
-          parts.push({ text: '請從語音擷取行程並輸出 JSON。' });
-        } else if (mode === 'coach') {
-          const refText = (out.value || '').trim();
-          sys = `你是親切專業的外語／台語口說發音教練。請仔細聽使用者的跟讀錄音，對照目標句「${refText || '（無目標句，請直接評估口說流暢度）'}」，用繁體中文給出簡短實用的回饋：\n1. 【流暢度與準確度評分】（滿分 10 分）\n2. 【做得好的地方】\n3. 【建議微調的字詞／重音／語調】（最多 2 點，具體易懂）`;
-          parts.push({ text: '請評估我剛才的跟讀發音並給出簡短建議。' });
         } else if (mode === 'translate') {
           sys = `Translate spoken input directly into ${lang.prompt}. Strip fillers/self-corrections. ${bi ? 'Output cleaned Traditional Chinese (Taiwan) first, then a newline, then the translation.' : 'Output ONLY the translation.'}${buildVocabPrompt()}${buildCustomInst()}`;
           parts.push({ text: 'Translate this speech.' });
@@ -908,18 +911,6 @@ async function toggleVoiceRecord() {
           parts.push({ text: '請整理為正式商務 Email。' });
         }
         const finalTxt = await callGeminiStream(parts, sys, partial => { out.value = partial; });
-        if (mode === 'calendar' && finalTxt) {
-          try {
-            const jStr = finalTxt.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim();
-            const ev = JSON.parse(jStr);
-            const gUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ev.title || '新行程')}&dates=${encodeURIComponent((ev.start || '') + '/' + (ev.end || ''))}&details=${encodeURIComponent(ev.details || '')}&location=${encodeURIComponent(ev.location || '')}`;
-            out.value = `📅 ${ev.title || '新行程'}\n🕒 ${ev.start || ''} ～ ${ev.end || ''}${ev.location ? '\n📍 ' + ev.location : ''}${ev.details ? '\n📝 ' + ev.details : ''}\n\n🔗 Google 日曆連結：\n${gUrl}`;
-            window.open(gUrl, '_blank', 'noopener');
-            st.className = 'status ok';
-            st.textContent = '📅 已解析行程並開啟 Google 日曆新增頁面！';
-            return;
-          } catch {}
-        }
         if (!finalTxt) {
           st.className = 'status err';
           st.textContent = '未辨識出有效語音，請再試一次。';
@@ -939,7 +930,7 @@ async function toggleVoiceRecord() {
         st.textContent = '❌ ' + err.message;
       }
     };
-    mediaRec.start(250);
+    recInstance.start(250);
     isVoiceRec = true;
     btn.textContent = '⏹ 停止並送出 AI 精修（Alt+Space）';
     btn.classList.remove('btn-primary'); btn.classList.add('btn-danger');
@@ -953,6 +944,7 @@ async function toggleVoiceRecord() {
 
     // Web Audio waveform + Gemini Live PCM16 stream
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') { try { await audioCtx.resume(); } catch {} }
     const src = audioCtx.createMediaStreamSource(mediaStream);
     analyser = audioCtx.createAnalyser();
     analyser.fftSize = 256;
@@ -983,6 +975,7 @@ async function toggleVoiceRecord() {
         liveRec = new SR();
         liveRec.lang = 'zh-TW'; liveRec.interimResults = true; liveRec.continuous = true;
         liveRec.onresult = e => {
+          if (isPaused) return;
           let t = ''; for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
           liveTranscript = normalizeCjkSpacing(t);
           if (liveTranscript) out.value = liveTranscript;
@@ -991,6 +984,8 @@ async function toggleVoiceRecord() {
       }
     }
   } catch (err) {
+    extraStreams.forEach(s => { try { s.getTracks().forEach(t => t.stop()); } catch {} });
+    if (mixCtx) { try { mixCtx.close(); } catch {} }
     cleanupAudioGraph();
     st.className = 'status err';
     st.textContent = '無法存取麥克風：' + err.message;
@@ -1025,10 +1020,11 @@ function cancelVoiceRecord() {
 
 function applyFinalVoiceOutput(text, mode, durSec) {
   const out = document.getElementById('voiceOutput');
-  // Check snippet exact trigger match
+  // Check snippet trigger match (ignoring trailing punctuation added by AI polish)
   let finalOut = text;
-  const trigMatch = state.snippets.find(s => s.trigger && s.trigger.trim() === text.trim());
-  if (trigMatch) { finalOut = trigMatch.content; showToast(`⚡ 已展開片語「${trigMatch.trigger}」`); }
+  const normSpeech = text.trim().replace(/[。？！，、.!?,]+$/g, '').trim();
+  const trigMatch = state.snippets.find(s => s.trigger && s.trigger.trim().replace(/[。？！，、.!?,]+$/g, '').trim() === normSpeech);
+  if (trigMatch) { finalOut = expandSnippetVariables(trigMatch.content); showToast(`⚡ 已展開片語「${trigMatch.trigger}」`); }
   state.prevOutput = state.lastOutput;
   state.lastOutput = finalOut;
   out.value = finalOut;
@@ -1126,29 +1122,38 @@ let interpRec = null, interpSide = '', interpChunks = [];
 async function toggleInterp(side) {
   const btn = document.getElementById('btnInterp' + side);
   const st = document.getElementById('interpStatus');
-  if (interpRec && interpSide === side) {
-    interpRec.stop();
-    btn.textContent = side === 'A' ? '🎙 我方開始說話' : '🎙 對方開始說話';
-    btn.classList.remove('btn-danger'); btn.classList.add(side === 'A' ? 'btn-primary' : 'btn-teal');
+  if (interpRec) {
+    const prevSide = interpSide;
+    const prevBtn = document.getElementById('btnInterp' + prevSide);
+    const recToStop = interpRec;
     interpRec = null; interpSide = '';
-    return;
+    if (prevBtn) {
+      prevBtn.textContent = prevSide === 'A' ? '🎙 我方開始說話' : '🎙 對方開始說話';
+      prevBtn.classList.remove('btn-danger'); prevBtn.classList.add(prevSide === 'A' ? 'btn-primary' : 'btn-teal');
+    }
+    try { if (recToStop.state !== 'inactive') recToStop.stop(); } catch {}
+    if (prevSide === side) return;
   }
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    interpChunks = []; interpSide = side;
-    interpRec = new MediaRecorder(stream);
-    interpRec.ondataavailable = e => { if (e.data.size > 0) interpChunks.push(e.data); };
-    interpRec.onstop = async () => {
+    const chunksLocal = [];
+    interpChunks = chunksLocal; interpSide = side;
+    const mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : '';
+    const recLocal = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+    interpRec = recLocal;
+    recLocal.ondataavailable = e => { if (e.data.size > 0) chunksLocal.push(e.data); };
+    recLocal.onstop = async () => {
       stream.getTracks().forEach(t => t.stop());
       st.textContent = '✨ 口譯中...';
       try {
-        const b64 = await blobToBase64(new Blob(interpChunks, { type: interpRec?.mimeType || 'audio/webm' }));
+        const actualMime = (recLocal.mimeType || 'audio/mp4').split(';')[0] || 'audio/mp4';
+        const b64 = await blobToBase64(new Blob(chunksLocal, { type: actualMime }));
         const target = LANGUAGES.find(l => l.id === document.getElementById('interpLang').value) || LANGUAGES[0];
         const targetDesc = side === 'A' ? target.prompt : 'natural Traditional Chinese (Taiwan zh-TW)';
         const sys = `You are a face-to-face interpreter. Output line 1 as cleaned original transcript, line 2 as natural translation into ${targetDesc}. No labels or extra commentary.${buildVocabPrompt()}`;
         const outEl = document.getElementById('interpOut' + side);
         const res = await callGeminiStream(
-          [{ inlineData: { mimeType: 'audio/webm', data: b64 } }, { text: 'Interpret this speech.' }],
+          [{ inlineData: { mimeType: actualMime, data: b64 } }, { text: 'Interpret this speech.' }],
           sys,
           p => { outEl.value = p; }
         );
@@ -1163,7 +1168,7 @@ async function toggleInterp(side) {
         st.className = 'status ok'; st.textContent = '✅ 口譯完成！';
       } catch (err) { st.className = 'status err'; st.textContent = '❌ ' + err.message; }
     };
-    interpRec.start();
+    recLocal.start();
     btn.textContent = '⏹ 結束說話並口譯';
     btn.classList.remove('btn-primary', 'btn-teal'); btn.classList.add('btn-danger');
     st.className = 'status'; st.textContent = `🎙 ${side === 'A' ? '我方' : '對方'}聆聽中...`;
@@ -1171,25 +1176,42 @@ async function toggleInterp(side) {
 }
 
 // ---------- Audio File Processor ----------
+function guessWebAudioMime(file) {
+  const t = (file.type || '').toLowerCase();
+  if (t && t !== 'video/mp4' && t !== 'audio/x-m4a' && t !== 'audio/x-wav') return t.split(';')[0];
+  const ext = (file.name || '').toLowerCase().split('.').pop();
+  const map = { m4a: 'audio/mp4', mp4: 'audio/mp4', aac: 'audio/aac', mp3: 'audio/mp3', wav: 'audio/wav', ogg: 'audio/ogg', webm: 'audio/webm', flac: 'audio/flac' };
+  return map[ext] || 'audio/mp4';
+}
 async function processAudioFile(mode) {
   const f = document.getElementById('audioFileInput').files[0];
   const st = document.getElementById('fileStatus');
   const out = document.getElementById('fileOutput');
   if (!f) { st.className = 'status err'; st.textContent = '請先選擇一個錄音檔！'; return; }
+  if (f.size > 15 * 1024 * 1024) {
+    st.className = 'status err';
+    st.textContent = '網頁版單檔上限為 15 MB（約 20～30 分鐘錄音）；超長大檔建議使用電腦版或手機版自動分段上傳。';
+    return;
+  }
   st.className = 'status'; st.textContent = `✨ 正在處理 ${f.name}（${(f.size / 1048576).toFixed(1)} MB）...`;
   try {
     const b64 = await blobToBase64(f);
+    const extra = `${buildVocabPrompt()}${buildCustomInst()}`;
     const prompts = {
-      transcript: `你是台灣繁體中文逐字稿整理專家，只輸出乾淨流暢的台灣繁體中文。${buildVocabPrompt()}`,
-      summary: `你是台灣繁體中文重點摘要專家，輸出【核心結論】【重點條列】【待辦事項】。${buildVocabPrompt()}`,
-      meeting: `你是台灣繁體中文會議秘書，請區分不同說話者（講者 A／講者 B），輸出【會議摘要】【講者對話整理】【重要決議】【待辦事項與負責人】。${buildVocabPrompt()}`,
-      soap: `你是台灣臨床醫療病歷整理專家，請將錄音整理為標準繁體中文 SOAP 格式（S／O／A／P）。${buildVocabPrompt()}`
+      transcript: `你是台灣繁體中文逐字稿整理專家，只輸出乾淨流暢的台灣繁體中文。${extra}`,
+      summary: `你是台灣繁體中文重點摘要專家，輸出【核心結論】【重點條列】【待辦事項】。${extra}`,
+      soap: `你是台灣臨床醫療病歷整理專家，請將錄音整理為標準繁體中文 SOAP 格式（S／O／A／P）。${extra}`
     };
-    await callGeminiStream(
-      [{ inlineData: { mimeType: f.type || 'audio/mp4', data: b64 } }, { text: '請處理這份音訊檔案。' }],
+    const res = await callGeminiStream(
+      [{ inlineData: { mimeType: guessWebAudioMime(f), data: b64 } }, { text: '請處理這份音訊檔案。' }],
       prompts[mode] || prompts.transcript,
       p => { out.value = p; }
     );
+    if (res && !document.getElementById('chkIncognito').checked) {
+      state.history.unshift({ id: Date.now().toString(36), created_at: new Date().toLocaleString('zh-TW'), mode: 'audio_file', output_text: res, duration_sec: 0, model: `gemini:${state.model}` });
+      state.history = state.history.slice(0, 120);
+      saveState();
+    }
     st.className = 'status ok'; st.textContent = '✅ 錄音檔處理完成！';
   } catch (err) { st.className = 'status err'; st.textContent = '❌ ' + err.message; }
 }
@@ -1242,29 +1264,6 @@ function expandSnippetVariables(txt) {
     .replace(/\{下週同日\}|\{next_week\}/g, fmt(nextWk))
     .replace(/\{星期幾\}|\{weekday\}/g, `星期${wk[now.getDay()]}`)
     .replace(/\{現在時間\}|\{time\}/g, hhmm);
-}
-function handleVisionImageSelect(input) {
-  const file = input && input.files && input.files[0];
-  const badge = document.getElementById('visionImgBadge');
-  if (!file) { window._visionImgData = ''; window._visionImgMime = ''; if (badge) badge.style.display = 'none'; return; }
-  const reader = new FileReader();
-  reader.onload = () => {
-    const res = String(reader.result || '');
-    const m = res.match(/^data:([^;]+);base64,(.+)$/);
-    if (m) {
-      window._visionImgMime = m[1];
-      window._visionImgData = m[2];
-      if (badge) { badge.textContent = `🖼️ 已附圖：${file.name.slice(0, 18)}（點此清除）`; badge.style.display = 'inline'; badge.style.cursor = 'pointer'; badge.onclick = () => { window._visionImgData = ''; window._visionImgMime = ''; input.value = ''; badge.style.display = 'none'; }; }
-      showToast('🖼️ 已附上圖片，現在按錄音即可「看圖口述」！');
-    }
-  };
-  reader.readAsDataURL(file);
-}
-function startShadowingCoach() {
-  const out = document.getElementById('voiceOutput');
-  if (!out || !out.value.trim()) { showToast('請先翻譯或輸入一段目標句子再跟讀評分'); return; }
-  document.getElementById('voiceMode').value = 'coach';
-  toggleVoiceRecord();
 }
 function insertSnippet(i) {
   const sn = state.snippets[i]; if (!sn) return;
@@ -1348,7 +1347,7 @@ function importBackupJson(ev) {
       const ss = obj.shared_settings || obj;
       const gKey = ss.providers?.gemini?.api_key || obj.api_key;
       if (gKey) state.apiKey = gKey;
-      if (ss.providers?.gemini?.model) state.model = ss.providers.gemini.model;
+      if (ss.providers?.gemini?.model) state.model = normalizeWebModel(ss.providers.gemini.model);
       if (ss.style_preset) state.style = ss.style_preset;
       if (ss.translate_target_lang) state.targetLang = ss.translate_target_lang;
       if (typeof ss.custom_instruction === 'string') state.customInst = ss.custom_instruction;
@@ -1546,12 +1545,14 @@ function saveSettings() {
 
 function syncUiFromState() {
   document.getElementById('apiKeyInput').value = state.apiKey;
-  document.getElementById('modelSelect').value = state.model;
+  document.getElementById('modelSelect').value = normalizeWebModel(state.model);
   document.getElementById('stylePreset').value = state.style;
   document.getElementById('targetLang').value = state.targetLang;
   document.getElementById('customInstInput').value = state.customInst;
   document.getElementById('googleClientIdInput').value = state.googleClientId;
   document.getElementById('chkAutoSpeak').checked = localStorage.getItem('ttw_auto_speak') === '1';
+  const chkW = document.getElementById('chkWhisperMode');
+  if (chkW) chkW.checked = localStorage.getItem('ttw_whisper_mode') === '1';
 }
 
 // Populate languages

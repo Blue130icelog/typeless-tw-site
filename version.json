@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-03T12:35:00+08:00",
+  "updated_at": "2026-12-03T14:53:30+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.10.0",
-    "notes": "• 🤫 新增「輕聲耳語模式（Whisper Mode）」：軟體麥克風 3.2× 增益＋柔限幅，在辦公室或深夜小聲講話也能清晰辨識。\n• 📅 新增「口述排程 → 一鍵加 Google 日曆」模式：說出時間與行程，AI 自動解析並直接開啟預填好的 Google 日曆活動頁面。",
+    "version": "2.10.1",
+    "notes": "• 🧹 精簡模式選單：依需求移除 AI 生成、會議紀錄、跟讀評分與口述加日曆，專注極速語音輸入、翻譯、改寫與摘要。\n• 📐 修復電腦版浮動框單行截斷問題：現在即時字幕會隨口述字數動態長高至最多 12 行（約 550 字），並自動升級退役舊模型設定。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.10.0/TypelessTW_Setup_v2.10.0.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.10.0/TypelessTW.exe",
-    "installer_sha256": "9266091415e2a41fdf9f33b5a87da0b28e934afd5b1e67cf2fb159121da0430b"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.10.1/TypelessTW_Setup_v2.10.1.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.10.1/TypelessTW.exe",
+    "installer_sha256": "04c7c54f6897875777f60560260756b9faa1f834575c057369532ab14dee8e09"
   },
   "android": {
-    "version": "1.17.0",
-    "notes": "• 🤫 新增「輕聲耳語模式（Whisper Mode）」：PCM16 3.2× 軟體增益，辦公室或深夜輕聲耳語也能清楚辨識。\n• 📅 新增「口述排程 → 一鍵加 Google 日曆」模式：說出行程與時間，AI 自動解析並一鍵開啟預填好的 Google 日曆頁面。",
+    "version": "1.17.1",
+    "notes": "• 🧹 精簡模式選單：依需求移除 AI 生成、會議紀錄、跟讀評分與口述加日曆，介面更純粹清爽。\n• 🛠 修復輸入法鍵盤（IME）未套用「🤫 輕聲耳語模式」與「靜音自動送出」的臭蟲，並自動遷移退役舊模型設定。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.10.0/TypelessTW_Android_v1.17.0.apk",
-    "apk_size": 23324514,
-    "apk_sha256": "228b4ac575f394123b1fe7e437af2400bfb1d4fb63a1da60add171dfddb448ea"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.10.1/TypelessTW_Android_v1.17.1.apk",
+    "apk_size": 23320634,
+    "apk_sha256": "76ec35b5b1067d117fc2839538050888f68f05fc3c1d1e7175a43bc71e286cf9"
   }
 }
