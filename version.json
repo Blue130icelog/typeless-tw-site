@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T10:49:00+08:00",
+  "updated_at": "2026-12-03T10:57:30+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.9.2",
@@ -10,11 +10,11 @@
     "installer_sha256": "cc9297089be49c73ea9bbce0a7b0a0139df2640c6d66baef36684cd14da63fc3"
   },
   "android": {
-    "version": "1.16.3",
-    "notes": "• 📐 浮動框全面重新排版：文字顯示區移至按鈕列正下方並吃滿 100% 寬度，動態長高最多 12 行（500～600 字），講長篇文章也能完整預覽！\n• 🧹 移除「看圖口述／附上截圖」按鈕，維持清爽介面。",
+    "version": "1.16.4",
+    "notes": "• 📐 徹底移除浮動框即時串流與離線辨識的 25～43 字截斷，現在無論錄音即時字幕或潤飾結果皆全寬顯示最多 12 行（500～600 字）！\n• 🧹 移除「看圖口述」並保留精準一次貼上。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.9.2/TypelessTW_Android_v1.16.3.apk",
-    "apk_size": 23322918,
-    "apk_sha256": "9d2194d11f346300982e71511b1fcdc678a8ba738aa58f994e0fdbab5baf0075"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.9.2/TypelessTW_Android_v1.16.4.apk",
+    "apk_size": 23322698,
+    "apk_sha256": "0d24d737418d5c17364a7a929676db25d32208f4d40d1c4c2b726b68c795edff"
   }
 }
