@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T15:54:00+08:00",
+  "updated_at": "2026-12-03T16:07:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.11.0",
@@ -10,11 +10,11 @@
     "installer_sha256": "9985d6b7ca83cad695ecf4e90f06ed4622b22e1e22a6b7e20bc3aeadb89c526e"
   },
   "android": {
-    "version": "1.18.1",
-    "notes": "• 🔢 新增「直式九宮格大按鍵數字鍵盤（1-2-3 / 4-5-6 / 7-8-9 / 0）」與符號頁一鍵切換！\n• 🎯 全面導入台灣繁體真實字頻重排與「下一字聯想詞」：注音與嘸蝦米一律優先出台灣日常與醫療常用字，徹底解決冷僻字排前面的問題！",
+    "version": "1.18.2",
+    "notes": "• 🔢 新增「直式大按鍵九宮格數字鍵盤（1-2-3 / 4-5-6 / 7-8-9 / 0）」與符號頁一鍵切換！\n• 🎯 注音導入台灣常用字頻排序與下一字聯想詞（徹底排除冷僻字搶第一）；嘸蝦米則 100% 嚴格維持正版固定出字順序與加 V 選次字規則！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.0/TypelessTW_Android_v1.18.1.apk",
-    "apk_size": 23538856,
-    "apk_sha256": "d3b662f2e9202144e56fe59ed9660a17fec605ec6bae3e9a5cbd0559c510c4c6"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.0/TypelessTW_Android_v1.18.2.apk",
+    "apk_size": 23539676,
+    "apk_sha256": "9eb4cac06bd3418d74ef3d21ef496daf5f840b21a8e2de644eae9ae05030660e"
   }
 }
