@@ -105,6 +105,9 @@
             <option value="dictate">✨ 繁體中文精修</option>
             <option value="translate">🌐 語音即時翻譯（21 語）</option>
             <option value="edit">🎙 語音改寫（依下方文字下指令）</option>
+            <option value="command">🪄 AI 口述生成（直接幫你寫信／衛教／貼文）</option>
+            <option value="meeting">🎙️ 會議／演講紀錄（分講者＋時間軸＋待辦）</option>
+            <option value="coach">🗣️ 外語跟讀評分教練（比對下方譯文發音）</option>
             <option value="summary">📝 重點條列摘要</option>
             <option value="soap">🏥 醫療 SOAP 病歷整理</option>
             <option value="email">📧 商務正式 Email</option>
@@ -135,6 +138,8 @@
           <button id="btnVoiceRec" class="btn btn-primary btn-big" onclick="toggleVoiceRecord()">🎙 開始語音輸入（快捷鍵 Alt+Space）</button>
           <button id="btnVoicePause" class="btn btn-warn" style="display:none;" onclick="toggleVoicePause()">⏸ 暫停</button>
           <button id="btnVoiceCancel" class="btn btn-outline" style="display:none;" onclick="cancelVoiceRecord()">✕ 取消</button>
+          <label class="btn btn-outline btn-sm" style="cursor:pointer;" title="附上截圖、檢驗報告或圖片讓 AI 看圖口述">🖼️ 看圖口述<input id="visionImgInput" type="file" accept="image/*" style="display:none;" onchange="handleVisionImageSelect(this)"></label>
+          <span id="visionImgBadge" class="hint" style="display:none;margin:0;color:#0f766e;font-weight:700;"></span>
         </div>
 
         <div id="waveWrap" class="wave-wrap">
@@ -153,6 +158,7 @@
           <button class="btn btn-sm btn-ghost" onclick="quickRewrite('bullets')">📝 條列重點</button>
           <button class="btn btn-sm btn-ghost" onclick="quickRewrite('translate')">🌐 譯目標語</button>
           <button class="btn btn-sm btn-warn" onclick="speakVoiceOutput()">🔊 朗讀／播台語</button>
+          <button class="btn btn-sm btn-ghost" onclick="startShadowingCoach()">🗣️ 跟讀評分</button>
           <button class="btn btn-sm btn-ok" onclick="copyEl('voiceOutput')">📋 複製</button>
           <button class="btn btn-sm btn-teal" onclick="sendRelayFromEl('voiceOutput')">📡 送到電腦貼上</button>
           <button class="btn btn-sm btn-outline" onclick="clearVoiceOutput()">🗑 清空</button>
@@ -850,9 +856,22 @@ async function toggleVoiceRecord() {
         const styleDesc = STYLE_MAP[document.getElementById('stylePreset').value] || STYLE_MAP.natural;
         let sys = '';
         let parts = [{ inlineData: { mimeType: (blob.type || 'audio/webm').split(';')[0], data: b64 } }];
+        if (window._visionImgData && window._visionImgMime) {
+          parts.push({ inlineData: { mimeType: window._visionImgMime, data: window._visionImgData } });
+        }
         if (mode === 'dictate') {
-          sys = `你是台灣繁體中文語音輸入精修引擎。去除口語贅詞與口誤，補上自然全形標點，一律使用台灣繁體中文（zh-TW），只輸出最終文字。風格：${styleDesc}${buildVocabPrompt()}${buildContextPrompt()}${buildCustomInst()}`;
+          sys = `你是台灣繁體中文語音輸入精修引擎。去除口語贅詞與口誤，補上自然全形標點，一律使用台灣繁體中文（zh-TW），只輸出最終文字。若有附圖，請參考圖片內容準確辨識專有名詞或數據。風格：${styleDesc}${buildVocabPrompt()}${buildContextPrompt()}${buildCustomInst()}`;
           parts.push({ text: '請將這段語音轉為乾淨流暢的台灣繁體中文。' });
+        } else if (mode === 'command') {
+          sys = `你是台灣繁體中文 AI 寫作與臨床助理。請直接執行使用者語音中的指令（例如寫信、寫衛教訊息、回覆客戶、解釋附圖報告），直接輸出可貼上的最終成品，不要加開場白或解釋。若有附圖，請仔細閱讀圖片內容來完成指令。${buildVocabPrompt()}${buildCustomInst()}`;
+          parts.push({ text: '請直接執行這段語音指令並輸出最終成品。' });
+        } else if (mode === 'meeting') {
+          sys = `你是台灣繁體中文專業會議與演講紀錄整理專家。請將音訊整理為結構化紀錄：\n1. 【核心結論】\n2. 【分講者時間軸重點】（以「講者 A / 講者 B」或「我方 / 對方」標示並附約略時間軸如 [00:30]）\n3. 【待辦事項 Action Items】\n一律使用台灣繁體中文。${buildVocabPrompt()}${buildCustomInst()}`;
+          parts.push({ text: '請將這段會議／演講音訊整理為分講者時間軸紀錄與待辦事項。' });
+        } else if (mode === 'coach') {
+          const refText = (out.value || '').trim();
+          sys = `你是親切專業的外語／台語口說發音教練。請仔細聽使用者的跟讀錄音，對照目標句「${refText || '（無目標句，請直接評估口說流暢度）'}」，用繁體中文給出簡短實用的回饋：\n1. 【流暢度與準確度評分】（滿分 10 分）\n2. 【做得好的地方】\n3. 【建議微調的字詞／重音／語調】（最多 2 點，具體易懂）`;
+          parts.push({ text: '請評估我剛才的跟讀發音並給出簡短建議。' });
         } else if (mode === 'translate') {
           sys = `Translate spoken input directly into ${lang.prompt}. Strip fillers/self-corrections. ${bi ? 'Output cleaned Traditional Chinese (Taiwan) first, then a newline, then the translation.' : 'Output ONLY the translation.'}${buildVocabPrompt()}${buildCustomInst()}`;
           parts.push({ text: 'Translate this speech.' });
@@ -1179,11 +1198,49 @@ function addSnippetItem() {
   saveState(); renderVocabAndSnippets(); showToast('✅ 已新增常用片語');
 }
 function deleteSnippetItem(i) { state.snippets.splice(i, 1); saveState(); renderVocabAndSnippets(); }
+function expandSnippetVariables(txt) {
+  const now = new Date();
+  const wk = ['日', '一', '二', '三', '四', '五', '六'];
+  const fmt = d => `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
+  const tmr = new Date(now.getTime() + 86400000);
+  const nextWk = new Date(now.getTime() + 7 * 86400000);
+  const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  return String(txt || '')
+    .replace(/\{今天日期\}|\{date\}/g, fmt(now))
+    .replace(/\{明天日期\}/g, fmt(tmr))
+    .replace(/\{下週同日\}|\{next_week\}/g, fmt(nextWk))
+    .replace(/\{星期幾\}|\{weekday\}/g, `星期${wk[now.getDay()]}`)
+    .replace(/\{現在時間\}|\{time\}/g, hhmm);
+}
+function handleVisionImageSelect(input) {
+  const file = input && input.files && input.files[0];
+  const badge = document.getElementById('visionImgBadge');
+  if (!file) { window._visionImgData = ''; window._visionImgMime = ''; if (badge) badge.style.display = 'none'; return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const res = String(reader.result || '');
+    const m = res.match(/^data:([^;]+);base64,(.+)$/);
+    if (m) {
+      window._visionImgMime = m[1];
+      window._visionImgData = m[2];
+      if (badge) { badge.textContent = `🖼️ 已附圖：${file.name.slice(0, 18)}（點此清除）`; badge.style.display = 'inline'; badge.style.cursor = 'pointer'; badge.onclick = () => { window._visionImgData = ''; window._visionImgMime = ''; input.value = ''; badge.style.display = 'none'; }; }
+      showToast('🖼️ 已附上圖片，現在按錄音即可「看圖口述」！');
+    }
+  };
+  reader.readAsDataURL(file);
+}
+function startShadowingCoach() {
+  const out = document.getElementById('voiceOutput');
+  if (!out || !out.value.trim()) { showToast('請先翻譯或輸入一段目標句子再跟讀評分'); return; }
+  document.getElementById('voiceMode').value = 'coach';
+  toggleVoiceRecord();
+}
 function insertSnippet(i) {
   const sn = state.snippets[i]; if (!sn) return;
   const out = document.getElementById('voiceOutput');
   state.prevOutput = out.value;
-  out.value = out.value ? (out.value + '\n' + sn.content) : sn.content;
+  const expanded = expandSnippetVariables(sn.content);
+  out.value = out.value ? (out.value + '\n' + expanded) : expanded;
   showToast(`⚡ 已插入片語「${sn.trigger}」`);
 }
 

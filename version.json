@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-03T03:02:00+08:00",
+  "updated_at": "2026-12-03T10:22:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.8.3",
-    "notes": "• ⏱ 翻譯完成後「🔊 重播」對話框停留時間延長至 30 秒（每次點擊重播自動重新倒數 30 秒），且可隨時按 ✕ 或點擊對話框提早關閉。",
+    "version": "2.9.0",
+    "notes": "• 👁️ 看螢幕視覺感知口述：設定開啟後，錄音自動附帶螢幕截圖給 Gemini 看圖口述／解讀報告！\n• 🪄 AI 口述生成（Command Mode）、🎙️ 會議分講者時間軸紀錄、🗣️ 外語跟讀評分教練、📋 動態變數範本（{今天日期}／{下週同日}／{星期幾}／{現在時間}）五大旗艦功能全面上線！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.8.3/TypelessTW_Setup_v2.8.3.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.8.3/TypelessTW.exe",
-    "installer_sha256": "b700441e80f7d4398083223109da5066bf7dfaee5dd19d89caa2523a591a2989"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.9.0/TypelessTW_Setup_v2.9.0.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.9.0/TypelessTW.exe",
+    "installer_sha256": "54429b71265df90e1391636ca0a8299ce1ccf58e6823c25ea378201ed111a6e5"
   },
   "android": {
-    "version": "1.15.4",
-    "notes": "• 🔐 修復 Android 14／15「授權錄製手機系統聲音」授權失敗問題（改由懸浮球前景服務先宣告 mediaProjection 類型再取得授權）。\n• ⏱ 保留 30 秒重播、✕ 提早關閉與 0 秒即時更新。",
+    "version": "1.16.0",
+    "notes": "• 🖼️ 看圖口述（附上截圖／檢驗報告圖片給 Gemini）、🪄 AI 口述生成、🎙️ 會議分講者時間軸紀錄、🗣️ 外語跟讀評分教練、📋 動態變數範本（{今天日期}／{下週同日}／{星期幾}）五大旗艦功能全面上線！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.8.3/TypelessTW_Android_v1.15.4.apk",
-    "apk_size": 23319506,
-    "apk_sha256": "5c000e7a53e958ad1d9f683ee16f7aa78d27c78d797e47691292891ad0e36585"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.9.0/TypelessTW_Android_v1.16.0.apk",
+    "apk_size": 23323186,
+    "apk_sha256": "10d1614d8544b74bc212a596372ab38616607d6b3090273b7a83cb3661e9212b"
   }
 }
