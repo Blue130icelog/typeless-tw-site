@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T22:43:00+08:00",
+  "updated_at": "2026-12-03T22:47:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.11.6",
@@ -10,11 +10,11 @@
     "installer_sha256": "de2024950d0d29dbb71c85af521d56772c3af78cdd29b96658d0c403ffc0586c"
   },
   "android": {
-    "version": "1.22.0",
-    "notes": "• ✨ 旗艦大升級 v1.22.0：新增「英文＋注音滑行輸入（Swipe / Glide Typing，含流暢軌跡線與上滑快輸不衝突）」＋「🌙 暗色模式／深海藍／自動跟隨系統主題與 3 段鍵盤高度微調（同步支援懸浮球狀態條）」＋「🚀 一鍵 3 步驟新手設定精靈」！\n• 🔤 滿配三語大字詞庫：250,000 英文＋8.8 萬醫學詞（13.7 萬拼字容錯＋16,609 組下一詞聯想）＋ 18,726 字／131,610 詞連續注音 ＋ 16,502 碼正版順序嘸蝦米＋33,211 組中文聯想 ＋ 個人自建詞庫全線第一優先！",
+    "version": "1.22.1",
+    "notes": "• 🔧 緊急修復 v1.22.1：修復 v1.22.0 滑行軌跡圖層撐高鍵盤視窗導致鍵盤移到螢幕最上方並留下空白的版面問題！\n• ✨ 內建英文＋注音滑行輸入 ＋ 🌙 暗色模式與 3 段鍵盤高度 ＋ 🚀 3 步驟新手精靈 ＋ 25萬英文／8.8萬醫學詞／13萬連續注音／正版嘸蝦米＋自建詞全線優先！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.6/TypelessTW_Android_v1.22.0.apk",
-    "apk_size": 26348652,
-    "apk_sha256": "6a63beb02b8469aa1d752004a891ebe736c72df8ab486fa969a251cc6324eeb4"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.6/TypelessTW_Android_v1.22.1.apk",
+    "apk_size": 26348844,
+    "apk_sha256": "309dc1486848e11d2410a1808f5976c867f15a4e77a9748b9d9380fcf46cd3cc"
   }
 }
