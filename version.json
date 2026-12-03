@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T20:53:00+08:00",
+  "updated_at": "2026-12-03T21:17:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.11.5",
@@ -10,11 +10,11 @@
     "installer_sha256": "c856c288c59b0c0d2f5655649431e4b1950aed7864f80d7b0c0e4004a847c26c"
   },
   "android": {
-    "version": "1.20.9",
-    "notes": "• 🔧 徹底根治懸浮球／鍵盤長篇（>30 秒）口述「預覽未跑完就按結束只輸出最後一句」的問題！停用 28 秒背景切段預處理，結束一律送出 100% 完整未切割音檔給 Gemini 原生串流精修，並強化提示詞嚴禁刪減前半段句子！\n• 🎯 OpenAI／Gemini 中阿數字一致化 ＋ 🔧 懸浮球三段式穩定貼上 ＋ 🌐 電源鍵盲錄翻譯輸出！",
+    "version": "1.21.0",
+    "notes": "• ⌨️ 重大升級：注音鍵盤全面進化為「超注音／Gboard 風格不選字連續整句輸入」！導入台灣新酷音 18,726 完整繁體漢字表（一二三四輕聲零截斷、前 3,000 常用字 0 缺漏）＋ 131,610 筆台灣 2～6 字詞庫，支援空白鍵標記一聲續打、即時整句預覽、點前綴鎖字續打與聲母簡拼！\n• 🔧 根治長篇（>30 秒）口述只輸出最後一句 ＋ 🎯 OpenAI／Gemini 中阿數字一致化 ＋ 🌐 電源鍵盲錄翻譯輸出！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.5/TypelessTW_Android_v1.20.9.apk",
-    "apk_size": 23573916,
-    "apk_sha256": "21c4306cfcb69188b141e4822a5500272b92c771594869fe0d239a9e2210974a"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.5/TypelessTW_Android_v1.21.0.apk",
+    "apk_size": 24946911,
+    "apk_sha256": "94636a54d83d6c8a4b55ea7b0bea8b1c15d52d3e0c4bc824cda171ea5d40f246"
   }
 }
