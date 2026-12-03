@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Typeless TW Web v2.10.1 — 跨平台 AI 語音輸入、口譯與雲端接力</title>
+  <title>Typeless TW Web v2.11.0 — 跨平台 AI 語音輸入、口譯與雲端接力</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -81,7 +81,7 @@
 </head>
 <body>
   <div class="header">
-    <h1>🎙 Typeless TW <span class="ver-pill">Web v2.10.1</span></h1>
+    <h1>🎙 Typeless TW <span class="ver-pill">Web v2.11.0</span></h1>
     <div class="header-actions">
       <button id="hdrGoogleBtn" class="header-btn" onclick="onHeaderGoogleClick()">☁️ 一鍵登入 Google 同步</button>
       <a href="./downloads.html">⬇ 下載 Win／Android 版</a>
@@ -761,8 +761,58 @@ function drawWave() {
   rafId = requestAnimationFrame(drawWave);
 }
 
+let prepolishTimer = null;
+
+function encodeInt16ToWavBlob(int16Arr, sampleRate = 16000) {
+  const dataBytes = int16Arr.byteLength;
+  const buf = new ArrayBuffer(44 + dataBytes);
+  const v = new DataView(buf);
+  const wStr = (off, s) => { for (let i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i)); };
+  wStr(0, 'RIFF'); v.setUint32(4, 36 + dataBytes, true); wStr(8, 'WAVE');
+  wStr(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sampleRate, true); v.setUint32(28, sampleRate * 2, true);
+  v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  wStr(36, 'data'); v.setUint32(40, dataBytes, true);
+  new Int16Array(buf, 44).set(int16Arr);
+  return new Blob([buf], { type: 'audio/wav' });
+}
+
+function hasVoicedInt16(int16Arr) {
+  if (!int16Arr || int16Arr.length < 4000) return false;
+  let voiced = 0;
+  for (let p = 0; p + 320 <= int16Arr.length; p += 320) {
+    let sumSq = 0, peak = 0;
+    for (let i = p; i < p + 320; i++) {
+      const n = Math.abs(int16Arr[i]) / 32768;
+      if (n > peak) peak = n;
+      sumSq += n * n;
+    }
+    if (Math.sqrt(sumSq / 320) >= 0.014 && peak >= 0.028) voiced++;
+  }
+  return voiced >= 4;
+}
+
+function joinPolishedWebSegments(parts, mode, langId, bi) {
+  const clean = parts.map(s => (s || '').trim()).filter(Boolean);
+  if (!clean.length) return '';
+  if (clean.length === 1) return clean[0];
+  if (mode === 'translate') {
+    if (bi || langId === 'nan_tw') return clean.join('\n\n');
+    const sep = ['zh_tw', 'zh_cn', 'yue', 'ja'].includes(langId) ? '' : ' ';
+    return clean.join(sep);
+  }
+  let out = clean[0];
+  for (let i = 1; i < clean.length; i++) {
+    const seg = clean[i];
+    if (/[A-Za-z0-9]$/.test(out) && /^[A-Za-z0-9]/.test(seg)) out += ' ' + seg;
+    else out += seg;
+  }
+  return out;
+}
+
 function cleanupAudioGraph() {
   cancelAnimationFrame(rafId);
+  if (prepolishTimer) { clearInterval(prepolishTimer); prepolishTimer = null; }
   if (liveWs) { liveWs.stop(); liveWs = null; }
   if (liveRec) { try { liveRec.stop(); } catch {} liveRec = null; }
   if (scriptNode) { try { scriptNode.disconnect(); } catch {} scriptNode = null; }
@@ -861,6 +911,54 @@ async function toggleVoiceRecord() {
     };
     mediaStream._cleanupExtra = cleanupExtraFn;
     chunks = []; liveTranscript = ''; isCancelled = false; isPaused = false; recStartMs = Date.now();
+    const pcm16Chunks = [];
+    let pcm16TotalSamples = 0;
+    let preCommittedSamples = 0;
+    const prepolishTasks = [];
+    const buildModePrompt = () => {
+      const lang = LANGUAGES.find(l => l.id === document.getElementById('targetLang').value) || LANGUAGES[0];
+      const bi = document.getElementById('chkBilingual').checked;
+      const styleDesc = STYLE_MAP[document.getElementById('stylePreset').value] || STYLE_MAP.natural;
+      let sys = '', userTxt = '';
+      if (mode === 'dictate') {
+        sys = `你是台灣繁體中文語音輸入精修引擎。去除口語贅詞與口誤，補上自然全形標點，一律使用台灣繁體中文（zh-TW），只輸出最終文字。風格：${styleDesc}${buildVocabPrompt()}${buildContextPrompt()}${buildCustomInst()}`;
+        userTxt = '請將這段語音轉為乾淨流暢的台灣繁體中文。';
+      } else if (mode === 'translate') {
+        sys = `Translate spoken input directly into ${lang.prompt}. Strip fillers/self-corrections. ${bi ? 'Output cleaned Traditional Chinese (Taiwan) first, then a newline, then the translation.' : 'Output ONLY the translation.'}${buildVocabPrompt()}${buildCustomInst()}`;
+        userTxt = 'Translate this speech.';
+      } else if (mode === 'edit') {
+        sys = `你是台灣繁體中文語音改寫助手。請完全依照使用者語音中的修改指令改寫提供的原文，只輸出改寫後的最終文字，不要加任何說明。${buildVocabPrompt()}${buildCustomInst()}`;
+        userTxt = `以下是需要改寫的原文：\n${editSourceText}\n\n請依照語音指令改寫上述原文。`;
+      } else if (mode === 'summary') {
+        sys = `你是台灣繁體中文重點摘要專家，請整理為【核心結論】【重點條列】【待辦事項】，只輸出結果。${buildVocabPrompt()}${buildCustomInst()}`;
+        userTxt = '請將這段語音整理為重點摘要。';
+      } else if (mode === 'soap') {
+        sys = `你是台灣臨床醫療病歷整理助手，請將口述內容整理為標準繁體中文 SOAP 格式（S 主訴／O 客觀檢查／A 評估診斷／P 處置計畫），未提及欄位標示「無特別提及」。${buildVocabPrompt()}${buildCustomInst()}`;
+        userTxt = '請整理為醫療 SOAP 病歷格式。';
+      } else if (mode === 'email') {
+        sys = `你是台灣商務書信專家，請將口述內容潤飾為得體完整的繁體中文 Email（含主旨與正文），只輸出 Email 內容。${buildVocabPrompt()}${buildCustomInst()}`;
+        userTxt = '請整理為正式商務 Email。';
+      }
+      return { lang, bi, sys, userTxt };
+    };
+    const concatPcmSlice = (startSample, endSample) => {
+      const len = Math.max(0, endSample - startSample);
+      const res = new Int16Array(len);
+      let cur = 0, outPos = 0;
+      for (const ch of pcm16Chunks) {
+        const chEnd = cur + ch.length;
+        if (chEnd > startSample && cur < endSample) {
+          const s0 = Math.max(0, startSample - cur);
+          const s1 = Math.min(ch.length, endSample - cur);
+          res.set(ch.subarray(s0, s1), outPos);
+          outPos += (s1 - s0);
+        }
+        cur = chEnd;
+        if (cur >= endSample) break;
+      }
+      return res;
+    };
+
     const mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : '';
     const recInstance = mime ? new MediaRecorder(mediaStream, { mimeType: mime }) : new MediaRecorder(mediaStream);
     mediaRec = recInstance;
@@ -885,32 +983,31 @@ async function toggleVoiceRecord() {
       st.className = 'status';
       st.textContent = '✨ Gemini AI 串流精修中...';
       try {
-        const b64 = await blobToBase64(blob);
-        const lang = LANGUAGES.find(l => l.id === document.getElementById('targetLang').value) || LANGUAGES[0];
-        const bi = document.getElementById('chkBilingual').checked;
-        const styleDesc = STYLE_MAP[document.getElementById('stylePreset').value] || STYLE_MAP.natural;
-        let sys = '';
-        let parts = [{ inlineData: { mimeType: actualMime, data: b64 } }];
-        if (mode === 'dictate') {
-          sys = `你是台灣繁體中文語音輸入精修引擎。去除口語贅詞與口誤，補上自然全形標點，一律使用台灣繁體中文（zh-TW），只輸出最終文字。風格：${styleDesc}${buildVocabPrompt()}${buildContextPrompt()}${buildCustomInst()}`;
-          parts.push({ text: '請將這段語音轉為乾淨流暢的台灣繁體中文。' });
-        } else if (mode === 'translate') {
-          sys = `Translate spoken input directly into ${lang.prompt}. Strip fillers/self-corrections. ${bi ? 'Output cleaned Traditional Chinese (Taiwan) first, then a newline, then the translation.' : 'Output ONLY the translation.'}${buildVocabPrompt()}${buildCustomInst()}`;
-          parts.push({ text: 'Translate this speech.' });
-        } else if (mode === 'edit') {
-          sys = `你是台灣繁體中文語音改寫助手。請完全依照使用者語音中的修改指令改寫提供的原文，只輸出改寫後的最終文字，不要加任何說明。${buildVocabPrompt()}${buildCustomInst()}`;
-          parts.push({ text: `以下是需要改寫的原文：\n${editSourceText}\n\n請依照語音指令改寫上述原文。` });
-        } else if (mode === 'summary') {
-          sys = `你是台灣繁體中文重點摘要專家，請整理為【核心結論】【重點條列】【待辦事項】，只輸出結果。${buildVocabPrompt()}${buildCustomInst()}`;
-          parts.push({ text: '請將這段語音整理為重點摘要。' });
-        } else if (mode === 'soap') {
-          sys = `你是台灣臨床醫療病歷整理助手，請將口述內容整理為標準繁體中文 SOAP 格式（S 主訴／O 客觀檢查／A 評估診斷／P 處置計畫），未提及欄位標示「無特別提及」。${buildVocabPrompt()}${buildCustomInst()}`;
-          parts.push({ text: '請整理為醫療 SOAP 病歷格式。' });
-        } else if (mode === 'email') {
-          sys = `你是台灣商務書信專家，請將口述內容潤飾為得體完整的繁體中文 Email（含主旨與正文），只輸出 Email 內容。${buildVocabPrompt()}${buildCustomInst()}`;
-          parts.push({ text: '請整理為正式商務 Email。' });
+        const { lang, bi, sys, userTxt } = buildModePrompt();
+        let finalTxt = '';
+        if (prepolishTasks.length > 0 && (mode === 'dictate' || mode === 'translate')) {
+          try {
+            const tailArr = concatPcmSlice(preCommittedSamples, pcm16TotalSamples);
+            let tailTxt = '';
+            if (hasVoicedInt16(tailArr)) {
+              const tailB64 = await blobToBase64(encodeInt16ToWavBlob(tailArr, 16000));
+              tailTxt = await callGeminiStream(
+                [{ inlineData: { mimeType: 'audio/wav', data: tailB64 } }, { text: userTxt }],
+                sys,
+                partial => { out.value = partial; }
+              );
+            }
+            const prefixTexts = await Promise.all(prepolishTasks);
+            finalTxt = joinPolishedWebSegments([...prefixTexts, tailTxt], mode, lang.id, bi);
+          } catch {
+            finalTxt = '';
+          }
         }
-        const finalTxt = await callGeminiStream(parts, sys, partial => { out.value = partial; });
+        if (!finalTxt) {
+          const b64 = await blobToBase64(blob);
+          const parts = [{ inlineData: { mimeType: actualMime, data: b64 } }, { text: userTxt }];
+          finalTxt = await callGeminiStream(parts, sys, partial => { out.value = partial; });
+        }
         if (!finalTxt) {
           st.className = 'status err';
           st.textContent = '未辨識出有效語音，請再試一次。';
@@ -942,7 +1039,7 @@ async function toggleVoiceRecord() {
     st.className = 'status';
     st.textContent = '🎙 錄音中... 說完再按一次按鈕（或 Alt+Space）精修';
 
-    // Web Audio waveform + Gemini Live PCM16 stream
+    // Web Audio waveform + Gemini Live PCM16 stream + Background Long-Speech Pre-Polisher
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === 'suspended') { try { await audioCtx.resume(); } catch {} }
     const src = audioCtx.createMediaStreamSource(mediaStream);
@@ -952,6 +1049,7 @@ async function toggleVoiceRecord() {
     drawWave();
 
     const useLiveWs = document.getElementById('chkLiveWs').checked;
+    const needPcmCapture = !!state.apiKey && (useLiveWs || mode === 'dictate' || mode === 'translate');
     if (useLiveWs && state.apiKey && mode !== 'edit') {
       const vocabTerms = state.vocab.map(v => v.term).filter(Boolean);
       liveWs = new WebGeminiLiveClient(state.apiKey, vocabTerms, txt => {
@@ -961,14 +1059,6 @@ async function toggleVoiceRecord() {
         document.getElementById('waveBadge').textContent = '⚡ Live 串流中';
       });
       liveWs.start();
-      scriptNode = audioCtx.createScriptProcessor(4096, 1, 1);
-      src.connect(scriptNode);
-      scriptNode.connect(audioCtx.destination);
-      scriptNode.onaudioprocess = e => {
-        if (!isVoiceRec || isPaused || !liveWs) return;
-        const pcm16 = downsampleToInt16(e.inputBuffer.getChannelData(0), audioCtx.sampleRate);
-        liveWs.feedPcm16(pcm16);
-      };
     } else if (useLiveWs && mode !== 'edit') {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (SR) {
@@ -981,6 +1071,53 @@ async function toggleVoiceRecord() {
           if (liveTranscript) out.value = liveTranscript;
         };
         try { liveRec.start(); } catch {}
+      }
+    }
+    if (needPcmCapture) {
+      scriptNode = audioCtx.createScriptProcessor(4096, 1, 1);
+      src.connect(scriptNode);
+      scriptNode.connect(audioCtx.destination);
+      scriptNode.onaudioprocess = e => {
+        if (!isVoiceRec || isPaused) return;
+        const pcm16 = downsampleToInt16(e.inputBuffer.getChannelData(0), audioCtx.sampleRate);
+        if (mode === 'dictate' || mode === 'translate') {
+          pcm16Chunks.push(pcm16);
+          pcm16TotalSamples += pcm16.length;
+        }
+        if (liveWs) liveWs.feedPcm16(pcm16);
+      };
+      if (mode === 'dictate' || mode === 'translate') {
+        prepolishTimer = setInterval(() => {
+          if (!isVoiceRec || !state.apiKey) return;
+          const sr = 16000;
+          const uncomm = pcm16TotalSamples - preCommittedSamples;
+          const minNeeded = (isPaused ? 14 : 28) * sr;
+          if (uncomm < minNeeded) return;
+          let cutRel = 0;
+          if (isPaused) {
+            cutRel = uncomm;
+          } else {
+            const tailLen = Math.floor(sr * 0.48);
+            const tail = concatPcmSlice(pcm16TotalSamples - tailLen, pcm16TotalSamples);
+            let sq = 0;
+            for (let i = 0; i < tail.length; i++) { const n = tail[i] / 32768; sq += n * n; }
+            if (Math.sqrt(sq / Math.max(1, tail.length)) < 0.011) {
+              cutRel = Math.max(sr * 2, uncomm - Math.floor(sr * 0.18));
+            } else if (uncomm >= 52 * sr) {
+              cutRel = uncomm - Math.floor(sr * 0.35);
+            }
+          }
+          if (cutRel <= 0) return;
+          const segArr = concatPcmSlice(preCommittedSamples, preCommittedSamples + cutRel);
+          preCommittedSamples += cutRel;
+          if (!hasVoicedInt16(segArr)) return;
+          const { sys, userTxt } = buildModePrompt();
+          const task = (async () => {
+            const b64 = await blobToBase64(encodeInt16ToWavBlob(segArr, sr));
+            return await callGeminiStream([{ inlineData: { mimeType: 'audio/wav', data: b64 } }, { text: userTxt }], sys, () => {});
+          })();
+          prepolishTasks.push(task);
+        }, 1100);
       }
     }
   } catch (err) {

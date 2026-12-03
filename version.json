@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-03T14:53:30+08:00",
+  "updated_at": "2026-12-03T15:35:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.10.1",
-    "notes": "• 🧹 精簡模式選單：依需求移除 AI 生成、會議紀錄、跟讀評分與口述加日曆，專注極速語音輸入、翻譯、改寫與摘要。\n• 📐 修復電腦版浮動框單行截斷問題：現在即時字幕會隨口述字數動態長高至最多 12 行（約 550 字），並自動升級退役舊模型設定。",
+    "version": "2.11.0",
+    "notes": "• 🚀 長篇口述「背景自動分段預處理」加速：講超過 28 秒遇到自然停頓時，背景自動先把前半段送去精修快取；按停止後只需處理最後幾秒，長文體感等待縮短至約 1 秒！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.10.1/TypelessTW_Setup_v2.10.1.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.10.1/TypelessTW.exe",
-    "installer_sha256": "04c7c54f6897875777f60560260756b9faa1f834575c057369532ab14dee8e09"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.0/TypelessTW_Setup_v2.11.0.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.0/TypelessTW.exe",
+    "installer_sha256": "9985d6b7ca83cad695ecf4e90f06ed4622b22e1e22a6b7e20bc3aeadb89c526e"
   },
   "android": {
-    "version": "1.17.1",
-    "notes": "• 🧹 精簡模式選單：依需求移除 AI 生成、會議紀錄、跟讀評分與口述加日曆，介面更純粹清爽。\n• 🛠 修復輸入法鍵盤（IME）未套用「🤫 輕聲耳語模式」與「靜音自動送出」的臭蟲，並自動遷移退役舊模型設定。",
+    "version": "1.18.0",
+    "notes": "• ⌨️ 語音鍵盤大升級！內建「🎙 語音 ｜ ㄅㄆㄇ 注音 ｜ 嘸蝦米 ｜ ABC ｜ 123／全半形標點」五合一秒切列，講完順手補打標點、數字、英文或中文字免切鍵盤！\n• 🚀 長篇口述「背景自動分段預處理」加速：超過 28 秒遇自然停頓自動於背景提前精修，按停止後約 1 秒即可貼上長文！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.10.1/TypelessTW_Android_v1.17.1.apk",
-    "apk_size": 23320634,
-    "apk_sha256": "76ec35b5b1067d117fc2839538050888f68f05fc3c1d1e7175a43bc71e286cf9"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.0/TypelessTW_Android_v1.18.0.apk",
+    "apk_size": 23463594,
+    "apk_sha256": "848f57710689df4912b0ce8f24cd5dfae0be008ab4969beb4c634cd486112e85"
   }
 }
