@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T17:37:00+08:00",
+  "updated_at": "2026-12-03T17:40:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.11.1",
@@ -10,11 +10,11 @@
     "installer_sha256": "04a91460dd61aa21a1213703f11a2020043dc8de19db1871a5822aeaf542bab6"
   },
   "android": {
-    "version": "1.20.1",
-    "notes": "• ⚡ 盲錄助理改為「獨立透明懸浮窗（不再彈出 App 設定頁）」＋「取消靜音自動送出，講完短按一下電源鍵（或音量鍵）才停止並同步至電腦剪貼簿」！\n• 🧹 「廠商防殺後台白名單」與「長按電源鍵盲錄助理」設定完成後自動隱藏按鈕，介面更清爽不佔空間！\n• 🔊 內建語音輸入法（IME）自動朗讀譯文 ＋ 注音下兩排置中對齊！",
+    "version": "1.20.2",
+    "notes": "• ⚡ 盲錄助理改為「獨立純淨懸浮窗（不彈出 App 設定頁）」＋「講完點螢幕大按鈕送出（取消靜音自動中斷、不攔截電源鍵／音量鍵短按，零干擾）」！\n• 🧹 「廠商防殺後台白名單」與「長按電源鍵盲錄助理」設定完成後自動隱藏按鈕，介面更清爽不佔空間！\n• 🔊 內建語音輸入法（IME）自動朗讀譯文 ＋ 注音下兩排置中對齊！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.1/TypelessTW_Android_v1.20.1.apk",
-    "apk_size": 23572460,
-    "apk_sha256": "7dea64a43afd4e4f240225a67aadc1eeee295f94c3319f906e7f0cd3cd6c8198"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.1/TypelessTW_Android_v1.20.2.apk",
+    "apk_size": 23571568,
+    "apk_sha256": "e8a4fcf62746474ca88c26203b835e5b6ec8a78b32494287f9eebc3c9d7edc04"
   }
 }
