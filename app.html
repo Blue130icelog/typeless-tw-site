@@ -100,7 +100,7 @@
 </head>
 <body>
   <div class="header">
-    <h1>🎙 Typeless TW <span class="ver-pill">Web v2.11.8</span></h1>
+    <h1>🎙 Typeless TW <span class="ver-pill">Web v2.11.10</span></h1>
     <div class="header-actions">
       <button id="hdrThemeBtn" class="header-btn" onclick="toggleWebTheme()">🌙 深色</button>
       <button id="hdrGoogleBtn" class="header-btn" onclick="onHeaderGoogleClick()">☁️ 一鍵登入 Google 同步</button>
@@ -252,16 +252,16 @@
     <!-- 3. 錄音檔摘要 -->
     <div id="tab-file" class="section">
       <div class="card">
-        <h2>📁 錄音檔／LINE 語音轉逐字稿與重點摘要</h2>
+        <h2>📁 錄音檔／影片檔轉逐字稿與重點摘要</h2>
         <div class="row">
-          <input type="file" id="audioFileInput" accept="audio/*,.m4a,.mp3,.wav,.ogg,.webm,.aac" style="flex:1;" />
+          <input type="file" id="audioFileInput" accept="audio/*,video/*,.mp4,.mov,.webm,.mkv,.m4v,.avi,.m4a,.mp3,.wav,.ogg,.aac" style="flex:1;" />
         </div>
         <div class="row">
           <button class="btn btn-primary" onclick="processAudioFile('transcript')">📝 完整繁中逐字稿</button>
           <button class="btn btn-ghost" onclick="processAudioFile('summary')">📌 重點與待辦事項</button>
           <button class="btn btn-warn" onclick="processAudioFile('soap')">🏥 醫療問診 SOAP</button>
         </div>
-        <div id="fileStatus" class="status">支援 .m4a / .mp3 / .wav / .ogg / .webm（建議單檔 20 MB 以內）。</div>
+        <div id="fileStatus" class="status">支援 .m4a / .mp3 / .wav / .ogg / .webm 與 .mp4 / .mov / .mkv 影片（瀏覽器本機自動抽離純音軌再送 AI）。</div>
         <textarea id="fileOutput" style="min-height:200px;" placeholder="轉錄與摘要結果..."></textarea>
         <div class="quick-bar">
           <button class="btn btn-sm btn-ok" onclick="copyEl('fileOutput')">📋 複製全文</button>
@@ -1322,26 +1322,92 @@ async function toggleInterp(side) {
 }
 
 // ---------- Audio File Processor ----------
+function isWebVideoFile(file) {
+  const t = (file.type || '').toLowerCase();
+  if (t.startsWith('video/')) return true;
+  const ext = (file.name || '').toLowerCase().split('.').pop();
+  return ['mp4', 'mov', 'mkv', 'webm', 'm4v', 'avi', '3gp', 'wmv'].includes(ext);
+}
 function guessWebAudioMime(file) {
   const t = (file.type || '').toLowerCase();
-  if (t && t !== 'video/mp4' && t !== 'audio/x-m4a' && t !== 'audio/x-wav') return t.split(';')[0];
+  if (t && t !== 'audio/x-m4a' && t !== 'audio/x-wav') return t.split(';')[0];
   const ext = (file.name || '').toLowerCase().split('.').pop();
-  const map = { m4a: 'audio/mp4', mp4: 'audio/mp4', aac: 'audio/aac', mp3: 'audio/mp3', wav: 'audio/wav', ogg: 'audio/ogg', webm: 'audio/webm', flac: 'audio/flac' };
+  const map = { m4a: 'audio/mp4', mp4: 'video/mp4', mov: 'video/quicktime', mkv: 'video/x-matroska', m4v: 'video/mp4', aac: 'audio/aac', mp3: 'audio/mp3', wav: 'audio/wav', ogg: 'audio/ogg', webm: 'audio/webm', flac: 'audio/flac' };
   return map[ext] || 'audio/mp4';
+}
+async function extractAudioWavFromVideoInBrowser(file) {
+  const arrBuf = await file.arrayBuffer();
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  const ctx = new AudioCtx();
+  try {
+    const decoded = await ctx.decodeAudioData(arrBuf.slice(0));
+    const targetRate = decoded.duration > 480 ? 12000 : 16000;
+    const outLen = Math.max(1, Math.floor(decoded.duration * targetRate));
+    const offCtx = new OfflineAudioContext(1, outLen, targetRate);
+    const src = offCtx.createBufferSource();
+    src.buffer = decoded;
+    src.connect(offCtx.destination);
+    src.start(0);
+    const rendered = await offCtx.startRendering();
+    const samples = rendered.getChannelData(0);
+    const wavBuf = new ArrayBuffer(44 + samples.length * 2);
+    const dv = new DataView(wavBuf);
+    const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(off + i, s.charCodeAt(i)); };
+    writeStr(0, 'RIFF'); dv.setUint32(4, 36 + samples.length * 2, true);
+    writeStr(8, 'WAVE'); writeStr(12, 'fmt '); dv.setUint32(16, 16, true);
+    dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+    dv.setUint32(24, targetRate, true); dv.setUint32(28, targetRate * 2, true);
+    dv.setUint16(32, 2, true); dv.setUint16(34, 16, true);
+    writeStr(36, 'data'); dv.setUint32(40, samples.length * 2, true);
+    let offset = 44;
+    for (let i = 0; i < samples.length; i++) {
+      const s = Math.max(-1, Math.min(1, samples[i]));
+      dv.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+      offset += 2;
+    }
+    return new Blob([wavBuf], { type: 'audio/wav' });
+  } finally {
+    try { await ctx.close(); } catch (_) {}
+  }
 }
 async function processAudioFile(mode) {
   const f = document.getElementById('audioFileInput').files[0];
   const st = document.getElementById('fileStatus');
   const out = document.getElementById('fileOutput');
-  if (!f) { st.className = 'status err'; st.textContent = '請先選擇一個錄音檔！'; return; }
-  if (f.size > 15 * 1024 * 1024) {
-    st.className = 'status err';
-    st.textContent = '網頁版單檔上限為 15 MB（約 20～30 分鐘錄音）；超長大檔建議使用電腦版或手機版自動分段上傳。';
-    return;
-  }
-  st.className = 'status'; st.textContent = `✨ 正在處理 ${f.name}（${(f.size / 1048576).toFixed(1)} MB）...`;
+  if (!f) { st.className = 'status err'; st.textContent = '請先選擇一個錄音檔或影片檔！'; return; }
+  const isVid = isWebVideoFile(f);
+  let payloadBlob = f;
+  let payloadMime = guessWebAudioMime(f);
   try {
-    const b64 = await blobToBase64(f);
+    if (isVid) {
+      if (f.size > 250 * 1024 * 1024) {
+        st.className = 'status err';
+        st.textContent = '網頁版影片上限為 250 MB；超大影片建議使用 Windows 或 Android 版（本機無損抽音支援上 GB 影片）。';
+        return;
+      }
+      st.className = 'status'; st.textContent = `🎬 偵測到影片檔 ${f.name}（${(f.size / 1048576).toFixed(1)} MB），正在瀏覽器本機抽離純音軌...`;
+      try {
+        payloadBlob = await extractAudioWavFromVideoInBrowser(f);
+        payloadMime = 'audio/wav';
+        st.textContent = `✅ 音軌抽離完成（${(payloadBlob.size / 1048576).toFixed(1)} MB），正在送交 AI 轉錄...`;
+      } catch (decErr) {
+        if (f.size <= 15 * 1024 * 1024) {
+          payloadBlob = f;
+          payloadMime = guessWebAudioMime(f);
+        } else {
+          throw new Error('此影片編碼瀏覽器無法直接解碼，請改用 Windows 版或 Android 版處理（' + decErr.message + '）');
+        }
+      }
+    }
+    if (payloadBlob.size > 18 * 1024 * 1024) {
+      st.className = 'status err';
+      st.textContent = `抽離後的音訊為 ${(payloadBlob.size / 1048576).toFixed(1)} MB，超過網頁版單次 18 MB 上限；超長影片請改用 Windows 版或 Android 版自動大檔上傳。`;
+      return;
+    }
+    if (!isVid) {
+      st.className = 'status'; st.textContent = `✨ 正在處理 ${f.name}（${(f.size / 1048576).toFixed(1)} MB）...`;
+    }
+    const b64 = await blobToBase64(payloadBlob);
     const extra = `${buildVocabPrompt()}${buildCustomInst()}`;
     const prompts = {
       transcript: `你是台灣繁體中文逐字稿整理專家，只輸出乾淨流暢的台灣繁體中文。${extra}`,
@@ -1349,7 +1415,7 @@ async function processAudioFile(mode) {
       soap: `你是台灣臨床醫療病歷整理專家，請將錄音整理為標準繁體中文 SOAP 格式（S／O／A／P）。${extra}`
     };
     const res = await callGeminiStream(
-      [{ inlineData: { mimeType: guessWebAudioMime(f), data: b64 } }, { text: '請處理這份音訊檔案。' }],
+      [{ inlineData: { mimeType: payloadMime, data: b64 } }, { text: '請處理這份音訊檔案。' }],
       prompts[mode] || prompts.transcript,
       p => { out.value = p; }
     );
@@ -1358,7 +1424,7 @@ async function processAudioFile(mode) {
       state.history = state.history.slice(0, 500);
       saveState();
     }
-    st.className = 'status ok'; st.textContent = '✅ 錄音檔處理完成！';
+    st.className = 'status ok'; st.textContent = isVid ? '✅ 影片抽音與轉錄完成！' : '✅ 錄音檔處理完成！';
   } catch (err) { st.className = 'status err'; st.textContent = '❌ ' + err.message; }
 }
 
