@@ -100,7 +100,7 @@
 </head>
 <body>
   <div class="header">
-    <h1>🎙 Typeless TW <span class="ver-pill">Web v2.11.6</span></h1>
+    <h1>🎙 Typeless TW <span class="ver-pill">Web v2.11.7</span></h1>
     <div class="header-actions">
       <button id="hdrThemeBtn" class="header-btn" onclick="toggleWebTheme()">🌙 深色</button>
       <button class="header-btn" onclick="openWebOnboarding()">🚀 新手精靈</button>
@@ -460,7 +460,7 @@ function saveState() {
   localStorage.setItem('ttw_google_client_id', state.googleClientId);
   localStorage.setItem('ttw_vocab_v2', JSON.stringify(state.vocab));
   localStorage.setItem('ttw_snippets_v2', JSON.stringify(state.snippets));
-  localStorage.setItem('ttw_history_v2', JSON.stringify(state.history.slice(0, 120)));
+  localStorage.setItem('ttw_history_v2', JSON.stringify(state.history.slice(0, 500)));
 }
 function migrateOldVocab() {
   const old = (localStorage.getItem('ttw_vocab') || '').trim();
@@ -1184,7 +1184,7 @@ function applyFinalVoiceOutput(text, mode, durSec) {
       duration_sec: durSec || 0,
       model: state.apiKey ? `gemini:${state.model}` : 'browser:speech'
     });
-    state.history = state.history.slice(0, 120);
+    state.history = state.history.slice(0, 500);
     saveState();
   }
 }
@@ -1355,7 +1355,7 @@ async function processAudioFile(mode) {
     );
     if (res && !document.getElementById('chkIncognito').checked) {
       state.history.unshift({ id: Date.now().toString(36), created_at: new Date().toLocaleString('zh-TW'), mode: 'audio_file', output_text: res, duration_sec: 0, model: `gemini:${state.model}` });
-      state.history = state.history.slice(0, 120);
+      state.history = state.history.slice(0, 500);
       saveState();
     }
     st.className = 'status ok'; st.textContent = '✅ 錄音檔處理完成！';
@@ -1642,6 +1642,19 @@ async function syncWithGoogleDrive() {
   }
 }
 
+function _loadSeenRelayIds() {
+  try { return JSON.parse(localStorage.getItem('ttw_seen_relay_ids') || '[]'); } catch { return []; }
+}
+function _markRelaySeen(id, txt) {
+  if (!id) return;
+  const list = _loadSeenRelayIds().filter(x => x !== id);
+  list.unshift(id);
+  localStorage.setItem('ttw_seen_relay_ids', JSON.stringify(list.slice(0, 40)));
+  if (txt) {
+    localStorage.setItem('ttw_last_recv_relay_txt', txt);
+    localStorage.setItem('ttw_last_recv_relay_ts', String(Date.now()));
+  }
+}
 async function sendRelayFromEl(elId) {
   const txt = (document.getElementById(elId).value || '').trim();
   if (!txt) return showToast('目前沒有可傳送的文字');
@@ -1650,14 +1663,24 @@ async function sendRelayFromEl(elId) {
     switchTab('sync', document.getElementById('tabBtnSync'));
     return;
   }
+  const now = Date.now();
+  const lastSentTxt = localStorage.getItem('ttw_last_sent_relay_txt') || '';
+  const lastSentTs = Number(localStorage.getItem('ttw_last_sent_relay_ts') || '0');
+  if (txt === lastSentTxt && (now - lastSentTs) < 10000) {
+    return showToast('📡 剛剛已傳送過相同文字，已略過重複推送');
+  }
   try {
+    const rid = Math.random().toString(16).slice(2) + now.toString(16);
     const fid = await driveFindFile(SYNC_RELAY_FILENAME);
     await driveUploadJson(SYNC_RELAY_FILENAME, {
-      id: Math.random().toString(16).slice(2) + Date.now().toString(16),
+      id: rid,
       text: txt,
       from_device: state.deviceId,
-      created_at: Date.now()
+      created_at: now
     }, fid);
+    localStorage.setItem('ttw_last_sent_relay_txt', txt);
+    localStorage.setItem('ttw_last_sent_relay_ts', String(now));
+    _markRelaySeen(rid);
     showToast('📡 已推送至電腦版！電腦將在幾秒內自動貼上');
   } catch (err) { showToast('❌ 傳送失敗：' + err.message); }
 }
@@ -1668,8 +1691,20 @@ async function pollRelayFromDrive() {
     const fid = await driveFindFile(SYNC_RELAY_FILENAME);
     if (!fid) return showToast('目前沒有其他裝置傳來的文字');
     const data = await driveReadJson(fid);
-    if (!data?.text) return showToast('目前沒有新文字');
-    document.getElementById('voiceOutput').value = data.text;
+    const rid = (data?.id || '').trim();
+    const txt = (data?.text || '').trim();
+    if (!rid || !txt) return showToast('目前沒有新文字');
+    if (data.from_device && data.from_device === state.deviceId) return showToast('目前沒有其他裝置的新文字');
+    const seen = _loadSeenRelayIds();
+    if (seen.includes(rid)) return showToast('目前沒有尚未接收的新文字');
+    const lastTxt = localStorage.getItem('ttw_last_recv_relay_txt') || '';
+    const lastTs = Number(localStorage.getItem('ttw_last_recv_relay_ts') || '0');
+    if (txt === lastTxt && (Date.now() - lastTs) < 30000) {
+      _markRelaySeen(rid);
+      return showToast('目前沒有尚未接收的新文字');
+    }
+    _markRelaySeen(rid, txt);
+    document.getElementById('voiceOutput').value = txt;
     switchTab('voice', document.querySelector('.tab-btn'));
     showToast(`📥 已接收來自 ${data.from_device || '另一裝置'} 的文字`);
   } catch (err) { showToast('❌ 接收失敗：' + err.message); }
