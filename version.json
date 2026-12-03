@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T21:38:00+08:00",
+  "updated_at": "2026-12-03T21:48:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.11.5",
@@ -10,11 +10,11 @@
     "installer_sha256": "c856c288c59b0c0d2f5655649431e4b1950aed7864f80d7b0c0e4004a847c26c"
   },
   "android": {
-    "version": "1.21.2",
-    "notes": "• 🔤 ABC 英文鍵盤大升級：導入 48,756 詞高頻英文＋醫學／婦產科／3C 專業字庫，支援毫秒級即時前綴預測補全、個人自建英文詞優先與智慧大小寫保持！\n• ⌨️ 個人自建詞庫直連注音＋嘸蝦米＋英文 ＋ 131,610 筆台灣連續詞庫 ＋ 33,211 組多字聯想詞 ＋ 18,726 完整繁體漢字（一聲零截斷）！",
+    "version": "1.21.3",
+    "notes": "• 🔤 英文詞庫超大擴充至 250,000 詞：48,756 高頻日常詞 ＋ 88,202 完整醫學／解剖／藥理專業詞 ＋ 113,042 完整英文大詞典，支援毫秒級前綴補全、自建英文詞優先與智慧大小寫保持！\n• ⌨️ 個人自建詞庫全線直連注音＋嘸蝦米＋英文 ＋ 131,610 筆台灣連續詞庫 ＋ 33,211 組多字聯想詞 ＋ 18,726 完整繁體漢字！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.5/TypelessTW_Android_v1.21.2.apk",
-    "apk_size": 25481925,
-    "apk_sha256": "ef4d68678937b22033a6e4ae5654bb791d989aadaae69b7386946248e5bda179"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.5/TypelessTW_Android_v1.21.3.apk",
+    "apk_size": 26153477,
+    "apk_sha256": "40c634da087dcf80325a8dbc67c8598db7cdaca0b73f0d4d9145f266c4836a9d"
   }
 }
