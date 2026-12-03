@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T16:42:00+08:00",
+  "updated_at": "2026-12-03T16:57:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.11.0",
@@ -10,11 +10,11 @@
     "installer_sha256": "9985d6b7ca83cad695ecf4e90f06ed4622b22e1e22a6b7e20bc3aeadb89c526e"
   },
   "android": {
-    "version": "1.18.4",
-    "notes": "• 🔤 符號頁新增「全形✓／半形✓」一鍵切換，完整補齊 32 個標準半形英文標點與常用符號（, . ? ! : ; ' \" ( ) [ ] { } < > _ ~ \\ | ^ ` 等）！\n• ↔️ 全鍵盤支援「空白鍵左右滑動移動游標」＋ 🛡️ 廠商防殺後台白名單 ＋ 💻 語音自動同步電腦剪貼簿！",
+    "version": "1.19.0",
+    "notes": "• 🚀 超注音＋Gboard 六大專業輸入手感全面到位：\n  1. 上滑快輸數字／符號（ㄅㄆㄇ／嘸蝦米／ABC 免切頁）\n  2. 注音「聲母簡拼」（ㄊㄨ→台灣、ㄇㄊ→明天、ㄉㄅㄑ→對不起）\n  3. 成對括號自動補右半邊並將游標移進中間（「|」）\n  4. 倒退鍵（⌫）往左滑動「批量選取刪除」（含即時預覽）\n  5. 內建「📋 剪貼簿歷史面板」（最近 25 筆＋單筆 📌 釘選置頂）\n  6. 候選列右側「⌄」一鍵展開多排大格子選字面板！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.0/TypelessTW_Android_v1.18.4.apk",
-    "apk_size": 23542220,
-    "apk_sha256": "aac6d928901d3fadd6ea763e78d8666ffb1e5c19e877c4822145b033267f9be5"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.0/TypelessTW_Android_v1.19.0.apk",
+    "apk_size": 23562128,
+    "apk_sha256": "efc457d10a1c323c68d9978f7fc323fb6532b74c5eb0831ca6b89ef6738b610b"
   }
 }
