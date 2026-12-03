@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-03T22:31:00+08:00",
+  "updated_at": "2026-12-03T22:43:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.11.5",
-    "notes": "• 🔧 重大修復：解決長篇口述偶發「辨識過程正常、最後只輸出最後一句」的 Bug！修復免金鑰語音辨識（OpenAI／DeepSeek 預設語音來源）逐行覆蓋舊句的問題，並自動分段串接超過 13 秒的長音訊！\n• 🎯 OpenAI／Gemini 中阿數字一致化 ＋ 🔔 免進設定自動更新 ＋ ⚡ 3 秒極速剪貼簿同步！",
+    "version": "2.11.6",
+    "notes": "• 🔧 徹底根治長篇（>30 秒）口述只輸出最後一句：停用 28 秒背景切段預處理、結束一律送出 100% 完整未切割音檔，並強化提示詞嚴禁刪減前半段！\n• 🌙 新增系統匣一鍵切換「夜間深色／明亮白」護眼介面 ＋ 🚀 新增「2 步驟新手快速設定精靈」（免進大設定頁即可貼金鑰開用）！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.5/TypelessTW_Setup_v2.11.5.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.5/TypelessTW.exe",
-    "installer_sha256": "c856c288c59b0c0d2f5655649431e4b1950aed7864f80d7b0c0e4004a847c26c"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.6/TypelessTW_Setup_v2.11.6.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.6/TypelessTW.exe",
+    "installer_sha256": "de2024950d0d29dbb71c85af521d56772c3af78cdd29b96658d0c403ffc0586c"
   },
   "android": {
     "version": "1.22.0",
     "notes": "• ✨ 旗艦大升級 v1.22.0：新增「英文＋注音滑行輸入（Swipe / Glide Typing，含流暢軌跡線與上滑快輸不衝突）」＋「🌙 暗色模式／深海藍／自動跟隨系統主題與 3 段鍵盤高度微調（同步支援懸浮球狀態條）」＋「🚀 一鍵 3 步驟新手設定精靈」！\n• 🔤 滿配三語大字詞庫：250,000 英文＋8.8 萬醫學詞（13.7 萬拼字容錯＋16,609 組下一詞聯想）＋ 18,726 字／131,610 詞連續注音 ＋ 16,502 碼正版順序嘸蝦米＋33,211 組中文聯想 ＋ 個人自建詞庫全線第一優先！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.5/TypelessTW_Android_v1.22.0.apk",
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.6/TypelessTW_Android_v1.22.0.apk",
     "apk_size": 26348652,
     "apk_sha256": "6a63beb02b8469aa1d752004a891ebe736c72df8ab486fa969a251cc6324eeb4"
   }

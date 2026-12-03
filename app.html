@@ -14,7 +14,26 @@
       --bg: #f4f6fa; --card: #ffffff; --text: #0f172a; --muted: #64748b;
       --primary: #4f46e5; --primary-d: #4338ca; --teal: #0d9488;
       --danger: #dc2626; --warn: #d97706; --ok: #059669; --border: #e2e8f0;
+      --input-bg: #ffffff; --sub-bg: #f8fafc; --chip-bg: #f1f5f9;
     }
+    [data-theme="dark"] {
+      --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8;
+      --primary: #6366f1; --primary-d: #4f46e5; --teal: #14b8a6;
+      --danger: #ef4444; --warn: #f59e0b; --ok: #10b981; --border: #334155;
+      --input-bg: #0f172a; --sub-bg: #0f172a; --chip-bg: #334155;
+    }
+    [data-theme="dark"] .tab-btn { background: #1e293b; color: #cbd5e1; }
+    [data-theme="dark"] .btn-outline { background: #1e293b; color: #f1f5f9; border-color: #475569; }
+    [data-theme="dark"] .btn-ghost { background: #312e81; color: #e0e7ff; border-color: #4f46e5; }
+    [data-theme="dark"] select, [data-theme="dark"] input[type="text"], [data-theme="dark"] input[type="password"], [data-theme="dark"] textarea {
+      background: var(--input-bg); color: var(--text); border-color: #475569;
+    }
+    [data-theme="dark"] .stat-box, [data-theme="dark"] .hist-item { background: var(--sub-bg); }
+    [data-theme="dark"] .chip { background: var(--chip-bg); border-color: #475569; color: var(--text); }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.62); display: none; align-items: center; justify-content: center; z-index: 1200; padding: 16px; }
+    .modal-backdrop.show { display: flex; }
+    .modal-card { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 16px; max-width: 480px; width: 100%; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+    .modal-card h3 { margin: 0 0 8px; font-size: 17px; }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body { margin: 0; font-family: "Microsoft JhengHei UI", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
     .header { background: linear-gradient(135deg, #4338ca, #2563eb); color: #fff; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
@@ -81,10 +100,32 @@
 </head>
 <body>
   <div class="header">
-    <h1>🎙 Typeless TW <span class="ver-pill">Web v2.11.0</span></h1>
+    <h1>🎙 Typeless TW <span class="ver-pill">Web v2.11.6</span></h1>
     <div class="header-actions">
+      <button id="hdrThemeBtn" class="header-btn" onclick="toggleWebTheme()">🌙 深色</button>
+      <button class="header-btn" onclick="openWebOnboarding()">🚀 新手精靈</button>
       <button id="hdrGoogleBtn" class="header-btn" onclick="onHeaderGoogleClick()">☁️ 一鍵登入 Google 同步</button>
       <a href="./downloads.html">⬇ 下載 Win／Android 版</a>
+    </div>
+  </div>
+
+  <!-- 一鍵 2 步驟新手設定精靈 Modal -->
+  <div id="onboardModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:4px;">🚀 Typeless TW 2 步驟快速設定</div>
+      <h3>1️⃣ 貼上免費 Google Gemini 金鑰</h3>
+      <p class="hint" style="margin-bottom:10px;">填寫 Google AI Studio 免費金鑰即可啟用台灣繁體中文精修與 14 國即時翻譯（金鑰僅儲存在你自己的瀏覽器本機，不會傳給第三方）。</p>
+      <input id="onboardKeyInput" type="password" placeholder="貼上 Gemini API Key（AIza...）" style="margin-bottom:8px;" />
+      <div class="row" style="margin-bottom:12px;">
+        <a class="btn btn-sm btn-ghost" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">🌐 前往取得免費金鑰</a>
+      </div>
+      <div style="background:var(--sub-bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:12.5px;margin-bottom:12px;">
+        <strong>2️⃣ 開始說話：</strong>按下「🎙 開始錄音」或快捷鍵 <span class="kbd">Alt</span>+<span class="kbd">Space</span>，說完按停止即可自動精修並複製！右上角可隨時切換「🌙 深色模式」。
+      </div>
+      <div class="row" style="justify-content:flex-end;margin-bottom:0;">
+        <button class="btn btn-sm btn-outline" onclick="closeWebOnboarding(false)">略過</button>
+        <button class="btn btn-sm btn-primary" onclick="closeWebOnboarding(true)">🎉 儲存並開始使用</button>
+      </div>
     </div>
   </div>
 
@@ -921,8 +962,8 @@ async function toggleVoiceRecord() {
       const styleDesc = STYLE_MAP[document.getElementById('stylePreset').value] || STYLE_MAP.natural;
       let sys = '', userTxt = '';
       if (mode === 'dictate') {
-        sys = `你是台灣繁體中文語音輸入精修引擎。去除口語贅詞與口誤，補上自然全形標點，一律使用台灣繁體中文（zh-TW），只輸出最終文字。數字規範：描述性、慣用語、成語、概數、星期與口語虛指用中文數字（如：一心一意、一般來說、等一下、這兩天、兩三次、星期三、週五）；精確計量、單位、醫學數值與劑量、日期時間、年齡金額、編號電話與條列序號用阿拉伯數字（如：37.5°C、500 mg、28 週、15 分鐘、30%、一天 3 次每次 1 顆、下午 3:30、32 歲、1,500 元、第 3 診間）；大數字可採阿拉伯＋中文單位混寫（如：3 萬 5 千元、120 萬）。風格：${styleDesc}${buildVocabPrompt()}${buildContextPrompt()}${buildCustomInst()}`;
-        userTxt = '請將這段語音轉為乾淨流暢的台灣繁體中文。';
+        sys = `你是台灣繁體中文語音輸入精修引擎。去除無意義語助詞與口吃，**務必從頭到尾完整保留使用者說出的每一句話與所有段落，絕對不可擅自刪減前半段、濃縮摘要或只保留最後一句**（僅在使用者明確自我更正同一細節時才替換該處）；補上自然全形標點，一律使用台灣繁體中文（zh-TW），只輸出最終文字。數字規範：描述性、慣用語、成語、概數、星期與口語虛指用中文數字（如：一心一意、一般來說、等一下、這兩天、兩三次、星期三、週五）；精確計量、單位、醫學數值與劑量、日期時間、年齡金額、編號電話與條列序號用阿拉伯數字（如：37.5°C、500 mg、28 週、15 分鐘、30%、一天 3 次每次 1 顆、下午 3:30、32 歲、1,500 元、第 3 診間）；大數字可採阿拉伯＋中文單位混寫（如：3 萬 5 千元、120 萬）。風格：${styleDesc}${buildVocabPrompt()}${buildContextPrompt()}${buildCustomInst()}`;
+        userTxt = '請將這段語音從頭到尾完整轉為乾淨流暢的台灣繁體中文，切勿遺漏前半段任何句子。';
       } else if (mode === 'translate') {
         sys = `Translate spoken input directly into ${lang.prompt}. Strip fillers/self-corrections. ${bi ? 'Output cleaned Traditional Chinese (Taiwan) first, then a newline, then the translation.' : 'Output ONLY the translation.'}${buildVocabPrompt()}${buildCustomInst()}`;
         userTxt = 'Translate this speech.';
@@ -1086,39 +1127,7 @@ async function toggleVoiceRecord() {
         }
         if (liveWs) liveWs.feedPcm16(pcm16);
       };
-      if (mode === 'dictate' || mode === 'translate') {
-        prepolishTimer = setInterval(() => {
-          if (!isVoiceRec || !state.apiKey) return;
-          const sr = 16000;
-          const uncomm = pcm16TotalSamples - preCommittedSamples;
-          const minNeeded = (isPaused ? 14 : 28) * sr;
-          if (uncomm < minNeeded) return;
-          let cutRel = 0;
-          if (isPaused) {
-            cutRel = uncomm;
-          } else {
-            const tailLen = Math.floor(sr * 0.48);
-            const tail = concatPcmSlice(pcm16TotalSamples - tailLen, pcm16TotalSamples);
-            let sq = 0;
-            for (let i = 0; i < tail.length; i++) { const n = tail[i] / 32768; sq += n * n; }
-            if (Math.sqrt(sq / Math.max(1, tail.length)) < 0.011) {
-              cutRel = Math.max(sr * 2, uncomm - Math.floor(sr * 0.18));
-            } else if (uncomm >= 52 * sr) {
-              cutRel = uncomm - Math.floor(sr * 0.35);
-            }
-          }
-          if (cutRel <= 0) return;
-          const segArr = concatPcmSlice(preCommittedSamples, preCommittedSamples + cutRel);
-          preCommittedSamples += cutRel;
-          if (!hasVoicedInt16(segArr)) return;
-          const { sys, userTxt } = buildModePrompt();
-          const task = (async () => {
-            const b64 = await blobToBase64(encodeInt16ToWavBlob(segArr, sr));
-            return await callGeminiStream([{ inlineData: { mimeType: 'audio/wav', data: b64 } }, { text: userTxt }], sys, () => {});
-          })();
-          prepolishTasks.push(task);
-        }, 1100);
-      }
+      // 停用 28 秒背景切段預處理：結束錄音一律送出 100% 完整未切割音檔給 Gemini 原生串流精修，徹底杜絕長文只輸出最後一句。
     }
   } catch (err) {
     extraStreams.forEach(s => { try { s.getTracks().forEach(t => t.stop()); } catch {} });
@@ -1704,6 +1713,46 @@ for (const selId of ['targetLang', 'interpLang']) {
 syncUiFromState();
 renderVocabAndSnippets();
 renderHistory();
+
+// Dark Mode & 2-Step Onboarding Wizard
+function applyWebTheme(theme) {
+  const effective = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', effective);
+  const btn = document.getElementById('hdrThemeBtn');
+  if (btn) btn.textContent = effective === 'dark' ? '☀️ 亮色' : '🌙 深色';
+}
+function toggleWebTheme() {
+  const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  const next = cur === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('ttw_web_theme', next);
+  applyWebTheme(next);
+}
+function openWebOnboarding() {
+  const inp = document.getElementById('onboardKeyInput');
+  if (inp) inp.value = state.apiKey || '';
+  document.getElementById('onboardModal')?.classList.add('show');
+}
+function closeWebOnboarding(saveKey) {
+  if (saveKey) {
+    const k = (document.getElementById('onboardKeyInput')?.value || '').trim();
+    if (k) {
+      state.apiKey = k;
+      saveState();
+      syncUiFromState();
+      showToast('✅ 金鑰已儲存，可以開始說話了！');
+    }
+  }
+  localStorage.setItem('ttw_web_onboard_done', '1');
+  document.getElementById('onboardModal')?.classList.remove('show');
+}
+(function initThemeAndOnboard() {
+  const saved = localStorage.getItem('ttw_web_theme');
+  const prefDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyWebTheme(saved || (prefDark ? 'dark' : 'light'));
+  if (!state.apiKey && !localStorage.getItem('ttw_web_onboard_done')) {
+    setTimeout(openWebOnboarding, 400);
+  }
+})();
 
 // Keyboard shortcut Alt+Space
 document.addEventListener('keydown', e => {
