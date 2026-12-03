@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-04T00:43:00+08:00",
+  "updated_at": "2026-12-04T07:02:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.11.10",
-    "notes": "• 🎬 新增「影片檔抽音轉逐字稿／重點摘要」：支援 MP4 / MOV / MKV / WEBM / AVI / WMV，本機自動透過 FFmpeg 秒抽輕量純音軌（上 GB 長影片也能極速處理，無 FFmpeg 時自動由 Gemini 原生解析）！\n• 🧹 歷史紀錄一鍵去重 ＋ 500 筆歷史紀錄 ＋ 跨裝置互傳持久化去重 ＋ 暗色模式！",
+    "version": "2.11.11",
+    "notes": "• 🎬 測試台明確標示支援的所有音訊（MP3/M4A/WAV/OGG/FLAC）與影片格式（MP4/MOV/MKV/WEBM/AVI/WMV/M4V/3GP），本機自動 FFmpeg 秒抽純音軌！\n• 🧹 歷史紀錄一鍵去重 ＋ 500 筆歷史紀錄 ＋ 跨裝置互傳持久化去重 ＋ 暗色模式！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.10/TypelessTW_Setup_v2.11.10.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.10/TypelessTW.exe",
-    "installer_sha256": "468ccb384666f4054fbc0b9dd097d175687dbbf8d4a5967fdb5768b0212e929a"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.11/TypelessTW_Setup_v2.11.11.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.11/TypelessTW.exe",
+    "installer_sha256": "544f46579f021acf8e3fb7bb42c85170f7afd3a199ccdcf7fb41a84644a41925"
   },
   "android": {
-    "version": "1.22.6",
-    "notes": "• 🎬 新增「影片檔本機無損抽音轉逐字稿／摘要」：支援 MP4 / MOV / MKV / WebM / 3GP，使用系統原生 MediaExtractor/MediaMuxer 毫秒級抽離純音軌（不增加 APK 體積、支援相簿／LINE 直接分享影片給 Typeless TW）！\n• ✍️ 全面升級「連續滑行輸入（Continuous Glide）」：解除上下跨排滑行限制（360° 全方向流暢滑行），支援「注音單筆連滑多字」與「英文滑過空白鍵連滑多詞」！\n• 🗣️ 面對面 180° 分割口譯 ＋ 🧹 紀錄一鍵去重 ＋ ⌨️ 大按鍵 Gboard 手感 ＋ 😀 200+ Emoji！",
+    "version": "1.22.7",
+    "notes": "• 🚀 全新重寫「Gboard 級 2D 幾何軌跡滑行引擎（SHARK2）」：英文 24 點等距曲線位置＋形狀雙距離比對（高速漏鍵、起終點微偏仍精準命中）；注音拐點／停頓偵測徹底濾除路過雜鍵＋支援單筆連滑多字；滑行中候選列即時預覽！\n• 🎬 影片檔本機無損抽音（支援相簿／LINE 直接分享影片）＋ 🗣️ 面對面 180° 雙向口譯 ＋ 🧹 紀錄一鍵去重 ＋ ⌨️ 大按鍵 ＋ 😀 200+ Emoji！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.10/TypelessTW_Android_v1.22.6.apk",
-    "apk_size": 26370964,
-    "apk_sha256": "fbf94b0ce179b47f31cd97dc37f984a36c58f671ab7ac4c555f60f5fa422ce76"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.11/TypelessTW_Android_v1.22.7.apk",
+    "apk_size": 26370884,
+    "apk_sha256": "f4643cb780b1cf93c636ece64df1afa9ee45fd4f42e823c290a6cde9919f0542"
   }
 }
