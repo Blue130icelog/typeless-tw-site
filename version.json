@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-03T11:06:30+08:00",
+  "updated_at": "2026-12-03T12:35:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.9.2",
-    "notes": "• 🧹 移除「看螢幕／看圖口述」設定選項，介面更精簡清爽。\n• ✅ 保留精準一次貼上 AI 潤飾最終版、AI 口述生成、會議分講者紀錄、跟讀評分與動態變數範本。",
+    "version": "2.10.0",
+    "notes": "• 🤫 新增「輕聲耳語模式（Whisper Mode）」：軟體麥克風 3.2× 增益＋柔限幅，在辦公室或深夜小聲講話也能清晰辨識。\n• 📅 新增「口述排程 → 一鍵加 Google 日曆」模式：說出時間與行程，AI 自動解析並直接開啟預填好的 Google 日曆活動頁面。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.9.2/TypelessTW_Setup_v2.9.2.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.9.2/TypelessTW.exe",
-    "installer_sha256": "cc9297089be49c73ea9bbce0a7b0a0139df2640c6d66baef36684cd14da63fc3"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.10.0/TypelessTW_Setup_v2.10.0.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.10.0/TypelessTW.exe",
+    "installer_sha256": "9266091415e2a41fdf9f33b5a87da0b28e934afd5b1e67cf2fb159121da0430b"
   },
   "android": {
-    "version": "1.16.5",
-    "notes": "• 📐 徹底修復浮動框被強制鎖定在 2 行（maxLines = 2）的 bug！現在真正動態長高至最多 12 行（500～600 字），輸入法鍵盤預覽區亦放寬至 8 行。",
+    "version": "1.17.0",
+    "notes": "• 🤫 新增「輕聲耳語模式（Whisper Mode）」：PCM16 3.2× 軟體增益，辦公室或深夜輕聲耳語也能清楚辨識。\n• 📅 新增「口述排程 → 一鍵加 Google 日曆」模式：說出行程與時間，AI 自動解析並一鍵開啟預填好的 Google 日曆頁面。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.9.2/TypelessTW_Android_v1.16.5.apk",
-    "apk_size": 23322754,
-    "apk_sha256": "75a3fa8530e050b717cb2cf99972b29f190f79987074718d231fa0d37c26f126"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.10.0/TypelessTW_Android_v1.17.0.apk",
+    "apk_size": 23324514,
+    "apk_sha256": "228b4ac575f394123b1fe7e437af2400bfb1d4fb63a1da60add171dfddb448ea"
   }
 }

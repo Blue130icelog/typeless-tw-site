@@ -108,6 +108,7 @@
             <option value="command">🪄 AI 口述生成（直接幫你寫信／衛教／貼文）</option>
             <option value="meeting">🎙️ 會議／演講紀錄（分講者＋時間軸＋待辦）</option>
             <option value="coach">🗣️ 外語跟讀評分教練（比對下方譯文發音）</option>
+            <option value="calendar">📅 口述排程 → 一鍵加入 Google 日曆</option>
             <option value="summary">📝 重點條列摘要</option>
             <option value="soap">🏥 醫療 SOAP 病歷整理</option>
             <option value="email">📧 商務正式 Email</option>
@@ -132,6 +133,7 @@
           <label class="check-lbl"><input type="checkbox" id="chkAutoSpeak" onchange="localStorage.setItem('ttw_auto_speak', this.checked ? '1' : '0')"> 🔊 翻譯後自動朗讀（學外語／台語）</label>
           <label class="check-lbl"><input type="checkbox" id="chkCtxMemory" checked> 🧠 延續前文上下文</label>
           <label class="check-lbl"><input type="checkbox" id="chkIncognito"> 🕵 無痕模式</label>
+          <label class="check-lbl"><input type="checkbox" id="chkWhisperMode" onchange="localStorage.setItem('ttw_whisper_mode', this.checked ? '1' : '0')"> 🤫 耳語模式（小聲也能收音）</label>
         </div>
 
         <div class="row">
@@ -794,10 +796,25 @@ async function toggleVoiceRecord() {
   }
   try {
     const srcMode = (document.getElementById('audioSourceSelect') || {}).value || 'mic';
+    const whisperOn = !!(document.getElementById('chkWhisperMode') || {}).checked;
     let extraStreams = [];
     let mixCtx = null;
     if (srcMode === 'mic') {
-      mediaStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+      const rawMic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: !whisperOn, autoGainControl: true } });
+      if (whisperOn) {
+        extraStreams.push(rawMic);
+        mixCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const dest = mixCtx.createMediaStreamDestination();
+        const gain = mixCtx.createGain();
+        gain.gain.value = 3.2;
+        const comp = mixCtx.createDynamicsCompressor();
+        mixCtx.createMediaStreamSource(rawMic).connect(gain);
+        gain.connect(comp);
+        comp.connect(dest);
+        mediaStream = dest.stream;
+      } else {
+        mediaStream = rawMic;
+      }
     } else {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
         throw new Error('目前瀏覽器（如手機 Safari）不支援擷取系統聲音，請切換回「🎤 僅錄麥克風」或改用電腦版 Chrome / Edge。');
@@ -866,6 +883,10 @@ async function toggleVoiceRecord() {
         } else if (mode === 'meeting') {
           sys = `你是台灣繁體中文專業會議與演講紀錄整理專家。請將音訊整理為結構化紀錄：\n1. 【核心結論】\n2. 【分講者時間軸重點】（以「講者 A / 講者 B」或「我方 / 對方」標示並附約略時間軸如 [00:30]）\n3. 【待辦事項 Action Items】\n一律使用台灣繁體中文。${buildVocabPrompt()}${buildCustomInst()}`;
           parts.push({ text: '請將這段會議／演講音訊整理為分講者時間軸紀錄與待辦事項。' });
+        } else if (mode === 'calendar') {
+          const nowIso = new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Taipei' }).replace(' ', 'T');
+          sys = `你是台灣繁體中文個人行程秘書。現在台灣時間是 ${nowIso}。請從語音中擷取行程資訊，嚴格只輸出 JSON（不要加 markdown 圍欄）：{"title":"事件標題","start":"YYYYMMDDTHHmmSS","end":"YYYYMMDDTHHmmSS","details":"備註與待辦事項","location":"地點(無則空字串)"}。若未指定結束時間，預設開始後 1 小時。`;
+          parts.push({ text: '請從語音擷取行程並輸出 JSON。' });
         } else if (mode === 'coach') {
           const refText = (out.value || '').trim();
           sys = `你是親切專業的外語／台語口說發音教練。請仔細聽使用者的跟讀錄音，對照目標句「${refText || '（無目標句，請直接評估口說流暢度）'}」，用繁體中文給出簡短實用的回饋：\n1. 【流暢度與準確度評分】（滿分 10 分）\n2. 【做得好的地方】\n3. 【建議微調的字詞／重音／語調】（最多 2 點，具體易懂）`;
@@ -887,6 +908,18 @@ async function toggleVoiceRecord() {
           parts.push({ text: '請整理為正式商務 Email。' });
         }
         const finalTxt = await callGeminiStream(parts, sys, partial => { out.value = partial; });
+        if (mode === 'calendar' && finalTxt) {
+          try {
+            const jStr = finalTxt.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim();
+            const ev = JSON.parse(jStr);
+            const gUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ev.title || '新行程')}&dates=${encodeURIComponent((ev.start || '') + '/' + (ev.end || ''))}&details=${encodeURIComponent(ev.details || '')}&location=${encodeURIComponent(ev.location || '')}`;
+            out.value = `📅 ${ev.title || '新行程'}\n🕒 ${ev.start || ''} ～ ${ev.end || ''}${ev.location ? '\n📍 ' + ev.location : ''}${ev.details ? '\n📝 ' + ev.details : ''}\n\n🔗 Google 日曆連結：\n${gUrl}`;
+            window.open(gUrl, '_blank', 'noopener');
+            st.className = 'status ok';
+            st.textContent = '📅 已解析行程並開啟 Google 日曆新增頁面！';
+            return;
+          } catch {}
+        }
         if (!finalTxt) {
           st.className = 'status err';
           st.textContent = '未辨識出有效語音，請再試一次。';
