@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T20:07:00+08:00",
+  "updated_at": "2026-12-03T20:53:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.11.5",
@@ -10,11 +10,11 @@
     "installer_sha256": "c856c288c59b0c0d2f5655649431e4b1950aed7864f80d7b0c0e4004a847c26c"
   },
   "android": {
-    "version": "1.20.8",
-    "notes": "• 🔧 重大修復：解決長篇口述偶發「辨識過程正常、最後只輸出最後一句」的 Bug！修復免金鑰語音辨識逐行覆蓋舊句與 15 秒截斷問題，並強化背景分段預處理防漏字保護！\n• 🎯 OpenAI／Gemini 中阿數字一致化 ＋ 🔧 懸浮球三段式穩定貼上 ＋ 🌐 電源鍵盲錄翻譯輸出！",
+    "version": "1.20.9",
+    "notes": "• 🔧 徹底根治懸浮球／鍵盤長篇（>30 秒）口述「預覽未跑完就按結束只輸出最後一句」的問題！停用 28 秒背景切段預處理，結束一律送出 100% 完整未切割音檔給 Gemini 原生串流精修，並強化提示詞嚴禁刪減前半段句子！\n• 🎯 OpenAI／Gemini 中阿數字一致化 ＋ 🔧 懸浮球三段式穩定貼上 ＋ 🌐 電源鍵盲錄翻譯輸出！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.5/TypelessTW_Android_v1.20.8.apk",
-    "apk_size": 23574064,
-    "apk_sha256": "f8e2abf3c12c5c9bad729e963cccc520dce9a0f06d8611f86d84504c96297dda"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.5/TypelessTW_Android_v1.20.9.apk",
+    "apk_size": 23573916,
+    "apk_sha256": "21c4306cfcb69188b141e4822a5500272b92c771594869fe0d239a9e2210974a"
   }
 }
