@@ -10,11 +10,11 @@
     "installer_sha256": "544f46579f021acf8e3fb7bb42c85170f7afd3a199ccdcf7fb41a84644a41925"
   },
   "android": {
-    "version": "1.22.7",
-    "notes": "• 🚀 全新重寫「Gboard 級 2D 幾何軌跡滑行引擎（SHARK2）」：英文 24 點等距曲線位置＋形狀雙距離比對（高速漏鍵、起終點微偏仍精準命中）；注音拐點／停頓偵測徹底濾除路過雜鍵＋支援單筆連滑多字；滑行中候選列即時預覽！\n• 🎬 影片檔本機無損抽音（支援相簿／LINE 直接分享影片）＋ 🗣️ 面對面 180° 雙向口譯 ＋ 🧹 紀錄一鍵去重 ＋ ⌨️ 大按鍵 ＋ 😀 200+ Emoji！",
+    "version": "1.22.8",
+    "notes": "• ✨ 滑行輸入 5 大終極強化：一鍵整詞替換＋按一下 ⌫ 整詞秒刪、注音 Top-2 鄰鍵容錯＋13 萬詞庫自動拉正、英文 Bigram 上下文預測加權、Gboard 級漸細漸淡光軌、智慧標點空白！\n• 🚀 SHARK2 2D 幾何軌跡滑行引擎 ＋ 🎬 影片檔本機無損抽音 ＋ 🗣️ 面對面 180° 雙向口譯 ＋ 🧹 紀錄一鍵去重！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.11/TypelessTW_Android_v1.22.7.apk",
-    "apk_size": 26370884,
-    "apk_sha256": "f4643cb780b1cf93c636ece64df1afa9ee45fd4f42e823c290a6cde9919f0542"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.11/TypelessTW_Android_v1.22.8.apk",
+    "apk_size": 26373364,
+    "apk_sha256": "ad274abd49bf5991e3e9d8c58767dd648dcb89867e8da6e048153500c49f94f1"
   }
 }
