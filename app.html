@@ -293,9 +293,10 @@
           <div style="flex:1;min-width:190px;">
             <label style="font-size:12.5px;font-weight:700;">AI 精修模型</label>
             <select id="modelSelect">
-              <option value="gemini-flash-latest">gemini-flash-latest（推薦高速）</option>
-              <option value="gemini-2.5-flash">gemini-2.5-flash</option>
-              <option value="gemini-flash-lite-latest">gemini-flash-lite-latest（極速省額度）</option>
+              <option value="gemini-flash-latest">Gemini Flash Latest（推薦：自動對應最新穩定 Flash）</option>
+              <option value="gemini-3.8-flash">Gemini 3.8 Flash（Google 官方最新主力模型）</option>
+              <option value="gemini-flash-lite-latest">Gemini Flash-Lite Latest（極速省額度）</option>
+              <option value="gemini-pro-latest">Gemini Pro Latest（複雜改寫與專業術語最精準）</option>
             </select>
           </div>
         </div>
@@ -384,7 +385,7 @@ function loadWebGoogleClientId() {
 }
 let state = {
   apiKey: localStorage.getItem('ttw_api_key') || '',
-  model: localStorage.getItem('ttw_model') || 'gemini-flash-latest',
+  model: (localStorage.getItem('ttw_model') === 'gemini-2.5-flash' ? 'gemini-flash-latest' : localStorage.getItem('ttw_model')) || 'gemini-flash-latest',
   style: localStorage.getItem('ttw_style') || 'natural',
   targetLang: localStorage.getItem('ttw_lang') || 'en',
   customInst: localStorage.getItem('ttw_custom_inst') || '',
