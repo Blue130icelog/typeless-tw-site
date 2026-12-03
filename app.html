@@ -100,10 +100,9 @@
 </head>
 <body>
   <div class="header">
-    <h1>🎙 Typeless TW <span class="ver-pill">Web v2.11.7</span></h1>
+    <h1>🎙 Typeless TW <span class="ver-pill">Web v2.11.8</span></h1>
     <div class="header-actions">
       <button id="hdrThemeBtn" class="header-btn" onclick="toggleWebTheme()">🌙 深色</button>
-      <button class="header-btn" onclick="openWebOnboarding()">🚀 新手精靈</button>
       <button id="hdrGoogleBtn" class="header-btn" onclick="onHeaderGoogleClick()">☁️ 一鍵登入 Google 同步</button>
       <a href="./downloads.html">⬇ 下載 Win／Android 版</a>
     </div>
@@ -359,6 +358,7 @@
         </div>
         <div class="row">
           <input type="text" id="histSearch" placeholder="搜尋歷史紀錄..." oninput="renderHistory()" style="flex:1;" />
+          <button class="btn btn-sm btn-outline" onclick="deduplicateHistory()">🧹 一鍵去重</button>
           <button class="btn btn-sm btn-outline" onclick="exportHistoryMd()">💾 匯出紀錄</button>
           <button class="btn btn-sm btn-outline" onclick="clearHistory()">🗑 清空</button>
         </div>
@@ -1464,6 +1464,31 @@ function renderHistory() {
 function exportHistoryMd() {
   const txt = state.history.map(h => `### ${h.created_at} (${h.mode})\n${h.output_text}`).join('\n\n');
   downloadTextFile('TypelessTW_歷史紀錄.md', txt);
+}
+function deduplicateHistory() {
+  if (!Array.isArray(state.history) || state.history.length <= 1) {
+    showToast('目前沒有重複紀錄');
+    return;
+  }
+  const seen = new Set();
+  const kept = [];
+  for (const h of state.history) {
+    const key = String(h && h.output_text || '').trim();
+    if (!key) { kept.push(h); continue; }
+    if (!seen.has(key)) {
+      seen.add(key);
+      kept.push(h);
+    }
+  }
+  const removed = state.history.length - kept.length;
+  if (removed > 0) {
+    state.history = kept;
+    saveState();
+    renderHistory();
+    showToast(`✅ 已清除 ${removed} 筆重複紀錄`);
+  } else {
+    showToast('目前沒有重複紀錄');
+  }
 }
 function clearHistory() {
   if (!confirm('確定要清空所有本機歷史紀錄嗎？')) return;
