@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T18:06:00+08:00",
+  "updated_at": "2026-12-03T18:15:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.11.2",
@@ -10,11 +10,11 @@
     "installer_sha256": "c2b9f5f9920b640454c15b8a6bec939e69f6c1047e3dfce5ac280eed9ea301b7"
   },
   "android": {
-    "version": "1.20.4",
-    "notes": "• 🌐 長按電源鍵盲錄畫面新增「翻譯輸出（🌐 譯目標語言）」按鈕，講完可自由選擇輸出繁中或翻譯並即時同步電腦剪貼簿（已取消所有音量下鍵快捷鍵，零干擾）！\n• 🔔 免進設定背景自動檢查更新：使用懸浮球或鍵盤時每 30 分鐘靜默檢查，有新版直接推播通知一鍵安裝！\n• 🔤 鍵盤上方快捷標點依中／英數自動切換全／半形 ＋ ⌫ 長按倒退鍵加速連續刪除！",
+    "version": "1.20.5",
+    "notes": "• 🔧 徹底修復懸浮球講完後「偶發有顯示文字但沒貼進輸入框」的問題：新增焦點與剪貼簿等待、貼上後實際驗證輸入框內容，以及三段式自動備援（ACTION_PASTE → ACTION_SET_TEXT → 點擊激活重貼）！\n• 🌐 電源鍵盲錄翻譯輸出 ＋ 🔔 免進設定背景自動推播更新 ＋ 🔤 中英數全半形標點自適應 ＋ ⌫ 長按倒退鍵加速連刪！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.2/TypelessTW_Android_v1.20.4.apk",
-    "apk_size": 23573104,
-    "apk_sha256": "bd8d451fb144b632eace93e80e6837733b56d857c8143cfc86c2677a861ae157"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.2/TypelessTW_Android_v1.20.5.apk",
+    "apk_size": 23573312,
+    "apk_sha256": "d76e53c57d5c0916e8a9f3f155b5ae02ab43fc90e78b110c0850e57d1fe89072"
   }
 }
