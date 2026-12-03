@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T21:28:00+08:00",
+  "updated_at": "2026-12-03T21:38:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.11.5",
@@ -10,11 +10,11 @@
     "installer_sha256": "c856c288c59b0c0d2f5655649431e4b1950aed7864f80d7b0c0e4004a847c26c"
   },
   "android": {
-    "version": "1.21.1",
-    "notes": "• ⌨️ 個人自建詞庫全面直連注音＋嘸蝦米：注音連打與聲母簡拼自動首選你的自建詞；嘸蝦米打完首字／前兩字，候選第一位立刻補全自建詞（絕不更動正版單字順序）！\n• 📚 嘸蝦米與注音連續詞庫超大幅擴充：33,211 組 1～2 字前綴多字聯想詞（13 倍擴充）＋ 131,610 筆台灣 2～6 字詞庫 ＋ 18,726 完整繁體漢字（一聲零截斷）！",
+    "version": "1.21.2",
+    "notes": "• 🔤 ABC 英文鍵盤大升級：導入 48,756 詞高頻英文＋醫學／婦產科／3C 專業字庫，支援毫秒級即時前綴預測補全、個人自建英文詞優先與智慧大小寫保持！\n• ⌨️ 個人自建詞庫直連注音＋嘸蝦米＋英文 ＋ 131,610 筆台灣連續詞庫 ＋ 33,211 組多字聯想詞 ＋ 18,726 完整繁體漢字（一聲零截斷）！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.5/TypelessTW_Android_v1.21.1.apk",
-    "apk_size": 25287851,
-    "apk_sha256": "04018f8830a95278c15af420eb35c663edb720f892744a9dc2c65b1cb38f8968"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.5/TypelessTW_Android_v1.21.2.apk",
+    "apk_size": 25481925,
+    "apk_sha256": "ef4d68678937b22033a6e4ae5654bb791d989aadaae69b7386946248e5bda179"
   }
 }
