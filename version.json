@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T21:17:00+08:00",
+  "updated_at": "2026-12-03T21:28:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.11.5",
@@ -10,11 +10,11 @@
     "installer_sha256": "c856c288c59b0c0d2f5655649431e4b1950aed7864f80d7b0c0e4004a847c26c"
   },
   "android": {
-    "version": "1.21.0",
-    "notes": "• ⌨️ 重大升級：注音鍵盤全面進化為「超注音／Gboard 風格不選字連續整句輸入」！導入台灣新酷音 18,726 完整繁體漢字表（一二三四輕聲零截斷、前 3,000 常用字 0 缺漏）＋ 131,610 筆台灣 2～6 字詞庫，支援空白鍵標記一聲續打、即時整句預覽、點前綴鎖字續打與聲母簡拼！\n• 🔧 根治長篇（>30 秒）口述只輸出最後一句 ＋ 🎯 OpenAI／Gemini 中阿數字一致化 ＋ 🌐 電源鍵盲錄翻譯輸出！",
+    "version": "1.21.1",
+    "notes": "• ⌨️ 個人自建詞庫全面直連注音＋嘸蝦米：注音連打與聲母簡拼自動首選你的自建詞；嘸蝦米打完首字／前兩字，候選第一位立刻補全自建詞（絕不更動正版單字順序）！\n• 📚 嘸蝦米與注音連續詞庫超大幅擴充：33,211 組 1～2 字前綴多字聯想詞（13 倍擴充）＋ 131,610 筆台灣 2～6 字詞庫 ＋ 18,726 完整繁體漢字（一聲零截斷）！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.5/TypelessTW_Android_v1.21.0.apk",
-    "apk_size": 24946911,
-    "apk_sha256": "94636a54d83d6c8a4b55ea7b0bea8b1c15d52d3e0c4bc824cda171ea5d40f246"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.5/TypelessTW_Android_v1.21.1.apk",
+    "apk_size": 25287851,
+    "apk_sha256": "04018f8830a95278c15af420eb35c663edb720f892744a9dc2c65b1cb38f8968"
   }
 }
