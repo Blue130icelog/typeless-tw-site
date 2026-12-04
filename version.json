@@ -10,11 +10,11 @@
     "installer_sha256": "3c44cf1102d4e431ed3d25ac4167f5438f678e9cc0bb5db939f725f042880b83"
   },
   "android": {
-    "version": "1.29.0",
-    "notes": "• 🔄 雙向全自動靜默剪貼簿同步：叫出 Typeless 鍵盤或開啟 App 時自動背景靜默拉取電腦剛輸入的文字寫入系統剪貼簿，全程不跳視窗與通知！\n• 🎬 移除字幕分頁「雙語字幕」勾選框，介面更簡潔俐落。",
+    "version": "1.29.1",
+    "notes": "• 🔄 修復電腦 → 手機／平板自動同步剪貼簿：在懸浮球前景服務與 Typeless 鍵盤同步加入每 4 秒背景靜默輪詢（螢幕關閉自動休眠），電腦講完話 4 秒內自動進手機／平板剪貼簿、全程不跳視窗！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.17.0/TypelessTW_Android_v1.29.0.apk",
-    "apk_size": 26469304,
-    "apk_sha256": "836c4cd47a0668b82f1a804b867e09f4e5b631e028a61ddaf736a4bb1237bf81"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.17.1/TypelessTW_Android_v1.29.1.apk",
+    "apk_size": 26470948,
+    "apk_sha256": "4f0dd9ae1e14500cfbb578c3d2172a9f5101ed428f6b7ed15148a428f3d9ab99"
   }
 }
