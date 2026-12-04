@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T12:19:00+08:00",
+  "updated_at": "2026-12-04T12:26:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.12.1",
@@ -10,11 +10,11 @@
     "installer_sha256": "22f00f75a283803e0ed0eed603e6de7582a52771144afd36ec6bc0414c7d62a0"
   },
   "android": {
-    "version": "1.24.1",
-    "notes": "• 📱 修正手機版不顯示底部實體鍵盤選字列（嚴格限定僅平板電腦才顯示）！\n• 🎬 SRT 字幕免買 OpenAI Key 升級：只要填入免費 Groq API Key 即自動優先以 Groq Whisper 擷取 0.1s 詞級毫秒時間軸，純 Gemini WAV 亦支援 45 秒自動硬切片防飄移！\n• 🇹🇼 完整保留專業單語／雙語 SRT 字幕 ＋ 注音滑行 Top-5 多候選軌跡 ＋ 個人詞頻跨裝置同步！",
+    "version": "1.24.2",
+    "notes": "• ⌨️ 修正平板底部「，全標／, 半標」切換按鈕在注音、嘸蝦米與英文模式下 100% 即時生效（全標出全形中文標點、半標出半形標點，並加大按鈕與高對比色）！\n• 📱 嚴格限定僅平板電腦才顯示底部實體鍵盤選字列，手機徹底隱藏！\n• 🎬 專業廣電級 SRT 字幕（免費 Groq Whisper 詞級時間軸自動優先 ＋ 純 Gemini 45 秒防飄移）＋ 注音滑行 Top-5 多候選軌跡！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.1/TypelessTW_Android_v1.24.1.apk",
-    "apk_size": 26417688,
-    "apk_sha256": "983251cdadf703e013d4b4773541073f9be77b3111bda6f4ed2b5e1c600dc8ed"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.1/TypelessTW_Android_v1.24.2.apk",
+    "apk_size": 26418204,
+    "apk_sha256": "10cb719b3ff6d1a96a67fdccebf71244686db52e8dc1d458a8b8c28003976276"
   }
 }
