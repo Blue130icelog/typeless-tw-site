@@ -259,12 +259,8 @@
         </div>
         <div class="row">
           <button class="btn btn-primary" onclick="processAudioFile('transcript')">📝 完整繁中逐字稿</button>
-          <button class="btn btn-teal" onclick="processAudioFileSrt()">🎬 產出專業 SRT 字幕（方案 B）</button>
+          <button class="btn btn-teal" onclick="processAudioFileSrt()">🎬 產出專業 SRT 字幕</button>
           <button class="btn btn-ghost" onclick="processAudioFile('summary')">📌 重點與待辦事項</button>
-        </div>
-        <div class="row" style="align-items:center;">
-          <label for="webGroqKeyInput" style="font-size:12.5px;font-weight:700;white-space:nowrap;">Groq Whisper Key（SRT 時間軸用・免費）：</label>
-          <input type="password" id="webGroqKeyInput" placeholder="gsk_...（僅供 SRT 毫秒時間軸對齊，可於 console.groq.com/keys 免費申請）" style="flex:1;" onchange="localStorage.setItem('ttw_groq_key', this.value.trim())" />
         </div>
         <div id="fileStatus" class="status">支援 .m4a / .mp3 / .wav / .ogg / .webm 與 .mp4 / .mov / .mkv 影片（瀏覽器本機自動抽離純音軌再送 AI）。</div>
         <textarea id="fileOutput" style="min-height:200px;" placeholder="轉錄與摘要結果..."></textarea>
@@ -335,6 +331,8 @@
           <div style="flex:1.4;min-width:220px;">
             <label style="font-size:12.5px;font-weight:700;">Gemini API Key（支援公用電腦即焚／AES-GCM 加密）</label>
             <input type="password" id="apiKeyInput" placeholder="AIza..." />
+            <label style="font-size:12.5px;font-weight:700;display:block;margin-top:8px;">Groq Whisper Key（SRT 時間軸用・免費）</label>
+            <input type="password" id="webGroqKeyInput" placeholder="gsk_...（console.groq.com/keys 免費申請）" />
             <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
               <label style="font-size:12px;display:flex;align-items:center;gap:4px;cursor:pointer;">
                 <input type="checkbox" id="chkPublicPcMode" onchange="togglePublicPcMode()" />
@@ -1556,7 +1554,7 @@ async function processAudioFileSrt() {
   if (!state.apiKey) { alert('請先在「紀錄／同步／設定」填入 Google Gemini API Key！'); return; }
   const groqKey = (document.getElementById('webGroqKeyInput')?.value || localStorage.getItem('ttw_groq_key') || '').trim();
   if (!groqKey) {
-    alert('為避免純 Gemini 時間軸飄移，請先填入免費 Groq Whisper Key（至 console.groq.com/keys 免費申請，每日 2 小時免費）。');
+    alert('請先至「紀錄／同步／設定」填入免費 Groq Whisper Key（至 console.groq.com/keys 免費申請，每日 2 小時免費）。');
     return;
   }
   const st = document.getElementById('fileStatus'), out = document.getElementById('fileOutput');
@@ -1568,19 +1566,28 @@ async function processAudioFileSrt() {
       payloadMime = 'audio/wav';
       payloadName = f.name.replace(/\.[^.]+$/, '') + '.wav';
     }
+    if (payloadBlob.size > 24 * 1024 * 1024) {
+      throw new Error(`音訊檔案為 ${(payloadBlob.size / 1048576).toFixed(1)} MB，超過網頁版單次 24 MB 上限；較長影片請改用 Windows 或 Android 版（會自動分段壓縮）。`);
+    }
     st.className = 'status'; st.textContent = '⏱️ 步驟 1/2：正在以免費 Groq Whisper 擷取詞級毫秒時間軸...';
-    const fd = new FormData();
-    fd.append('file', payloadBlob, payloadName);
-    fd.append('model', 'whisper-large-v3-turbo');
-    fd.append('response_format', 'verbose_json');
-    fd.append('timestamp_granularities[]', 'word');
-    fd.append('timestamp_granularities[]', 'segment');
-    const wResp = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${groqKey}` },
-      body: fd
-    });
-    if (!wResp.ok) throw new Error(`Groq Whisper 時間軸失敗（HTTP ${wResp.status}）：${(await wResp.text()).slice(0, 160)}`);
+    async function callGroqWhisper(modelName, withWordGranularity) {
+      const fd = new FormData();
+      fd.append('file', payloadBlob, payloadName);
+      fd.append('model', modelName);
+      fd.append('response_format', 'verbose_json');
+      if (withWordGranularity) fd.append('timestamp_granularities[]', 'word');
+      fd.append('timestamp_granularities[]', 'segment');
+      return fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${groqKey}` },
+        body: fd
+      });
+    }
+    let wResp = await callGroqWhisper('whisper-large-v3-turbo', true);
+    if (!wResp.ok && (wResp.status === 400 || wResp.status === 422)) {
+      wResp = await callGroqWhisper('whisper-large-v3-turbo', false);
+    }
+    if (!wResp.ok) throw new Error(`Groq Whisper 時間軸失敗（HTTP ${wResp.status}）：${(await wResp.text()).slice(0, 220)}`);
     const wJson = await wResp.json();
     const skipRe = /[\s，。、；：？！,.;:?!'"「」『』（）()【】《》—…\-]+/g;
     const wChars = [];
@@ -1730,7 +1737,7 @@ async function processAudioFileSrt() {
     }
     out.value = blocks.join('\n\n') + '\n';
     st.className = 'status ok';
-    st.textContent = `✅ 已完成方案 B 專業 SRT 字幕（共 ${blocks.length} 條｜Groq Whisper 時間軸 ＋ Gemini 原音語意斷句強制對齊）！`;
+    st.textContent = `✅ 已完成專業 SRT 字幕（共 ${blocks.length} 條｜Groq Whisper 時間軸 ＋ Gemini 原音語意斷句強制對齊）！`;
   } catch (err) {
     st.className = 'status err';
     st.textContent = '❌ ' + err.message;
@@ -2113,6 +2120,8 @@ async function pollRelayFromDrive() {
 // ---------- Init & Settings ----------
 function saveSettings() {
   state.apiKey = document.getElementById('apiKeyInput').value.trim();
+  const gk = (document.getElementById('webGroqKeyInput')?.value || '').trim();
+  if (gk) localStorage.setItem('ttw_groq_key', gk); else localStorage.removeItem('ttw_groq_key');
   state.model = document.getElementById('modelSelect').value;
   state.style = document.getElementById('stylePreset').value;
   state.targetLang = document.getElementById('targetLang').value;
@@ -2126,6 +2135,7 @@ function saveSettings() {
 
 function syncUiFromState() {
   document.getElementById('apiKeyInput').value = state.apiKey;
+  if (document.getElementById('webGroqKeyInput')) document.getElementById('webGroqKeyInput').value = localStorage.getItem('ttw_groq_key') || '';
   if (document.getElementById('chkPublicPcMode')) document.getElementById('chkPublicPcMode').checked = isPublicPcMode;
   if (document.getElementById('btnUnlockEncKey')) {
     document.getElementById('btnUnlockEncKey').style.display = localStorage.getItem('ttw_api_key_enc') ? 'inline-flex' : 'none';
