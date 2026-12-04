@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-04T22:36:40+08:00",
+  "updated_at": "2026-12-04T22:59:40+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.16.0",
-    "notes": "• ⏱️ 長影片時間軸漂移徹底根治：全平台改採每 2 分鐘自然停頓／靜音谷切分＋分段獨立 Gemini 原音斷句與全域 DP 歸零對齊，消除後半段漏句壓縮、從第一秒準到最後一秒！",
+    "version": "2.16.1",
+    "notes": "• ✨ 介面精修：修復字幕分頁長狀態文字／長檔名把整個視窗撐寬超出螢幕的問題，並簡化「去除逗號句號」選項文字。\n• ⏱️ 完整保留 2 分鐘停頓分段歸零對齊、Deepgram 優先退回與手機剪貼簿靜默同步。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.16.0/TypelessTW_Setup_v2.16.0.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.16.0/TypelessTW.exe",
-    "installer_sha256": "3b386f2493bbdac452428caa23a9d263f8833342fee4e69617212329953f03b1"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.16.1/TypelessTW_Setup_v2.16.1.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.16.1/TypelessTW.exe",
+    "installer_sha256": "d6021e1dfba6083313c9820131612d59f7f1c6a439830357914b2ae14782bab2"
   },
   "android": {
-    "version": "1.28.0",
-    "notes": "• ⏱️ 長影片時間軸漂移徹底根治：全平台改採每 2 分鐘自然停頓／靜音谷切分＋分段獨立 Gemini 原音斷句與全域 DP 歸零對齊，消除後半段漏句壓縮、從第一秒準到最後一秒！",
+    "version": "1.28.1",
+    "notes": "• ✨ 介面精修：字幕分頁「去除逗號句號」選項移除括號說明，版面更正式俐落。\n• ⏱️ 完整保留 2 分鐘停頓分段歸零對齊與 Deepgram 優先退回。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.16.0/TypelessTW_Android_v1.28.0.apk",
-    "apk_size": 26467852,
-    "apk_sha256": "50d7421bc0e5069580f837d757aa13cdae52eb8a420cb15afac2da55266cabe3"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.16.1/TypelessTW_Android_v1.28.1.apk",
+    "apk_size": 26467828,
+    "apk_sha256": "1fba8615f333c447eaabf9b3b33fb05a8a690be77782b27495ea52a243e591b0"
   }
 }
