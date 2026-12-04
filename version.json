@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-04T22:13:45+08:00",
+  "updated_at": "2026-12-04T22:36:40+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.15.2",
-    "notes": "• 🎯 全平台取消 VAD 音訊能量開口邊界吸附，恢復最純淨準確的 Deepgram 優先退回＋全域 DP 強制對齊毫秒時間軸！\n• 🔕 完整保留手機剪貼簿靜默同步、網頁版影片＋字幕即時預覽校對器與超長片自動分段。",
+    "version": "2.16.0",
+    "notes": "• ⏱️ 長影片時間軸漂移徹底根治：全平台改採每 2 分鐘自然停頓／靜音谷切分＋分段獨立 Gemini 原音斷句與全域 DP 歸零對齊，消除後半段漏句壓縮、從第一秒準到最後一秒！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.15.2/TypelessTW_Setup_v2.15.2.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.15.2/TypelessTW.exe",
-    "installer_sha256": "5287bdbe2f35e21c9e1104b64a97c0d2cc1bcd06f5458a32ded565ef9222b3a5"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.16.0/TypelessTW_Setup_v2.16.0.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.16.0/TypelessTW.exe",
+    "installer_sha256": "3b386f2493bbdac452428caa23a9d263f8833342fee4e69617212329953f03b1"
   },
   "android": {
-    "version": "1.27.1",
-    "notes": "• 🎯 全平台取消 VAD 音訊能量開口邊界吸附，恢復最純淨準確的 Deepgram 優先退回＋全域 DP 強制對齊毫秒時間軸！\n• 🎬 完整保留網頁版影片＋字幕即時預覽校對器與超長片自動分段。",
+    "version": "1.28.0",
+    "notes": "• ⏱️ 長影片時間軸漂移徹底根治：全平台改採每 2 分鐘自然停頓／靜音谷切分＋分段獨立 Gemini 原音斷句與全域 DP 歸零對齊，消除後半段漏句壓縮、從第一秒準到最後一秒！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.15.2/TypelessTW_Android_v1.27.1.apk",
-    "apk_size": 26466012,
-    "apk_sha256": "c9767a65cdb800e5717c2134cd690cd969c8b8cd49e46bbde146730d51389c67"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.16.0/TypelessTW_Android_v1.28.0.apk",
+    "apk_size": 26467852,
+    "apk_sha256": "50d7421bc0e5069580f837d757aa13cdae52eb8a420cb15afac2da55266cabe3"
   }
 }

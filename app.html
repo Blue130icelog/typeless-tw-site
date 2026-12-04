@@ -1602,14 +1602,35 @@ async function decodeMediaToMonoChunks(file, chunkSec = 450) {
     const rendered = await offCtx.startRendering();
     const samples = rendered.getChannelData(0);
     const stepSamples = Math.floor(chunkSec * targetRate);
+    const marginSamples = Math.floor(Math.min(12, chunkSec * 0.15) * targetRate);
+    const winSamples = Math.floor(0.12 * targetRate); // 120ms 靜音谷偵測窗
     const chunks = [];
-    for (let s = 0; s < samples.length; s += stepSamples) {
-      const e = Math.min(samples.length, s + stepSamples);
+    let s = 0;
+    while (s < samples.length) {
+      let e = Math.min(samples.length, s + stepSamples);
+      // 若尚未到音檔結尾，在目標切點 ±12 秒內尋找音量最低（靜音谷）位置切分，絕不劈開講話中的詞彙
+      if (samples.length - s > stepSamples + Math.floor(15 * targetRate)) {
+        const lo = Math.max(s + Math.floor(30 * targetRate), e - marginSamples);
+        const hi = Math.min(samples.length - winSamples, e + marginSamples);
+        let bestPos = e, bestEnergy = Infinity;
+        for (let pos = lo; pos < hi; pos += winSamples) {
+          let acc = 0;
+          for (let k = 0; k < winSamples; k += 4) {
+            const v = samples[pos + k];
+            acc += v * v;
+          }
+          if (acc < bestEnergy) { bestEnergy = acc; bestPos = pos + (winSamples >> 1); }
+        }
+        e = bestPos;
+      } else {
+        e = samples.length;
+      }
       chunks.push({
         blob: encodeFloat32SliceToWavBlob(samples, s, e, targetRate),
         offsetSec: s / targetRate,
         durationSec: (e - s) / targetRate
       });
+      s = e;
     }
     return { samples, sampleRate: targetRate, duration: samples.length / targetRate, chunks };
   } finally {
@@ -1827,7 +1848,7 @@ async function processAudioFile(mode) {
     if (isVid || f.size > 16 * 1024 * 1024) {
       st.className = 'status'; st.textContent = `🎬 正在瀏覽器本機解碼並自動分段（${f.name}，${(f.size / 1048576).toFixed(1)} MB）...`;
       try {
-        const dec = await decodeMediaToMonoChunks(f, 450);
+        const dec = await decodeMediaToMonoChunks(f, 120);
         chunks = dec.chunks.map(c => ({ blob: c.blob, mime: 'audio/wav' }));
       } catch (decErr) {
         if (f.size <= 16 * 1024 * 1024) {
@@ -1898,7 +1919,7 @@ async function processAudioFileSrt() {
     st.className = 'status';
     st.textContent = `🎬 正在瀏覽器本機解碼音軌並準備處理（${f.name}，${(f.size / 1048576).toFixed(1)} MB）...`;
     try {
-      const dec = await decodeMediaToMonoChunks(f, 450);
+      const dec = await decodeMediaToMonoChunks(f, 120);
       decodedPcm = dec.samples;
       decodedSr = dec.sampleRate;
       chunks = dec.chunks.map((c, idx) => ({
