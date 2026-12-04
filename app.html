@@ -269,8 +269,13 @@
         </div>
         <div class="row">
           <button class="btn btn-primary" onclick="processAudioFile('transcript')">📝 完整繁中逐字稿</button>
+          <button class="btn btn-teal" onclick="processAudioFileSrt()">🎬 產出專業 SRT 字幕（方案 B）</button>
           <button class="btn btn-ghost" onclick="processAudioFile('summary')">📌 重點與待辦事項</button>
           <button class="btn btn-warn" onclick="processAudioFile('soap')">🏥 醫療問診 SOAP</button>
+        </div>
+        <div class="row" style="align-items:center;">
+          <label for="webGroqKeyInput" style="font-size:12.5px;font-weight:700;white-space:nowrap;">Groq Whisper Key（SRT 時間軸用・免費）：</label>
+          <input type="password" id="webGroqKeyInput" placeholder="gsk_...（僅供 SRT 毫秒時間軸對齊，可於 console.groq.com/keys 免費申請）" style="flex:1;" onchange="localStorage.setItem('ttw_groq_key', this.value.trim())" />
         </div>
         <div id="fileStatus" class="status">支援 .m4a / .mp3 / .wav / .ogg / .webm 與 .mp4 / .mov / .mkv 影片（瀏覽器本機自動抽離純音軌再送 AI）。</div>
         <textarea id="fileOutput" style="min-height:200px;" placeholder="轉錄與摘要結果..."></textarea>
@@ -278,6 +283,7 @@
           <button class="btn btn-sm btn-ok" onclick="copyEl('fileOutput')">📋 複製全文</button>
           <button class="btn btn-sm btn-teal" onclick="sendRelayFromEl('fileOutput')">📡 送到電腦貼上</button>
           <button class="btn btn-sm btn-outline" onclick="downloadTextFile('TypelessTW_摘要.md', document.getElementById('fileOutput').value)">💾 匯出 Markdown</button>
+          <button class="btn btn-sm btn-teal" onclick="downloadTextFile('TypelessTW_字幕.srt', document.getElementById('fileOutput').value)">💾 下載 .srt 字幕檔</button>
         </div>
       </div>
     </div>
@@ -1552,6 +1558,160 @@ async function processAudioFile(mode) {
     }
     st.className = 'status ok'; st.textContent = isVid ? '✅ 影片抽音與轉錄完成！' : '✅ 錄音檔處理完成！';
   } catch (err) { st.className = 'status err'; st.textContent = '❌ ' + err.message; }
+}
+
+function formatWebSrtTime(sec) {
+  const ms = Math.max(0, Math.round(sec * 1000));
+  const h = String(Math.floor(ms / 3600000)).padStart(2, '0');
+  const m = String(Math.floor((ms % 3600000) / 60000)).padStart(2, '0');
+  const s = String(Math.floor((ms % 60000) / 1000)).padStart(2, '0');
+  const r = String(ms % 1000).padStart(3, '0');
+  return `${h}:${m}:${s},${r}`;
+}
+
+async function processAudioFileSrt() {
+  const f = document.getElementById('audioFileInput').files[0];
+  if (!f) { alert('請先選擇音檔或影片檔！'); return; }
+  if (!state.apiKey) { alert('請先在「紀錄／同步／設定」填入 Google Gemini API Key！'); return; }
+  const groqKey = (document.getElementById('webGroqKeyInput')?.value || localStorage.getItem('ttw_groq_key') || '').trim();
+  if (!groqKey) {
+    alert('為避免純 Gemini 時間軸飄移，請先填入免費 Groq Whisper Key（至 console.groq.com/keys 免費申請，每日 2 小時免費）。');
+    return;
+  }
+  const st = document.getElementById('fileStatus'), out = document.getElementById('fileOutput');
+  try {
+    let payloadBlob = f, payloadMime = f.type || 'audio/mp4', payloadName = f.name;
+    if (isVideoFileObj(f)) {
+      st.className = 'status'; st.textContent = `🎬 正在瀏覽器本機抽離影片純音軌（${f.name}）...`;
+      payloadBlob = await extractAudioWavFromVideoFile(f, msg => { st.textContent = msg; });
+      payloadMime = 'audio/wav';
+      payloadName = f.name.replace(/\.[^.]+$/, '') + '.wav';
+    }
+    st.className = 'status'; st.textContent = '⏱️ 步驟 1/2：正在以免費 Groq Whisper 擷取詞級毫秒時間軸...';
+    const fd = new FormData();
+    fd.append('file', payloadBlob, payloadName);
+    fd.append('model', 'whisper-large-v3-turbo');
+    fd.append('response_format', 'verbose_json');
+    fd.append('timestamp_granularities[]', 'word');
+    fd.append('timestamp_granularities[]', 'segment');
+    const wResp = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${groqKey}` },
+      body: fd
+    });
+    if (!wResp.ok) throw new Error(`Groq Whisper 時間軸失敗（HTTP ${wResp.status}）：${(await wResp.text()).slice(0, 160)}`);
+    const wJson = await wResp.json();
+    const skipRe = /[\s，。、；：？！,.;:?!'"「」『』（）()【】《》—…\-]+/g;
+    const wChars = [];
+    const srcItems = (Array.isArray(wJson.words) && wJson.words.length) ? wJson.words : (wJson.segments || []);
+    for (const item of srcItems) {
+      const txt = String(item.word || item.text || '').toLowerCase().replace(skipRe, '');
+      if (!txt) continue;
+      const stS = Number(item.start || 0), enS = Math.max(stS + 0.05, Number(item.end || stS + 0.2));
+      const dur = enS - stS;
+      for (let i = 0; i < txt.length; i++) {
+        wChars.push({ ch: txt[i], st: stS + dur * (i / txt.length), en: stS + dur * ((i + 1) / txt.length) });
+      }
+    }
+    if (!wChars.length) throw new Error('未從音訊中偵測到有效語音時間軸。');
+
+    st.textContent = '✨ 步驟 2/2：正在以 Google Gemini 直接聆聽原音產出逐字稿與語意斷句（強制對齊時間軸）...';
+    const b64 = await blobToBase64(payloadBlob);
+    const sysPrompt = `你是頂級台灣繁體中文逐字稿字幕聽打師。請直接仔細聆聽這段音訊，將說話者的內容逐字轉錄並依真實語意與詞彙邊界自然斷句：\n1. 嚴格逐字稿原則（不可改寫語氣）：忠實還原說話者原話，使用台灣繁體中文（英文專有名詞與整句英文保留英文原字），嚴禁潤飾語氣或增刪原話。\n2. 完美語意自然斷句：每行控制在 15 個中文字以內，務必在完整詞彙處換行，絕不可劈開詞彙。\n3. 移除句中與句尾的逗號「，」與句號「。」（保留？！與小數點）。\n4. 每條字幕佔獨立一行，只輸出純文字，不加編號或時間戳。${buildVocabPrompt()}${buildCustomInst()}`;
+    const prevModel = state.model;
+    const chosenFileModel = document.getElementById('fileModelSelect')?.value || 'auto';
+    if (chosenFileModel !== 'auto') state.model = chosenFileModel;
+    let rawLines = '';
+    try {
+      rawLines = await callGeminiStream(
+        [{ inlineData: { mimeType: payloadMime, data: b64 } }, { text: '請仔細聆聽這段音訊，嚴格依原話逐字轉錄並依自然語意斷句（每行一條字幕，不可劈開詞彙）。' }],
+        sysPrompt,
+        () => {}
+      );
+    } finally {
+      state.model = prevModel;
+    }
+    const lines = rawLines.split(/\r?\n/).map(s => s.trim().replace(/^\d+[\.\)．、]\s*/, '').trim()).filter(s => s && !s.startsWith('```'));
+    if (!lines.length) throw new Error('Gemini 未回傳有效字幕行。');
+
+    const gChars = [], spans = [];
+    for (const ln of lines) {
+      const clean = ln.toLowerCase().replace(skipRe, '');
+      const stI = gChars.length;
+      for (const ch of clean) gChars.push(ch);
+      spans.push({ stI, enI: gChars.length, text: ln });
+    }
+    const nG = gChars.length, nW = wChars.length;
+    const anchors = [];
+    let wCur = 0;
+    for (let gi = 0; gi < nG; gi++) {
+      const expW = Math.floor((gi / nG) * nW);
+      const lo = Math.max(0, Math.min(nW - 1, Math.max(wCur, expW - 28)));
+      const hi = Math.min(nW - 1, Math.max(wCur + 36, expW + 28));
+      let hit = -1;
+      if (gi + 1 < nG) {
+        for (let wi = lo; wi < hi; wi++) {
+          if (wChars[wi].ch === gChars[gi] && wChars[wi + 1].ch === gChars[gi + 1]) { hit = wi; break; }
+        }
+      }
+      if (hit < 0) {
+        for (let wi = lo; wi <= hi; wi++) {
+          if (wChars[wi].ch === gChars[gi]) { hit = wi; break; }
+        }
+      }
+      if (hit >= 0) { anchors.push([gi, hit]); wCur = Math.min(nW - 1, hit + 1); }
+    }
+    const totalSt = wChars[0].st, totalEn = wChars[nW - 1].en;
+    const gTimes = new Array(nG);
+    if (!anchors.length) {
+      const dur = Math.max(0.5, totalEn - totalSt);
+      for (let i = 0; i < nG; i++) gTimes[i] = [totalSt + dur * (i / nG), totalSt + dur * ((i + 1) / nG)];
+    } else {
+      const [fGi, fWi] = anchors[0];
+      if (fGi > 0) {
+        const sp = Math.max(0.05, wChars[fWi].st - totalSt);
+        for (let i = 0; i < fGi; i++) gTimes[i] = [totalSt + sp * (i / fGi), totalSt + sp * ((i + 1) / fGi)];
+      }
+      for (let a = 0; a < anchors.length; a++) {
+        const [gi, wi] = anchors[a];
+        gTimes[gi] = [wChars[wi].st, wChars[wi].en];
+        if (a + 1 < anchors.length) {
+          const [ngi, nwi] = anchors[a + 1];
+          const gap = ngi - gi - 1;
+          if (gap > 0) {
+            const t0 = wChars[wi].en, t1 = Math.max(t0 + 0.05, wChars[nwi].st), sp = t1 - t0;
+            for (let k = 0; k < gap; k++) gTimes[gi + 1 + k] = [t0 + sp * (k / gap), t0 + sp * ((k + 1) / gap)];
+          }
+        }
+      }
+      const [lGi, lWi] = anchors[anchors.length - 1];
+      const tail = nG - 1 - lGi;
+      if (tail > 0) {
+        const t0 = wChars[lWi].en, t1 = Math.max(t0 + 0.05, totalEn), sp = t1 - t0;
+        for (let k = 0; k < tail; k++) gTimes[lGi + 1 + k] = [t0 + sp * (k / tail), t0 + sp * ((k + 1) / tail)];
+      }
+    }
+    const blocks = [];
+    let prevEnd = totalSt;
+    for (let i = 0; i < spans.length; i++) {
+      const sp = spans[i];
+      let stS = sp.enI > sp.stI ? gTimes[sp.stI][0] : prevEnd;
+      let enS = sp.enI > sp.stI ? gTimes[sp.enI - 1][1] : prevEnd + 0.8;
+      if (enS - stS < 0.75) enS = stS + 0.75;
+      if (i + 1 < spans.length && spans[i + 1].enI > spans[i + 1].stI) {
+        const nextSt = gTimes[spans[i + 1].stI][0];
+        if (enS > nextSt - 0.02) enS = Math.max(stS + 0.25, nextSt - 0.02);
+      }
+      prevEnd = enS;
+      blocks.push(`${i + 1}\n${formatWebSrtTime(stS)} --> ${formatWebSrtTime(enS)}\n${sp.text}`);
+    }
+    out.value = blocks.join('\n\n') + '\n';
+    st.className = 'status ok';
+    st.textContent = `✅ 已完成方案 B 專業 SRT 字幕（共 ${blocks.length} 條｜Groq Whisper 時間軸 ＋ Gemini 原音語意斷句強制對齊）！`;
+  } catch (err) {
+    st.className = 'status err';
+    st.textContent = '❌ ' + err.message;
+  }
 }
 
 // ---------- Vocab & Snippets ----------
