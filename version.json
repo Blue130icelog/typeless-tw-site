@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-05T01:10:00+08:00",
+  "updated_at": "2026-12-05T01:23:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.18.1",
-    "notes": "• 🎬 修正英文影片開頭字幕快速閃爍重疊問題（全平台時間軸插值與嚴格不重疊保護）\n• 🧩 網頁版 SRT 字幕／抽音引擎模組化拆分為獨立 srt-engine.js",
+    "version": "2.18.2",
+    "notes": "• 📁 Windows 另存 SRT 字幕檔預設自動定位至原影片／音檔所在目錄與同名檔名\n• 🧩 全平台大型單檔徹底模組化拆分（Windows settings_dialog.py、Android MainActivity.kt、網頁版 app.html），功能不變、仍維持單一安裝檔／單一 APK",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.18.1/TypelessTW_Setup_v2.18.1.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.18.1/TypelessTW.exe",
-    "installer_sha256": "53197eea716f88bd00d3f41e830360d770b7f646a83facf6dbff78ef1860cce9"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.18.2/TypelessTW_Setup_v2.18.2.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.18.2/TypelessTW.exe",
+    "installer_sha256": "663356927e4b7362500a5b7e732baedc8e37663aaca98881738a74023e129e4a"
   },
   "android": {
     "version": "1.30.1",
-    "notes": "• 🎬 修正英文影片開頭字幕快速閃爍重疊問題（全平台時間軸插值與嚴格不重疊保護）",
+    "notes": "• 🎬 修正英文影片開頭字幕快速閃爍重疊問題（全平台時間軸插值與嚴格不重疊保護）\n• 🧩 MainActivity 依分頁徹底模組化拆分，維持單一 APK",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.18.1/TypelessTW_Android_v1.30.1.apk",
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.18.2/TypelessTW_Android_v1.30.1.apk",
     "apk_size": 26473656,
     "apk_sha256": "7c3b3e21012f4f0903cbcac30663c06d5d6d7ecfc1582fdba51f373182f141fc"
   }
