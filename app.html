@@ -257,16 +257,6 @@
         <div class="row">
           <input type="file" id="audioFileInput" accept="audio/*,video/*,.mp4,.mov,.webm,.mkv,.m4v,.avi,.m4a,.mp3,.wav,.ogg,.aac" style="flex:1;" />
         </div>
-        <div class="row" style="align-items:center;">
-          <label for="fileModelSelect" style="font-size:13px;font-weight:700;white-space:nowrap;">文字辨識 AI 模型：</label>
-          <select id="fileModelSelect" style="flex:1;max-width:320px;">
-            <option value="auto">✨ 自動（跟隨設定預設模型）</option>
-            <option value="gemini-flash-latest">Gemini Flash Latest（推薦：均衡高速）</option>
-            <option value="gemini-3.8-flash">Gemini 3.8 Flash（Google 最新主力）</option>
-            <option value="gemini-flash-lite-latest">Gemini Flash-Lite Latest（極速輕量）</option>
-            <option value="gemini-pro-latest">Gemini Pro Latest（最高精準度）</option>
-          </select>
-        </div>
         <div class="row">
           <button class="btn btn-primary" onclick="processAudioFile('transcript')">📝 完整繁中逐字稿</button>
           <button class="btn btn-teal" onclick="processAudioFileSrt()">🎬 產出專業 SRT 字幕（方案 B）</button>
@@ -1538,19 +1528,11 @@ async function processAudioFile(mode) {
       summary: `你是台灣繁體中文重點摘要專家，輸出【核心結論】【重點條列】【待辦事項】。${extra}`,
       soap: `你是台灣臨床醫療病歷整理專家，請將錄音整理為標準繁體中文 SOAP 格式（S／O／A／P）。${extra}`
     };
-    const prevModel = state.model;
-    const chosenFileModel = document.getElementById('fileModelSelect')?.value || 'auto';
-    if (chosenFileModel !== 'auto') state.model = chosenFileModel;
-    let res = '';
-    try {
-      res = await callGeminiStream(
-        [{ inlineData: { mimeType: payloadMime, data: b64 } }, { text: '請處理這份音訊檔案。' }],
-        prompts[mode] || prompts.transcript,
-        p => { out.value = p; }
-      );
-    } finally {
-      state.model = prevModel;
-    }
+    const res = await callGeminiStream(
+      [{ inlineData: { mimeType: payloadMime, data: b64 } }, { text: '請處理這份音訊檔案。' }],
+      prompts[mode] || prompts.transcript,
+      p => { out.value = p; }
+    );
     if (res && !document.getElementById('chkIncognito').checked) {
       state.history.unshift({ id: Date.now().toString(36), created_at: new Date().toLocaleString('zh-TW'), mode: 'audio_file', output_text: res, duration_sec: 0, model: `gemini:${state.model}` });
       state.history = state.history.slice(0, 500);
@@ -1618,19 +1600,11 @@ async function processAudioFileSrt() {
     st.textContent = '✨ 步驟 2/2：正在以 Google Gemini 直接聆聽原音產出逐字稿與語意斷句（強制對齊時間軸）...';
     const b64 = await blobToBase64(payloadBlob);
     const sysPrompt = `你是頂級台灣繁體中文逐字稿字幕聽打師。請直接仔細聆聽這段音訊，將說話者的內容逐字轉錄並依真實語意與詞彙邊界自然斷句：\n1. 嚴格逐字稿原則（不可改寫語氣）：忠實還原說話者原話，使用台灣繁體中文（英文專有名詞與整句英文保留英文原字），嚴禁潤飾語氣或增刪原話。\n2. 完美語意自然斷句：每行控制在 15 個中文字以內，務必在完整詞彙處換行，絕不可劈開詞彙。\n3. 移除句中與句尾的逗號「，」與句號「。」（保留？！與小數點）。\n4. 每條字幕佔獨立一行，只輸出純文字，不加編號或時間戳。${buildVocabPrompt()}${buildCustomInst()}`;
-    const prevModel = state.model;
-    const chosenFileModel = document.getElementById('fileModelSelect')?.value || 'auto';
-    if (chosenFileModel !== 'auto') state.model = chosenFileModel;
-    let rawLines = '';
-    try {
-      rawLines = await callGeminiStream(
-        [{ inlineData: { mimeType: payloadMime, data: b64 } }, { text: '請仔細聆聽這段音訊，嚴格依原話逐字轉錄並依自然語意斷句（每行一條字幕，不可劈開詞彙）。' }],
-        sysPrompt,
-        () => {}
-      );
-    } finally {
-      state.model = prevModel;
-    }
+    const rawLines = await callGeminiStream(
+      [{ inlineData: { mimeType: payloadMime, data: b64 } }, { text: '請仔細聆聽這段音訊，嚴格依原話逐字轉錄並依自然語意斷句（每行一條字幕，不可劈開詞彙）。' }],
+      sysPrompt,
+      () => {}
+    );
     const lines = rawLines.split(/\r?\n/).map(s => s.trim().replace(/^\d+[\.\)．、]\s*/, '').trim()).filter(s => s && !s.startsWith('```'));
     if (!lines.length) throw new Error('Gemini 未回傳有效字幕行。');
 
