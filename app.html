@@ -1562,10 +1562,10 @@ async function processAudioFileSrt() {
   }
   const st = document.getElementById('fileStatus'), out = document.getElementById('fileOutput');
   try {
-    let payloadBlob = f, payloadMime = f.type || 'audio/mp4', payloadName = f.name;
-    if (isVideoFileObj(f)) {
+    let payloadBlob = f, payloadMime = guessWebAudioMime(f), payloadName = f.name;
+    if (isWebVideoFile(f)) {
       st.className = 'status'; st.textContent = `🎬 正在瀏覽器本機抽離影片純音軌（${f.name}）...`;
-      payloadBlob = await extractAudioWavFromVideoFile(f, msg => { st.textContent = msg; });
+      payloadBlob = await extractAudioWavFromVideoInBrowser(f);
       payloadMime = 'audio/wav';
       payloadName = f.name.replace(/\.[^.]+$/, '') + '.wav';
     }
