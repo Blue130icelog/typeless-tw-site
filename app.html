@@ -255,7 +255,7 @@
       <div class="card">
         <h2>📁 錄音檔／影片檔轉逐字稿與重點摘要</h2>
         <div class="row">
-          <input type="file" id="audioFileInput" accept="audio/*,video/*,.mp4,.mov,.webm,.mkv,.m4v,.avi,.m4a,.mp3,.wav,.ogg,.aac" style="flex:1;" />
+          <input type="file" id="audioFileInput" accept="audio/*,video/*,.mp4,.mov,.webm,.mkv,.m4v,.avi,.m4a,.mp3,.wav,.ogg,.aac" style="flex:1;" onchange="onWebAudioFileChanged()" />
         </div>
         <div class="row">
           <button class="btn btn-primary" onclick="processAudioFile('transcript')">📝 完整繁中逐字稿</button>
@@ -1886,6 +1886,26 @@ async function processAudioFile(mode) {
   } catch (err) { st.className = 'status err'; st.textContent = '❌ ' + err.message; }
 }
 
+function onWebAudioFileChanged() {
+  const out = document.getElementById('fileOutput');
+  const st = document.getElementById('fileStatus');
+  const box = document.getElementById('srtPreviewBox');
+  const listEl = document.getElementById('srtCueList');
+  const vid = document.getElementById('srtPreviewVideo');
+  if (out) out.value = '';
+  if (listEl) listEl.innerHTML = '';
+  if (box) box.style.display = 'none';
+  if (vid) { try { vid.pause(); vid.removeAttribute('src'); vid.load(); } catch (_) {} }
+  _webSrtCues = [];
+  const f = document.getElementById('audioFileInput')?.files?.[0];
+  if (st) {
+    st.className = 'status';
+    st.textContent = f
+      ? `✅ 已選擇新檔案「${f.name}」（${(f.size / 1048576).toFixed(1)} MB），舊結果已清空，請點上方按鈕開始處理。`
+      : '支援 .m4a / .mp3 / .wav / .ogg / .webm 與 .mp4 / .mov / .mkv 影片（瀏覽器本機自動抽離音軌、超長影片自動分段處理）。';
+  }
+}
+
 function downloadWebSrtFile() {
   const f = document.getElementById('audioFileInput')?.files?.[0];
   const stem = f && f.name ? f.name.replace(/\.[^.]+$/, '') : 'TypelessTW_字幕';
@@ -1948,7 +1968,7 @@ async function processAudioFileSrt() {
       '实':'實','际':'際','况':'況','进':'進','关':'關','系':'係','电':'電','脑':'腦','网':'網','页':'頁'
     };
     const normAlignCh = ch => alignNormMap[ch] || ch;
-    const sysPrompt = `你是頂級台灣繁體中文逐字稿字幕聽打師。請直接仔細聆聽這段音訊，將說話者的內容逐字轉錄並依真實語意與詞彙邊界自然斷句：\n1. 嚴格逐字稿原則（不可改寫語氣）：忠實還原說話者原話，使用台灣繁體中文（英文專有名詞與整句英文保留英文原字），嚴禁潤飾語氣或增刪原話。\n2. 完美語意自然斷句：每行控制在 15 個中文字以內，務必在完整詞彙處換行，絕不可劈開詞彙。\n3. 移除句中與句尾的逗號「，」與句號「。」（保留？！與小數點）。\n4. 每條字幕佔獨立一行，只輸出純文字，不加編號或時間戳。${buildVocabPrompt()}${buildCustomInst()}`;
+    const sysPrompt = `你是頂級中英雙語逐字稿字幕聽打師。請直接仔細聆聽這段音訊，將說話者的內容逐字轉錄並依真實語意與詞彙邊界自然斷句：\n1. 嚴格逐字稿原則（不可改寫語氣）：忠實還原說話者原話，中文使用台灣繁體中文，英文專有名詞與純英文句子直接保留英文原文（絕不翻譯成中文），嚴禁潤飾語氣或增刪原話。\n2. 完美語意自然斷句：中文每行控制在 15 個中文字以內；若為英文句子，每行控制在 42 個英文字母（約 6–9 個英文單字）以內，務必在完整詞彙或片語處換行，絕不可劈開詞彙。\n3. 移除句中與句尾的逗號「，」與句號「。」（保留？！與小數點）。\n4. 每條字幕佔獨立一行，只輸出純文字，不加編號或時間戳。${buildVocabPrompt()}${buildCustomInst()}`;
 
     const allCues = [];
     let timingSourceLabel = '';
@@ -1960,7 +1980,7 @@ async function processAudioFileSrt() {
       if (dgKey) {
         try {
           st.className = 'status'; st.textContent = `⏱️ 步驟 1/2${partTag}：正在優先以 Deepgram Nova-2 擷取高精度詞級毫秒時間軸...`;
-          const dgResp = await fetch('https://api.deepgram.com/v1/listen?model=nova-2&language=zh-TW&punctuate=true&smart_format=true', {
+          const dgResp = await fetch('https://api.deepgram.com/v1/listen?model=nova-2&detect_language=true&punctuate=true&smart_format=true', {
             method: 'POST',
             headers: { Authorization: `Token ${dgKey}`, 'Content-Type': ck.mime || 'audio/wav' },
             body: ck.blob

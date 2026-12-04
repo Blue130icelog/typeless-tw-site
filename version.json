@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-04T23:38:30+08:00",
+  "updated_at": "2026-12-05T00:08:30+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.17.1",
-    "notes": "• 🔧 修復語音輸入完成後狀態框卡在「整理繁體中」的問題，並正式啟用電腦 → 手機／平板全自動靜默剪貼簿同步！\n• 🎬 完整保留移除雙語字幕選項、2 分鐘分段歸零對齊與手機剪貼簿靜默同步。",
+    "version": "2.17.3",
+    "notes": "• 📋 設定頁新增「開啟手機／平板／電腦剪貼簿自動同步」開關，可自由切換開啟或關閉跨裝置自動同步！\n• 🌍 徹底修復純英文字幕時間軸大亂（Deepgram 改自動偵測語言＋英文每行 42 字元自然斷句）與匯入新檔自動清空舊結果。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.17.1/TypelessTW_Setup_v2.17.1.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.17.1/TypelessTW.exe",
-    "installer_sha256": "3c44cf1102d4e431ed3d25ac4167f5438f678e9cc0bb5db939f725f042880b83"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.17.3/TypelessTW_Setup_v2.17.3.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.17.3/TypelessTW.exe",
+    "installer_sha256": "28406ebdae4b1b9ce7677f5d05e8dc3bf8b4b55b91a882798507ee5b09048ed8"
   },
   "android": {
-    "version": "1.29.1",
-    "notes": "• 🔄 修復電腦 → 手機／平板自動同步剪貼簿：在懸浮球前景服務與 Typeless 鍵盤同步加入每 4 秒背景靜默輪詢（螢幕關閉自動休眠），電腦講完話 4 秒內自動進手機／平板剪貼簿、全程不跳視窗！",
+    "version": "1.29.3",
+    "notes": "• 📋 設定頁新增「開啟手機／平板／電腦剪貼簿自動同步」開關，可自由切換開啟或關閉雙向自動靜默同步！\n• 🌍 徹底修復純英文字幕時間軸大亂（Deepgram 改自動偵測語言＋英文每行 42 字元自然斷句）。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.17.1/TypelessTW_Android_v1.29.1.apk",
-    "apk_size": 26470948,
-    "apk_sha256": "4f0dd9ae1e14500cfbb578c3d2172a9f5101ed428f6b7ed15148a428f3d9ab99"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.17.3/TypelessTW_Android_v1.29.3.apk",
+    "apk_size": 26471048,
+    "apk_sha256": "e127152d7e4b138715bd053e14ea4d153bdcd10b473b018642ea28907c85d327"
   }
 }
