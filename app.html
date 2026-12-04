@@ -265,7 +265,7 @@
         <div id="fileStatus" class="status">支援 .m4a / .mp3 / .wav / .ogg / .webm 與 .mp4 / .mov / .mkv 影片（瀏覽器本機自動抽離音軌、超長影片自動分段處理）。</div>
         <div id="srtPreviewBox" style="display:none;margin:10px 0;padding:10px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
-            <span style="font-size:13px;font-weight:700;color:#0f172a;">🎬 影片／音訊＋字幕即時預覽校對器（點選下方字幕即跳轉播放）</span>
+            <span style="font-size:13px;font-weight:700;color:#0f172a;">🎬 影片／音訊＋字幕即時預覽校對器（點時間跳轉播放、點文字直接原地修改）</span>
             <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">
               <span style="font-size:12px;color:#475569;">整軌微調：</span>
               <button class="btn btn-sm btn-outline" type="button" onclick="shiftWebSrtTime(-0.5)">⏪ -0.5s</button>
@@ -1718,38 +1718,80 @@ function loadWebSrtPreview(file, srtText) {
   refreshWebSrtPreviewFromText(srtText);
 }
 
+let _webSrtCues = [];
+
+function updateWebVideoVttTrack(cues) {
+  const vid = document.getElementById('srtPreviewVideo');
+  if (!vid) return;
+  Array.from(vid.querySelectorAll('track')).forEach(t => t.remove());
+  if (_webPreviewVttUrl) { try { URL.revokeObjectURL(_webPreviewVttUrl); } catch (_) {} }
+  const vtt = 'WEBVTT\n\n' + cues.map((c, i) => `${i + 1}\n${formatWebVttTime(c.st)} --> ${formatWebVttTime(c.en)}\n${c.text}`).join('\n\n') + '\n';
+  _webPreviewVttUrl = URL.createObjectURL(new Blob([vtt], { type: 'text/vtt;charset=utf-8' }));
+  const tr = document.createElement('track');
+  tr.kind = 'subtitles'; tr.label = '繁中字幕'; tr.srclang = 'zh'; tr.default = true; tr.src = _webPreviewVttUrl;
+  vid.appendChild(tr);
+  setTimeout(() => { try { if (vid.textTracks && vid.textTracks[0]) vid.textTracks[0].mode = 'showing'; } catch (_) {} }, 50);
+}
+
+function syncWebCuesToTextarea() {
+  const out = document.getElementById('fileOutput');
+  if (!out) return;
+  out.value = _webSrtCues.map((c, i) => `${i + 1}\n${formatWebSrtTime(c.st)} --> ${formatWebSrtTime(c.en)}\n${c.text}`).join('\n\n') + '\n';
+  updateWebVideoVttTrack(_webSrtCues);
+}
+
 function refreshWebSrtPreviewFromText(overrideText) {
   const vid = document.getElementById('srtPreviewVideo');
   const listEl = document.getElementById('srtCueList');
   const srtText = typeof overrideText === 'string' ? overrideText : (document.getElementById('fileOutput')?.value || '');
   const cues = parseWebSrtToCues(srtText);
-  if (vid) {
-    Array.from(vid.querySelectorAll('track')).forEach(t => t.remove());
-    if (_webPreviewVttUrl) { try { URL.revokeObjectURL(_webPreviewVttUrl); } catch (_) {} }
-    const vtt = 'WEBVTT\n\n' + cues.map((c, i) => `${i + 1}\n${formatWebVttTime(c.st)} --> ${formatWebVttTime(c.en)}\n${c.text}`).join('\n\n') + '\n';
-    _webPreviewVttUrl = URL.createObjectURL(new Blob([vtt], { type: 'text/vtt;charset=utf-8' }));
-    const tr = document.createElement('track');
-    tr.kind = 'subtitles'; tr.label = '繁中字幕'; tr.srclang = 'zh'; tr.default = true; tr.src = _webPreviewVttUrl;
-    vid.appendChild(tr);
-    setTimeout(() => { try { if (vid.textTracks && vid.textTracks[0]) vid.textTracks[0].mode = 'showing'; } catch (_) {} }, 50);
-  }
+  _webSrtCues = cues;
+  updateWebVideoVttTrack(cues);
   if (listEl) {
     listEl.innerHTML = '';
     cues.forEach((c, i) => {
       const row = document.createElement('div');
-      row.style.cssText = 'display:flex;gap:8px;padding:6px 10px;border-bottom:1px solid #f1f5f9;cursor:pointer;align-items:baseline;';
+      row.style.cssText = 'display:flex;gap:8px;padding:5px 8px;border-bottom:1px solid #f1f5f9;align-items:center;';
       row.onmouseenter = () => { row.style.background = '#f0fdfa'; };
       row.onmouseleave = () => { row.style.background = '#fff'; };
-      row.onclick = () => {
+
+      const playBtn = document.createElement('button');
+      playBtn.type = 'button';
+      playBtn.title = '點擊跳轉至此句播放';
+      playBtn.style.cssText = 'border:1px solid #99f6e4;background:#f0fdfa;color:#0f766e;font-family:monospace;font-size:11.5px;padding:3px 7px;border-radius:6px;cursor:pointer;white-space:nowrap;flex-shrink:0;';
+      playBtn.textContent = `▶ ${String(i + 1).padStart(2, '0')} | ${formatWebSrtTime(c.st).slice(3, 11)}`;
+      playBtn.onclick = () => {
         if (vid) { vid.currentTime = Math.max(0, c.st + 0.01); vid.play().catch(() => {}); }
       };
-      const tSpan = document.createElement('span');
-      tSpan.style.cssText = 'color:#0d9488;font-family:monospace;font-size:11.5px;white-space:nowrap;';
-      tSpan.textContent = `${String(i + 1).padStart(2, '0')} | ${formatWebSrtTime(c.st).slice(3, 11)}`;
-      const txtSpan = document.createElement('span');
-      txtSpan.style.cssText = 'color:#1e293b;flex:1;';
-      txtSpan.textContent = c.text;
-      row.appendChild(tSpan); row.appendChild(txtSpan);
+
+      const txtInp = document.createElement('input');
+      txtInp.type = 'text';
+      txtInp.value = c.text;
+      txtInp.placeholder = '直接輸入修改此句字幕（按 Enter 跳轉播放驗證）';
+      txtInp.style.cssText = 'flex:1;min-width:0;border:1px solid transparent;background:transparent;color:#0f172a;font-size:13px;padding:4px 6px;border-radius:6px;outline:none;';
+      txtInp.onfocus = () => {
+        txtInp.style.borderColor = '#14b8a6';
+        txtInp.style.background = '#fff';
+        if (vid) { vid.currentTime = Math.max(0, c.st + 0.01); }
+      };
+      txtInp.onblur = () => {
+        txtInp.style.borderColor = 'transparent';
+        txtInp.style.background = 'transparent';
+      };
+      txtInp.oninput = () => {
+        if (_webSrtCues[i]) {
+          _webSrtCues[i].text = txtInp.value;
+          syncWebCuesToTextarea();
+        }
+      };
+      txtInp.onkeydown = ev => {
+        if (ev.key === 'Enter' && !ev.isComposing) {
+          ev.preventDefault();
+          if (vid) { vid.currentTime = Math.max(0, c.st + 0.01); vid.play().catch(() => {}); }
+        }
+      };
+
+      row.appendChild(playBtn); row.appendChild(txtInp);
       listEl.appendChild(row);
     });
   }
