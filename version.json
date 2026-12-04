@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-04T15:35:30+08:00",
+  "updated_at": "2026-12-04T16:19:30+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.12.5",
-    "notes": "• 🌐 介面全面更新為「中英雙語語音輸入（講中文出繁中・講整句英文直出英文）」，一眼看出完整英文語音輸入能力！\n• ✍️ 完整保留字幕嚴格逐字稿校對（只改錯字、不改寫語氣）與預設 Google Gemini 校對。",
+    "version": "2.12.6",
+    "notes": "• 📁 錄音／影片檔處理改為清晰兩步驟流程：「匯入音檔／影片」按鈕只單純匯入選檔（不再自動轉逐字稿），匯入後自由點選「📝 轉成逐字稿」、「🎬 轉成 SRT 字幕檔」或「📌 整理重點摘要」！\n• 🌐 完整保留中英雙語原語言自動語音輸入（講英文直出英文）與嚴格逐字稿只改錯字 SRT 字幕。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.5/TypelessTW_Setup_v2.12.5.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.5/TypelessTW.exe",
-    "installer_sha256": "db63635e4f128bbff4cd49993518fe1b25cd7dd0f1dda8ab9147f7c44c2224a9"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.6/TypelessTW_Setup_v2.12.6.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.6/TypelessTW.exe",
+    "installer_sha256": "2d2d5e97ed3705242a80315a8f8d6acd9dda7e709b0490da9e42dd67eb0d1e4e"
   },
   "android": {
     "version": "1.24.9",
