@@ -2079,14 +2079,12 @@ async function processAudioFileSrt() {
     }
 
     if (!allCues.length) throw new Error('未從音訊中偵測到有效字幕內容。');
-    const finalCues = decodedPcm ? snapWebCuesToVadEnergy(allCues, decodedPcm, decodedSr) : allCues;
-    const blocks = finalCues.map((c, idx) => `${idx + 1}\n${formatWebSrtTime(c.st)} --> ${formatWebSrtTime(c.en)}\n${c.text}`);
+    const blocks = allCues.map((c, idx) => `${idx + 1}\n${formatWebSrtTime(c.st)} --> ${formatWebSrtTime(c.en)}\n${c.text}`);
     out.value = blocks.join('\n\n') + '\n';
     loadWebSrtPreview(f, out.value);
     st.className = 'status ok';
     const segNote = chunks.length > 1 ? `｜自動分段 ${chunks.length} 段` : '';
-    const vadNote = decodedPcm ? '＋VAD 開口吸附' : '';
-    st.textContent = `✅ 已完成專業 SRT 字幕（共 ${blocks.length} 條｜${timingSourceLabel} ＋ Gemini 語意斷句${vadNote}${segNote}），可直接於上方影片預覽校對！`;
+    st.textContent = `✅ 已完成專業 SRT 字幕（共 ${blocks.length} 條｜${timingSourceLabel} ＋ Gemini 語意斷句強制對齊${segNote}），可直接於上方影片預覽校對！`;
   } catch (err) {
     st.className = 'status err';
     st.textContent = '❌ ' + err.message;
