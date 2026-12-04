@@ -167,7 +167,7 @@
         <div class="row" style="margin-bottom:8px;">
           <label class="check-lbl"><input type="checkbox" id="chkLiveWs" checked> ⚡ Gemini Live 0.3s 即時串流</label>
           <label class="check-lbl"><input type="checkbox" id="chkBilingual"> 雙語對照</label>
-          <label class="check-lbl"><input type="checkbox" id="chkAutoSpeak" onchange="localStorage.setItem('ttw_auto_speak', this.checked ? '1' : '0')"> 🔊 翻譯後自動朗讀（學外語／台語）</label>
+          <label class="check-lbl"><input type="checkbox" id="chkAutoSpeak" onchange="localStorage.setItem('ttw_auto_speak', this.checked ? '1' : '0')"> 🔊 翻譯後自動朗讀</label>
           <label class="check-lbl"><input type="checkbox" id="chkCtxMemory" checked> 🧠 延續前文上下文</label>
           <label class="check-lbl"><input type="checkbox" id="chkIncognito"> 🕵 無痕模式</label>
           <label class="check-lbl"><input type="checkbox" id="chkWhisperMode" onchange="localStorage.setItem('ttw_whisper_mode', this.checked ? '1' : '0')"> 🤫 耳語模式（小聲也能收音）</label>
@@ -194,7 +194,7 @@
           <button class="btn btn-sm btn-ghost" onclick="quickRewrite('casual')">😊 更親切</button>
           <button class="btn btn-sm btn-ghost" onclick="quickRewrite('bullets')">📝 條列重點</button>
           <button class="btn btn-sm btn-ghost" onclick="quickRewrite('translate')">🌐 譯目標語</button>
-          <button class="btn btn-sm btn-warn" onclick="speakVoiceOutput()">🔊 朗讀／播台語</button>
+          <button class="btn btn-sm btn-warn" onclick="speakVoiceOutput()">🔊 朗讀</button>
           <button class="btn btn-sm btn-ok" onclick="copyEl('voiceOutput')">📋 複製</button>
           <button class="btn btn-sm btn-teal" onclick="sendRelayFromEl('voiceOutput')">📡 送到電腦貼上</button>
           <button class="btn btn-sm btn-outline" onclick="clearVoiceOutput()">🗑 清空</button>
