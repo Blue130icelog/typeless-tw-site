@@ -10,11 +10,11 @@
     "installer_sha256": "d6021e1dfba6083313c9820131612d59f7f1c6a439830357914b2ae14782bab2"
   },
   "android": {
-    "version": "1.28.1",
-    "notes": "• ✨ 介面精修：字幕分頁「去除逗號句號」選項移除括號說明，版面更正式俐落。\n• ⏱️ 完整保留 2 分鐘停頓分段歸零對齊與 Deepgram 優先退回。",
+    "version": "1.28.2",
+    "notes": "• 🔕 電腦文字同步到手機／平板改為背景靜默寫入剪貼簿，不再跳出需要手動關閉的提示視窗，零干擾！\n• ✨ 完整保留簡潔版「去除逗號句號」選項、2 分鐘停頓分段歸零對齊與 Deepgram 優先退回。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.16.1/TypelessTW_Android_v1.28.1.apk",
-    "apk_size": 26467828,
-    "apk_sha256": "1fba8615f333c447eaabf9b3b33fb05a8a690be77782b27495ea52a243e591b0"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.16.1/TypelessTW_Android_v1.28.2.apk",
+    "apk_size": 26467884,
+    "apk_sha256": "2e3edb8718c9f011b065dc201cba8a3d45c3f680f84b6ce747ba58bfcbb16523"
   }
 }
