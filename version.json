@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-04T19:05:00+08:00",
+  "updated_at": "2026-12-04T19:30:30+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.14.1",
-    "notes": "• 🎬 全平台鎖定方案 B（Google Gemini 直接聆聽原音 + 語意自然斷句 + Whisper 詞級毫秒時間軸強制對齊），移除逐字稿／字幕分頁 AI 模型下拉選單，介面更簡潔直覺、免手動切換！",
+    "version": "2.14.2",
+    "notes": "• 🎯 方案 B 時間軸對齊演算法大升級：改採全域帶狀動態規劃（Banded Needleman-Wunsch DP）＋數字／繁簡異體正規化，徹底解決同音字或數字格式差異造成的局部跳位與時間軸偏移！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.14.1/TypelessTW_Setup_v2.14.1.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.14.1/TypelessTW.exe",
-    "installer_sha256": "b4cb9e922c8c8fa70450164e6f727809286cc09c0f3a2fa094546ad5576e8370"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.14.2/TypelessTW_Setup_v2.14.2.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.14.2/TypelessTW.exe",
+    "installer_sha256": "1383e593777b83955fab39bd6cf20279f557fda67148005dc304cf7ef2ffecdb"
   },
   "android": {
-    "version": "1.26.1",
-    "notes": "• 🎬 全平台鎖定方案 B（Google Gemini 直接聆聽原音 + 語意自然斷句 + Whisper 詞級毫秒時間軸強制對齊），移除逐字稿／字幕分頁 AI 模型下拉選單，介面更簡潔直覺、免手動切換！",
+    "version": "1.26.2",
+    "notes": "• 🎯 方案 B 時間軸對齊演算法大升級：改採全域帶狀動態規劃（Banded Needleman-Wunsch DP）＋數字／繁簡異體正規化，徹底解決同音字或數字格式差異造成的局部跳位與時間軸偏移！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.14.1/TypelessTW_Android_v1.26.1.apk",
-    "apk_size": 26463540,
-    "apk_sha256": "b654029f66a11b4e977c669716a315526a2058a3062eeb5b4e10575b64fc86e3"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.14.2/TypelessTW_Android_v1.26.2.apk",
+    "apk_size": 26463932,
+    "apk_sha256": "10cc00184a31c9ed81ae18f0deab98a68a1e2964bf1a14af1b2cf017455ee4c0"
   }
 }
