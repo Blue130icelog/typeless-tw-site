@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T10:59:00+08:00",
+  "updated_at": "2026-12-04T11:09:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.11.11",
@@ -10,11 +10,11 @@
     "installer_sha256": "544f46579f021acf8e3fb7bb42c85170f7afd3a199ccdcf7fb41a84644a41925"
   },
   "android": {
-    "version": "1.23.7",
-    "notes": "• 🇹🇼 注音滑行升級「Top-3 多候選軌跡」：候選列同步並列前 3 名最接近的 2D 滑行詞組，手指滑偏時一鍵點選第 2、3 名即可替換並加倍權重學習！\n• ☁️ 個人化詞頻跨裝置同步：將手機與平板各自累積的高頻選字／滑行詞頻自動透過 Google Drive 合併同步（取較大值不互蓋），換裝置一樣懂你！\n• ⌨️ 平板實體鍵盤快捷擴充：底部狀態列新增「全標／半標」即時燈號（支援 Ctrl+. 秒切，全標下 [ ] \\ 直出「」 、）以及 Ctrl+Shift+V 一鍵拉取跨裝置剪貼簿貼上！",
+    "version": "1.23.8",
+    "notes": "• 🇹🇼 注音滑行升級「Top-5 多候選軌跡」：候選列同步並列前 5 名最接近的 2D 滑行詞組，手指滑偏時一鍵點選第 2～5 名即可替換並加倍權重學習！\n• ☁️ 個人化詞頻跨裝置同步：將手機與平板各自累積的高頻選字／滑行詞頻自動透過 Google Drive 合併同步（取較大值不互蓋），換裝置一樣懂你！\n• ⌨️ 平板實體鍵盤快捷擴充：底部狀態列新增「全標／半標」即時燈號（支援 Ctrl+. 秒切，全標下 [ ] \\ 直出「」 、）以及 Ctrl+Shift+V 一鍵拉取跨裝置剪貼簿貼上！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.11/TypelessTW_Android_v1.23.7.apk",
-    "apk_size": 26398256,
-    "apk_sha256": "1caa6e9c0f3dc5b3883543a0a967e22dda36a9c66dae3b735f59bb847ec63491"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.11/TypelessTW_Android_v1.23.8.apk",
+    "apk_size": 26398248,
+    "apk_sha256": "0ac65abbc9407df6701975bfee56de04b7c21971806365125ae5f5c7bc4907b6"
   }
 }
