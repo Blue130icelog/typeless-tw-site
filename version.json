@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-04T16:19:30+08:00",
+  "updated_at": "2026-12-04T16:38:30+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.12.6",
-    "notes": "• 📁 錄音／影片檔處理改為清晰兩步驟流程：「匯入音檔／影片」按鈕只單純匯入選檔（不再自動轉逐字稿），匯入後自由點選「📝 轉成逐字稿」、「🎬 轉成 SRT 字幕檔」或「📌 整理重點摘要」！\n• 🌐 完整保留中英雙語原語言自動語音輸入（講英文直出英文）與嚴格逐字稿只改錯字 SRT 字幕。",
+    "version": "2.12.7",
+    "notes": "• 🐛 修復點擊「🎬 轉成 SRT 字幕檔」按鈕無反應的 Bug！\n• 📁 完整保留清晰兩步驟流程：「匯入音檔／影片」單純選檔，匯入後自由點選「📝 轉成逐字稿」、「🎬 轉成 SRT 字幕檔」或「📌 整理重點摘要」。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.6/TypelessTW_Setup_v2.12.6.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.6/TypelessTW.exe",
-    "installer_sha256": "2d2d5e97ed3705242a80315a8f8d6acd9dda7e709b0490da9e42dd67eb0d1e4e"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.7/TypelessTW_Setup_v2.12.7.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.7/TypelessTW.exe",
+    "installer_sha256": "77d187c72fa1a61fb643d427e808da76e07a94fc6881e3cef79c4d1f8b4d6acf"
   },
   "android": {
     "version": "1.24.9",
