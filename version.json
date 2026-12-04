@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T17:23:00+08:00",
+  "updated_at": "2026-12-04T17:29:40+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.12.9",
@@ -10,11 +10,11 @@
     "installer_sha256": "3a22d76ae9088666f2d8329db3cf528aecf28390b4d4a567d53122f3cdbe952b"
   },
   "android": {
-    "version": "1.24.9",
-    "notes": "• ⌫ 統一所有刪除按鈕（含語音面板「⌫ 刪除」與各鍵盤「⌫」鍵）長按皆為流暢連續刪除（按住自動加速連刪）！\n• 🌐 介面全面更新為「中英輸入／中英雙語語音輸入」，清楚呈現講中文出繁中、講整句英文直出英文！\n• 🐛 完整保留英文鍵盤 123 空白 Bug 修復、字幕嚴格逐字稿只改錯字與內建 22,777 碼正版嘸蝦米字表。",
+    "version": "1.24.10",
+    "notes": "• ✨ 新增 Deepgram API Key 選填欄位（超低延遲 WebSocket 邊講邊出字，並支援 Google Drive 跨裝置雲端同步保留）！\n• ⌫ 完整保留全刪除鍵統一長按連續刪除、中英雙語語音輸入介面、123 空白修復與內建 22,777 碼正版嘸蝦米字表。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.5/TypelessTW_Android_v1.24.9.apk",
-    "apk_size": 26457880,
-    "apk_sha256": "eddf8ce8caf5a2bf54b500a533610782536d79ede0860a59e623dea086238b35"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.9/TypelessTW_Android_v1.24.10.apk",
+    "apk_size": 26458228,
+    "apk_sha256": "941f8aff9da38ab95e422f8105815b3c8427d71946217e4bb964ea1f1ee34e8d"
   }
 }
