@@ -10,11 +10,11 @@
     "installer_sha256": "3dde2b8ce51e712e78826465bf31033223cd5d80e7df7562d7da0aef8954b103"
   },
   "android": {
-    "version": "1.25.0",
-    "notes": "• 🔒 API Key 全方位安全保護：所有 API Key 自動採用 Android Keystore AES-GCM 硬體級加密儲存！\n• 🔐 新增「開啟設定頁需驗證指紋／臉部／螢幕鎖」（平常鍵盤與語音不受影響）＋「設定頁防截圖／防錄影（FLAG_SECURE）」＋「🧹 一鍵清除本機所有 API Key」！",
+    "version": "1.25.1",
+    "notes": "• 🐛 修復設定頁「隱藏 API Key」按鈕按了沒有隱藏效果的 Bug（改用標準 PasswordTransformationMethod 切換）。\n• 🔒 完整保留 Android Keystore AES-GCM 硬體加密 ＋ 設定頁指紋／臉部／螢幕鎖 ＋ 防截圖保護 ＋ 一鍵清除金鑰。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.13.0/TypelessTW_Android_v1.25.0.apk",
-    "apk_size": 26461036,
-    "apk_sha256": "2d5ab5a2254eb8b843ab79242377828128386a6e7bbf83ac2dd21e9185df2c5e"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.13.0/TypelessTW_Android_v1.25.1.apk",
+    "apk_size": 26460968,
+    "apk_sha256": "f0ffaddd9fdb717d9bb17573fb9d38308c911a22dd7524dc412f4180dc8cfcbc"
   }
 }
