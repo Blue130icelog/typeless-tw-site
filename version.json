@@ -10,11 +10,11 @@
     "installer_sha256": "544f46579f021acf8e3fb7bb42c85170f7afd3a199ccdcf7fb41a84644a41925"
   },
   "android": {
-    "version": "1.23.0",
-    "notes": "• 💻 全新「Android 手機／平板通用旗艦版」：與手機版 100% 功能對標，自動偵測平板大螢幕並啟用置中寬版排版、自由直橫旋轉、平板專屬「👐 雙手拇指分離鍵盤（一鍵切換標準／分離）」、桌面面對面口譯 25sp 大字模式與 66dp 加大懸浮語音球！\n• ✨ 滿配 SHARK2 滑行輸入（整詞替換＋⌫ 整詞秒刪＋Bigram 預測＋注音鄰鍵容錯＋漸細光軌）＋ 🎬 影片無損抽音 ＋ 🗣️ 面對面 180° 口譯！",
+    "version": "1.23.1",
+    "notes": "• ⌨️ 平板外接「實體鍵盤」完整引擎：接上藍牙／磁吸鍵盤時自動在螢幕最底部顯示超薄模式與選字條（清楚亮出 🇹🇼 注音／⌨️ 嘸蝦米／🔤 英文），支援 Shift 或 Ctrl+空白 切中英、Ctrl+Shift 換輸入法、Ctrl+Alt+空白 觸發語音，以及標準大千注音與嘸蝦米字根打字＋1~9 選字！\n• ✨ 滑行再進化：多指防誤觸（雙拇指快打不誤觸滑行）、注音滑行即時預覽中文字、個人縮寫加權 ＋ 💻 平板雙手分離鍵盤 ＋ 🎬 影片無損抽音 ＋ 🗣️ 面對面 180° 口譯！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.11/TypelessTW_Android_v1.23.0.apk",
-    "apk_size": 26374552,
-    "apk_sha256": "a39f05aebf70cc2ce1f5cd5041a470df16e70822a734e8d4a45821d24bca0bbf"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.11/TypelessTW_Android_v1.23.1.apk",
+    "apk_size": 26379460,
+    "apk_sha256": "03b00ca10714c079b5ce866826259d846b71148569028e463fac58ad44a9b5c0"
   }
 }
