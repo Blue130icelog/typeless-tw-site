@@ -262,8 +262,22 @@
           <button class="btn btn-teal" onclick="processAudioFileSrt()">🎬 產出專業 SRT 字幕</button>
           <button class="btn btn-ghost" onclick="processAudioFile('summary')">📌 重點與待辦事項</button>
         </div>
-        <div id="fileStatus" class="status">支援 .m4a / .mp3 / .wav / .ogg / .webm 與 .mp4 / .mov / .mkv 影片（瀏覽器本機自動抽離純音軌再送 AI）。</div>
-        <textarea id="fileOutput" style="min-height:200px;" placeholder="轉錄與摘要結果..."></textarea>
+        <div id="fileStatus" class="status">支援 .m4a / .mp3 / .wav / .ogg / .webm 與 .mp4 / .mov / .mkv 影片（瀏覽器本機自動抽離音軌、超長影片自動分段處理）。</div>
+        <div id="srtPreviewBox" style="display:none;margin:10px 0;padding:10px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+            <span style="font-size:13px;font-weight:700;color:#0f172a;">🎬 影片／音訊＋字幕即時預覽校對器（點選下方字幕即跳轉播放）</span>
+            <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">
+              <span style="font-size:12px;color:#475569;">整軌微調：</span>
+              <button class="btn btn-sm btn-outline" type="button" onclick="shiftWebSrtTime(-0.5)">⏪ -0.5s</button>
+              <button class="btn btn-sm btn-outline" type="button" onclick="shiftWebSrtTime(-0.1)">◀ -0.1s</button>
+              <button class="btn btn-sm btn-outline" type="button" onclick="shiftWebSrtTime(0.1)">▶ +0.1s</button>
+              <button class="btn btn-sm btn-outline" type="button" onclick="shiftWebSrtTime(0.5)">⏩ +0.5s</button>
+            </div>
+          </div>
+          <video id="srtPreviewVideo" controls playsinline style="width:100%;max-height:280px;background:#0f172a;border-radius:8px;display:block;"></video>
+          <div id="srtCueList" style="max-height:190px;overflow-y:auto;margin-top:8px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;font-size:12.5px;"></div>
+        </div>
+        <textarea id="fileOutput" style="min-height:200px;" placeholder="轉錄與摘要結果（直接修改 SRT 文字會即時同步上方預覽字幕）..." oninput="if(document.getElementById('srtPreviewBox').style.display!=='none'){refreshWebSrtPreviewFromText();}"></textarea>
         <div class="quick-bar">
           <button class="btn btn-sm btn-ok" onclick="copyEl('fileOutput')">📋 複製全文</button>
           <button class="btn btn-sm btn-teal" onclick="sendRelayFromEl('fileOutput')">📡 送到電腦貼上</button>
@@ -1551,61 +1565,261 @@ async function extractAudioWavFromVideoInBrowser(file) {
     try { await ctx.close(); } catch (_) {}
   }
 }
+function encodeFloat32SliceToWavBlob(samples, startIdx, endIdx, sampleRate) {
+  const len = Math.max(1, endIdx - startIdx);
+  const wavBuf = new ArrayBuffer(44 + len * 2);
+  const dv = new DataView(wavBuf);
+  const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(off + i, s.charCodeAt(i)); };
+  writeStr(0, 'RIFF'); dv.setUint32(4, 36 + len * 2, true);
+  writeStr(8, 'WAVE'); writeStr(12, 'fmt '); dv.setUint32(16, 16, true);
+  dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+  dv.setUint32(24, sampleRate, true); dv.setUint32(28, sampleRate * 2, true);
+  dv.setUint16(32, 2, true); dv.setUint16(34, 16, true);
+  writeStr(36, 'data'); dv.setUint32(40, len * 2, true);
+  let offset = 44;
+  for (let i = startIdx; i < endIdx; i++) {
+    const s = Math.max(-1, Math.min(1, samples[i]));
+    dv.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+    offset += 2;
+  }
+  return new Blob([wavBuf], { type: 'audio/wav' });
+}
+
+async function decodeMediaToMonoChunks(file, chunkSec = 450) {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) throw new Error('此瀏覽器不支援 Web Audio API 抽音。');
+  const ab = await file.arrayBuffer();
+  const ctx = new AudioCtx();
+  try {
+    const decoded = await ctx.decodeAudioData(ab.slice(0));
+    const targetRate = 16000;
+    const outLen = Math.max(1, Math.floor(decoded.duration * targetRate));
+    const offCtx = new OfflineAudioContext(1, outLen, targetRate);
+    const src = offCtx.createBufferSource();
+    src.buffer = decoded;
+    src.connect(offCtx.destination);
+    src.start(0);
+    const rendered = await offCtx.startRendering();
+    const samples = rendered.getChannelData(0);
+    const stepSamples = Math.floor(chunkSec * targetRate);
+    const chunks = [];
+    for (let s = 0; s < samples.length; s += stepSamples) {
+      const e = Math.min(samples.length, s + stepSamples);
+      chunks.push({
+        blob: encodeFloat32SliceToWavBlob(samples, s, e, targetRate),
+        offsetSec: s / targetRate,
+        durationSec: (e - s) / targetRate
+      });
+    }
+    return { samples, sampleRate: targetRate, duration: samples.length / targetRate, chunks };
+  } finally {
+    try { await ctx.close(); } catch (_) {}
+  }
+}
+
+function snapWebCuesToVadEnergy(cues, samples, sampleRate, frameMs = 20) {
+  if (!cues.length || !samples || !samples.length || !sampleRate) return cues;
+  const frameLen = Math.max(1, Math.floor((sampleRate * frameMs) / 1000));
+  const nFrames = Math.floor(samples.length / frameLen);
+  if (nFrames < 10) return cues;
+  const rms = new Float32Array(nFrames);
+  for (let f = 0; f < nFrames; f++) {
+    const base = f * frameLen;
+    let acc = 0, cnt = 0;
+    for (let k = 0; k < frameLen; k += 2) {
+      const v = samples[base + k];
+      acc += v * v;
+      cnt++;
+    }
+    rms[f] = Math.sqrt(acc / Math.max(1, cnt));
+  }
+  const sorted = Float32Array.from(rms).sort();
+  const noiseFloor = sorted[Math.floor(0.15 * (nFrames - 1))];
+  const medEnergy = sorted[Math.floor(0.50 * (nFrames - 1))];
+  const speechThresh = Math.max(noiseFloor * 2.5, medEnergy * 0.28, 0.008);
+  const frameSec = frameMs / 1000;
+  const totalDur = nFrames * frameSec;
+  const toF = sec => Math.max(0, Math.min(nFrames - 1, Math.round(sec / frameSec)));
+
+  let prevEnd = 0;
+  return cues.map((c, idx) => {
+    let st = Math.max(prevEnd, c.st);
+    let en = Math.max(st + 0.35, Math.min(totalDur, c.en));
+    const nextSt = idx + 1 < cues.length ? cues[idx + 1].st : totalDur;
+    const loF = toF(Math.max(prevEnd, st - 0.14));
+    const hiF = toF(Math.min(en - 0.30, st + 0.24));
+    let onsetF = -1;
+    for (let f = loF; f < hiF; f++) {
+      if (rms[f] >= speechThresh && (f + 1 >= nFrames || rms[f + 1] >= speechThresh * 0.8)) {
+        onsetF = f; break;
+      }
+    }
+    if (onsetF >= 0) {
+      const newSt = Math.max(prevEnd, onsetF * frameSec - 0.04);
+      if (newSt < en - 0.30) st = newSt;
+    }
+    const endF = toF(en);
+    if (rms[endF] < speechThresh * 0.7) {
+      const backLo = toF(Math.max(st + 0.35, en - 0.25));
+      let lastSp = -1;
+      for (let f = endF; f >= backLo; f--) {
+        if (rms[f] >= speechThresh) { lastSp = f; break; }
+      }
+      if (lastSp >= 0) {
+        const cap = nextSt > st + 0.4 ? nextSt - 0.02 : totalDur;
+        const newEn = Math.min(cap, (lastSp + 1) * frameSec + 0.08);
+        if (newEn >= st + 0.35) en = newEn;
+      }
+    }
+    prevEnd = en;
+    return { st, en, text: c.text };
+  });
+}
+
+let _webPreviewMediaUrl = '';
+let _webPreviewVttUrl = '';
+
+function parseWebSrtTime(ts) {
+  const m = String(ts || '').trim().match(/(\d+):(\d+):(\d+)[,.](\d+)/);
+  if (!m) return 0;
+  return Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]) + Number(m[4].padEnd(3, '0').slice(0, 3)) / 1000;
+}
+
+function parseWebSrtToCues(srtText) {
+  const blocks = String(srtText || '').trim().split(/\r?\n\r?\n+/);
+  const cues = [];
+  for (const b of blocks) {
+    const lines = b.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    const tIdx = lines.findIndex(l => l.includes('-->'));
+    if (tIdx < 0) continue;
+    const parts = lines[tIdx].split('-->');
+    if (parts.length < 2) continue;
+    const text = lines.slice(tIdx + 1).join('\n').trim();
+    if (!text) continue;
+    cues.push({ st: parseWebSrtTime(parts[0]), en: parseWebSrtTime(parts[1]), text });
+  }
+  return cues;
+}
+
+function formatWebVttTime(sec) {
+  return formatWebSrtTime(sec).replace(',', '.');
+}
+
+function loadWebSrtPreview(file, srtText) {
+  const box = document.getElementById('srtPreviewBox');
+  const vid = document.getElementById('srtPreviewVideo');
+  if (!box || !vid) return;
+  box.style.display = 'block';
+  if (file) {
+    if (_webPreviewMediaUrl) { try { URL.revokeObjectURL(_webPreviewMediaUrl); } catch (_) {} }
+    _webPreviewMediaUrl = URL.createObjectURL(file);
+    vid.src = _webPreviewMediaUrl;
+  }
+  refreshWebSrtPreviewFromText(srtText);
+}
+
+function refreshWebSrtPreviewFromText(overrideText) {
+  const vid = document.getElementById('srtPreviewVideo');
+  const listEl = document.getElementById('srtCueList');
+  const srtText = typeof overrideText === 'string' ? overrideText : (document.getElementById('fileOutput')?.value || '');
+  const cues = parseWebSrtToCues(srtText);
+  if (vid) {
+    Array.from(vid.querySelectorAll('track')).forEach(t => t.remove());
+    if (_webPreviewVttUrl) { try { URL.revokeObjectURL(_webPreviewVttUrl); } catch (_) {} }
+    const vtt = 'WEBVTT\n\n' + cues.map((c, i) => `${i + 1}\n${formatWebVttTime(c.st)} --> ${formatWebVttTime(c.en)}\n${c.text}`).join('\n\n') + '\n';
+    _webPreviewVttUrl = URL.createObjectURL(new Blob([vtt], { type: 'text/vtt;charset=utf-8' }));
+    const tr = document.createElement('track');
+    tr.kind = 'subtitles'; tr.label = '繁中字幕'; tr.srclang = 'zh'; tr.default = true; tr.src = _webPreviewVttUrl;
+    vid.appendChild(tr);
+    setTimeout(() => { try { if (vid.textTracks && vid.textTracks[0]) vid.textTracks[0].mode = 'showing'; } catch (_) {} }, 50);
+  }
+  if (listEl) {
+    listEl.innerHTML = '';
+    cues.forEach((c, i) => {
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;gap:8px;padding:6px 10px;border-bottom:1px solid #f1f5f9;cursor:pointer;align-items:baseline;';
+      row.onmouseenter = () => { row.style.background = '#f0fdfa'; };
+      row.onmouseleave = () => { row.style.background = '#fff'; };
+      row.onclick = () => {
+        if (vid) { vid.currentTime = Math.max(0, c.st + 0.01); vid.play().catch(() => {}); }
+      };
+      const tSpan = document.createElement('span');
+      tSpan.style.cssText = 'color:#0d9488;font-family:monospace;font-size:11.5px;white-space:nowrap;';
+      tSpan.textContent = `${String(i + 1).padStart(2, '0')} | ${formatWebSrtTime(c.st).slice(3, 11)}`;
+      const txtSpan = document.createElement('span');
+      txtSpan.style.cssText = 'color:#1e293b;flex:1;';
+      txtSpan.textContent = c.text;
+      row.appendChild(tSpan); row.appendChild(txtSpan);
+      listEl.appendChild(row);
+    });
+  }
+}
+
+function shiftWebSrtTime(deltaSec) {
+  const out = document.getElementById('fileOutput');
+  if (!out) return;
+  const cues = parseWebSrtToCues(out.value);
+  if (!cues.length) return;
+  const shifted = cues.map((c, i) => {
+    const st = Math.max(0, c.st + deltaSec);
+    const en = Math.max(st + 0.25, c.en + deltaSec);
+    return `${i + 1}\n${formatWebSrtTime(st)} --> ${formatWebSrtTime(en)}\n${c.text}`;
+  });
+  out.value = shifted.join('\n\n') + '\n';
+  refreshWebSrtPreviewFromText(out.value);
+}
+
 async function processAudioFile(mode) {
   const f = document.getElementById('audioFileInput').files[0];
   const st = document.getElementById('fileStatus');
   const out = document.getElementById('fileOutput');
   if (!f) { st.className = 'status err'; st.textContent = '請先選擇一個錄音檔或影片檔！'; return; }
   const isVid = isWebVideoFile(f);
-  let payloadBlob = f;
-  let payloadMime = guessWebAudioMime(f);
   try {
-    if (isVid) {
-      if (f.size > 250 * 1024 * 1024) {
-        st.className = 'status err';
-        st.textContent = '網頁版影片上限為 250 MB；超大影片建議使用 Windows 或 Android 版（本機無損抽音支援上 GB 影片）。';
-        return;
-      }
-      st.className = 'status'; st.textContent = `🎬 偵測到影片檔 ${f.name}（${(f.size / 1048576).toFixed(1)} MB），正在瀏覽器本機抽離純音軌...`;
-      try {
-        payloadBlob = await extractAudioWavFromVideoInBrowser(f);
-        payloadMime = 'audio/wav';
-        st.textContent = `✅ 音軌抽離完成（${(payloadBlob.size / 1048576).toFixed(1)} MB），正在送交 AI 轉錄...`;
-      } catch (decErr) {
-        if (f.size <= 15 * 1024 * 1024) {
-          payloadBlob = f;
-          payloadMime = guessWebAudioMime(f);
-        } else {
-          throw new Error('此影片編碼瀏覽器無法直接解碼，請改用 Windows 版或 Android 版處理（' + decErr.message + '）');
-        }
-      }
-    }
-    if (payloadBlob.size > 18 * 1024 * 1024) {
-      st.className = 'status err';
-      st.textContent = `抽離後的音訊為 ${(payloadBlob.size / 1048576).toFixed(1)} MB，超過網頁版單次 18 MB 上限；超長影片請改用 Windows 版或 Android 版自動大檔上傳。`;
-      return;
-    }
-    if (!isVid) {
-      st.className = 'status'; st.textContent = `✨ 正在處理 ${f.name}（${(f.size / 1048576).toFixed(1)} MB）...`;
-    }
-    const b64 = await blobToBase64(payloadBlob);
     const extra = `${buildVocabPrompt()}${buildCustomInst()}`;
     const prompts = {
       transcript: `你是中英雙語逐字稿整理專家，請依說話者實際使用的語言輸出乾淨流暢的逐字稿（中文轉為台灣繁體中文，英文直接保留英文原文、不可翻譯成中文）。${extra}`,
-      summary: `你是台灣繁體中文重點摘要專家，輸出【核心結論】【重點條列】【待辦事項】。${extra}`,
-      soap: `你是台灣臨床醫療病歷整理專家，請將錄音整理為標準繁體中文 SOAP 格式（S／O／A／P）。${extra}`
+      summary: `你是台灣繁體中文重點摘要專家，輸出【核心結論】【重點條列】【待辦事項】。${extra}`
     };
-    const res = await callGeminiStream(
-      [{ inlineData: { mimeType: payloadMime, data: b64 } }, { text: '請處理這份音訊檔案。' }],
-      prompts[mode] || prompts.transcript,
-      p => { out.value = p; }
-    );
+    let chunks = [];
+    if (isVid || f.size > 16 * 1024 * 1024) {
+      st.className = 'status'; st.textContent = `🎬 正在瀏覽器本機解碼並自動分段（${f.name}，${(f.size / 1048576).toFixed(1)} MB）...`;
+      try {
+        const dec = await decodeMediaToMonoChunks(f, 450);
+        chunks = dec.chunks.map(c => ({ blob: c.blob, mime: 'audio/wav' }));
+      } catch (decErr) {
+        if (f.size <= 16 * 1024 * 1024) {
+          chunks = [{ blob: f, mime: guessWebAudioMime(f) }];
+        } else {
+          throw new Error('此影音編碼瀏覽器無法解碼，較大檔案請改用 Windows 或 Android 版處理（' + decErr.message + '）');
+        }
+      }
+    } else {
+      chunks = [{ blob: f, mime: guessWebAudioMime(f) }];
+    }
+
+    const partsOut = [];
+    for (let ci = 0; ci < chunks.length; ci++) {
+      st.className = 'status';
+      st.textContent = chunks.length > 1
+        ? `✨ 正在處理第 ${ci + 1} / ${chunks.length} 段（超長影音自動分段）...`
+        : `✨ 正在處理 ${f.name}（${(f.size / 1048576).toFixed(1)} MB）...`;
+      const b64 = await blobToBase64(chunks[ci].blob);
+      const partRes = await callGeminiStream(
+        [{ inlineData: { mimeType: chunks[ci].mime, data: b64 } }, { text: '請處理這份音訊檔案。' }],
+        prompts[mode] || prompts.transcript,
+        p => { out.value = [...partsOut, p].join('\n\n'); }
+      );
+      if (partRes && partRes.trim()) partsOut.push(partRes.trim());
+    }
+    const res = partsOut.join('\n\n');
+    out.value = res;
     if (res && !document.getElementById('chkIncognito').checked) {
       state.history.unshift({ id: Date.now().toString(36), created_at: new Date().toLocaleString('zh-TW'), mode: 'audio_file', output_text: res, duration_sec: 0, model: `gemini:${state.model}` });
       state.history = state.history.slice(0, 500);
       saveState();
     }
-    st.className = 'status ok'; st.textContent = isVid ? '✅ 影片抽音與轉錄完成！' : '✅ 錄音檔處理完成！';
+    st.className = 'status ok'; st.textContent = chunks.length > 1 ? `✅ 超長影音自動分段處理完成（共 ${chunks.length} 段）！` : (isVid ? '✅ 影片抽音與轉錄完成！' : '✅ 錄音檔處理完成！');
   } catch (err) { st.className = 'status err'; st.textContent = '❌ ' + err.message; }
 }
 
@@ -1636,95 +1850,30 @@ async function processAudioFileSrt() {
   }
   const st = document.getElementById('fileStatus'), out = document.getElementById('fileOutput');
   try {
-    let payloadBlob = f, payloadMime = guessWebAudioMime(f), payloadName = f.name;
-    if (isWebVideoFile(f)) {
-      st.className = 'status'; st.textContent = `🎬 正在瀏覽器本機抽離影片純音軌（${f.name}）...`;
-      payloadBlob = await extractAudioWavFromVideoInBrowser(f);
-      payloadMime = 'audio/wav';
-      payloadName = f.name.replace(/\.[^.]+$/, '') + '.wav';
+    let decodedPcm = null;
+    let decodedSr = 16000;
+    let chunks = [];
+    st.className = 'status';
+    st.textContent = `🎬 正在瀏覽器本機解碼音軌並準備處理（${f.name}，${(f.size / 1048576).toFixed(1)} MB）...`;
+    try {
+      const dec = await decodeMediaToMonoChunks(f, 450);
+      decodedPcm = dec.samples;
+      decodedSr = dec.sampleRate;
+      chunks = dec.chunks.map((c, idx) => ({
+        blob: c.blob,
+        mime: 'audio/wav',
+        name: `${f.name.replace(/\.[^.]+$/, '')}_part${idx + 1}.wav`,
+        offsetSec: c.offsetSec
+      }));
+    } catch (decErr) {
+      if (f.size <= 24 * 1024 * 1024 && !isWebVideoFile(f)) {
+        chunks = [{ blob: f, mime: guessWebAudioMime(f), name: f.name, offsetSec: 0 }];
+      } else {
+        throw new Error('此影音編碼瀏覽器無法解碼，較大檔案請改用 Windows 或 Android 版處理（' + decErr.message + '）');
+      }
     }
-    if (payloadBlob.size > 24 * 1024 * 1024) {
-      throw new Error(`音訊檔案為 ${(payloadBlob.size / 1048576).toFixed(1)} MB，超過網頁版單次 24 MB 上限；較長影片請改用 Windows 或 Android 版（會自動分段壓縮）。`);
-    }
+
     const skipRe = /[\s，。、；：？！,.;:?!'"「」『』（）()【】《》—…\-]+/g;
-    const wChars = [];
-    let timingSourceLabel = '';
-
-    // 優先嘗試 Deepgram Nova-2 高精度詞級時間軸；若額度用完（402/429）或連線失敗，自動無縫退回 Groq Whisper！
-    if (dgKey) {
-      try {
-        st.className = 'status'; st.textContent = '⏱️ 步驟 1/2：正在優先以 Deepgram Nova-2 擷取高精度詞級毫秒時間軸...';
-        const dgResp = await fetch('https://api.deepgram.com/v1/listen?model=nova-2&language=zh-TW&punctuate=true&smart_format=true', {
-          method: 'POST',
-          headers: { Authorization: `Token ${dgKey}`, 'Content-Type': payloadMime || 'audio/mpeg' },
-          body: payloadBlob
-        });
-        if (!dgResp.ok) throw new Error(`Deepgram HTTP ${dgResp.status}`);
-        const dgJson = await dgResp.json();
-        const dgWords = dgJson?.results?.channels?.[0]?.alternatives?.[0]?.words || [];
-        for (const w of dgWords) {
-          const txt = String(w.punctuated_word || w.word || '').toLowerCase().replace(skipRe, '');
-          if (!txt) continue;
-          const stS = Number(w.start || 0), enS = Math.max(stS + 0.05, Number(w.end || stS + 0.2));
-          const dur = enS - stS;
-          for (let i = 0; i < txt.length; i++) {
-            wChars.push({ ch: txt[i], st: stS + dur * (i / txt.length), en: stS + dur * ((i + 1) / txt.length) });
-          }
-        }
-        if (wChars.length) timingSourceLabel = 'Deepgram Nova-2 時間軸';
-      } catch (dgErr) {
-        if (!groqKey) throw new Error(`Deepgram 時間軸失敗（${dgErr.message}），且尚未設定備援 Groq Whisper Key。`);
-        st.textContent = `⚠️ Deepgram 暫時無法使用（${dgErr.message}），已自動切換至免費 Groq Whisper 時間軸...`;
-      }
-    }
-
-    if (!wChars.length) {
-      if (!groqKey) throw new Error('未取得有效語音時間軸，請確認 Deepgram 或 Groq Whisper Key 設定。');
-      st.className = 'status'; st.textContent = '⏱️ 步驟 1/2：正在以免費 Groq Whisper 擷取詞級毫秒時間軸...';
-      async function callGroqWhisper(modelName, withWordGranularity) {
-        const fd = new FormData();
-        fd.append('file', payloadBlob, payloadName);
-        fd.append('model', modelName);
-        fd.append('response_format', 'verbose_json');
-        if (withWordGranularity) fd.append('timestamp_granularities[]', 'word');
-        fd.append('timestamp_granularities[]', 'segment');
-        return fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
-          method: 'POST',
-          headers: { Authorization: `Bearer ${groqKey}` },
-          body: fd
-        });
-      }
-      let wResp = await callGroqWhisper('whisper-large-v3-turbo', true);
-      if (!wResp.ok && (wResp.status === 400 || wResp.status === 422)) {
-        wResp = await callGroqWhisper('whisper-large-v3-turbo', false);
-      }
-      if (!wResp.ok) throw new Error(`Groq Whisper 時間軸失敗（HTTP ${wResp.status}）：${(await wResp.text()).slice(0, 220)}`);
-      const wJson = await wResp.json();
-      const srcItems = (Array.isArray(wJson.words) && wJson.words.length) ? wJson.words : (wJson.segments || []);
-      for (const item of srcItems) {
-        const txt = String(item.word || item.text || '').toLowerCase().replace(skipRe, '');
-        if (!txt) continue;
-        const stS = Number(item.start || 0), enS = Math.max(stS + 0.05, Number(item.end || stS + 0.2));
-        const dur = enS - stS;
-        for (let i = 0; i < txt.length; i++) {
-          wChars.push({ ch: txt[i], st: stS + dur * (i / txt.length), en: stS + dur * ((i + 1) / txt.length) });
-        }
-      }
-      timingSourceLabel = 'Groq Whisper 時間軸';
-    }
-    if (!wChars.length) throw new Error('未從音訊中偵測到有效語音時間軸。');
-
-    st.textContent = '✨ 步驟 2/2：正在以 Google Gemini 直接聆聽原音產出逐字稿與語意斷句（強制對齊時間軸）...';
-    const b64 = await blobToBase64(payloadBlob);
-    const sysPrompt = `你是頂級台灣繁體中文逐字稿字幕聽打師。請直接仔細聆聽這段音訊，將說話者的內容逐字轉錄並依真實語意與詞彙邊界自然斷句：\n1. 嚴格逐字稿原則（不可改寫語氣）：忠實還原說話者原話，使用台灣繁體中文（英文專有名詞與整句英文保留英文原字），嚴禁潤飾語氣或增刪原話。\n2. 完美語意自然斷句：每行控制在 15 個中文字以內，務必在完整詞彙處換行，絕不可劈開詞彙。\n3. 移除句中與句尾的逗號「，」與句號「。」（保留？！與小數點）。\n4. 每條字幕佔獨立一行，只輸出純文字，不加編號或時間戳。${buildVocabPrompt()}${buildCustomInst()}`;
-    const rawLines = await callGeminiStream(
-      [{ inlineData: { mimeType: payloadMime, data: b64 } }, { text: '請仔細聆聽這段音訊，嚴格依原話逐字轉錄並依自然語意斷句（每行一條字幕，不可劈開詞彙）。' }],
-      sysPrompt,
-      () => {}
-    );
-    const lines = rawLines.split(/\r?\n/).map(s => s.trim().replace(/^\d+[\.\)．、]\s*/, '').trim()).filter(s => s && !s.startsWith('```'));
-    if (!lines.length) throw new Error('Gemini 未回傳有效字幕行。');
-
     const alignNormMap = {
       '0':'零','1':'一','2':'二','3':'三','4':'四','5':'五','6':'六','7':'七','8':'八','9':'九',
       '〇':'零','兩':'二','两':'二','台':'臺','里':'裡','裏':'裡','么':'麼','爲':'為',
@@ -1736,119 +1885,208 @@ async function processAudioFileSrt() {
       '实':'實','际':'際','况':'況','进':'進','关':'關','系':'係','电':'電','脑':'腦','网':'網','页':'頁'
     };
     const normAlignCh = ch => alignNormMap[ch] || ch;
-    for (let wi = 0; wi < wChars.length; wi++) wChars[wi].ch = normAlignCh(wChars[wi].ch);
+    const sysPrompt = `你是頂級台灣繁體中文逐字稿字幕聽打師。請直接仔細聆聽這段音訊，將說話者的內容逐字轉錄並依真實語意與詞彙邊界自然斷句：\n1. 嚴格逐字稿原則（不可改寫語氣）：忠實還原說話者原話，使用台灣繁體中文（英文專有名詞與整句英文保留英文原字），嚴禁潤飾語氣或增刪原話。\n2. 完美語意自然斷句：每行控制在 15 個中文字以內，務必在完整詞彙處換行，絕不可劈開詞彙。\n3. 移除句中與句尾的逗號「，」與句號「。」（保留？！與小數點）。\n4. 每條字幕佔獨立一行，只輸出純文字，不加編號或時間戳。${buildVocabPrompt()}${buildCustomInst()}`;
 
-    const gChars = [], spans = [];
-    for (const ln of lines) {
-      const clean = ln.toLowerCase().replace(skipRe, '');
-      const stI = gChars.length;
-      for (const ch of clean) gChars.push(normAlignCh(ch));
-      spans.push({ stI, enI: gChars.length, text: ln });
-    }
-    const nG = gChars.length, nW = wChars.length;
-    const anchors = [];
-    if (nG > 0 && nW > 0) {
-      const band = Math.max(120, Math.floor(0.20 * Math.max(nG, nW)));
-      const NEG = -1e9;
-      const rowLos = new Int32Array(nG + 1);
-      const btRows = new Array(nG + 1);
-      const jHi0 = Math.min(nW, band);
-      let prevLo = 0;
-      let prevDp = new Int32Array(jHi0 + 1);
-      const bt0 = new Uint8Array(jHi0 + 1);
-      for (let j = 0; j <= jHi0; j++) { prevDp[j] = -2 * j; bt0[j] = 2; }
-      btRows[0] = bt0;
-      for (let i = 1; i <= nG; i++) {
-        const center = Math.floor((i * nW) / nG);
-        const jLo = Math.max(0, center - band);
-        const jHi = Math.min(nW, center + band);
-        const width = jHi - jLo + 1;
-        rowLos[i] = jLo;
-        const currDp = new Int32Array(width);
-        const bt = new Uint8Array(width);
-        const gc = gChars[i - 1];
-        const prevHi = prevLo + prevDp.length - 1;
-        for (let idx = 0; idx < width; idx++) {
-          const j = jLo + idx;
-          let best = NEG, bdir = 0;
-          if (j > 0 && j - 1 >= prevLo && j - 1 <= prevHi) {
-            const sc = prevDp[j - 1 - prevLo] + (gc === wChars[j - 1].ch ? 3 : -1);
-            if (sc > best) { best = sc; bdir = 0; }
+    const allCues = [];
+    let timingSourceLabel = '';
+    for (let ci = 0; ci < chunks.length; ci++) {
+      const ck = chunks[ci];
+      const partTag = chunks.length > 1 ? `（第 ${ci + 1}/${chunks.length} 段）` : '';
+      const wChars = [];
+
+      if (dgKey) {
+        try {
+          st.className = 'status'; st.textContent = `⏱️ 步驟 1/2${partTag}：正在優先以 Deepgram Nova-2 擷取高精度詞級毫秒時間軸...`;
+          const dgResp = await fetch('https://api.deepgram.com/v1/listen?model=nova-2&language=zh-TW&punctuate=true&smart_format=true', {
+            method: 'POST',
+            headers: { Authorization: `Token ${dgKey}`, 'Content-Type': ck.mime || 'audio/wav' },
+            body: ck.blob
+          });
+          if (!dgResp.ok) throw new Error(`Deepgram HTTP ${dgResp.status}`);
+          const dgJson = await dgResp.json();
+          const dgWords = dgJson?.results?.channels?.[0]?.alternatives?.[0]?.words || [];
+          for (const w of dgWords) {
+            const txt = String(w.punctuated_word || w.word || '').toLowerCase().replace(skipRe, '');
+            if (!txt) continue;
+            const stS = Number(w.start || 0) + ck.offsetSec;
+            const enS = Math.max(stS + 0.05, Number(w.end || (Number(w.start || 0) + 0.2)) + ck.offsetSec);
+            const dur = enS - stS;
+            for (let i = 0; i < txt.length; i++) {
+              wChars.push({ ch: normAlignCh(txt[i]), st: stS + dur * (i / txt.length), en: stS + dur * ((i + 1) / txt.length) });
+            }
           }
-          if (j >= prevLo && j <= prevHi) {
-            const sc = prevDp[j - prevLo] - 2;
-            if (sc > best) { best = sc; bdir = 1; }
-          }
-          if (idx > 0) {
-            const sc = currDp[idx - 1] - 2;
-            if (sc > best) { best = sc; bdir = 2; }
-          }
-          currDp[idx] = best;
-          bt[idx] = bdir;
-        }
-        prevDp = currDp;
-        prevLo = jLo;
-        btRows[i] = bt;
-      }
-      let bi = nG, bj = Math.min(nW, rowLos[nG] + btRows[nG].length - 1);
-      while (bi > 0 && bj > 0) {
-        const lo = rowLos[bi], idx = bj - lo;
-        if (idx < 0 || idx >= btRows[bi].length) break;
-        const d = btRows[bi][idx];
-        if (d === 0) {
-          if (gChars[bi - 1] === wChars[bj - 1].ch) anchors.push([bi - 1, bj - 1]);
-          bi--; bj--;
-        } else if (d === 1) { bi--; } else { bj--; }
-      }
-      anchors.reverse();
-    }
-    const totalSt = wChars[0].st, totalEn = wChars[nW - 1].en;
-    const gTimes = new Array(nG);
-    if (!anchors.length) {
-      const dur = Math.max(0.5, totalEn - totalSt);
-      for (let i = 0; i < nG; i++) gTimes[i] = [totalSt + dur * (i / nG), totalSt + dur * ((i + 1) / nG)];
-    } else {
-      const [fGi, fWi] = anchors[0];
-      if (fGi > 0) {
-        const sp = Math.max(0.05, wChars[fWi].st - totalSt);
-        for (let i = 0; i < fGi; i++) gTimes[i] = [totalSt + sp * (i / fGi), totalSt + sp * ((i + 1) / fGi)];
-      }
-      for (let a = 0; a < anchors.length; a++) {
-        const [gi, wi] = anchors[a];
-        gTimes[gi] = [wChars[wi].st, wChars[wi].en];
-        if (a + 1 < anchors.length) {
-          const [ngi, nwi] = anchors[a + 1];
-          const gap = ngi - gi - 1;
-          if (gap > 0) {
-            const t0 = wChars[wi].en, t1 = Math.max(t0 + 0.05, wChars[nwi].st), sp = t1 - t0;
-            for (let k = 0; k < gap; k++) gTimes[gi + 1 + k] = [t0 + sp * (k / gap), t0 + sp * ((k + 1) / gap)];
-          }
+          if (wChars.length) timingSourceLabel = 'Deepgram Nova-2 時間軸';
+        } catch (dgErr) {
+          if (!groqKey) throw new Error(`Deepgram 時間軸失敗（${dgErr.message}），且尚未設定備援 Groq Whisper Key。`);
+          st.textContent = `⚠️ Deepgram 暫時無法使用（${dgErr.message}），已自動切換至免費 Groq Whisper 時間軸...`;
         }
       }
-      const [lGi, lWi] = anchors[anchors.length - 1];
-      const tail = nG - 1 - lGi;
-      if (tail > 0) {
-        const t0 = wChars[lWi].en, t1 = Math.max(t0 + 0.05, totalEn), sp = t1 - t0;
-        for (let k = 0; k < tail; k++) gTimes[lGi + 1 + k] = [t0 + sp * (k / tail), t0 + sp * ((k + 1) / tail)];
+
+      if (!wChars.length) {
+        if (!groqKey) throw new Error('未取得有效語音時間軸，請確認 Deepgram 或 Groq Whisper Key 設定。');
+        st.className = 'status'; st.textContent = `⏱️ 步驟 1/2${partTag}：正在以免費 Groq Whisper 擷取詞級毫秒時間軸...`;
+        async function callGroqWhisper(modelName, withWordGranularity) {
+          const fd = new FormData();
+          fd.append('file', ck.blob, ck.name);
+          fd.append('model', modelName);
+          fd.append('response_format', 'verbose_json');
+          if (withWordGranularity) fd.append('timestamp_granularities[]', 'word');
+          fd.append('timestamp_granularities[]', 'segment');
+          return fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${groqKey}` },
+            body: fd
+          });
+        }
+        let wResp = await callGroqWhisper('whisper-large-v3-turbo', true);
+        if (!wResp.ok && (wResp.status === 400 || wResp.status === 422)) {
+          wResp = await callGroqWhisper('whisper-large-v3-turbo', false);
+        }
+        if (!wResp.ok) throw new Error(`Groq Whisper 時間軸失敗（HTTP ${wResp.status}）：${(await wResp.text()).slice(0, 220)}`);
+        const wJson = await wResp.json();
+        const srcItems = (Array.isArray(wJson.words) && wJson.words.length) ? wJson.words : (wJson.segments || []);
+        for (const item of srcItems) {
+          const txt = String(item.word || item.text || '').toLowerCase().replace(skipRe, '');
+          if (!txt) continue;
+          const stS = Number(item.start || 0) + ck.offsetSec;
+          const enS = Math.max(stS + 0.05, Number(item.end || (Number(item.start || 0) + 0.2)) + ck.offsetSec);
+          const dur = enS - stS;
+          for (let i = 0; i < txt.length; i++) {
+            wChars.push({ ch: normAlignCh(txt[i]), st: stS + dur * (i / txt.length), en: stS + dur * ((i + 1) / txt.length) });
+          }
+        }
+        if (!timingSourceLabel) timingSourceLabel = 'Groq Whisper 時間軸';
+      }
+      if (!wChars.length) continue;
+
+      st.textContent = `✨ 步驟 2/2${partTag}：正在以 Google Gemini 直接聆聽原音產出逐字稿與語意斷句（全域 DP 強制對齊）...`;
+      const b64 = await blobToBase64(ck.blob);
+      const rawLines = await callGeminiStream(
+        [{ inlineData: { mimeType: ck.mime, data: b64 } }, { text: '請仔細聆聽這段音訊，嚴格依原話逐字轉錄並依自然語意斷句（每行一條字幕，不可劈開詞彙）。' }],
+        sysPrompt,
+        () => {}
+      );
+      const lines = rawLines.split(/\r?\n/).map(s => s.trim().replace(/^\d+[\.\)．、]\s*/, '').trim()).filter(s => s && !s.startsWith('```'));
+      if (!lines.length) continue;
+
+      const gChars = [], spans = [];
+      for (const ln of lines) {
+        const clean = ln.toLowerCase().replace(skipRe, '');
+        const stI = gChars.length;
+        for (const ch of clean) gChars.push(normAlignCh(ch));
+        spans.push({ stI, enI: gChars.length, text: ln });
+      }
+      const nG = gChars.length, nW = wChars.length;
+      const anchors = [];
+      if (nG > 0 && nW > 0) {
+        const band = Math.max(120, Math.floor(0.20 * Math.max(nG, nW)));
+        const NEG = -1e9;
+        const rowLos = new Int32Array(nG + 1);
+        const btRows = new Array(nG + 1);
+        const jHi0 = Math.min(nW, band);
+        let prevLo = 0;
+        let prevDp = new Int32Array(jHi0 + 1);
+        const bt0 = new Uint8Array(jHi0 + 1);
+        for (let j = 0; j <= jHi0; j++) { prevDp[j] = -2 * j; bt0[j] = 2; }
+        btRows[0] = bt0;
+        for (let i = 1; i <= nG; i++) {
+          const center = Math.floor((i * nW) / nG);
+          const jLo = Math.max(0, center - band);
+          const jHi = Math.min(nW, center + band);
+          const width = jHi - jLo + 1;
+          rowLos[i] = jLo;
+          const currDp = new Int32Array(width);
+          const bt = new Uint8Array(width);
+          const gc = gChars[i - 1];
+          const prevHi = prevLo + prevDp.length - 1;
+          for (let idx = 0; idx < width; idx++) {
+            const j = jLo + idx;
+            let best = NEG, bdir = 0;
+            if (j > 0 && j - 1 >= prevLo && j - 1 <= prevHi) {
+              const sc = prevDp[j - 1 - prevLo] + (gc === wChars[j - 1].ch ? 3 : -1);
+              if (sc > best) { best = sc; bdir = 0; }
+            }
+            if (j >= prevLo && j <= prevHi) {
+              const sc = prevDp[j - prevLo] - 2;
+              if (sc > best) { best = sc; bdir = 1; }
+            }
+            if (idx > 0) {
+              const sc = currDp[idx - 1] - 2;
+              if (sc > best) { best = sc; bdir = 2; }
+            }
+            currDp[idx] = best;
+            bt[idx] = bdir;
+          }
+          prevDp = currDp;
+          prevLo = jLo;
+          btRows[i] = bt;
+        }
+        let bi = nG, bj = Math.min(nW, rowLos[nG] + btRows[nG].length - 1);
+        while (bi > 0 && bj > 0) {
+          const lo = rowLos[bi], idx = bj - lo;
+          if (idx < 0 || idx >= btRows[bi].length) break;
+          const d = btRows[bi][idx];
+          if (d === 0) {
+            if (gChars[bi - 1] === wChars[bj - 1].ch) anchors.push([bi - 1, bj - 1]);
+            bi--; bj--;
+          } else if (d === 1) { bi--; } else { bj--; }
+        }
+        anchors.reverse();
+      }
+      const totalSt = wChars[0].st, totalEn = wChars[nW - 1].en;
+      const gTimes = new Array(nG);
+      if (!anchors.length) {
+        const dur = Math.max(0.5, totalEn - totalSt);
+        for (let i = 0; i < nG; i++) gTimes[i] = [totalSt + dur * (i / nG), totalSt + dur * ((i + 1) / nG)];
+      } else {
+        const [fGi, fWi] = anchors[0];
+        if (fGi > 0) {
+          const sp = Math.max(0.05, wChars[fWi].st - totalSt);
+          for (let i = 0; i < fGi; i++) gTimes[i] = [totalSt + sp * (i / fGi), totalSt + sp * ((i + 1) / fGi)];
+        }
+        for (let a = 0; a < anchors.length; a++) {
+          const [gi, wi] = anchors[a];
+          gTimes[gi] = [wChars[wi].st, wChars[wi].en];
+          if (a + 1 < anchors.length) {
+            const [ngi, nwi] = anchors[a + 1];
+            const gap = ngi - gi - 1;
+            if (gap > 0) {
+              const t0 = wChars[wi].en, t1 = Math.max(t0 + 0.05, wChars[nwi].st), sp = t1 - t0;
+              for (let k = 0; k < gap; k++) gTimes[gi + 1 + k] = [t0 + sp * (k / gap), t0 + sp * ((k + 1) / gap)];
+            }
+          }
+        }
+        const [lGi, lWi] = anchors[anchors.length - 1];
+        const tail = nG - 1 - lGi;
+        if (tail > 0) {
+          const t0 = wChars[lWi].en, t1 = Math.max(t0 + 0.05, totalEn), sp = t1 - t0;
+          for (let k = 0; k < tail; k++) gTimes[lGi + 1 + k] = [t0 + sp * (k / tail), t0 + sp * ((k + 1) / tail)];
+        }
+      }
+      let prevEnd = totalSt;
+      for (let i = 0; i < spans.length; i++) {
+        const sp = spans[i];
+        let stS = sp.enI > sp.stI ? gTimes[sp.stI][0] : prevEnd;
+        let enS = sp.enI > sp.stI ? gTimes[sp.enI - 1][1] : prevEnd + 0.8;
+        if (enS - stS < 0.75) enS = stS + 0.75;
+        if (i + 1 < spans.length && spans[i + 1].enI > spans[i + 1].stI) {
+          const nextSt = gTimes[spans[i + 1].stI][0];
+          if (enS > nextSt - 0.02) enS = Math.max(stS + 0.25, nextSt - 0.02);
+        }
+        prevEnd = enS;
+        allCues.push({ st: stS, en: enS, text: sp.text });
       }
     }
-    const blocks = [];
-    let prevEnd = totalSt;
-    for (let i = 0; i < spans.length; i++) {
-      const sp = spans[i];
-      let stS = sp.enI > sp.stI ? gTimes[sp.stI][0] : prevEnd;
-      let enS = sp.enI > sp.stI ? gTimes[sp.enI - 1][1] : prevEnd + 0.8;
-      if (enS - stS < 0.75) enS = stS + 0.75;
-      if (i + 1 < spans.length && spans[i + 1].enI > spans[i + 1].stI) {
-        const nextSt = gTimes[spans[i + 1].stI][0];
-        if (enS > nextSt - 0.02) enS = Math.max(stS + 0.25, nextSt - 0.02);
-      }
-      prevEnd = enS;
-      blocks.push(`${i + 1}\n${formatWebSrtTime(stS)} --> ${formatWebSrtTime(enS)}\n${sp.text}`);
-    }
+
+    if (!allCues.length) throw new Error('未從音訊中偵測到有效字幕內容。');
+    const finalCues = decodedPcm ? snapWebCuesToVadEnergy(allCues, decodedPcm, decodedSr) : allCues;
+    const blocks = finalCues.map((c, idx) => `${idx + 1}\n${formatWebSrtTime(c.st)} --> ${formatWebSrtTime(c.en)}\n${c.text}`);
     out.value = blocks.join('\n\n') + '\n';
+    loadWebSrtPreview(f, out.value);
     st.className = 'status ok';
-    st.textContent = `✅ 已完成專業 SRT 字幕（共 ${blocks.length} 條｜${timingSourceLabel} ＋ Gemini 原音語意斷句強制對齊）！`;
+    const segNote = chunks.length > 1 ? `｜自動分段 ${chunks.length} 段` : '';
+    const vadNote = decodedPcm ? '＋VAD 開口吸附' : '';
+    st.textContent = `✅ 已完成專業 SRT 字幕（共 ${blocks.length} 條｜${timingSourceLabel} ＋ Gemini 語意斷句${vadNote}${segNote}），可直接於上方影片預覽校對！`;
   } catch (err) {
     st.className = 'status err';
     st.textContent = '❌ ' + err.message;
