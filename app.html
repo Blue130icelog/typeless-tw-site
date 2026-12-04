@@ -330,9 +330,12 @@
         <div class="row">
           <div style="flex:1.4;min-width:220px;">
             <label style="font-size:12.5px;font-weight:700;">Gemini API Key（支援公用電腦即焚／AES-GCM 加密）</label>
-            <input type="password" id="apiKeyInput" placeholder="AIza..." />
-            <label style="font-size:12.5px;font-weight:700;display:block;margin-top:8px;">Groq Whisper Key（SRT 時間軸用・免費）</label>
-            <input type="password" id="webGroqKeyInput" placeholder="gsk_...（console.groq.com/keys 免費申請）" />
+            <input type="password" id="apiKeyInput" placeholder="AIza..." oninput="validateWebApiKeys()" />
+            <label style="font-size:12.5px;font-weight:700;display:block;margin-top:8px;">Groq Whisper Key（SRT 時間軸用・免費・與雲端同步）</label>
+            <input type="password" id="webGroqKeyInput" placeholder="gsk_...（console.groq.com/keys 免費申請）" oninput="validateWebApiKeys()" />
+            <label style="font-size:12.5px;font-weight:700;display:block;margin-top:8px;">Deepgram API Key（選填：優先高精度毫秒時間軸・額度用完自動退回 Groq）</label>
+            <input type="password" id="webDeepgramKeyInput" placeholder="Deepgram Token（與電腦／手機版雲端同步）" oninput="validateWebApiKeys()" />
+            <div id="keyFormatWarn" style="display:none;margin-top:6px;padding:6px 8px;border-radius:6px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:12px;line-height:1.5;"></div>
             <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
               <label style="font-size:12px;display:flex;align-items:center;gap:4px;cursor:pointer;">
                 <input type="checkbox" id="chkPublicPcMode" onchange="togglePublicPcMode()" />
@@ -444,6 +447,8 @@ function normalizeWebModel(m) {
 let isPublicPcMode = sessionStorage.getItem('ttw_public_pc') === '1' || localStorage.getItem('ttw_public_pc') === '1';
 let state = {
   apiKey: sessionStorage.getItem('ttw_api_key_session') || localStorage.getItem('ttw_api_key') || '',
+  groqKey: sessionStorage.getItem('ttw_groq_key_session') || localStorage.getItem('ttw_groq_key') || '',
+  deepgramKey: sessionStorage.getItem('ttw_deepgram_key_session') || localStorage.getItem('ttw_deepgram_key') || '',
   model: normalizeWebModel(localStorage.getItem('ttw_model')),
   style: localStorage.getItem('ttw_style') || 'natural',
   targetLang: localStorage.getItem('ttw_lang') || 'en',
@@ -467,10 +472,18 @@ function loadJson(key, fallback) {
 function saveState() {
   if (isPublicPcMode) {
     sessionStorage.setItem('ttw_api_key_session', state.apiKey);
+    sessionStorage.setItem('ttw_groq_key_session', state.groqKey || '');
+    sessionStorage.setItem('ttw_deepgram_key_session', state.deepgramKey || '');
     localStorage.removeItem('ttw_api_key');
+    localStorage.removeItem('ttw_groq_key');
+    localStorage.removeItem('ttw_deepgram_key');
   } else if (!localStorage.getItem('ttw_api_key_enc')) {
     localStorage.setItem('ttw_api_key', state.apiKey);
+    if (state.groqKey) localStorage.setItem('ttw_groq_key', state.groqKey); else localStorage.removeItem('ttw_groq_key');
+    if (state.deepgramKey) localStorage.setItem('ttw_deepgram_key', state.deepgramKey); else localStorage.removeItem('ttw_deepgram_key');
     sessionStorage.removeItem('ttw_api_key_session');
+    sessionStorage.removeItem('ttw_groq_key_session');
+    sessionStorage.removeItem('ttw_deepgram_key_session');
   }
   localStorage.setItem('ttw_model', state.model);
   localStorage.setItem('ttw_style', state.style);
@@ -494,16 +507,46 @@ async function _deriveAesKey(password, saltBytes) {
   );
 }
 
+function validateWebApiKeys() {
+  const warnEl = document.getElementById('keyFormatWarn');
+  const gem = (document.getElementById('apiKeyInput')?.value || '').trim();
+  const groq = (document.getElementById('webGroqKeyInput')?.value || '').trim();
+  const dg = (document.getElementById('webDeepgramKeyInput')?.value || '').trim();
+  const errs = [];
+  if (gem && (gem.startsWith('gsk_') || gem.startsWith('sk-'))) {
+    errs.push('• Gemini API Key 應為 AIza 開頭（您似乎貼成了 Groq 或 OpenAI Key）');
+  }
+  if (groq && (groq.startsWith('AIza') || groq.startsWith('sk-'))) {
+    errs.push('• Groq Whisper Key 應為 gsk_ 開頭（您似乎貼成了 Gemini 或 OpenAI Key，會導致 HTTP 401）');
+  }
+  if (dg && (dg.startsWith('AIza') || dg.startsWith('gsk_') || dg.startsWith('sk-'))) {
+    errs.push('• Deepgram API Key 不應為 AIza / gsk_ / sk- 開頭（您似乎貼成了其他服務的金鑰）');
+  }
+  if (warnEl) {
+    if (errs.length) {
+      warnEl.style.display = 'block';
+      warnEl.innerHTML = '⚠️ <b>API Key 格式提醒（防 HTTP 401）：</b><br>' + errs.join('<br>');
+    } else {
+      warnEl.style.display = 'none';
+      warnEl.innerHTML = '';
+    }
+  }
+  return errs;
+}
+
 async function encryptWebApiKeyWithPassword() {
   const rawKey = (document.getElementById('apiKeyInput')?.value || state.apiKey || '').trim();
-  if (!rawKey) { alert('請先填入 Gemini API Key 後再設定加密密碼。'); return; }
-  const pw = prompt('請設定一組短密碼來 AES-GCM 加密儲存 API Key（別人開 F12 也只會看到亂碼）：');
+  const rawGroq = (document.getElementById('webGroqKeyInput')?.value || state.groqKey || '').trim();
+  const rawDg = (document.getElementById('webDeepgramKeyInput')?.value || state.deepgramKey || '').trim();
+  if (!rawKey && !rawGroq && !rawDg) { alert('請先填入至少一組 API Key 後再設定加密密碼。'); return; }
+  const pw = prompt('請設定一組短密碼來 AES-GCM 加密儲存所有 API Key（Gemini / Groq / Deepgram，別人開 F12 也只會看到亂碼）：');
   if (!pw || !pw.trim()) return;
   try {
     const salt = crypto.getRandomValues(new Uint8Array(16));
     const iv = crypto.getRandomValues(new Uint8Array(12));
     const aesKey = await _deriveAesKey(pw.trim(), salt);
-    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aesKey, new TextEncoder().encode(rawKey));
+    const bundle = JSON.stringify({ apiKey: rawKey, groqKey: rawGroq, deepgramKey: rawDg });
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aesKey, new TextEncoder().encode(bundle));
     const pack = {
       salt: btoa(String.fromCharCode(...salt)),
       iv: btoa(String.fromCharCode(...iv)),
@@ -511,11 +554,17 @@ async function encryptWebApiKeyWithPassword() {
     };
     localStorage.setItem('ttw_api_key_enc', JSON.stringify(pack));
     localStorage.removeItem('ttw_api_key');
+    localStorage.removeItem('ttw_groq_key');
+    localStorage.removeItem('ttw_deepgram_key');
     sessionStorage.setItem('ttw_api_key_session', rawKey);
+    sessionStorage.setItem('ttw_groq_key_session', rawGroq);
+    sessionStorage.setItem('ttw_deepgram_key_session', rawDg);
     state.apiKey = rawKey;
+    state.groqKey = rawGroq;
+    state.deepgramKey = rawDg;
     const btn = document.getElementById('btnUnlockEncKey');
     if (btn) btn.style.display = 'inline-flex';
-    alert('✅ 已使用 AES-GCM 256-bit 加密儲存！下次開啟網頁時輸入短密碼即可解鎖（忘記密碼可點「離開清除金鑰」重設）。');
+    alert('✅ 已使用 AES-GCM 256-bit 加密儲存所有 API Key！下次開啟網頁時輸入短密碼即可解鎖（忘記密碼可點「離開清除金鑰」重設）。');
   } catch (e) {
     alert('加密失敗：' + e.message);
   }
@@ -531,11 +580,22 @@ async function unlockEncryptedWebKey() {
     const b2u = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
     const aesKey = await _deriveAesKey(pw.trim(), b2u(pack.salt));
     const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b2u(pack.iv) }, aesKey, b2u(pack.ct));
-    const key = new TextDecoder().decode(pt).trim();
-    state.apiKey = key;
-    sessionStorage.setItem('ttw_api_key_session', key);
-    if (document.getElementById('apiKeyInput')) document.getElementById('apiKeyInput').value = key;
-    alert('✅ 已解鎖 API Key，可立即開始語音輸入！');
+    const decoded = new TextDecoder().decode(pt).trim();
+    if (decoded.startsWith('{')) {
+      const obj = JSON.parse(decoded);
+      state.apiKey = (obj.apiKey || '').trim();
+      state.groqKey = (obj.groqKey || '').trim();
+      state.deepgramKey = (obj.deepgramKey || '').trim();
+    } else {
+      state.apiKey = decoded;
+    }
+    sessionStorage.setItem('ttw_api_key_session', state.apiKey);
+    sessionStorage.setItem('ttw_groq_key_session', state.groqKey);
+    sessionStorage.setItem('ttw_deepgram_key_session', state.deepgramKey);
+    if (document.getElementById('apiKeyInput')) document.getElementById('apiKeyInput').value = state.apiKey;
+    if (document.getElementById('webGroqKeyInput')) document.getElementById('webGroqKeyInput').value = state.groqKey;
+    if (document.getElementById('webDeepgramKeyInput')) document.getElementById('webDeepgramKeyInput').value = state.deepgramKey;
+    alert('✅ 已解鎖所有 API Key，可立即開始使用！');
   } catch {
     alert('❌ 密碼錯誤！若忘記密碼，可點上方「🔒 離開清除金鑰」安全清除後重新填入。');
   }
@@ -547,9 +607,13 @@ function togglePublicPcMode() {
   if (isPublicPcMode) {
     sessionStorage.setItem('ttw_public_pc', '1');
     localStorage.removeItem('ttw_api_key');
+    localStorage.removeItem('ttw_groq_key');
+    localStorage.removeItem('ttw_deepgram_key');
     localStorage.removeItem('ttw_api_key_enc');
     if (state.apiKey) sessionStorage.setItem('ttw_api_key_session', state.apiKey);
-    alert('🖥️ 已開啟公用電腦模式：API Key 僅暫存於目前分頁記憶體，關閉分頁或瀏覽器即自動銷毀！');
+    if (state.groqKey) sessionStorage.setItem('ttw_groq_key_session', state.groqKey);
+    if (state.deepgramKey) sessionStorage.setItem('ttw_deepgram_key_session', state.deepgramKey);
+    alert('🖥️ 已開啟公用電腦模式：所有 API Key 僅暫存於目前分頁記憶體，關閉分頁或瀏覽器即自動銷毀！');
   } else {
     sessionStorage.removeItem('ttw_public_pc');
     localStorage.removeItem('ttw_public_pc');
@@ -560,13 +624,19 @@ function togglePublicPcMode() {
 function wipeWebKeysAndData() {
   if (!confirm('確定要立即清除此瀏覽器中的所有 API Key、加密金鑰、登入狀態與歷史紀錄嗎？（離開公用電腦前執行最安全）')) return;
   state.apiKey = '';
+  state.groqKey = '';
+  state.deepgramKey = '';
   state.history = [];
   state.googleToken = '';
   localStorage.removeItem('ttw_api_key');
+  localStorage.removeItem('ttw_groq_key');
+  localStorage.removeItem('ttw_deepgram_key');
   localStorage.removeItem('ttw_api_key_enc');
   localStorage.removeItem('ttw_history_v2');
   sessionStorage.clear();
   if (document.getElementById('apiKeyInput')) document.getElementById('apiKeyInput').value = '';
+  if (document.getElementById('webGroqKeyInput')) document.getElementById('webGroqKeyInput').value = '';
+  if (document.getElementById('webDeepgramKeyInput')) document.getElementById('webDeepgramKeyInput').value = '';
   if (document.getElementById('voiceOutput')) document.getElementById('voiceOutput').value = '';
   const btn = document.getElementById('btnUnlockEncKey');
   if (btn) btn.style.display = 'none';
@@ -1558,9 +1628,10 @@ async function processAudioFileSrt() {
   const f = document.getElementById('audioFileInput').files[0];
   if (!f) { alert('請先選擇音檔或影片檔！'); return; }
   if (!state.apiKey) { alert('請先在「紀錄／同步／設定」填入 Google Gemini API Key！'); return; }
-  const groqKey = (document.getElementById('webGroqKeyInput')?.value || localStorage.getItem('ttw_groq_key') || '').trim();
-  if (!groqKey) {
-    alert('請先至「紀錄／同步／設定」填入免費 Groq Whisper Key（至 console.groq.com/keys 免費申請，每日 2 小時免費）。');
+  const groqKey = (document.getElementById('webGroqKeyInput')?.value || state.groqKey || '').trim();
+  const dgKey = (document.getElementById('webDeepgramKeyInput')?.value || state.deepgramKey || '').trim();
+  if (!groqKey && !dgKey) {
+    alert('請先至「紀錄／同步／設定」填入免費 Groq Whisper Key（gsk_ 開頭，console.groq.com/keys 免費申請）或 Deepgram API Key。');
     return;
   }
   const st = document.getElementById('fileStatus'), out = document.getElementById('fileOutput');
@@ -1575,37 +1646,71 @@ async function processAudioFileSrt() {
     if (payloadBlob.size > 24 * 1024 * 1024) {
       throw new Error(`音訊檔案為 ${(payloadBlob.size / 1048576).toFixed(1)} MB，超過網頁版單次 24 MB 上限；較長影片請改用 Windows 或 Android 版（會自動分段壓縮）。`);
     }
-    st.className = 'status'; st.textContent = '⏱️ 步驟 1/2：正在以免費 Groq Whisper 擷取詞級毫秒時間軸...';
-    async function callGroqWhisper(modelName, withWordGranularity) {
-      const fd = new FormData();
-      fd.append('file', payloadBlob, payloadName);
-      fd.append('model', modelName);
-      fd.append('response_format', 'verbose_json');
-      if (withWordGranularity) fd.append('timestamp_granularities[]', 'word');
-      fd.append('timestamp_granularities[]', 'segment');
-      return fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${groqKey}` },
-        body: fd
-      });
-    }
-    let wResp = await callGroqWhisper('whisper-large-v3-turbo', true);
-    if (!wResp.ok && (wResp.status === 400 || wResp.status === 422)) {
-      wResp = await callGroqWhisper('whisper-large-v3-turbo', false);
-    }
-    if (!wResp.ok) throw new Error(`Groq Whisper 時間軸失敗（HTTP ${wResp.status}）：${(await wResp.text()).slice(0, 220)}`);
-    const wJson = await wResp.json();
     const skipRe = /[\s，。、；：？！,.;:?!'"「」『』（）()【】《》—…\-]+/g;
     const wChars = [];
-    const srcItems = (Array.isArray(wJson.words) && wJson.words.length) ? wJson.words : (wJson.segments || []);
-    for (const item of srcItems) {
-      const txt = String(item.word || item.text || '').toLowerCase().replace(skipRe, '');
-      if (!txt) continue;
-      const stS = Number(item.start || 0), enS = Math.max(stS + 0.05, Number(item.end || stS + 0.2));
-      const dur = enS - stS;
-      for (let i = 0; i < txt.length; i++) {
-        wChars.push({ ch: txt[i], st: stS + dur * (i / txt.length), en: stS + dur * ((i + 1) / txt.length) });
+    let timingSourceLabel = '';
+
+    // 優先嘗試 Deepgram Nova-2 高精度詞級時間軸；若額度用完（402/429）或連線失敗，自動無縫退回 Groq Whisper！
+    if (dgKey) {
+      try {
+        st.className = 'status'; st.textContent = '⏱️ 步驟 1/2：正在優先以 Deepgram Nova-2 擷取高精度詞級毫秒時間軸...';
+        const dgResp = await fetch('https://api.deepgram.com/v1/listen?model=nova-2&language=zh-TW&punctuate=true&smart_format=true', {
+          method: 'POST',
+          headers: { Authorization: `Token ${dgKey}`, 'Content-Type': payloadMime || 'audio/mpeg' },
+          body: payloadBlob
+        });
+        if (!dgResp.ok) throw new Error(`Deepgram HTTP ${dgResp.status}`);
+        const dgJson = await dgResp.json();
+        const dgWords = dgJson?.results?.channels?.[0]?.alternatives?.[0]?.words || [];
+        for (const w of dgWords) {
+          const txt = String(w.punctuated_word || w.word || '').toLowerCase().replace(skipRe, '');
+          if (!txt) continue;
+          const stS = Number(w.start || 0), enS = Math.max(stS + 0.05, Number(w.end || stS + 0.2));
+          const dur = enS - stS;
+          for (let i = 0; i < txt.length; i++) {
+            wChars.push({ ch: txt[i], st: stS + dur * (i / txt.length), en: stS + dur * ((i + 1) / txt.length) });
+          }
+        }
+        if (wChars.length) timingSourceLabel = 'Deepgram Nova-2 時間軸';
+      } catch (dgErr) {
+        if (!groqKey) throw new Error(`Deepgram 時間軸失敗（${dgErr.message}），且尚未設定備援 Groq Whisper Key。`);
+        st.textContent = `⚠️ Deepgram 暫時無法使用（${dgErr.message}），已自動切換至免費 Groq Whisper 時間軸...`;
       }
+    }
+
+    if (!wChars.length) {
+      if (!groqKey) throw new Error('未取得有效語音時間軸，請確認 Deepgram 或 Groq Whisper Key 設定。');
+      st.className = 'status'; st.textContent = '⏱️ 步驟 1/2：正在以免費 Groq Whisper 擷取詞級毫秒時間軸...';
+      async function callGroqWhisper(modelName, withWordGranularity) {
+        const fd = new FormData();
+        fd.append('file', payloadBlob, payloadName);
+        fd.append('model', modelName);
+        fd.append('response_format', 'verbose_json');
+        if (withWordGranularity) fd.append('timestamp_granularities[]', 'word');
+        fd.append('timestamp_granularities[]', 'segment');
+        return fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${groqKey}` },
+          body: fd
+        });
+      }
+      let wResp = await callGroqWhisper('whisper-large-v3-turbo', true);
+      if (!wResp.ok && (wResp.status === 400 || wResp.status === 422)) {
+        wResp = await callGroqWhisper('whisper-large-v3-turbo', false);
+      }
+      if (!wResp.ok) throw new Error(`Groq Whisper 時間軸失敗（HTTP ${wResp.status}）：${(await wResp.text()).slice(0, 220)}`);
+      const wJson = await wResp.json();
+      const srcItems = (Array.isArray(wJson.words) && wJson.words.length) ? wJson.words : (wJson.segments || []);
+      for (const item of srcItems) {
+        const txt = String(item.word || item.text || '').toLowerCase().replace(skipRe, '');
+        if (!txt) continue;
+        const stS = Number(item.start || 0), enS = Math.max(stS + 0.05, Number(item.end || stS + 0.2));
+        const dur = enS - stS;
+        for (let i = 0; i < txt.length; i++) {
+          wChars.push({ ch: txt[i], st: stS + dur * (i / txt.length), en: stS + dur * ((i + 1) / txt.length) });
+        }
+      }
+      timingSourceLabel = 'Groq Whisper 時間軸';
     }
     if (!wChars.length) throw new Error('未從音訊中偵測到有效語音時間軸。');
 
@@ -1743,7 +1848,7 @@ async function processAudioFileSrt() {
     }
     out.value = blocks.join('\n\n') + '\n';
     st.className = 'status ok';
-    st.textContent = `✅ 已完成專業 SRT 字幕（共 ${blocks.length} 條｜Groq Whisper 時間軸 ＋ Gemini 原音語意斷句強制對齊）！`;
+    st.textContent = `✅ 已完成專業 SRT 字幕（共 ${blocks.length} 條｜${timingSourceLabel} ＋ Gemini 原音語意斷句強制對齊）！`;
   } catch (err) {
     st.className = 'status err';
     st.textContent = '❌ ' + err.message;
@@ -2032,16 +2137,28 @@ async function syncWithGoogleDrive() {
       if (!sMap.has(k) || (s.updated_at || 0) >= (sMap.get(k).updated_at || 0)) sMap.set(k, s);
     }
     state.snippets = Array.from(sMap.values());
-    // Adopt API key from cloud if local is empty
+    // Adopt API keys from cloud if local is empty
     const rKey = remote.shared_settings?.providers?.gemini?.api_key || '';
     if (!state.apiKey && rKey) state.apiKey = rKey;
+    const rGroq = remote.shared_settings?.custom_stt_api_key || '';
+    if (!state.groqKey && rGroq) state.groqKey = rGroq;
+    const rDg = remote.shared_settings?.deepgram_api_key || '';
+    if (!state.deepgramKey && rDg) state.deepgramKey = rDg;
     if (!state.customInst && remote.shared_settings?.custom_instruction) state.customInst = remote.shared_settings.custom_instruction;
+
+    const mergedShared = { ...(remote.shared_settings || {}) };
+    if (state.groqKey) mergedShared.custom_stt_api_key = state.groqKey;
+    if (state.deepgramKey) mergedShared.deepgram_api_key = state.deepgramKey;
+    if (state.apiKey) {
+      mergedShared.providers = { ...(mergedShared.providers || {}), gemini: { ...(mergedShared.providers?.gemini || {}), api_key: state.apiKey, model: state.model } };
+    }
 
     const merged = {
       ...remote,
       schema_version: 1,
       updated_at: Date.now(),
       updated_by_device: state.deviceId,
+      shared_settings: mergedShared,
       vocab: state.vocab,
       snippets: state.snippets
     };
@@ -2125,9 +2242,13 @@ async function pollRelayFromDrive() {
 
 // ---------- Init & Settings ----------
 function saveSettings() {
+  const keyErrs = validateWebApiKeys();
+  if (keyErrs.length && !confirm('⚠️ 偵測到 API Key 格式可能貼錯欄位：\n\n' + keyErrs.join('\n') + '\n\n建議按「取消」修正，確定仍要強制儲存嗎？')) {
+    return;
+  }
   state.apiKey = document.getElementById('apiKeyInput').value.trim();
-  const gk = (document.getElementById('webGroqKeyInput')?.value || '').trim();
-  if (gk) localStorage.setItem('ttw_groq_key', gk); else localStorage.removeItem('ttw_groq_key');
+  state.groqKey = (document.getElementById('webGroqKeyInput')?.value || '').trim();
+  state.deepgramKey = (document.getElementById('webDeepgramKeyInput')?.value || '').trim();
   state.model = document.getElementById('modelSelect').value;
   state.style = document.getElementById('stylePreset').value;
   state.targetLang = document.getElementById('targetLang').value;
@@ -2141,7 +2262,9 @@ function saveSettings() {
 
 function syncUiFromState() {
   document.getElementById('apiKeyInput').value = state.apiKey;
-  if (document.getElementById('webGroqKeyInput')) document.getElementById('webGroqKeyInput').value = localStorage.getItem('ttw_groq_key') || '';
+  if (document.getElementById('webGroqKeyInput')) document.getElementById('webGroqKeyInput').value = state.groqKey || '';
+  if (document.getElementById('webDeepgramKeyInput')) document.getElementById('webDeepgramKeyInput').value = state.deepgramKey || '';
+  validateWebApiKeys();
   if (document.getElementById('chkPublicPcMode')) document.getElementById('chkPublicPcMode').checked = isPublicPcMode;
   if (document.getElementById('btnUnlockEncKey')) {
     document.getElementById('btnUnlockEncKey').style.display = localStorage.getItem('ttw_api_key_enc') ? 'inline-flex' : 'none';

@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-04T19:30:30+08:00",
+  "updated_at": "2026-12-04T20:52:40+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.14.2",
-    "notes": "• 🎯 方案 B 時間軸對齊演算法大升級：改採全域帶狀動態規劃（Banded Needleman-Wunsch DP）＋數字／繁簡異體正規化，徹底解決同音字或數字格式差異造成的局部跳位與時間軸偏移！",
+    "version": "2.14.3",
+    "notes": "• 🛡️ 全平台三大升級：1) API Key 格式即時防呆（防貼錯欄位導致 HTTP 401）；2) SRT 時間軸優先採用 Deepgram Nova-2 高精度詞級時間戳，若額度用完或無法連線自動無縫退回 Whisper；3) 網頁版 Groq / Deepgram Key 同步支援雲端同步、公用電腦即焚與 AES-GCM 加密！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.14.2/TypelessTW_Setup_v2.14.2.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.14.2/TypelessTW.exe",
-    "installer_sha256": "1383e593777b83955fab39bd6cf20279f557fda67148005dc304cf7ef2ffecdb"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.14.3/TypelessTW_Setup_v2.14.3.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.14.3/TypelessTW.exe",
+    "installer_sha256": "928a7fb32109d18587e2a4d755cf807f2e127a2053c64aa498a5c17c815da79a"
   },
   "android": {
-    "version": "1.26.2",
-    "notes": "• 🎯 方案 B 時間軸對齊演算法大升級：改採全域帶狀動態規劃（Banded Needleman-Wunsch DP）＋數字／繁簡異體正規化，徹底解決同音字或數字格式差異造成的局部跳位與時間軸偏移！",
+    "version": "1.26.3",
+    "notes": "• 🛡️ 全平台三大升級：1) API Key 格式即時防呆（防貼錯欄位導致 HTTP 401）；2) SRT 時間軸優先採用 Deepgram Nova-2 高精度詞級時間戳，若額度用完或無法連線自動無縫退回 Whisper；3) 網頁版 Groq / Deepgram Key 同步支援雲端同步、公用電腦即焚與 AES-GCM 加密！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.14.2/TypelessTW_Android_v1.26.2.apk",
-    "apk_size": 26463932,
-    "apk_sha256": "10cc00184a31c9ed81ae18f0deab98a68a1e2964bf1a14af1b2cf017455ee4c0"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.14.3/TypelessTW_Android_v1.26.3.apk",
+    "apk_size": 26465056,
+    "apk_sha256": "2480c50563a8c67b1721123c7c782b3cd93a464113b1e9b38cb335598da93032"
   }
 }
