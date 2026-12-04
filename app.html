@@ -268,7 +268,7 @@
           <button class="btn btn-sm btn-ok" onclick="copyEl('fileOutput')">📋 複製全文</button>
           <button class="btn btn-sm btn-teal" onclick="sendRelayFromEl('fileOutput')">📡 送到電腦貼上</button>
           <button class="btn btn-sm btn-outline" onclick="downloadTextFile('TypelessTW_摘要.md', document.getElementById('fileOutput').value)">💾 匯出 Markdown</button>
-          <button class="btn btn-sm btn-teal" onclick="downloadTextFile('TypelessTW_字幕.srt', document.getElementById('fileOutput').value)">💾 下載 .srt 字幕檔</button>
+          <button class="btn btn-sm btn-teal" onclick="downloadWebSrtFile()">💾 下載 .srt 字幕檔</button>
         </div>
       </div>
     </div>
@@ -1537,6 +1537,12 @@ async function processAudioFile(mode) {
     }
     st.className = 'status ok'; st.textContent = isVid ? '✅ 影片抽音與轉錄完成！' : '✅ 錄音檔處理完成！';
   } catch (err) { st.className = 'status err'; st.textContent = '❌ ' + err.message; }
+}
+
+function downloadWebSrtFile() {
+  const f = document.getElementById('audioFileInput')?.files?.[0];
+  const stem = f && f.name ? f.name.replace(/\.[^.]+$/, '') : 'TypelessTW_字幕';
+  downloadTextFile(`${stem}.srt`, document.getElementById('fileOutput').value);
 }
 
 function formatWebSrtTime(sec) {
