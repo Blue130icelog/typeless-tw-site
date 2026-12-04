@@ -10,11 +10,11 @@
     "installer_sha256": "544f46579f021acf8e3fb7bb42c85170f7afd3a199ccdcf7fb41a84644a41925"
   },
   "android": {
-    "version": "1.23.3",
-    "notes": "• ✨ 移除重複的實體鍵盤獨立懸浮窗，維持乾淨俐落的底部內建實體鍵盤模式與選字橫條！\n• 🔧 完整保留：可自由拖曳記憶的懸浮球預覽框（避開瀏覽器網址欄）、Android 13+／三星自動貼上解鎖引導、實體鍵盤大千注音／嘸蝦米打字、雙手分離鍵盤、滿配 SHARK2 滑行與影片無損抽音！",
+    "version": "1.23.4",
+    "notes": "• 🔧 修復嘸蝦米過渡前綴簡碼選字排序（例如 gz→好、ax→發、om→嗎、dc→色、pl→位、us→腦、xw→適、zc→範 等 12 組常用字全數回到第 1 位，不再被冷門字壓過；原有 16,502 組精確碼順序 100% 保留）！\n• ⌨️ 平板底部內建實體鍵盤模式與選字橫條 ＋ 可自由拖曳記憶的懸浮球預覽框 ＋ 雙手分離鍵盤 ＋ 滿配 SHARK2 滑行 ＋ 影片無損抽音！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.11/TypelessTW_Android_v1.23.3.apk",
-    "apk_size": 26383868,
-    "apk_sha256": "c57bda97f84e08e1174960b0502b55e1dbfdf4f111737238410e4e6e4247ceaa"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.11/TypelessTW_Android_v1.23.4.apk",
+    "apk_size": 26383880,
+    "apk_sha256": "205084e8bcc7b28db78218b7f3c18c6c288db9ee4646079319a0a34681f59b64"
   }
 }
