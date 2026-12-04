@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-05T01:23:00+08:00",
+  "updated_at": "2026-12-05T01:44:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.18.2",
-    "notes": "• 📁 Windows 另存 SRT 字幕檔預設自動定位至原影片／音檔所在目錄與同名檔名\n• 🧩 全平台大型單檔徹底模組化拆分（Windows settings_dialog.py、Android MainActivity.kt、網頁版 app.html），功能不變、仍維持單一安裝檔／單一 APK",
+    "version": "2.18.3",
+    "notes": "• 🎯 徹底根治英文影片開頭狂閃與後段跳時：升級為「英文詞級＋中文單字級」混合全域 DP 強制對齊＋孤立誤匹配過濾＋嚴格不重疊保護，並移除 Whisper 預設中文誘導提示詞",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.18.2/TypelessTW_Setup_v2.18.2.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.18.2/TypelessTW.exe",
-    "installer_sha256": "663356927e4b7362500a5b7e732baedc8e37663aaca98881738a74023e129e4a"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.18.3/TypelessTW_Setup_v2.18.3.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.18.3/TypelessTW.exe",
+    "installer_sha256": "9d3754f32efb81b66425c202a371ad5c576ede482f2f6306d730c6c95cec4a47"
   },
   "android": {
-    "version": "1.30.1",
-    "notes": "• 🎬 修正英文影片開頭字幕快速閃爍重疊問題（全平台時間軸插值與嚴格不重疊保護）\n• 🧩 MainActivity 依分頁徹底模組化拆分，維持單一 APK",
+    "version": "1.30.2",
+    "notes": "• 🎯 徹底根治英文影片開頭狂閃與後段跳時：升級為「英文詞級＋中文單字級」混合全域 DP 強制對齊＋孤立誤匹配過濾＋嚴格不重疊保護，並移除 Whisper 預設中文誘導提示詞",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.18.2/TypelessTW_Android_v1.30.1.apk",
-    "apk_size": 26473656,
-    "apk_sha256": "7c3b3e21012f4f0903cbcac30663c06d5d6d7ecfc1582fdba51f373182f141fc"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.18.3/TypelessTW_Android_v1.30.2.apk",
+    "apk_size": 26483888,
+    "apk_sha256": "9105bffb871a5c162fc8b60fe18e62fc464c5456ead73e773dd296ea787cd7f2"
   }
 }

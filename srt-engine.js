@@ -435,20 +435,35 @@ async function processAudioFileSrt() {
       '实':'實','际':'際','况':'況','进':'進','关':'關','系':'係','电':'電','脑':'腦','网':'網','页':'頁'
     };
     const normAlignCh = ch => alignNormMap[ch] || ch;
+    const tokRe = /[a-z0-9]+|[\u4e00-\u9fff]/g;
+    const tokenizeAlign = s => {
+      const lowered = String(s || '').toLowerCase().replace(/['’]/g, '');
+      let norm = '';
+      for (const ch of lowered) norm += normAlignCh(ch);
+      return norm.match(tokRe) || [];
+    };
+    const isAsciiTok = t => /^[a-z0-9]+$/.test(t);
+    const tokMatchScore = (a, b) => {
+      if (a === b) return [4, true];
+      if (a.length >= 4 && b.length >= 4 && isAsciiTok(a) && isAsciiTok(b)) {
+        if (a.slice(0, 4) === b.slice(0, 4) || a.startsWith(b) || b.startsWith(a)) return [2, true];
+      }
+      return [-2, false];
+    };
     const orient = _webDetectedOrientation || (isWebVideoFile(f) ? await detectWebVideoOrientation(f) : '');
     const isPortrait = orient === 'portrait';
     const zhMax = isPortrait ? 11 : 15;
     const enRange = isPortrait
       ? '28–34 個英文字母（約 5–7 個英文單字，適合直式影片窄畫面）'
       : '48–56 個英文字母（約 8–11 個英文單字，適合橫式影片寬畫面）';
-    const sysPrompt = `你是頂級中英雙語逐字稿字幕聽打師。請直接仔細聆聽這段音訊，將說話者的內容逐字轉錄並依真實語意與詞彙邊界自然斷句：\n1. 嚴格逐字稿原則（不可改寫語氣）：忠實還原說話者原話，中文使用台灣繁體中文，英文專有名詞與純英文句子直接保留英文原文（絕不翻譯成中文），嚴禁潤飾語氣或增刪原話。\n2. 完美語意自然斷句：中文每行控制在 ${zhMax} 個中文字以內；若為純英文句子，每行請控制在 ${enRange}，務必在完整詞彙或片語處換行，絕不可劈開詞彙。\n3. 移除句中與句尾的逗號「，」與句號「。」（保留？！與小數點）。\n4. 每條字幕佔獨立一行，只輸出純文字，不加編號或時間戳。${buildVocabPrompt()}${buildCustomInst()}`;
+    const sysPrompt = `你是頂級中英雙語逐字稿字幕聽打師。請直接仔細聆聽這段音訊，將說話者的內容逐字轉錄並依真實語意與詞彙邊界自然斷句：\n1. 嚴格逐字稿原則（不可改寫或翻譯）：忠實還原說話者原話，中文使用台灣繁體中文，英文專有名詞與純英文句子直接完整保留英文原文（絕不翻譯成中文），嚴禁潤飾語氣或增刪原話。\n2. 完美語意自然斷句：中文每行控制在 ${zhMax} 個中文字以內；若為純英文句子，每行請控制在 ${enRange}，務必在完整詞彙或片語處換行，絕不可劈開詞彙。\n3. 移除句中與句尾的逗號「，」與句號「。」（保留？！與小數點）。\n4. 每條字幕佔獨立一行，只輸出純文字，不加編號或時間戳。${buildVocabPrompt()}${buildCustomInst()}`;
 
     const allCues = [];
     let timingSourceLabel = '';
     for (let ci = 0; ci < chunks.length; ci++) {
       const ck = chunks[ci];
       const partTag = chunks.length > 1 ? `（第 ${ci + 1}/${chunks.length} 段）` : '';
-      const wChars = [];
+      const wToks = [];
 
       if (dgKey) {
         try {
@@ -462,23 +477,29 @@ async function processAudioFileSrt() {
           const dgJson = await dgResp.json();
           const dgWords = dgJson?.results?.channels?.[0]?.alternatives?.[0]?.words || [];
           for (const w of dgWords) {
-            const txt = String(w.punctuated_word || w.word || '').toLowerCase().replace(skipRe, '');
-            if (!txt) continue;
+            const toks = tokenizeAlign(w.punctuated_word || w.word || '');
+            if (!toks.length) continue;
             const stS = Number(w.start || 0) + ck.offsetSec;
             const enS = Math.max(stS + 0.05, Number(w.end || (Number(w.start || 0) + 0.2)) + ck.offsetSec);
             const dur = enS - stS;
-            for (let i = 0; i < txt.length; i++) {
-              wChars.push({ ch: normAlignCh(txt[i]), st: stS + dur * (i / txt.length), en: stS + dur * ((i + 1) / txt.length) });
+            const totW = toks.reduce((a, t) => a + Math.max(1, t.length), 0);
+            let acc = 0;
+            for (const t of toks) {
+              const wt = Math.max(1, t.length);
+              const tSt = stS + dur * (acc / totW);
+              acc += wt;
+              const tEn = stS + dur * (acc / totW);
+              wToks.push({ tok: t, st: tSt, en: tEn });
             }
           }
-          if (wChars.length) timingSourceLabel = 'Deepgram Nova-2 時間軸';
+          if (wToks.length) timingSourceLabel = 'Deepgram Nova-2 時間軸';
         } catch (dgErr) {
           if (!groqKey) throw new Error(`Deepgram 時間軸失敗（${dgErr.message}），且尚未設定備援 Groq Whisper Key。`);
           st.textContent = `⚠️ Deepgram 暫時無法使用（${dgErr.message}），已自動切換至免費 Groq Whisper 時間軸...`;
         }
       }
 
-      if (!wChars.length) {
+      if (!wToks.length) {
         if (!groqKey) throw new Error('未取得有效語音時間軸，請確認 Deepgram 或 Groq Whisper Key 設定。');
         st.className = 'status'; st.textContent = `⏱️ 步驟 1/2${partTag}：正在以免費 Groq Whisper 擷取詞級毫秒時間軸...`;
         async function callGroqWhisper(modelName, withWordGranularity) {
@@ -502,20 +523,26 @@ async function processAudioFileSrt() {
         const wJson = await wResp.json();
         const srcItems = (Array.isArray(wJson.words) && wJson.words.length) ? wJson.words : (wJson.segments || []);
         for (const item of srcItems) {
-          const txt = String(item.word || item.text || '').toLowerCase().replace(skipRe, '');
-          if (!txt) continue;
+          const toks = tokenizeAlign(item.word || item.text || '');
+          if (!toks.length) continue;
           const stS = Number(item.start || 0) + ck.offsetSec;
           const enS = Math.max(stS + 0.05, Number(item.end || (Number(item.start || 0) + 0.2)) + ck.offsetSec);
           const dur = enS - stS;
-          for (let i = 0; i < txt.length; i++) {
-            wChars.push({ ch: normAlignCh(txt[i]), st: stS + dur * (i / txt.length), en: stS + dur * ((i + 1) / txt.length) });
+          const totW = toks.reduce((a, t) => a + Math.max(1, t.length), 0);
+          let acc = 0;
+          for (const t of toks) {
+            const wt = Math.max(1, t.length);
+            const tSt = stS + dur * (acc / totW);
+            acc += wt;
+            const tEn = stS + dur * (acc / totW);
+            wToks.push({ tok: t, st: tSt, en: tEn });
           }
         }
         if (!timingSourceLabel) timingSourceLabel = 'Groq Whisper 時間軸';
       }
-      if (!wChars.length) continue;
+      if (!wToks.length) continue;
 
-      st.textContent = `✨ 步驟 2/2${partTag}：正在以 Google Gemini 直接聆聽原音產出逐字稿與語意斷句（全域 DP 強制對齊）...`;
+      st.textContent = `✨ 步驟 2/2${partTag}：正在以 Google Gemini 直接聆聽原音產出逐字稿與語意斷句（詞級全域 DP 強制對齊）...`;
       const b64 = await blobToBase64(ck.blob);
       const rawLines = await callGeminiStream(
         [{ inlineData: { mimeType: ck.mime, data: b64 } }, { text: '請仔細聆聽這段音訊，嚴格依原話逐字轉錄並依自然語意斷句（每行一條字幕，不可劈開詞彙）。' }],
@@ -525,17 +552,17 @@ async function processAudioFileSrt() {
       const lines = rawLines.split(/\r?\n/).map(s => s.trim().replace(/^\d+[\.\)．、]\s*/, '').trim()).filter(s => s && !s.startsWith('```'));
       if (!lines.length) continue;
 
-      const gChars = [], spans = [];
+      const gToks = [], spans = [];
       for (const ln of lines) {
-        const clean = ln.toLowerCase().replace(skipRe, '');
-        const stI = gChars.length;
-        for (const ch of clean) gChars.push(normAlignCh(ch));
-        spans.push({ stI, enI: gChars.length, text: ln });
+        const toks = tokenizeAlign(ln);
+        const stI = gToks.length;
+        for (const t of toks) gToks.push(t);
+        spans.push({ stI, enI: gToks.length, text: ln });
       }
-      const nG = gChars.length, nW = wChars.length;
-      const anchors = [];
+      const nG = gToks.length, nW = wToks.length;
+      let anchors = [];
       if (nG > 0 && nW > 0) {
-        const band = Math.max(120, Math.floor(0.20 * Math.max(nG, nW)));
+        const band = Math.max(80, Math.floor(0.28 * Math.max(nG, nW)));
         const NEG = -1e9;
         const rowLos = new Int32Array(nG + 1);
         const btRows = new Array(nG + 1);
@@ -553,13 +580,14 @@ async function processAudioFileSrt() {
           rowLos[i] = jLo;
           const currDp = new Int32Array(width);
           const bt = new Uint8Array(width);
-          const gc = gChars[i - 1];
+          const gt = gToks[i - 1];
           const prevHi = prevLo + prevDp.length - 1;
           for (let idx = 0; idx < width; idx++) {
             const j = jLo + idx;
             let best = NEG, bdir = 0;
             if (j > 0 && j - 1 >= prevLo && j - 1 <= prevHi) {
-              const sc = prevDp[j - 1 - prevLo] + (gc === wChars[j - 1].ch ? 3 : -1);
+              const [mSc] = tokMatchScore(gt, wToks[j - 1].tok);
+              const sc = prevDp[j - 1 - prevLo] + mSc;
               if (sc > best) { best = sc; bdir = 0; }
             }
             if (j >= prevLo && j <= prevHi) {
@@ -583,13 +611,22 @@ async function processAudioFileSrt() {
           if (idx < 0 || idx >= btRows[bi].length) break;
           const d = btRows[bi][idx];
           if (d === 0) {
-            if (gChars[bi - 1] === wChars[bj - 1].ch) anchors.push([bi - 1, bj - 1]);
+            const [, isAnc] = tokMatchScore(gToks[bi - 1], wToks[bj - 1].tok);
+            if (isAnc) anchors.push([bi - 1, bj - 1]);
             bi--; bj--;
           } else if (d === 1) { bi--; } else { bj--; }
         }
         anchors.reverse();
+        if (anchors.length >= 5) {
+          const filtered = anchors.filter(([gi, wi], idxA) => {
+            const hasL = idxA > 0 && (gi - anchors[idxA - 1][0] <= 6) && (wi - anchors[idxA - 1][1] <= 10);
+            const hasR = idxA + 1 < anchors.length && (anchors[idxA + 1][0] - gi <= 6) && (anchors[idxA + 1][1] - wi <= 10);
+            return hasL || hasR;
+          });
+          if (filtered.length >= 3) anchors = filtered;
+        }
       }
-      const totalSt = wChars[0].st, totalEn = wChars[nW - 1].en;
+      const totalSt = wToks[0].st, totalEn = wToks[nW - 1].en;
       const gTimes = new Array(nG);
       if (!anchors.length) {
         const dur = Math.max(0.5, totalEn - totalSt);
@@ -599,23 +636,23 @@ async function processAudioFileSrt() {
         if (fGi > 0) {
           let leadSec = 0;
           for (let i = 0; i < fGi; i++) {
-            leadSec += gChars[i].charCodeAt(0) < 128 ? 0.065 : 0.18;
+            leadSec += isAsciiTok(gToks[i]) ? 0.32 : 0.18;
           }
-          const t1 = wChars[fWi].st;
+          const t1 = wToks[fWi].st;
           const t0 = Math.max(ck.offsetSec, Math.min(totalSt, t1 - Math.max(0.6, leadSec)));
-          const sp = Math.max(0.35, t1 - t0);
+          const sp = Math.max(0.45, t1 - t0);
           for (let i = 0; i < fGi; i++) {
             gTimes[i] = [t0 + sp * (i / fGi), t0 + sp * ((i + 1) / fGi)];
           }
         }
         for (let a = 0; a < anchors.length; a++) {
           const [gi, wi] = anchors[a];
-          gTimes[gi] = [wChars[wi].st, wChars[wi].en];
+          gTimes[gi] = [wToks[wi].st, wToks[wi].en];
           if (a + 1 < anchors.length) {
             const [ngi, nwi] = anchors[a + 1];
             const gap = ngi - gi - 1;
             if (gap > 0) {
-              const t0 = wChars[wi].en, t1 = Math.max(t0 + 0.05, wChars[nwi].st), sp = t1 - t0;
+              const t0 = wToks[wi].en, t1 = Math.max(t0 + 0.05, wToks[nwi].st), sp = t1 - t0;
               for (let k = 0; k < gap; k++) gTimes[gi + 1 + k] = [t0 + sp * (k / gap), t0 + sp * ((k + 1) / gap)];
             }
           }
@@ -623,7 +660,7 @@ async function processAudioFileSrt() {
         const [lGi, lWi] = anchors[anchors.length - 1];
         const tail = nG - 1 - lGi;
         if (tail > 0) {
-          const t0 = wChars[lWi].en, t1 = Math.max(t0 + 0.05, totalEn), sp = t1 - t0;
+          const t0 = wToks[lWi].en, t1 = Math.max(t0 + 0.05, totalEn), sp = t1 - t0;
           for (let k = 0; k < tail; k++) gTimes[lGi + 1 + k] = [t0 + sp * (k / tail), t0 + sp * ((k + 1) / tail)];
         }
       }
