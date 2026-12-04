@@ -10,11 +10,11 @@
     "installer_sha256": "c6b19574a221747f163fce75373bf8bdf8b3244d63b3a4739c8c21ffe634d51f"
   },
   "android": {
-    "version": "1.25.2",
-    "notes": "• ☁️ Deepgram API Key 完整納入 Google Drive 雙向雲端同步（Windows ↔ Android 自動互通）！\n• 🔒 完整保留修復隱藏 API Key 按鈕 ＋ Android Keystore 硬體加密 ＋ 設定頁指紋／臉部／螢幕鎖 ＋ 防截圖保護。",
+    "version": "1.25.3",
+    "notes": "• 🎛️ 音檔／影片匯入頁新增「文字辨識／校對 AI」下拉選單，可自由指定 Google Gemini、OpenAI、DeepSeek、Anthropic Claude 或自動模式進行逐字稿與 SRT 字幕校對！\n• ☁️ 完整保留 Deepgram Key 雲端雙向同步、Android Keystore 硬體加密、指紋鎖與防截圖保護。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.13.1/TypelessTW_Android_v1.25.2.apk",
-    "apk_size": 26460816,
-    "apk_sha256": "784bf3b91a808bcaefd6e3b0fac84d273aeddccfd3ae5b0cba64d1f40abc6596"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.13.2/TypelessTW_Android_v1.25.3.apk",
+    "apk_size": 26461644,
+    "apk_sha256": "f3c40f85b3722feadbb0785e23bebfafb8712ac5f6956825cb27f38e77b02623"
   }
 }
