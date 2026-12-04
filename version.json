@@ -10,11 +10,11 @@
     "installer_sha256": "544f46579f021acf8e3fb7bb42c85170f7afd3a199ccdcf7fb41a84644a41925"
   },
   "android": {
-    "version": "1.23.2",
-    "notes": "• 🔧 三星平板三大實戰修復：\n  1) 懸浮球預覽框改為平板預設下移避開瀏覽器網址／搜尋欄，並支援單指任意拖曳與位置記憶；\n  2) 新增三星／Android 13+「自動貼上（受限制的設定）」兩步驟一鍵解鎖引導；\n  3) 專為三星 One UI 打造「獨立懸浮實體鍵盤狀態與選字條」，即使系統隱藏虛擬鍵盤也能在螢幕最下方清楚看到 🇹🇼 注音／⌨️ 嘸蝦米／🔤 英文與即時選字！",
+    "version": "1.23.3",
+    "notes": "• ✨ 移除重複的實體鍵盤獨立懸浮窗，維持乾淨俐落的底部內建實體鍵盤模式與選字橫條！\n• 🔧 完整保留：可自由拖曳記憶的懸浮球預覽框（避開瀏覽器網址欄）、Android 13+／三星自動貼上解鎖引導、實體鍵盤大千注音／嘸蝦米打字、雙手分離鍵盤、滿配 SHARK2 滑行與影片無損抽音！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.11/TypelessTW_Android_v1.23.2.apk",
-    "apk_size": 26386152,
-    "apk_sha256": "97d1755b3b9a90e815d21de56dcddb975c6f52dee7845fbe2152ba1f21180bae"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.11/TypelessTW_Android_v1.23.3.apk",
+    "apk_size": 26383868,
+    "apk_sha256": "c57bda97f84e08e1174960b0502b55e1dbfdf4f111737238410e4e6e4247ceaa"
   }
 }
