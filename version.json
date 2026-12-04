@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-04T21:20:30+08:00",
+  "updated_at": "2026-12-04T21:26:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.15.0",
-    "notes": "• 🎯 全平台新增 VAD 音訊能量開口邊界吸附（20ms RMS 能量包絡線微調），字幕起點精準貼齊真正開口發聲、結尾收在停頓前！\n• 🎬 網頁版同步新增內建影片＋字幕即時預覽校對器（點句跳轉、整軌微調）與超長影片自動分段（突破 24 MB 上限）！",
+    "version": "2.15.1",
+    "notes": "• 🔕 手機剪貼簿同步到電腦版改為靜默背景寫入，不再跳出浮動對話框或系統氣泡通知，零干擾！\n• 🎯 完整包含 VAD 音訊能量開口邊界吸附、Deepgram 優先退回與全域 DP 強制對齊。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.15.0/TypelessTW_Setup_v2.15.0.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.15.0/TypelessTW.exe",
-    "installer_sha256": "76c2e5d956afa622dad79e26278ee1efd01be8bb3e8ab7a3ed65e84d53b03b54"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.15.1/TypelessTW_Setup_v2.15.1.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.15.1/TypelessTW.exe",
+    "installer_sha256": "42ddd988d8ce4d178e8683cad8bbe1096ff2ec756d94b993785faefd971725e5"
   },
   "android": {
     "version": "1.27.0",
