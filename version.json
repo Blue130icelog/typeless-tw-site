@@ -10,11 +10,11 @@
     "installer_sha256": "28406ebdae4b1b9ce7677f5d05e8dc3bf8b4b55b91a882798507ee5b09048ed8"
   },
   "android": {
-    "version": "1.29.3",
-    "notes": "• 📋 設定頁新增「開啟手機／平板／電腦剪貼簿自動同步」開關，可自由切換開啟或關閉雙向自動靜默同步！\n• 🌍 徹底修復純英文字幕時間軸大亂（Deepgram 改自動偵測語言＋英文每行 42 字元自然斷句）。",
+    "version": "1.29.4",
+    "notes": "• ✨ 測試分頁底部按鈕精簡與升級：改為「複製」「分享」「清空」「📁 匯入音檔 / 影片」「⚡ 傳送到電腦」，一鍵清空上方文字更順手！\n• 📋 完整保留剪貼簿自動同步開關與純英文字幕修復。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.17.3/TypelessTW_Android_v1.29.3.apk",
-    "apk_size": 26471048,
-    "apk_sha256": "e127152d7e4b138715bd053e14ea4d153bdcd10b473b018642ea28907c85d327"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.17.3/TypelessTW_Android_v1.29.4.apk",
+    "apk_size": 26471892,
+    "apk_sha256": "99e3170aa5d7fce1b6a00c87c13399f6d5e14ee021db2a388ded42afe85d43e8"
   }
 }
