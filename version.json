@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-05T00:41:00+08:00",
+  "updated_at": "2026-12-05T01:10:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.18.0",
-    "notes": "• 📱 全平台自動偵測直式／橫式影片（含手機直拍旋轉角修正）：直式影片自動套用每行中文 11 字／英文 28–34 字元，橫式影片自動套用中文 15 字／英文 48–56 字元，免手動切換！",
+    "version": "2.18.1",
+    "notes": "• 🎬 修正英文影片開頭字幕快速閃爍重疊問題（全平台時間軸插值與嚴格不重疊保護）\n• 🧩 網頁版 SRT 字幕／抽音引擎模組化拆分為獨立 srt-engine.js",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.18.0/TypelessTW_Setup_v2.18.0.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.18.0/TypelessTW.exe",
-    "installer_sha256": "c5203ea3cf2967bc45690c0a6efd43b39007d238dd67294152707197f99c130a"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.18.1/TypelessTW_Setup_v2.18.1.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.18.1/TypelessTW.exe",
+    "installer_sha256": "53197eea716f88bd00d3f41e830360d770b7f646a83facf6dbff78ef1860cce9"
   },
   "android": {
-    "version": "1.30.0",
-    "notes": "• 📱 全平台自動偵測直式／橫式影片（含手機直拍旋轉角修正）：直式影片自動套用每行中文 11 字／英文 28–34 字元，橫式影片自動套用中文 15 字／英文 48–56 字元，免手動切換！",
+    "version": "1.30.1",
+    "notes": "• 🎬 修正英文影片開頭字幕快速閃爍重疊問題（全平台時間軸插值與嚴格不重疊保護）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.18.0/TypelessTW_Android_v1.30.0.apk",
-    "apk_size": 26473152,
-    "apk_sha256": "bba7eda96bef4419afb649dabed930f31ec6f26ea1318745ecbe25f66d59bc39"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.18.1/TypelessTW_Android_v1.30.1.apk",
+    "apk_size": 26473656,
+    "apk_sha256": "7c3b3e21012f4f0903cbcac30663c06d5d6d7ecfc1582fdba51f373182f141fc"
   }
 }
