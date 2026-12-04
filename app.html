@@ -135,6 +135,7 @@
       <button class="tab-btn" onclick="switchTab('file', this)">📁 錄音檔摘要</button>
       <button class="tab-btn" onclick="switchTab('vocab', this)">📚 詞庫與片語</button>
       <button id="tabBtnSync" class="tab-btn" onclick="switchTab('sync', this)">☁️ 紀錄／同步／設定</button>
+      <button class="tab-btn" style="background:#fee2e2;color:#b91c1c;border-color:#fca5a5;" onclick="wipeWebKeysAndData()" title="離開公用電腦前立即抹除所有金鑰與紀錄">🔒 離開清除金鑰</button>
     </div>
 
     <!-- 1. 語音輸入 -->
@@ -327,8 +328,16 @@
         <h2>⚙ Gemini API 與模型設定</h2>
         <div class="row">
           <div style="flex:1.4;min-width:220px;">
-            <label style="font-size:12.5px;font-weight:700;">Gemini API Key（僅存於本機瀏覽器 localStorage）</label>
+            <label style="font-size:12.5px;font-weight:700;">Gemini API Key（支援公用電腦即焚／AES-GCM 加密）</label>
             <input type="password" id="apiKeyInput" placeholder="AIza..." />
+            <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <label style="font-size:12px;display:flex;align-items:center;gap:4px;cursor:pointer;">
+                <input type="checkbox" id="chkPublicPcMode" onchange="togglePublicPcMode()" />
+                🖥️ 公用電腦模式（關分頁即清除金鑰）
+              </label>
+              <button class="btn btn-sm btn-outline" type="button" onclick="encryptWebApiKeyWithPassword()">🔐 密碼加密金鑰</button>
+              <button class="btn btn-sm btn-outline" id="btnUnlockEncKey" type="button" style="display:none;" onclick="unlockEncryptedWebKey()">🔓 解鎖金鑰</button>
+            </div>
           </div>
           <div style="flex:1;min-width:190px;">
             <label style="font-size:12.5px;font-weight:700;">AI 精修模型</label>
@@ -429,8 +438,9 @@ function normalizeWebModel(m) {
   const clean = String(m || '').trim();
   return VALID_WEB_MODELS.has(clean) ? clean : 'gemini-flash-latest';
 }
+let isPublicPcMode = sessionStorage.getItem('ttw_public_pc') === '1' || localStorage.getItem('ttw_public_pc') === '1';
 let state = {
-  apiKey: localStorage.getItem('ttw_api_key') || '',
+  apiKey: sessionStorage.getItem('ttw_api_key_session') || localStorage.getItem('ttw_api_key') || '',
   model: normalizeWebModel(localStorage.getItem('ttw_model')),
   style: localStorage.getItem('ttw_style') || 'natural',
   targetLang: localStorage.getItem('ttw_lang') || 'en',
@@ -452,7 +462,13 @@ function loadJson(key, fallback) {
   try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
 }
 function saveState() {
-  localStorage.setItem('ttw_api_key', state.apiKey);
+  if (isPublicPcMode) {
+    sessionStorage.setItem('ttw_api_key_session', state.apiKey);
+    localStorage.removeItem('ttw_api_key');
+  } else if (!localStorage.getItem('ttw_api_key_enc')) {
+    localStorage.setItem('ttw_api_key', state.apiKey);
+    sessionStorage.removeItem('ttw_api_key_session');
+  }
   localStorage.setItem('ttw_model', state.model);
   localStorage.setItem('ttw_style', state.style);
   localStorage.setItem('ttw_lang', state.targetLang);
@@ -461,6 +477,98 @@ function saveState() {
   localStorage.setItem('ttw_vocab_v2', JSON.stringify(state.vocab));
   localStorage.setItem('ttw_snippets_v2', JSON.stringify(state.snippets));
   localStorage.setItem('ttw_history_v2', JSON.stringify(state.history.slice(0, 500)));
+}
+
+async function _deriveAesKey(password, saltBytes) {
+  const enc = new TextEncoder();
+  const baseKey = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt: saltBytes, iterations: 100000, hash: 'SHA-256' },
+    baseKey,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt', 'decrypt']
+  );
+}
+
+async function encryptWebApiKeyWithPassword() {
+  const rawKey = (document.getElementById('apiKeyInput')?.value || state.apiKey || '').trim();
+  if (!rawKey) { alert('請先填入 Gemini API Key 後再設定加密密碼。'); return; }
+  const pw = prompt('請設定一組短密碼來 AES-GCM 加密儲存 API Key（別人開 F12 也只會看到亂碼）：');
+  if (!pw || !pw.trim()) return;
+  try {
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const aesKey = await _deriveAesKey(pw.trim(), salt);
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aesKey, new TextEncoder().encode(rawKey));
+    const pack = {
+      salt: btoa(String.fromCharCode(...salt)),
+      iv: btoa(String.fromCharCode(...iv)),
+      ct: btoa(String.fromCharCode(...new Uint8Array(ct)))
+    };
+    localStorage.setItem('ttw_api_key_enc', JSON.stringify(pack));
+    localStorage.removeItem('ttw_api_key');
+    sessionStorage.setItem('ttw_api_key_session', rawKey);
+    state.apiKey = rawKey;
+    const btn = document.getElementById('btnUnlockEncKey');
+    if (btn) btn.style.display = 'inline-flex';
+    alert('✅ 已使用 AES-GCM 256-bit 加密儲存！下次開啟網頁時輸入短密碼即可解鎖（忘記密碼可點「離開清除金鑰」重設）。');
+  } catch (e) {
+    alert('加密失敗：' + e.message);
+  }
+}
+
+async function unlockEncryptedWebKey() {
+  const rawPack = localStorage.getItem('ttw_api_key_enc');
+  if (!rawPack) return;
+  const pw = prompt('🔒 請輸入密碼以解鎖加密的 API Key（若忘記密碼請按取消，再點上方「離開清除金鑰」重設）：');
+  if (!pw) return;
+  try {
+    const pack = JSON.parse(rawPack);
+    const b2u = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+    const aesKey = await _deriveAesKey(pw.trim(), b2u(pack.salt));
+    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b2u(pack.iv) }, aesKey, b2u(pack.ct));
+    const key = new TextDecoder().decode(pt).trim();
+    state.apiKey = key;
+    sessionStorage.setItem('ttw_api_key_session', key);
+    if (document.getElementById('apiKeyInput')) document.getElementById('apiKeyInput').value = key;
+    alert('✅ 已解鎖 API Key，可立即開始語音輸入！');
+  } catch {
+    alert('❌ 密碼錯誤！若忘記密碼，可點上方「🔒 離開清除金鑰」安全清除後重新填入。');
+  }
+}
+
+function togglePublicPcMode() {
+  const chk = document.getElementById('chkPublicPcMode');
+  isPublicPcMode = !!(chk && chk.checked);
+  if (isPublicPcMode) {
+    sessionStorage.setItem('ttw_public_pc', '1');
+    localStorage.removeItem('ttw_api_key');
+    localStorage.removeItem('ttw_api_key_enc');
+    if (state.apiKey) sessionStorage.setItem('ttw_api_key_session', state.apiKey);
+    alert('🖥️ 已開啟公用電腦模式：API Key 僅暫存於目前分頁記憶體，關閉分頁或瀏覽器即自動銷毀！');
+  } else {
+    sessionStorage.removeItem('ttw_public_pc');
+    localStorage.removeItem('ttw_public_pc');
+    saveState();
+  }
+}
+
+function wipeWebKeysAndData() {
+  if (!confirm('確定要立即清除此瀏覽器中的所有 API Key、加密金鑰、登入狀態與歷史紀錄嗎？（離開公用電腦前執行最安全）')) return;
+  state.apiKey = '';
+  state.history = [];
+  state.googleToken = '';
+  localStorage.removeItem('ttw_api_key');
+  localStorage.removeItem('ttw_api_key_enc');
+  localStorage.removeItem('ttw_history_v2');
+  sessionStorage.clear();
+  if (document.getElementById('apiKeyInput')) document.getElementById('apiKeyInput').value = '';
+  if (document.getElementById('voiceOutput')) document.getElementById('voiceOutput').value = '';
+  const btn = document.getElementById('btnUnlockEncKey');
+  if (btn) btn.style.display = 'none';
+  try { renderHistory(); } catch {}
+  alert('✅ 已安全抹除本瀏覽器所有 API Key 與紀錄！');
 }
 function migrateOldVocab() {
   const old = (localStorage.getItem('ttw_vocab') || '').trim();
@@ -1817,6 +1925,10 @@ function saveSettings() {
 
 function syncUiFromState() {
   document.getElementById('apiKeyInput').value = state.apiKey;
+  if (document.getElementById('chkPublicPcMode')) document.getElementById('chkPublicPcMode').checked = isPublicPcMode;
+  if (document.getElementById('btnUnlockEncKey')) {
+    document.getElementById('btnUnlockEncKey').style.display = localStorage.getItem('ttw_api_key_enc') ? 'inline-flex' : 'none';
+  }
   document.getElementById('modelSelect').value = normalizeWebModel(state.model);
   document.getElementById('stylePreset').value = state.style;
   document.getElementById('targetLang').value = state.targetLang;
