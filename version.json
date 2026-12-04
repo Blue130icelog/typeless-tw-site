@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T12:26:00+08:00",
+  "updated_at": "2026-12-04T12:34:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.12.1",
@@ -10,11 +10,11 @@
     "installer_sha256": "22f00f75a283803e0ed0eed603e6de7582a52771144afd36ec6bc0414c7d62a0"
   },
   "android": {
-    "version": "1.24.2",
-    "notes": "• ⌨️ 修正平板底部「，全標／, 半標」切換按鈕在注音、嘸蝦米與英文模式下 100% 即時生效（全標出全形中文標點、半標出半形標點，並加大按鈕與高對比色）！\n• 📱 嚴格限定僅平板電腦才顯示底部實體鍵盤選字列，手機徹底隱藏！\n• 🎬 專業廣電級 SRT 字幕（免費 Groq Whisper 詞級時間軸自動優先 ＋ 純 Gemini 45 秒防飄移）＋ 注音滑行 Top-5 多候選軌跡！",
+    "version": "1.24.3",
+    "notes": "• ⌨️ 移除平板底部「全標／半標」按鈕，並將閒置時的預設常用標點大幅擴充至 28 個全形標點（，。、？！：；「」（）『』《》【】……——～・／＋－＝％＠＃）與 24 個英文標點，完整善用平板寬螢幕空間！\n• 📱 嚴格限定僅平板電腦才顯示底部實體鍵盤選字列，手機徹底隱藏！\n• 🎬 專業廣電級 SRT 字幕（免費 Groq Whisper 詞級時間軸自動優先 ＋ 純 Gemini 45 秒防飄移）＋ 注音滑行 Top-5 多候選軌跡！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.1/TypelessTW_Android_v1.24.2.apk",
-    "apk_size": 26418204,
-    "apk_sha256": "10cb719b3ff6d1a96a67fdccebf71244686db52e8dc1d458a8b8c28003976276"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.1/TypelessTW_Android_v1.24.3.apk",
+    "apk_size": 26417204,
+    "apk_sha256": "99312f321930e7f4238660a691a1dae9bdc2db2690c0b99d0322afc0f79f271a"
   }
 }
