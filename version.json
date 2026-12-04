@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-04T22:59:40+08:00",
+  "updated_at": "2026-12-04T23:23:45+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.16.1",
-    "notes": "• ✨ 介面精修：修復字幕分頁長狀態文字／長檔名把整個視窗撐寬超出螢幕的問題，並簡化「去除逗號句號」選項文字。\n• ⏱️ 完整保留 2 分鐘停頓分段歸零對齊、Deepgram 優先退回與手機剪貼簿靜默同步。",
+    "version": "2.17.0",
+    "notes": "• 🔄 雙向全自動靜默剪貼簿同步：電腦語音輸入完成後自動背景同步至手機／平板剪貼簿，兩端皆全程靜默零干擾！\n• 🎬 移除字幕分頁「雙語字幕」勾選框，介面更簡潔俐落。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.16.1/TypelessTW_Setup_v2.16.1.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.16.1/TypelessTW.exe",
-    "installer_sha256": "d6021e1dfba6083313c9820131612d59f7f1c6a439830357914b2ae14782bab2"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.17.0/TypelessTW_Setup_v2.17.0.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.17.0/TypelessTW.exe",
+    "installer_sha256": "1e3145028d102e45051eb3aecd19153bc7adb4430cd704110474268ff6b8ad5e"
   },
   "android": {
-    "version": "1.28.2",
-    "notes": "• 🔕 電腦文字同步到手機／平板改為背景靜默寫入剪貼簿，不再跳出需要手動關閉的提示視窗，零干擾！\n• ✨ 完整保留簡潔版「去除逗號句號」選項、2 分鐘停頓分段歸零對齊與 Deepgram 優先退回。",
+    "version": "1.29.0",
+    "notes": "• 🔄 雙向全自動靜默剪貼簿同步：叫出 Typeless 鍵盤或開啟 App 時自動背景靜默拉取電腦剛輸入的文字寫入系統剪貼簿，全程不跳視窗與通知！\n• 🎬 移除字幕分頁「雙語字幕」勾選框，介面更簡潔俐落。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.16.1/TypelessTW_Android_v1.28.2.apk",
-    "apk_size": 26467884,
-    "apk_sha256": "2e3edb8718c9f011b065dc201cba8a3d45c3f680f84b6ce747ba58bfcbb16523"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.17.0/TypelessTW_Android_v1.29.0.apk",
+    "apk_size": 26469304,
+    "apk_sha256": "836c4cd47a0668b82f1a804b867e09f4e5b631e028a61ddaf736a4bb1237bf81"
   }
 }
