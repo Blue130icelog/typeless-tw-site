@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-04T18:22:30+08:00",
+  "updated_at": "2026-12-04T18:35:30+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.13.1",
-    "notes": "• ☁️ Deepgram API Key 完整納入 Google Drive 雙向雲端同步（Windows ↔ Android 自動互通）！\n• 🎯 本機離線 Whisper 嚴格限用於時間軸對齊，絕不直接拿本機辨識文字當逐字稿或最終字幕（須搭配雲端 AI 精準校對）！\n• 🔒 完整保留 Windows DPAPI 硬體加密 ＋ 設定頁密碼鎖 ＋ 公用電腦一鍵清除金鑰。",
+    "version": "2.13.2",
+    "notes": "• 🎛️ 逐字稿／字幕檔分頁新增「文字辨識／校對 AI」下拉選單，可自由指定 Google Gemini、OpenAI、DeepSeek、Anthropic Claude 或自動模式進行逐字稿與 SRT 字幕校對！\n• ☁️ 完整保留 Deepgram Key 雲端雙向同步、本機模型僅限時間軸對齊、Windows DPAPI 硬體加密與公用電腦一鍵清除金鑰。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.13.1/TypelessTW_Setup_v2.13.1.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.13.1/TypelessTW.exe",
-    "installer_sha256": "d723c5f782783df7924e1b5f199763af7160127e90a62bd716354469c226709d"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.13.2/TypelessTW_Setup_v2.13.2.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.13.2/TypelessTW.exe",
+    "installer_sha256": "c6b19574a221747f163fce75373bf8bdf8b3244d63b3a4739c8c21ffe634d51f"
   },
   "android": {
     "version": "1.25.2",
