@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-05T00:08:30+08:00",
+  "updated_at": "2026-12-05T00:32:30+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.17.3",
-    "notes": "• 📋 設定頁新增「開啟手機／平板／電腦剪貼簿自動同步」開關，可自由切換開啟或關閉跨裝置自動同步！\n• 🌍 徹底修復純英文字幕時間軸大亂（Deepgram 改自動偵測語言＋英文每行 42 字元自然斷句）與匯入新檔自動清空舊結果。",
+    "version": "2.17.4",
+    "notes": "• 🌍 中英文自動字幕行寬優化（免手動切換）：中文維持每行 15 字、純英文自動擴展為每行 48–58 字元（約 8–12 個英文單字），閱讀最舒適！\n• 📋 完整保留剪貼簿自動同步開關與匯入新檔自動清空舊結果。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.17.3/TypelessTW_Setup_v2.17.3.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.17.3/TypelessTW.exe",
-    "installer_sha256": "28406ebdae4b1b9ce7677f5d05e8dc3bf8b4b55b91a882798507ee5b09048ed8"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.17.4/TypelessTW_Setup_v2.17.4.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.17.4/TypelessTW.exe",
+    "installer_sha256": "d3dc059960afa42123b60ab25127ccf24846173a8b0e18734735229ad6a00deb"
   },
   "android": {
-    "version": "1.29.4",
-    "notes": "• ✨ 測試分頁底部按鈕精簡與升級：改為「複製」「分享」「清空」「📁 匯入音檔 / 影片」「⚡ 傳送到電腦」，一鍵清空上方文字更順手！\n• 📋 完整保留剪貼簿自動同步開關與純英文字幕修復。",
+    "version": "1.29.5",
+    "notes": "• 🌍 中英文自動字幕行寬優化（免手動切換）：中文維持每行 15 字、純英文自動擴展為每行 48–58 字元（約 8–12 個英文單字）！\n• ✨ 測試頁輸出框移除「⚡ 即時字幕：」殘留前綴，只顯示純淨辨識結果。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.17.3/TypelessTW_Android_v1.29.4.apk",
-    "apk_size": 26471892,
-    "apk_sha256": "99e3170aa5d7fce1b6a00c87c13399f6d5e14ee021db2a388ded42afe85d43e8"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.17.4/TypelessTW_Android_v1.29.5.apk",
+    "apk_size": 26471980,
+    "apk_sha256": "3523b59734fda59dbd9a934292b096d72e5935ce850bc798fa7ad87e242c441a"
   }
 }
