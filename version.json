@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-04T16:38:30+08:00",
+  "updated_at": "2026-12-04T17:10:30+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.12.7",
-    "notes": "• 🐛 修復點擊「🎬 轉成 SRT 字幕檔」按鈕無反應的 Bug！\n• 📁 完整保留清晰兩步驟流程：「匯入音檔／影片」單純選檔，匯入後自由點選「📝 轉成逐字稿」、「🎬 轉成 SRT 字幕檔」或「📌 整理重點摘要」。",
+    "version": "2.12.8",
+    "notes": "• 🐛 徹底解決 SRT 字幕 Whisper 時間軸辨識 HTTP 413 錯誤：檔案超過 18 MB 自動壓縮為輕量 16 kHz 32k MP3 並每 10 分鐘分段辨識、無縫拼接毫秒時間軸，任意長度影片／錄音都能順利產出字幕！\n• 📁 完整保留「先匯入、再選逐字稿／SRT 字幕／摘要」兩步驟流程與中英雙語自動語音輸入。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.7/TypelessTW_Setup_v2.12.7.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.7/TypelessTW.exe",
-    "installer_sha256": "77d187c72fa1a61fb643d427e808da76e07a94fc6881e3cef79c4d1f8b4d6acf"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.8/TypelessTW_Setup_v2.12.8.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.8/TypelessTW.exe",
+    "installer_sha256": "0af28c5a2e31d31a1f8c21ee861d10c77e116bb7ce1126a1c36af4b210023d99"
   },
   "android": {
     "version": "1.24.9",
