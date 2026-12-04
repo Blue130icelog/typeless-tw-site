@@ -1886,7 +1886,37 @@ async function processAudioFile(mode) {
   } catch (err) { st.className = 'status err'; st.textContent = '❌ ' + err.message; }
 }
 
-function onWebAudioFileChanged() {
+let _webDetectedOrientation = '';
+
+function detectWebVideoOrientation(file) {
+  return new Promise(resolve => {
+    if (!file || !isWebVideoFile(file)) { resolve(''); return; }
+    const v = document.createElement('video');
+    v.preload = 'metadata';
+    v.muted = true;
+    const url = URL.createObjectURL(file);
+    let done = false;
+    const finish = res => {
+      if (done) return;
+      done = true;
+      try { URL.revokeObjectURL(url); } catch (_) {}
+      resolve(res);
+    };
+    const timer = setTimeout(() => finish(''), 3000);
+    v.onloadedmetadata = () => {
+      clearTimeout(timer);
+      if (v.videoWidth > 0 && v.videoHeight > 0) {
+        finish(v.videoHeight > v.videoWidth ? 'portrait' : 'landscape');
+      } else {
+        finish('');
+      }
+    };
+    v.onerror = () => { clearTimeout(timer); finish(''); };
+    v.src = url;
+  });
+}
+
+async function onWebAudioFileChanged() {
   const out = document.getElementById('fileOutput');
   const st = document.getElementById('fileStatus');
   const box = document.getElementById('srtPreviewBox');
@@ -1897,12 +1927,27 @@ function onWebAudioFileChanged() {
   if (box) box.style.display = 'none';
   if (vid) { try { vid.pause(); vid.removeAttribute('src'); vid.load(); } catch (_) {} }
   _webSrtCues = [];
+  _webDetectedOrientation = '';
   const f = document.getElementById('audioFileInput')?.files?.[0];
+  if (!f) {
+    if (st) {
+      st.className = 'status';
+      st.textContent = '支援 .m4a / .mp3 / .wav / .ogg / .webm 與 .mp4 / .mov / .mkv 影片（瀏覽器本機自動抽離音軌、超長影片自動分段處理）。';
+    }
+    return;
+  }
   if (st) {
     st.className = 'status';
-    st.textContent = f
-      ? `✅ 已選擇新檔案「${f.name}」（${(f.size / 1048576).toFixed(1)} MB），舊結果已清空，請點上方按鈕開始處理。`
-      : '支援 .m4a / .mp3 / .wav / .ogg / .webm 與 .mp4 / .mov / .mkv 影片（瀏覽器本機自動抽離音軌、超長影片自動分段處理）。';
+    st.textContent = `✅ 已選擇新檔案「${f.name}」（${(f.size / 1048576).toFixed(1)} MB），舊結果已清空，請點上方按鈕開始處理。`;
+  }
+  if (isWebVideoFile(f)) {
+    _webDetectedOrientation = await detectWebVideoOrientation(f);
+    if (st && _webDetectedOrientation) {
+      const tag = _webDetectedOrientation === 'portrait'
+        ? '📱 直式影片（自動套用：中文 11 字／英文 ~30 字元）'
+        : '🖥️ 橫式影片（自動套用：中文 15 字／英文 ~50 字元）';
+      st.textContent = `✅ 已選擇「${f.name}」（${(f.size / 1048576).toFixed(1)} MB）｜${tag}`;
+    }
   }
 }
 
@@ -1968,7 +2013,13 @@ async function processAudioFileSrt() {
       '实':'實','际':'際','况':'況','进':'進','关':'關','系':'係','电':'電','脑':'腦','网':'網','页':'頁'
     };
     const normAlignCh = ch => alignNormMap[ch] || ch;
-    const sysPrompt = `你是頂級中英雙語逐字稿字幕聽打師。請直接仔細聆聽這段音訊，將說話者的內容逐字轉錄並依真實語意與詞彙邊界自然斷句：\n1. 嚴格逐字稿原則（不可改寫語氣）：忠實還原說話者原話，中文使用台灣繁體中文，英文專有名詞與純英文句子直接保留英文原文（絕不翻譯成中文），嚴禁潤飾語氣或增刪原話。\n2. 完美語意自然斷句：中文每行控制在 15 個中文字以內；若為純英文句子，每行請控制在 48–58 個英文字母（約 8–12 個英文單字，完整呈現一個自然子句，切勿切得過短），務必在完整詞彙或片語處換行，絕不可劈開詞彙。\n3. 移除句中與句尾的逗號「，」與句號「。」（保留？！與小數點）。\n4. 每條字幕佔獨立一行，只輸出純文字，不加編號或時間戳。${buildVocabPrompt()}${buildCustomInst()}`;
+    const orient = _webDetectedOrientation || (isWebVideoFile(f) ? await detectWebVideoOrientation(f) : '');
+    const isPortrait = orient === 'portrait';
+    const zhMax = isPortrait ? 11 : 15;
+    const enRange = isPortrait
+      ? '28–34 個英文字母（約 5–7 個英文單字，適合直式影片窄畫面）'
+      : '48–56 個英文字母（約 8–11 個英文單字，適合橫式影片寬畫面）';
+    const sysPrompt = `你是頂級中英雙語逐字稿字幕聽打師。請直接仔細聆聽這段音訊，將說話者的內容逐字轉錄並依真實語意與詞彙邊界自然斷句：\n1. 嚴格逐字稿原則（不可改寫語氣）：忠實還原說話者原話，中文使用台灣繁體中文，英文專有名詞與純英文句子直接保留英文原文（絕不翻譯成中文），嚴禁潤飾語氣或增刪原話。\n2. 完美語意自然斷句：中文每行控制在 ${zhMax} 個中文字以內；若為純英文句子，每行請控制在 ${enRange}，務必在完整詞彙或片語處換行，絕不可劈開詞彙。\n3. 移除句中與句尾的逗號「，」與句號「。」（保留？！與小數點）。\n4. 每條字幕佔獨立一行，只輸出純文字，不加編號或時間戳。${buildVocabPrompt()}${buildCustomInst()}`;
 
     const allCues = [];
     let timingSourceLabel = '';

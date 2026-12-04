@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-05T00:32:30+08:00",
+  "updated_at": "2026-12-05T00:41:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.17.4",
-    "notes": "• 🌍 中英文自動字幕行寬優化（免手動切換）：中文維持每行 15 字、純英文自動擴展為每行 48–58 字元（約 8–12 個英文單字），閱讀最舒適！\n• 📋 完整保留剪貼簿自動同步開關與匯入新檔自動清空舊結果。",
+    "version": "2.18.0",
+    "notes": "• 📱 全平台自動偵測直式／橫式影片（含手機直拍旋轉角修正）：直式影片自動套用每行中文 11 字／英文 28–34 字元，橫式影片自動套用中文 15 字／英文 48–56 字元，免手動切換！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.17.4/TypelessTW_Setup_v2.17.4.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.17.4/TypelessTW.exe",
-    "installer_sha256": "d3dc059960afa42123b60ab25127ccf24846173a8b0e18734735229ad6a00deb"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.18.0/TypelessTW_Setup_v2.18.0.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.18.0/TypelessTW.exe",
+    "installer_sha256": "c5203ea3cf2967bc45690c0a6efd43b39007d238dd67294152707197f99c130a"
   },
   "android": {
-    "version": "1.29.5",
-    "notes": "• 🌍 中英文自動字幕行寬優化（免手動切換）：中文維持每行 15 字、純英文自動擴展為每行 48–58 字元（約 8–12 個英文單字）！\n• ✨ 測試頁輸出框移除「⚡ 即時字幕：」殘留前綴，只顯示純淨辨識結果。",
+    "version": "1.30.0",
+    "notes": "• 📱 全平台自動偵測直式／橫式影片（含手機直拍旋轉角修正）：直式影片自動套用每行中文 11 字／英文 28–34 字元，橫式影片自動套用中文 15 字／英文 48–56 字元，免手動切換！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.17.4/TypelessTW_Android_v1.29.5.apk",
-    "apk_size": 26471980,
-    "apk_sha256": "3523b59734fda59dbd9a934292b096d72e5935ce850bc798fa7ad87e242c441a"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.18.0/TypelessTW_Android_v1.30.0.apk",
+    "apk_size": 26473152,
+    "apk_sha256": "bba7eda96bef4419afb649dabed930f31ec6f26ea1318745ecbe25f66d59bc39"
   }
 }
