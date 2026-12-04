@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-04T13:20:00+08:00",
+  "updated_at": "2026-12-04T13:46:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.12.1",
-    "notes": "• 🔧 修復 Windows 11 匯入影片出現 WinError 448（未受信賴掛接點）：優先使用真實 FFmpeg 路徑避開 WinGet\\Links 符號連結，並對 Google Drive / OneDrive 影片自動串流暫存後抽音！\n• 🎬 SRT 字幕免買 OpenAI Key 三重免費精準時間軸升級：自動優先偵測免費 Groq Whisper 詞級時間軸、支援本機免費離線 whisper.cpp、純 Gemini 升級 45 秒硬切片防長片時間軸飄移！",
+    "version": "2.12.2",
+    "notes": "• ✨ SRT 字幕精修與雙語翻譯預設優先改用 Google Gemini（台灣繁中與斷句自然度最佳，不受平常語音引擎選 DeepSeek 影響）！\n• 🛡️ 嚴格把關字幕對嘴精準度：限定須搭配免費 Groq Whisper / OpenAI Whisper / 本機離線 Whisper 擷取毫秒時間軸，若僅有 Gemini Key 將明確提醒不產出飄移字幕！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.1/TypelessTW_Setup_v2.12.1.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.1/TypelessTW.exe",
-    "installer_sha256": "22f00f75a283803e0ed0eed603e6de7582a52771144afd36ec6bc0414c7d62a0"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.2/TypelessTW_Setup_v2.12.2.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.2/TypelessTW.exe",
+    "installer_sha256": "2d256b6dcfe8d87c2b32e7900882f752f955d2026dd0176c327cfff23432f74f"
   },
   "android": {
-    "version": "1.24.5",
-    "notes": "• ⌨️ 全面直接內建完整正版嘸蝦米字表（22,777 組字根、31,556 筆字條，包含 gz→好、ac→鏡、am→貪、om→器 等全部正版二碼簡碼與原版選字順序），安裝即用無須再上傳字表，並已精簡移除設定頁上傳字表選項！\n• 📱 平板底部選字列擴充至 28 個全形中文標點／24 個英文標點，手機版嚴格隱藏底部列！\n• 🎬 專業廣電級 SRT 字幕（免費 Groq Whisper 詞級時間軸自動優先 ＋ 純 Gemini 45 秒防飄移）＋ 注音滑行 Top-5 多候選軌跡！",
+    "version": "1.24.6",
+    "notes": "• ✨ SRT 字幕精修與雙語翻譯預設優先改用 Google Gemini（搭配免費 Groq Whisper 詞級毫秒時間軸，不再因主引擎選 DeepSeek 而影響字幕品質）！\n• 🛡️ 嚴格防飄移：若僅有 Gemini Key 而無 Groq / OpenAI Key，將明確提醒不硬產飄移字幕！\n• ⌨️ 完整保留內建 22,777 碼正版嘸蝦米字表 ＋ 平板 28 常用標點 ＋ 注音滑行 Top-5 多候選軌跡！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.1/TypelessTW_Android_v1.24.5.apk",
-    "apk_size": 26455708,
-    "apk_sha256": "bc940005ba89598c316090ede6fcc0a7d506539db0a91bb6e1891386f444e066"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.2/TypelessTW_Android_v1.24.6.apk",
+    "apk_size": 26455636,
+    "apk_sha256": "c46400d807326e8bd04d45120a801e4784878f18f57d5e053212a6a27dae1ea5"
   }
 }
