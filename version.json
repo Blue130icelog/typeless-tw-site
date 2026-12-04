@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-04T11:09:00+08:00",
+  "updated_at": "2026-12-04T11:35:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.11.11",
-    "notes": "• 🎬 測試台明確標示支援的所有音訊（MP3/M4A/WAV/OGG/FLAC）與影片格式（MP4/MOV/MKV/WEBM/AVI/WMV/M4V/3GP），本機自動 FFmpeg 秒抽純音軌！\n• 🧹 歷史紀錄一鍵去重 ＋ 500 筆歷史紀錄 ＋ 跨裝置互傳持久化去重 ＋ 暗色模式！",
+    "version": "2.12.0",
+    "notes": "• 🎬 新增專業廣電級 SRT 字幕引擎：優先以 OpenAI Whisper 擷取詞級毫秒時間軸（誤差 < 0.1s），再交由 Google Gemini / DeepSeek / OpenAI 保時間軸精修！\n• ✂️ 支援自訂每行字數上限（12～20 字，預設 15 字）、自動去除逗號句號（保留？！與小數點）、單語／雙語 .srt、整軌時間偏移微調（±0.1s / ±0.5s）與一鍵另存 .srt 檔！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.11/TypelessTW_Setup_v2.11.11.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.11/TypelessTW.exe",
-    "installer_sha256": "544f46579f021acf8e3fb7bb42c85170f7afd3a199ccdcf7fb41a84644a41925"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.0/TypelessTW_Setup_v2.12.0.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.0/TypelessTW.exe",
+    "installer_sha256": "c69cf97108b297d37d8b65b5a2ff42616133162721809c4a5dda57943fe6a9cb"
   },
   "android": {
-    "version": "1.23.8",
-    "notes": "• 🇹🇼 注音滑行升級「Top-5 多候選軌跡」：候選列同步並列前 5 名最接近的 2D 滑行詞組，手指滑偏時一鍵點選第 2～5 名即可替換並加倍權重學習！\n• ☁️ 個人化詞頻跨裝置同步：將手機與平板各自累積的高頻選字／滑行詞頻自動透過 Google Drive 合併同步（取較大值不互蓋），換裝置一樣懂你！\n• ⌨️ 平板實體鍵盤快捷擴充：底部狀態列新增「全標／半標」即時燈號（支援 Ctrl+. 秒切，全標下 [ ] \\ 直出「」 、）以及 Ctrl+Shift+V 一鍵拉取跨裝置剪貼簿貼上！",
+    "version": "1.24.0",
+    "notes": "• 🎬 手機／平板同步新增專業廣電級 SRT 字幕引擎：匯入或從相簿／LINE 分享影片即可自動本機無損抽音，以 OpenAI Whisper 詞級毫秒時間軸 ＋ Google/DeepSeek/OpenAI 保時間軸精修產出單語／雙語 .srt！\n• ✂️ 支援自訂字數上限（12～20 字）、自動去除逗號句號（保留？！）、整軌 ±0.1s / ±0.5s 微調，一鍵存至「下載 / TypelessTW」資料夾！\n• 🇹🇼 完整保留注音滑行 Top-5 多候選軌跡 ＋ 個人詞頻跨裝置同步 ＋ 平板實體鍵盤全半標／快貼！",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.11.11/TypelessTW_Android_v1.23.8.apk",
-    "apk_size": 26398248,
-    "apk_sha256": "0ac65abbc9407df6701975bfee56de04b7c21971806365125ae5f5c7bc4907b6"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.0/TypelessTW_Android_v1.24.0.apk",
+    "apk_size": 26415368,
+    "apk_sha256": "522b720cafa0397bb12c17989382b236e73c476c25d2a75f505905d00a15c19a"
   }
 }
