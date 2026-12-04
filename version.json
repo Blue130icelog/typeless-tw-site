@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-04T15:14:00+08:00",
+  "updated_at": "2026-12-04T15:35:30+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.12.4",
-    "notes": "• 🌐 新增中英雙語自動識別原語言輸出：說中文自動輸出台灣繁體中文，直接講整句或整段英文（如朗讀英文小說、英文筆記）會直接輸出原汁原味英文與英文標點，不再被自動翻成中文！\n• ✍️ 完整保留字幕嚴格逐字稿校對（只改錯字、不改寫語氣）與預設 Google Gemini 校對。",
+    "version": "2.12.5",
+    "notes": "• 🌐 介面全面更新為「中英雙語語音輸入（講中文出繁中・講整句英文直出英文）」，一眼看出完整英文語音輸入能力！\n• ✍️ 完整保留字幕嚴格逐字稿校對（只改錯字、不改寫語氣）與預設 Google Gemini 校對。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.4/TypelessTW_Setup_v2.12.4.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.4/TypelessTW.exe",
-    "installer_sha256": "45c05f36e1c0ee2f3a20672b13b3b0f1278ddc5c2a7425efdcce1cbb1c6816f2"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.5/TypelessTW_Setup_v2.12.5.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.5/TypelessTW.exe",
+    "installer_sha256": "db63635e4f128bbff4cd49993518fe1b25cd7dd0f1dda8ab9147f7c44c2224a9"
   },
   "android": {
-    "version": "1.24.8",
-    "notes": "• 🌐 新增中英雙語自動識別原語言輸出：說中文自動輸出台灣繁體中文，直接講整句或整段英文（如朗讀英文小說、英文筆記）會直接輸出原汁原味英文與英文標點，不再被自動翻成中文！\n• 🐛 完整保留英文鍵盤 123 空白 Bug 修復、字幕嚴格逐字稿只改錯字與內建 22,777 碼正版嘸蝦米字表。",
+    "version": "1.24.9",
+    "notes": "• ⌫ 統一所有刪除按鈕（含語音面板「⌫ 刪除」與各鍵盤「⌫」鍵）長按皆為流暢連續刪除（按住自動加速連刪）！\n• 🌐 介面全面更新為「中英輸入／中英雙語語音輸入」，清楚呈現講中文出繁中、講整句英文直出英文！\n• 🐛 完整保留英文鍵盤 123 空白 Bug 修復、字幕嚴格逐字稿只改錯字與內建 22,777 碼正版嘸蝦米字表。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.4/TypelessTW_Android_v1.24.8.apk",
-    "apk_size": 26456864,
-    "apk_sha256": "64cbc902c53437fc2a274cabef32be88f498495bc8ff18f8b53132d9a303c322"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.12.5/TypelessTW_Android_v1.24.9.apk",
+    "apk_size": 26457880,
+    "apk_sha256": "eddf8ce8caf5a2bf54b500a533610782536d79ede0860a59e623dea086238b35"
   }
 }
