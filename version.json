@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-04T23:23:45+08:00",
+  "updated_at": "2026-12-04T23:38:30+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.17.0",
-    "notes": "• 🔄 雙向全自動靜默剪貼簿同步：電腦語音輸入完成後自動背景同步至手機／平板剪貼簿，兩端皆全程靜默零干擾！\n• 🎬 移除字幕分頁「雙語字幕」勾選框，介面更簡潔俐落。",
+    "version": "2.17.1",
+    "notes": "• 🔧 修復語音輸入完成後狀態框卡在「整理繁體中」的問題，並正式啟用電腦 → 手機／平板全自動靜默剪貼簿同步！\n• 🎬 完整保留移除雙語字幕選項、2 分鐘分段歸零對齊與手機剪貼簿靜默同步。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.17.0/TypelessTW_Setup_v2.17.0.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.17.0/TypelessTW.exe",
-    "installer_sha256": "1e3145028d102e45051eb3aecd19153bc7adb4430cd704110474268ff6b8ad5e"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.17.1/TypelessTW_Setup_v2.17.1.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.17.1/TypelessTW.exe",
+    "installer_sha256": "3c44cf1102d4e431ed3d25ac4167f5438f678e9cc0bb5db939f725f042880b83"
   },
   "android": {
     "version": "1.29.0",
