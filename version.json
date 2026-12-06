@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-07T02:03:00+08:00",
+  "updated_at": "2026-12-07T02:12:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.26.0",
-    "notes": "• 🧠 醫療編碼 v6 五大純演算法突破：真實 Okapi BM25-IDF、Coarse-to-Fine 階層樹狀導航（13,597 筆父節點徹底消滅 O24/N80 字母序盲區）、官方 CDC 2,530 條 Excludes1 ＋ 18,215 條 Inclusion Terms、獨立健保審查醫師 Critic/Verifier 稽核、Dynamic Few-Shot 判例學習＋雙塔第一階段 Dense Vector 召回\n• 📐 懸浮窗大幅放寬空間（雙欄 900px、高度放寬至螢幕 86%），正常情況全部代碼一次看清免滑鼠滾輪滾動\n• 🛡️ 修復貼上文字後自動學習詞庫誤跳不相關詞組的問題（加入 ≥78% 相似度＋單一局部改字防呆）",
+    "version": "2.26.1",
+    "notes": "• 📐 ICD-10 碼／健保碼懸浮窗右下角新增「◢」拖曳自由調整長寬把手：可即時拉伸寬度與高度並自動重排換行、自動記住您的偏好大小（雙擊 ◢ 可還原自動大小）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.26.0/TypelessTW_Setup_v2.26.0.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.26.0/TypelessTW.exe",
-    "installer_sha256": "61c31786976bfeacadf90c26864f76467744b5173e3dbd42fc6a12d2f230eaf8"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.26.1/TypelessTW_Setup_v2.26.1.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.26.1/TypelessTW.exe",
+    "installer_sha256": "a00a88eab6777c807a943e8933532cf54c9b8752b83216efc4015c2027af1993"
   },
   "android": {
-    "version": "1.38.0",
-    "notes": "• 🧠 醫療編碼 v6 五大純演算法突破：真實 Okapi BM25-IDF、Coarse-to-Fine 階層樹狀導航（13,597 筆父節點）、官方 CDC 2,530 條 Excludes1 ＋ 18,215 條 Inclusion Terms、獨立審查 Critic/Verifier 稽核、Dynamic Few-Shot 判例學習＋雙塔向量原型召回\n• 📐 懸浮窗編碼區高度放寬至螢幕 72%，一次看清大幅減少滑動\n• 🛡️ 修復自動學習詞庫切換欄位或續打新句時誤跳提示的問題",
+    "version": "1.38.1",
+    "notes": "• 🔄 徹底修復手機與平板進行逐字稿或 SRT 字幕製作時，螢幕直橫向旋轉導致工作被取消／重置的問題（全面補齊 AudioImportActivity 與 MainActivity 完整 configChanges 設定）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.26.0/TypelessTW_Android_v1.38.0.apk",
-    "apk_size": 28009911,
-    "apk_sha256": "38abc5da2a6114c09abcb89bb52bf2638ffb76814308170e177802ab24d37ff9"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.26.1/TypelessTW_Android_v1.38.1.apk",
+    "apk_size": 28010523,
+    "apk_sha256": "373c5b62e829d57a8ea600f8bee8fa2370ad2d09473c37357e74c49460500b41"
   }
 }
