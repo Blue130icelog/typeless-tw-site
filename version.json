@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-06T23:33:00+08:00",
+  "updated_at": "2026-12-06T23:57:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.19.1",
-    "notes": "• 🔢 ICD-10-CM 診斷碼與台灣健保代碼皆可於設定頁自訂顯示數量（1～10 個，預設 5 個）\n• 🩺 台灣健保代碼擴充為全類別：涵蓋婦產科優先之手術、門診處置、超音波／影像檢查與臨床檢驗碼\n• ⏱️ 講完自動停留 10 秒，點一下代碼立即複製且不搶 HIS 焦點",
+    "version": "2.20.0",
+    "notes": "• 🏛️ 正式接入「衛福部 2023 版全量 73,681 筆可申報 ICD-10-CM 繁中字典」＋「健保署官方全量 6,180 筆現行支付標準（手術／處置／檢驗／檢查）」做本機 RAG 與白名單零誤碼校驗\n• ⏱️ 醫療編碼建議卡改為停留 30 秒，滑鼠移過去自動暫停倒數，移開才繼續",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.19.1/TypelessTW_Setup_v2.19.1.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.19.1/TypelessTW.exe",
-    "installer_sha256": "27f4c266be1c8c32d2b5c38cdf023654fa5bd811d161871f78c7a0f62fdef24e"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.20.0/TypelessTW_Setup_v2.20.0.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.20.0/TypelessTW.exe",
+    "installer_sha256": "d586d3899a583ad7d917a18e1b424aa2ae2152ac779f20d3b4b80112b1fc1033"
   },
   "android": {
-    "version": "1.31.1",
-    "notes": "• 🔢 ICD-10-CM 診斷碼與台灣健保代碼皆可於設定頁自訂顯示數量（1～10 個，預設 5 個）\n• 🩺 台灣健保代碼擴充為全類別：涵蓋婦產科優先之手術、門診處置、超音波／影像檢查與臨床檢驗碼\n• ⏱️ 講完自動停留 10 秒，點一下代碼立即複製",
+    "version": "1.32.0",
+    "notes": "• 🏛️ 正式接入「衛福部 2023 版全量 73,681 筆可申報 ICD-10-CM 繁中字典」＋「健保署官方全量 6,180 筆現行支付標準（手術／處置／檢驗／檢查）」做本機 RAG 與白名單零誤碼校驗\n• ⏱️ 醫療編碼建議卡改為停留 30 秒，點擊任一代碼複製即自動續時 30 秒",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.19.1/TypelessTW_Android_v1.31.1.apk",
-    "apk_size": 26495076,
-    "apk_sha256": "267e5dbfc3f6609d3e36e32f53dd713f0912c7f7555e7ebd15fc7c22f536fb19"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.20.0/TypelessTW_Android_v1.32.0.apk",
+    "apk_size": 27101883,
+    "apk_sha256": "3f659ea3f161ce9ea19b1ffcb0edfca0e3ab5541bb746676a383856349f15467"
   }
 }
