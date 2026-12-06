@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-05T03:00:00+08:00",
+  "updated_at": "2026-12-06T23:21:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.18.3",
-    "notes": "• 🎯 徹底根治英文影片開頭狂閃與後段跳時：升級為「英文詞級＋中文單字級」混合全域 DP 強制對齊＋孤立誤匹配過濾＋嚴格不重疊保護，並移除 Whisper 預設中文誘導提示詞",
+    "version": "2.19.0",
+    "notes": "• 🏥 新增「懸浮框即時預測 ICD-10-CM 診斷碼（Top 3・台灣繁體中文診斷）」獨立開關\n• 🩺 新增「懸浮框即時預測台灣健保手術／處置碼（Top 3・內建婦產科常用健保碼參考表）」獨立開關\n• ⏱️ 講完結束後自動停留 10 秒，點一下代碼立即複製到剪貼簿（不搶 HIS 游標焦點）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.18.3/TypelessTW_Setup_v2.18.3.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.18.3/TypelessTW.exe",
-    "installer_sha256": "9d3754f32efb81b66425c202a371ad5c576ede482f2f6306d730c6c95cec4a47"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.19.0/TypelessTW_Setup_v2.19.0.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.19.0/TypelessTW.exe",
+    "installer_sha256": "2ec951d9aa2d6c7ecafc66a7fac74c199258abd71f1043a34d6aa077c52d6cf3"
   },
   "android": {
-    "version": "1.30.3",
-    "notes": "• 🎙️ 修正小米 Pad 8 Pro 等遠場降噪平板「有即時預覽字卻誤判未偵測到人聲」問題（調適低增益麥克風門檻＋自動溫和歸一化增益＋即時預覽防誤丟）\n• 🧹 移除詞庫分頁「常用語音片語」按鈕後的英文括號 (Snippets)",
+    "version": "1.31.0",
+    "notes": "• 🏥 新增「懸浮框即時預測 ICD-10-CM 診斷碼（Top 3・台灣繁體中文診斷）」獨立開關\n• 🩺 新增「懸浮框即時預測台灣健保手術／處置碼（Top 3・內建婦產科常用健保碼參考表）」獨立開關\n• ⏱️ 講完結束後自動停留 10 秒，點一下代碼立即複製到剪貼簿",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.18.3/TypelessTW_Android_v1.30.3.apk",
-    "apk_size": 26484000,
-    "apk_sha256": "8b0c7ce55d54ce7ea8ddc929af25a3ddbe393069ace77afb83fe096174efc560"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.19.0/TypelessTW_Android_v1.31.0.apk",
+    "apk_size": 26492760,
+    "apk_sha256": "a63141f2a2d3d499cfe040d175f4fccbc5d2659358f8cbee22ccd62296d8bff6"
   }
 }
