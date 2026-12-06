@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-07T02:45:00+08:00",
+  "updated_at": "2026-12-07T03:02:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.27.1",
-    "notes": "• 🪟 徹底修復 ICD-10／健保碼懸浮窗預設過小與拖曳右下角 ◢ 彈回問題（預設雙欄加大至 960px，獨立拖曳把手放開絕不彈回並永久記住尺寸）\n• ⚡ 徹底修復「📋 讀病歷」按鈕卡在計算中問題：去除剪貼簿重複送出、ICD/健保向量改並行提速、Pro 逾時秒切並行 Flash 結果，並加入無結果自動提示\n• 🔢 內含 v7 臨床檢驗數值門檻解析、5,158 全量健保碼 int8 向量索引與雙路徑並行共識",
+    "version": "2.28.0",
+    "notes": "• 🤰 婦產科 Z3A.xx 妊娠週數確定性自動配對：口述或病歷出現 GA 28+3 wks、懷孕 32 週、14w5d 時直接自動帶出官方衛福部 Z3A.28／Z3A.32／Z3A.14 細碼（不靠模型猜，自動排除「3週後回診」誤判）\n• 🎯 主／次診斷嚴重度排序：強制將當次主訴／急重症（產科併發症、腫瘤、主要婦科診斷）排在 #1 主診斷，Z3A 週數與病史輔助碼自動排於其後\n• 📋 懸浮球右鍵選單調整：「📋 讀病歷」移至下方工具區，保留上方第一位給最常用的懸浮按鈕模式",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.27.1/TypelessTW_Setup_v2.27.1.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.27.1/TypelessTW.exe",
-    "installer_sha256": "b2264ad6c2d50811330ecfbd42b4a715e4b8d0f720adb369df1e707d709ac9a8"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.28.0/TypelessTW_Setup_v2.28.0.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.28.0/TypelessTW.exe",
+    "installer_sha256": "290710a6fcbc762f1cec618df0da6a32422f065dc43a76581932ed38661d70c3"
   },
   "android": {
-    "version": "1.39.0",
-    "notes": "• 📋 懸浮球快速選單新增「📋 讀病歷：解析剪貼簿算 ICD-10／健保碼」（免先語音輸入，點擊即清空舊碼並顯示讀入預覽）\n• 🔢 確定性臨床檢驗數值門檻解析器（BP、Hb、Plt、AFI、內膜厚度、CA-125、OGTT、TSH、肝指數、蛋白尿）\n• 🧲 全庫 5,158 健保碼 256 維 int8 量化向量索引（本機永久快取）＋ ⚖️ 雙路徑並行共識校驗",
+    "version": "1.40.0",
+    "notes": "• ✨ 點選複製 ICD-10／健保碼即時視覺與觸覺回饋：點擊按鈕立即亮綠光＋微彈動畫＋震動＋顯示「✅ 已複製」，並保留「✓」已複製狀態標記\n• 🤰 婦產科 Z3A.xx 妊娠週數確定性自動配對（GA 28+3 wks → Z3A.28、懷孕 32 週 → Z3A.32）＋ 主／次診斷嚴重度排序\n• 📋 快速選單調整：「📋 讀病歷」移至下方工具列，保留最上方給模式與語言切換",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.27.1/TypelessTW_Android_v1.39.0.apk",
-    "apk_size": 28022299,
-    "apk_sha256": "e8b91f7d8b97c04074e442fac8378430d295b32071ac191ba60e71b2c92174a8"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.28.0/TypelessTW_Android_v1.40.0.apk",
+    "apk_size": 28025139,
+    "apk_sha256": "f4ce927ec588721d7b808d8334a731f3e517f2aad5156db07497add29d6aca72"
   }
 }
