@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-07T00:43:00+08:00",
+  "updated_at": "2026-12-07T01:00:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.22.0",
-    "notes": "• 🔧 修復衛福部官方 ICD-10-CM 字典 14,116 筆 Unicode 相容異體字（卵→卵、糖→糖、尿→尿、異→異），全面恢復中文精準檢索\n• 🧠 兩階段臨床編碼升級：口語病歷正規化（thinkingBudget=0）→ NFKC 雙語全量 RAG → 精準重排（thinkingBudget=128），解決 Gemini 2.5 Flash 截斷問題\n• ⭐ 新增手動管理常用診斷碼／健保碼視窗（即時搜尋官方字典、單筆／批次加入、預測最高優先，並透過 Google Drive 跨裝置同步）",
+    "version": "2.23.0",
+    "notes": "• 🧠 醫療編碼引擎 v3 全面進化：逐實體獨立 RAG（每個病況各查 Top 5，徹底解決多診斷漏碼）、否定詞與家族史過濾（無發燒/否認出血絕不誤報）、左右側與孕期細碼精準化\n• 🔒 錄音跨句累積保留＋原稿／潤飾雙稿合併：徹底解決「過程中曾看到診斷碼、講完卻消失」的問題，並修正同前 3 碼大類誤殺（N80.03 肌腺症＋N80.1 巧囊可並列）\n• 📎 原句證據錨定（每碼標註對應原句關鍵詞）＋ 🕘 最近 5 診歷史編碼一鍵回看",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.22.0/TypelessTW_Setup_v2.22.0.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.22.0/TypelessTW.exe",
-    "installer_sha256": "5c3a7fccc85758111d8192dab35a80e0d0c40ef5fec5f56c1e1610e80a6d5ff6"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.23.0/TypelessTW_Setup_v2.23.0.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.23.0/TypelessTW.exe",
+    "installer_sha256": "613385ce788b56af8800934589d7ca18f6795e122b80040ffad395995292d737"
   },
   "android": {
-    "version": "1.34.0",
-    "notes": "• 🔧 修復衛福部官方 ICD-10-CM 字典 14,116 筆 Unicode 相容異體字（卵→卵、糖→糖、尿→尿、異→異），全面恢復中文精準檢索\n• 🧠 兩階段臨床編碼升級：口語病歷正規化 → NFKC 雙語全量 RAG → 精準重排，修復 Gemini 2.5 Flash 截斷問題\n• ⭐ 新增手動管理常用診斷碼／健保碼視窗（即時搜尋官方字典、單筆／批次加入、並透過 Google Drive 跨裝置同步）",
+    "version": "1.35.0",
+    "notes": "• 🧠 醫療編碼引擎 v3 全面進化：逐實體獨立 RAG（解決多診斷漏碼）、否定詞與家族史過濾、左右側與孕期細碼精準化\n• 🔒 錄音跨句累積保留＋原稿／潤飾雙稿合併：停止錄音不再清空已出現診斷碼，並修正同前 3 碼大類誤殺（N80.03＋N80.1 可並列）\n• 📎 原句證據錨定（每碼標註對應原句關鍵詞）＋ 🕘 最近 5 診歷史編碼一鍵回看",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.22.0/TypelessTW_Android_v1.34.0.apk",
-    "apk_size": 27547675,
-    "apk_sha256": "0a61d9f0ec6417cb1eefd02c2f00d069e64c043693431f306773fa7979bd2aa4"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.23.0/TypelessTW_Android_v1.35.0.apk",
+    "apk_size": 27553935,
+    "apk_sha256": "bc107f3cc0f039c48257fefa2b5b62ab9a7c8dbcef0af672875f335647271e30"
   }
 }
