@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T03:17:00+08:00",
+  "updated_at": "2026-12-08T07:57:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.15",
@@ -10,11 +10,11 @@
     "installer_sha256": "3218deea9cbc50099d1ef0b9022038ce85f21fea4003f980136901728aa4d4e5"
   },
   "android": {
-    "version": "1.49.16",
-    "notes": "• 🎨 Android 12+ Material You 桌布動態取色（主按鈕、分頁與開關自動呼應桌布色調）\n• 🧲 真正可手勢左右拖曳＋Overshoot 物理彈性回彈 Material 3 開關 ＋ Android 14+ 預測性返回手勢動畫\n• ⌨️ 鍵盤分級觸覺震動（字鍵／功能鍵／送出鍵三級回饋）＋ 68ms 微阻尼彈性回彈\n• ✨ 設定頁進階折疊區、3 步驟快速上手引導卡與歷史紀錄極簡空狀態視覺卡片",
+    "version": "1.49.17",
+    "notes": "• 🔧 修復極致深炭黑模式下「鍵盤與懸浮條深淺色主題」、「內建鍵盤按鍵高度」與「錄音來源」下拉選單文字隱形問題，並全面優化全頁下拉選單深色展開底色與箭頭對比度\n• 🎨 Material You 桌布動態取色、可手勢拖曳物理彈性開關、Android 14+ 預測性返回與鍵盤分級觸覺震動",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.15/TypelessTW_Android_v1.49.16.apk",
-    "apk_size": 28620807,
-    "apk_sha256": "0f20d36b84615f6b6d2099338384ca462f5b649f8a85b9b3e41cdae0bfd68599"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.15/TypelessTW_Android_v1.49.17.apk",
+    "apk_size": 28620927,
+    "apk_sha256": "a7a92a614fb8423eb6a2e5564fa577d6bbb19423a974c0884443bb78fef63ef8"
   }
 }
