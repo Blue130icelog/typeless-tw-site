@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-08T01:29:00+08:00",
+  "updated_at": "2026-12-08T01:46:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.36.9",
-    "notes": "• 🖤 徹底修復深色設定視窗白底與低對比文字：一般設定、快捷鍵、Google 同步、歷史紀錄與頂部標題全面套用深炭黑語意色票，設定頁與右鍵選單 100% 即時連動\n• 🪟 Windows 11 原生視窗標題列深色化（DWMWA_USE_IMMERSIVE_DARK_MODE），連系統標題列也一體深黑",
+    "version": "2.36.10",
+    "notes": "• 🖤 全介面深淺色 100% 即時同步：設定視窗、Win11 標題列、右鍵選單、錄音懸浮框（深炭黑／珍珠霧白玻璃）與版本更新視窗徹底同步\n• 🌍 翻譯目標語言右鍵選單改為 3 大語系區域子選單分層，單欄俐落不折 2 欄、零底部空白\n• ✨ 設定頁懸浮球預覽改為深黑底板；輸入完畢快修列（復原／更正式／翻譯／學詞彙）去除 Emoji 更清爽",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.9/TypelessTW_Setup_v2.36.9.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.9/TypelessTW.exe",
-    "installer_sha256": "ec817d9a1ff45bd9a0be083e79fe4478450e50b1748f540d414e037686036d33"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.10/TypelessTW_Setup_v2.36.10.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.10/TypelessTW.exe",
+    "installer_sha256": "6aba246ddea8e360d21951ef0468c6325efb02624a753db3422cff00ff9cda9a"
   },
   "android": {
-    "version": "1.49.8",
-    "notes": "• 🍎 參考 Apple iOS 18 全面重構鍵盤：移除頂部白框改為無框極簡列、移除按鍵四周框線改以純明度分層＋1dp 底影、升級 Regular 優雅字重、拉開鍵距並加入經典按鍵放大預覽浮泡\n• 🖤 徹底修補剩餘白底（懸浮球配色說明、AI 再潤飾鈕、ICD-10／健保碼、長按快速選單），並於設定頁頂部新增「🖤 極致深炭黑／☀️ 明亮白主題」切換列",
+    "version": "1.49.9",
+    "notes": "• 🖤 語音分頁底部 4 鍵（切換鍵盤／重貼上次／刪除／換行）與剪貼簿歷史全面深黑化；「點擊開始說話／點一下完成並輸入」升級為質感微光漸層膠囊\n• 🎨 長按懸浮球快捷選單全面收斂為和諧深炭黑玻璃質感，去除刺眼高彩底色",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.9/TypelessTW_Android_v1.49.8.apk",
-    "apk_size": 28600965,
-    "apk_sha256": "b33d309c1cd1181e1ef48a6c3d4e3f85e255a2d3b8b5a316cd5a9664be2635cd"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.10/TypelessTW_Android_v1.49.9.apk",
+    "apk_size": 28601761,
+    "apk_sha256": "e575cb8a0e121313f1eea7df44cf62967637488fc6c616fee9d741666a6a9dc5"
   }
 }
