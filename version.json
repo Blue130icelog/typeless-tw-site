@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T02:24:10+08:00",
+  "updated_at": "2026-12-08T02:28:45+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.12",
@@ -10,11 +10,11 @@
     "installer_sha256": "255dfc67120b97c97ff29731ced27edf47fba1c7e9bf7e9dd26d3254f551fe3b"
   },
   "android": {
-    "version": "1.49.13",
-    "notes": "• 💎 全新 3D 極光靛紫玻璃球＋曜石黑底盤 Android App 圖示，與 Windows 品牌圖示及懸浮球 100% 視覺統一\n• ⌨️ 放大鍵盤 Enter（↵ 21sp）、Shift（⇧ 18.5sp）、倒退（⌫ 18.5sp）與語音／表情／地球鍵比例；語音分頁 21 語系選擇面板深炭黑化；快速選單精簡為「傳送結果給電腦」",
+    "version": "1.49.14",
+    "notes": "• 💎 全新滿版 3D 極光玻璃 App 圖示（靛紫極光＋左上薰衣草玻璃反光＋右下冰藍光暈＋頂部柔光高光弧＋懸浮立體 5 條純白聲波），明亮大氣不縮邊\n• ⌨️ 飽滿鍵盤 Enter／Shift／倒退鍵比例、21 語系選單深炭黑化與「傳送結果給電腦」精簡按鈕",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.11/TypelessTW_Android_v1.49.13.apk",
-    "apk_size": 28606545,
-    "apk_sha256": "7c8ae74415290083186796e607db98277190bef2fb218caf2da0dbe1dc1c249f"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.12/TypelessTW_Android_v1.49.14.apk",
+    "apk_size": 28607698,
+    "apk_sha256": "0e9d27b7e981e61322b0ce11220ad36f4ae3eea94cc913c208d38500891fe4d6"
   }
 }
