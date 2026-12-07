@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-07T17:01:00+08:00",
+  "updated_at": "2026-12-07T17:20:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.33.1",
-    "notes": "• 🔧 修正 Windows 螢幕框選查注音（Alt+Q）卡在「正在精準辨識文字並查詢全字庫注音」的問題\n• 🔤 設定頁新增兩個勾選項：查注音時可選配同時顯示「嘸蝦米輸入法字根（內建 22,777 碼正版字根表）」與「漢語拼音（大陸主流含聲調拼法）」",
+    "version": "2.33.2",
+    "notes": "• ↘ Windows 注音查詢浮動窗依辨識字數與內容（注音＋選配漢語拼音／嘸蝦米字根）自動撐開預設大小，不再過小裁切\n• 📐 浮動窗右下角新增「↘」拖曳縮放箭頭，隨時自由調整視窗大小",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.33.1/TypelessTW_Setup_v2.33.1.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.33.1/TypelessTW.exe",
-    "installer_sha256": "56a95a7aef53f941637c2aaccb2599a7ad7fdec3cddaf758b7ed2fe2b097a966"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.33.2/TypelessTW_Setup_v2.33.2.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.33.2/TypelessTW.exe",
+    "installer_sha256": "d4f8a7fec1e081f34a98136f6445bc5e8c9886b56fa385ac5de143bb521ae770"
   },
   "android": {
     "version": "1.46.1",
