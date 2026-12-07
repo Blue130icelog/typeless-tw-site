@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T15:30:00+08:00",
+  "updated_at": "2026-12-07T15:39:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.30.2",
@@ -10,11 +10,11 @@
     "installer_sha256": "28082f86ea57f1844696b99f676c576ced14ab94b97f817326a85744eeaa42f2"
   },
   "android": {
-    "version": "1.42.2",
-    "notes": "• 🔍 徹底修復 Android 手動加入常用 ICD-10／健保碼搜尋框打字跑不出結果問題：將耗時的 BM25 IDF 建表移至背景非同步（0.3 秒即就緒），加入預熱筆數顯示、120ms 防抖與中文自動匹配加入\n• 🎯 徹底修復「講到一半 ICD／健保碼比較多、講完反而變少」問題：保留錄音中有效碼並防止 Critic 過度刪減，確保講完後更完整不漏碼",
+    "version": "1.43.0",
+    "notes": "• 🔥 重大修復：修正 Android AAPT2 打包自動移除 .gz 副檔名導致 5 份官方字典無法載入的根因，正式全面解鎖 73,681 筆衛福部 ICD-10 與 5,158 筆健保碼搜尋、常用碼加入、BM25／Excludes1／成對規則與點數顯示\n• 🎯 內含講完不漏碼修復與點選複製發亮回饋",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.30.2/TypelessTW_Android_v1.42.2.apk",
-    "apk_size": 28055243,
-    "apk_sha256": "b22ac9fdc50211ecce2eedb7ef8fb905fd1cf5bcb33ba56e451c99e4d8c5cc5c"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.30.2/TypelessTW_Android_v1.43.0.apk",
+    "apk_size": 28054811,
+    "apk_sha256": "af17dcf4d9c7e44840d052ff35b34b37fe93fc78d4307de48c50afeb9a6ba4a6"
   }
 }
