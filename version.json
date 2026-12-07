@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-08T00:22:00+08:00",
+  "updated_at": "2026-12-08T00:36:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.36.6",
-    "notes": "• 🎨 全系統美工一致性大統一：醫療懸浮窗、注音浮動窗與快速搜尋 Spotlight 全面對齊極致深炭黑毛玻璃（#0E1118）＋柔焦外陰影＋淡入動畫\n• 🌙 雙向口譯對話視窗完整支援深／淺色主題自適應，並精簡次要設定按鈕與群組的多餘 Emoji",
+    "version": "2.36.7",
+    "notes": "• 🖤 右鍵選單全面升級為極致深炭黑毛玻璃（#0E1118＋圓角靛藍高亮），與動態島、注音／醫療懸浮窗 100% 一致\n• 💎 工作列／系統匣圖示升級為迷你 3D 玻璃球＋5 條對稱聲波；設定視窗完整支援亮／暗雙套現代高質感主題",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.6/TypelessTW_Setup_v2.36.6.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.6/TypelessTW.exe",
-    "installer_sha256": "2aee1cf9b7a44e84c595c1cdcadcb0ffdda4c4ebed068944e6b4069a621f1081"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.7/TypelessTW_Setup_v2.36.7.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.7/TypelessTW.exe",
+    "installer_sha256": "ce563c16999cc021f756b917783d2e230846adb09882b3acbc4770ff074799ce"
   },
   "android": {
-    "version": "1.49.4",
-    "notes": "• 🎨 全系統美工一致性大統一：深色浮層與 Windows 對齊極致深炭黑玻璃（#0E1118），精簡設定頁次要按鈕與核取方塊多餘 Emoji，並升級柔和 Slate／Indigo 配色＋微彈觸控回饋",
+    "version": "1.49.5",
+    "notes": "• 💎 Android 懸浮球與 Windows 版 100% 視覺對齊：升級 4 段 3D 球體斜向漸層、左上方柔焦高光、右下方環境反光（Rim Bounce Light）與上亮下淡細緻漸層玻璃光邊",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.6/TypelessTW_Android_v1.49.4.apk",
-    "apk_size": 28588737,
-    "apk_sha256": "3bbd3a0166dba6fb57edccd4a2374c6937779dc88285fc7723638f04dfe36585"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.7/TypelessTW_Android_v1.49.5.apk",
+    "apk_size": 28589457,
+    "apk_sha256": "b87360e790dc8b01332fdf5b54e8778c43bf95e03d24c080480ecce387447e5d"
   }
 }
