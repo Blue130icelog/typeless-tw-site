@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-08T02:28:45+08:00",
+  "updated_at": "2026-12-08T02:35:55+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.36.12",
-    "notes": "• 🔧 徹底根治深淺主題不同步兩大隱藏 Bug：修復設定頁儲存時重置 ui_theme 與懸浮框 showEvent 覆寫回深色的問題，並加入自動化回歸測試把關（39 項全過）\n• 🖤 設定視窗、Win11 標題列、右鍵選單、錄音懸浮框與彈窗深／亮色 100% 永久同步不跑掉",
+    "version": "2.36.13",
+    "notes": "• 🔧 修復懸浮球與工作列右鍵選單「介面與運作模式」深／亮色切換失效問題：改為明確勾選的「深色介面（極致深炭黑）」與「亮色介面（明亮高對比白）」，延後安全重建系統匣選單並即時以新主題色顯示懸浮確認提示",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.12/TypelessTW_Setup_v2.36.12.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.12/TypelessTW.exe",
-    "installer_sha256": "255dfc67120b97c97ff29731ced27edf47fba1c7e9bf7e9dd26d3254f551fe3b"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.13/TypelessTW_Setup_v2.36.13.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.13/TypelessTW.exe",
+    "installer_sha256": "ee413c09813deb852b1d41c908787908f3a537d5ed2bb23abdd88f65bcbcad14"
   },
   "android": {
     "version": "1.49.14",
