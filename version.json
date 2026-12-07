@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-07T17:20:00+08:00",
+  "updated_at": "2026-12-07T17:30:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.33.2",
-    "notes": "• ↘ Windows 注音查詢浮動窗依辨識字數與內容（注音＋選配漢語拼音／嘸蝦米字根）自動撐開預設大小，不再過小裁切\n• 📐 浮動窗右下角新增「↘」拖曳縮放箭頭，隨時自由調整視窗大小",
+    "version": "2.33.3",
+    "notes": "• 📄 解除大段文字辨識 256 token 截斷上限（拉高 16 倍至 4096），一次框選整段長文也能完整辨識不遺漏\n• 📐 改用依字數／行數／拼音／嘸蝦米數學精算面積自動撐開注音浮動窗（最大 1080×740），並將右下角改為經典 Windows 三條斜紋縮放把手",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.33.2/TypelessTW_Setup_v2.33.2.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.33.2/TypelessTW.exe",
-    "installer_sha256": "d4f8a7fec1e081f34a98136f6445bc5e8c9886b56fa385ac5de143bb521ae770"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.33.3/TypelessTW_Setup_v2.33.3.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.33.3/TypelessTW.exe",
+    "installer_sha256": "602ace6019c8c791ebfa34bbe53ac3ffe47b1a198f03b608338d2fde50ed7b57"
   },
   "android": {
-    "version": "1.46.1",
-    "notes": "• 🔤 設定頁新增兩個勾選項：查注音（螢幕截圖框選／拍照框選）時可選配同時顯示「嘸蝦米輸入法字根（22,777 碼）」與「漢語拼音（大陸主流含聲調拼法）」\n• 📍 完整涵蓋 96,840 字 CNS11643 全字庫與極罕見字",
+    "version": "1.46.2",
+    "notes": "• 📄 解除大段文字辨識 256 token 截斷上限（拉高 16 倍至 4096）並將大圖解析度上限提高至 2048px，一次框選大量文字也能完整辨識不漏字\n• 📜 限制結果卡片捲動區最高佔螢幕 54%，長文結果可順暢上下捲動且上方工具列永遠保留",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.33.1/TypelessTW_Android_v1.46.1.apk",
-    "apk_size": 28582077,
-    "apk_sha256": "bc42660c9bffe2b708c0c4ea287be797c0c52dce25c15f0ac9452dd6b93fc0d5"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.33.3/TypelessTW_Android_v1.46.2.apk",
+    "apk_size": 28582381,
+    "apk_sha256": "02f030eb1694a0cfda2674e2bf4d8861b7c4562cfd0f66722a244dcd1bd77e5b"
   }
 }
