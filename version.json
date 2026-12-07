@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-07T21:03:00+08:00",
+  "updated_at": "2026-12-07T23:10:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.36.2",
-    "notes": "• 🔧 修復清空填錯的 API Key 後儲存，會被雲端同步覆蓋回舊金鑰的問題（本機較新時確實清空並同步清空雲端）\n• ⚡ 包含 v2.36.1 極速冷啟動優化（省 ~1.85 秒）與 PortAudio 背景預熱",
+    "version": "2.36.3",
+    "notes": "• ✨ 設定頁按鈕文案精簡（常用診斷碼／健保碼、ICD-10／健保碼歷史記錄）\n• 🔧 包含 v2.36.2 清空 API Key 同步修復與 v2.36.1 極速冷啟動優化",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.2/TypelessTW_Setup_v2.36.2.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.2/TypelessTW.exe",
-    "installer_sha256": "61ccb520b32d76519be98b057dab1c70a32d933a3871b0a0386baf75065dc661"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.3/TypelessTW_Setup_v2.36.3.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.3/TypelessTW.exe",
+    "installer_sha256": "75330b0e1275dba0a14e04b20c022a4fc9e7511a463fb794037437d003d201d6"
   },
   "android": {
-    "version": "1.49.2",
-    "notes": "• 🔧 修復清空填錯的 API Key 後儲存，會被雲端同步覆蓋回舊金鑰的問題（本機較新時確實清空並同步清空雲端）\n• ⚡ 包含 v1.49.1 鍵盤極致零延遲與多核心並行詞庫預熱",
+    "version": "1.49.3",
+    "notes": "• ✨ 設定頁按鈕文案精簡（常用診斷碼／健保碼、ICD-10／健保碼歷史記錄、授權錄製系統聲音）\n• 🔧 包含 v1.49.2 清空 API Key 同步修復與 v1.49.1 鍵盤極致零延遲",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.2/TypelessTW_Android_v1.49.2.apk",
-    "apk_size": 28589037,
-    "apk_sha256": "33413a77ccaf2dfae4eae4394c6d99623c748eff1e74108d914a16e3667c32a2"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.3/TypelessTW_Android_v1.49.3.apk",
+    "apk_size": 28589081,
+    "apk_sha256": "4e7291292450522a5a3370407a1fee6d8a816e8ce9861640656f290569e10adb"
   }
 }
