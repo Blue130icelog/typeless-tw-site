@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T01:15:00+08:00",
+  "updated_at": "2026-12-08T01:29:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.9",
@@ -10,11 +10,11 @@
     "installer_sha256": "ec817d9a1ff45bd9a0be083e79fe4478450e50b1748f540d414e037686036d33"
   },
   "android": {
-    "version": "1.49.7",
-    "notes": "• 🖤 Android 主設定頁全新一鍵深炭黑模式（☀️／🌙），系統狀態列、卡片、下拉選單與五分頁全面深黑化\n• ⌨️ 注音／嘸蝦米／英文鍵盤 5 大美感升級：3D 微立體深炭黑鍵帽、靛紫漸層主鍵、94% 按壓微彈回饋、無邊框呼吸感候選列＋極簡空白鍵（同步修正倒退鍵放開變灰）",
+    "version": "1.49.8",
+    "notes": "• 🍎 參考 Apple iOS 18 全面重構鍵盤：移除頂部白框改為無框極簡列、移除按鍵四周框線改以純明度分層＋1dp 底影、升級 Regular 優雅字重、拉開鍵距並加入經典按鍵放大預覽浮泡\n• 🖤 徹底修補剩餘白底（懸浮球配色說明、AI 再潤飾鈕、ICD-10／健保碼、長按快速選單），並於設定頁頂部新增「🖤 極致深炭黑／☀️ 明亮白主題」切換列",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.9/TypelessTW_Android_v1.49.7.apk",
-    "apk_size": 28598517,
-    "apk_sha256": "82961c76b4d29858d3a6d2653ca199f216b8e3f3db7bf5f8230b9da650d157f0"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.9/TypelessTW_Android_v1.49.8.apk",
+    "apk_size": 28600965,
+    "apk_sha256": "b33d309c1cd1181e1ef48a6c3d4e3f85e255a2d3b8b5a316cd5a9664be2635cd"
   }
 }
