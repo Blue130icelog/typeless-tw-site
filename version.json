@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T02:05:30+08:00",
+  "updated_at": "2026-12-08T02:09:40+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.11",
@@ -10,11 +10,11 @@
     "installer_sha256": "d5c2fe813be6ad26000b3e0fa44a36957756e9c12f188f312369285b5e14776a"
   },
   "android": {
-    "version": "1.49.11",
-    "notes": "• 🖤 懸浮球下方「中英 ▾」小膠囊升級為極致深炭黑毛玻璃（隨深／亮色連動）；面對面雙向口譯頁同步接入深炭黑主題\n• ✨ 主設定頁與長按懸浮快捷選單全面去 Emoji 降噪；鍵盤滑行輸入升級為雙層微發光靛紫→冰藍流光尾跡",
+    "version": "1.49.12",
+    "notes": "• ✨ 設定頁頂部極簡化：移除「AI 語音」副標與右上角 3 顆捷徑／主題圖示按鈕，保留純淨 Typeless TW 品牌標頭\n• 🖤 懸浮球下方深黑毛玻璃小膠囊、雙向口譯深炭黑化、去 Emoji 降噪與微發光漸層滑行軌跡",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.11/TypelessTW_Android_v1.49.11.apk",
-    "apk_size": 28602733,
-    "apk_sha256": "732e95644d3f394bf7922a2696a3896479d8087882311d83b528be40835f6701"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.11/TypelessTW_Android_v1.49.12.apk",
+    "apk_size": 28601913,
+    "apk_sha256": "760b182f85e738236e50943ed8b2bf1a6792ec8e8bd721b1c85a152c8200d1d5"
   }
 }
