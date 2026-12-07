@@ -135,9 +135,13 @@ async function syncWithGoogleDrive() {
       snippets: state.snippets
     };
     await driveUploadJson(SYNC_MAIN_FILENAME, merged, fid);
+    if (Array.isArray(remote.med_code_history) && typeof window.setWebMedCodeHistory === 'function') {
+      window.setWebMedCodeHistory(remote.med_code_history);
+    }
     saveState(); syncUiFromState(); renderVocabAndSnippets();
+    const medCnt = Array.isArray(remote.med_code_history) ? remote.med_code_history.length : 0;
     st.className = 'status ok';
-    st.textContent = `✅ 雲端同步完成！詞庫 ${state.vocab.length} 筆、片語 ${state.snippets.length} 筆已與電腦／手機版對齊。`;
+    st.textContent = `✅ 雲端同步完成！詞庫 ${state.vocab.length} 筆、片語 ${state.snippets.length} 筆${medCnt ? `、醫療編碼 ${medCnt} 診` : ''}已與電腦／手機版對齊。`;
     showToast('✅ Google Drive 雙向同步完成');
   } catch (err) {
     st.className = 'status err'; st.textContent = '❌ 同步失敗：' + err.message;

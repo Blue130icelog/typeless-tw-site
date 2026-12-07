@@ -82,5 +82,25 @@
     .hint { font-size: 12.5px; color: var(--muted); margin: 4px 0 0; }
     .kbd { background: #e2e8f0; border-radius: 4px; padding: 1px 5px; font-family: monospace; font-size: 11.5px; color: #334155; }
     .check-lbl { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; cursor: pointer; user-select: none; }
+    .btn:active, .tab-btn:active, .header-btn:active, .med-pill:active, .zy-tile:active { transform: scale(.96); }
+    .section.active { display: block; animation: ttwFadeIn .18s ease-out; }
+    @keyframes ttwFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .zy-grid { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; margin-top: 10px; min-height: 54px; }
+    .zy-break { flex-basis: 100%; height: 4px; }
+    .zy-punct { display: inline-flex; align-items: center; padding: 10px 4px; font-size: 18px; color: var(--muted); font-weight: 700; }
+    .zy-tile { background: var(--sub-bg); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; min-width: 64px; text-align: center; cursor: pointer; transition: transform .12s, border-color .15s, box-shadow .15s; box-shadow: 0 2px 6px rgba(15,23,42,.04); }
+    .zy-tile:hover { border-color: var(--primary); box-shadow: 0 4px 12px rgba(79,70,229,.14); }
+    .zy-char { font-size: 26px; font-weight: 800; line-height: 1.2; color: var(--text); }
+    .zy-bopo { font-size: 13.5px; font-weight: 800; color: var(--primary); margin-top: 2px; }
+    .zy-alt { font-size: 11px; color: var(--muted); margin-top: 1px; }
+    .zy-py { font-size: 11.5px; font-weight: 700; color: var(--teal); margin-top: 2px; }
+    .zy-bosh { font-size: 10.5px; font-weight: 700; color: var(--warn); margin-top: 2px; }
+    .med-pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .med-pill { border: 1px solid transparent; border-radius: 999px; padding: 5px 10px; font-size: 12.5px; cursor: pointer; transition: transform .12s, filter .12s; text-align: left; }
+    .med-pill:hover { filter: brightness(.96); }
+    .med-icd { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
+    .med-nhi { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    [data-theme="dark"] .med-icd { background: #312e81; color: #e0e7ff; border-color: #4f46e5; }
+    [data-theme="dark"] .med-nhi { background: #064e3b; color: #d1fae5; border-color: #10b981; }
     .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,.24); opacity: 0; pointer-events: none; transition: .2s; z-index: 999; }
     .toast.show { opacity: 1; }

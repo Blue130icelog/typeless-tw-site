@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Typeless TW Web v2.11.0 — 跨平台 AI 語音輸入、口譯與雲端接力</title>
+  <title>Typeless TW Web v2.36.1 — 跨平台 AI 語音輸入、查注音、口譯與雲端接力</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <link rel="stylesheet" href="app.css?v=2182">
+  <link rel="stylesheet" href="app.css?v=2361">
 </head>
 <body>
   <div class="header">
-    <h1>🎙 Typeless TW <span class="ver-pill">Web v2.11.10</span></h1>
+    <h1>🎙 Typeless TW <span class="ver-pill">Web v2.36.1</span></h1>
     <div class="header-actions">
+      <button id="hdrUiModeBtn" class="header-btn" onclick="toggleWebUiMode()">🩺 進階／醫療</button>
       <button id="hdrThemeBtn" class="header-btn" onclick="toggleWebTheme()">🌙 深色</button>
       <button id="hdrGoogleBtn" class="header-btn" onclick="onHeaderGoogleClick()">☁️ 一鍵登入 Google 同步</button>
       <a href="./downloads.html">⬇ 下載 Win／Android 版</a>
@@ -45,10 +46,12 @@
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('voice', this)">🎙 語音輸入</button>
       <button class="tab-btn" onclick="switchTab('interp', this)">🌐 雙向口譯</button>
-      <button class="tab-btn" onclick="switchTab('file', this)">📁 錄音檔摘要</button>
+      <button class="tab-btn" onclick="switchTab('zhuyin', this); onZhuyinTabOpened()">🔤 查注音</button>
+      <button class="tab-btn" onclick="switchTab('file', this)">📁 錄音檔／SRT</button>
+      <button id="tabBtnMed" class="tab-btn" onclick="switchTab('med', this); renderWebMedHistory()">🏥 醫療編碼</button>
       <button class="tab-btn" onclick="switchTab('vocab', this)">📚 詞庫與片語</button>
-      <button id="tabBtnSync" class="tab-btn" onclick="switchTab('sync', this)">☁️ 紀錄／同步／設定</button>
-      <button class="tab-btn" style="background:#fee2e2;color:#b91c1c;border-color:#fca5a5;" onclick="wipeWebKeysAndData()" title="離開公用電腦前立即抹除所有金鑰與紀錄">🔒 離開清除金鑰</button>
+      <button id="tabBtnSync" class="tab-btn" onclick="switchTab('sync', this)">☁️ 同步／設定</button>
+      <button class="tab-btn" style="background:#fee2e2;color:#b91c1c;border-color:#fca5a5;" onclick="wipeWebKeysAndData()" title="離開公用電腦前立即抹除所有金鑰與紀錄">🔒 清除金鑰</button>
     </div>
 
     <!-- 1. 語音輸入 -->
@@ -230,6 +233,46 @@
         <div class="row" style="margin-top:8px;margin-bottom:0;">
           <button class="btn btn-primary btn-sm" onclick="saveSettings()">💾 儲存自訂指令</button>
         </div>
+      </div>
+    </div>
+
+    <!-- 2.5. 96,840 字離線查注音（＋漢語拼音＋22,777 碼嘸蝦米＋貼圖／拍照 OCR） -->
+    <div id="tab-zhuyin" class="section">
+      <div class="card">
+        <h2>🔤 96,840 字查注音／生僻字（CNS11643 台灣標準字庫）</h2>
+        <div class="row">
+          <label class="btn btn-primary btn-sm" style="cursor:pointer;">
+            📷 上傳圖片／手機拍照辨識
+            <input type="file" accept="image/*" style="display:none;" onchange="if(this.files && this.files[0]) handleZhuyinImageFile(this.files[0]); this.value='';" />
+          </label>
+          <span class="hint" style="margin:0;">或在此分頁直接按 <span class="kbd">Ctrl</span>+<span class="kbd">V</span>（Mac：<span class="kbd">⌘</span>+<span class="kbd">V</span>）貼上截圖！</span>
+        </div>
+        <div class="row" style="margin-bottom:8px;">
+          <label class="check-lbl"><input type="checkbox" id="chkZhuyinPinyin" onchange="runWebZhuyinLookup()"> 顯示漢語拼音</label>
+          <label class="check-lbl"><input type="checkbox" id="chkZhuyinBoshiamy" onchange="runWebZhuyinLookup()"> 顯示 22,777 碼嘸蝦米字根</label>
+        </div>
+        <textarea id="zhuyinInput" style="min-height:84px;" placeholder="直接輸入或貼上任何中文／罕見字／古字／人名／病名（純文字查詢完全離線免金鑰）..." oninput="runWebZhuyinLookup()"></textarea>
+        <div id="zhuyinStatus" class="status">首次開啟將自動載入 96,840 字 CNS11643 標準注音庫。</div>
+        <div id="zhuyinResultGrid" class="zy-grid"></div>
+        <div class="quick-bar">
+          <button class="btn btn-sm btn-ok" onclick="copyZhuyinPlain()">📋 複製純文字</button>
+          <button class="btn btn-sm btn-ghost" onclick="copyZhuyinAnnotated()">📋 複製含注音版本</button>
+          <button class="btn btn-sm btn-outline" onclick="document.getElementById('zhuyinInput').value=''; runWebZhuyinLookup();">🗑 清空</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4.5. 50 診醫療編碼歷史（ICD-10／健保碼跨裝置雲端同步檢視） -->
+    <div id="tab-med" class="section">
+      <div class="card">
+        <h2>🏥 50 診醫療編碼歷史（ICD-10／健保碼） <span id="medHistCount" class="ver-pill" style="background:var(--primary);color:#fff;">0 診</span></h2>
+        <div class="row">
+          <input type="text" id="medSearchInput" placeholder="搜尋 ICD-10 代碼、健保碼或病歷關鍵字..." style="flex:1;min-width:180px;" oninput="renderWebMedHistory()" />
+          <label class="check-lbl"><input type="checkbox" id="chkWebIcdNoDot" onchange="toggleWebIcdNoDot(this.checked)"> 複製 ICD-10 不含小數點</label>
+          <button class="btn btn-sm btn-primary" onclick="if(typeof syncGoogleDriveNow==='function') syncGoogleDriveNow();">🔄 同步雲端最新 50 診</button>
+        </div>
+        <p class="hint" style="margin-bottom:10px;">點擊任一 ICD-10 或健保碼膠囊即可一鍵複製；完整與 Windows／Android 版 50 診雲端歷史即時互通。</p>
+        <div id="medHistoryList"></div>
       </div>
     </div>
 
@@ -1005,6 +1048,7 @@ document.addEventListener('keydown', e => {
 </script>
 <script src="voice-engine.js?v=2182"></script>
 <script src="srt-engine.js?v=2183"></script>
-<script src="cloud-sync.js?v=2182"></script>
+<script src="cloud-sync.js?v=2361"></script>
+<script src="zhuyin-med-web.js?v=2361"></script>
 </body>
 </html>
