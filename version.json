@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-07T16:36:00+08:00",
+  "updated_at": "2026-12-07T17:01:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.33.0",
-    "notes": "• 🔤 新增「螢幕框選查中文注音」（預設快捷鍵 Alt+Q）：可框選螢幕上任意文字（不受系統無法複製限制），自動 3 倍清晰放大並透過視覺 AI 精準認字＋本機 96,840 字 CNS11643 官方全字庫離線逐字標示注音（不含同音字）\n• 📌 支援「記住此框（Alt+Shift+Q）」：針對展望等醫療系統固定姓名欄位，記住一次後每次換病人免拉框一鍵秒查注音",
+    "version": "2.33.1",
+    "notes": "• 🔧 修正 Windows 螢幕框選查注音（Alt+Q）卡在「正在精準辨識文字並查詢全字庫注音」的問題\n• 🔤 設定頁新增兩個勾選項：查注音時可選配同時顯示「嘸蝦米輸入法字根（內建 22,777 碼正版字根表）」與「漢語拼音（大陸主流含聲調拼法）」",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.33.0/TypelessTW_Setup_v2.33.0.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.33.0/TypelessTW.exe",
-    "installer_sha256": "c1e8d121d4f76dfe52e8820c3927b3a891c24baf0cbbdf71c052d5af438a1ff3"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.33.1/TypelessTW_Setup_v2.33.1.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.33.1/TypelessTW.exe",
+    "installer_sha256": "56a95a7aef53f941637c2aaccb2599a7ad7fdec3cddaf758b7ed2fe2b097a966"
   },
   "android": {
-    "version": "1.46.0",
-    "notes": "• 🔤 新增「螢幕截圖框選查注音」與「📷 拍照／相簿框選查注音」：內建 96,840 字 CNS11643 全字庫離線注音表，手指一拉框選任意文字即逐字顯示清晰注音（不含同音字）\n• 📍 隨時從懸浮球快速選單（🔤 螢幕框選查注音／📷 拍照查注音）或主畫面頂部按鈕一鍵開啟",
+    "version": "1.46.1",
+    "notes": "• 🔤 設定頁新增兩個勾選項：查注音（螢幕截圖框選／拍照框選）時可選配同時顯示「嘸蝦米輸入法字根（22,777 碼）」與「漢語拼音（大陸主流含聲調拼法）」\n• 📍 完整涵蓋 96,840 字 CNS11643 全字庫與極罕見字",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.33.0/TypelessTW_Android_v1.46.0.apk",
-    "apk_size": 28575493,
-    "apk_sha256": "89747b4ddab1fac45d05bccda87481ba28cda11979b553bf8f5a2c49fcfbad05"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.33.1/TypelessTW_Android_v1.46.1.apk",
+    "apk_size": 28582077,
+    "apk_sha256": "bc42660c9bffe2b708c0c4ea287be797c0c52dce25c15f0ac9452dd6b93fc0d5"
   }
 }
