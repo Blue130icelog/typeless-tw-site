@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-07T23:10:00+08:00",
+  "updated_at": "2026-12-08T00:02:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.36.3",
-    "notes": "• ✨ 設定頁按鈕文案精簡（常用診斷碼／健保碼、ICD-10／健保碼歷史記錄）\n• 🔧 包含 v2.36.2 清空 API Key 同步修復與 v2.36.1 極速冷啟動優化",
+    "version": "2.36.4",
+    "notes": "• ✨ 懸浮球與膠囊美學升級：將原本多層同心圓硬邊陰影重構為連續 8 段高斯羽化徑向漸層陰影，徹底消除階梯斷層感\n• 💎 新增 3D 玻璃球立體光澤、右下方環境反光與上亮下淡 1.15px 細緻漸層光邊",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.3/TypelessTW_Setup_v2.36.3.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.3/TypelessTW.exe",
-    "installer_sha256": "75330b0e1275dba0a14e04b20c022a4fc9e7511a463fb794037437d003d201d6"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.4/TypelessTW_Setup_v2.36.4.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.4/TypelessTW.exe",
+    "installer_sha256": "2ea794b66ce36dcb006a33ed49419dac9e582f2caadb74dcb19d87baf76e1863"
   },
   "android": {
     "version": "1.49.3",
