@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-08T02:16:20+08:00",
+  "updated_at": "2026-12-08T02:24:10+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.36.11",
-    "notes": "• 🧭 設定視窗升級為 Windows 11／macOS 旗艦級「左側導覽欄（Sidebar）＋ 右側寬敞內容區」，頂部嵌入 3D 玻璃球品牌標誌\n• 🪟 全域 Win11 深色標題列攔截器：連「已是最新版本」等所有系統 QMessageBox 與彈窗標題列也 100% 自動深黑化\n• 🎨 工作列右鍵選單全面去 Emoji 降噪；桌面／安裝程式 .ico 升級為高解析 3D 玻璃球；動態島錄音框加入柔和微彈阻尼過渡",
+    "version": "2.36.12",
+    "notes": "• 🔧 徹底根治深淺主題不同步兩大隱藏 Bug：修復設定頁儲存時重置 ui_theme 與懸浮框 showEvent 覆寫回深色的問題，並加入自動化回歸測試把關（39 項全過）\n• 🖤 設定視窗、Win11 標題列、右鍵選單、錄音懸浮框與彈窗深／亮色 100% 永久同步不跑掉",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.11/TypelessTW_Setup_v2.36.11.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.11/TypelessTW.exe",
-    "installer_sha256": "d5c2fe813be6ad26000b3e0fa44a36957756e9c12f188f312369285b5e14776a"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.12/TypelessTW_Setup_v2.36.12.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.12/TypelessTW.exe",
+    "installer_sha256": "255dfc67120b97c97ff29731ced27edf47fba1c7e9bf7e9dd26d3254f551fe3b"
   },
   "android": {
     "version": "1.49.13",
