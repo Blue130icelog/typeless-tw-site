@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T19:07:00+08:00",
+  "updated_at": "2026-12-07T19:34:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.0",
@@ -10,11 +10,11 @@
     "installer_sha256": "963c78117be3b3c9dc30e64ab31fddc1f1c2c1646950918346e346eb74a0a569"
   },
   "android": {
-    "version": "1.49.0",
-    "notes": "• 🎨 商業級 UI 質感與觸控手感精修：主要膠囊按鈕與模式切換鈕加上 0.96x 按壓微彈觸控動畫，卡片全面升級 14dp 圓角、細緻陰影層次與寬敞留白\n• ✨ 與 Windows 版共享統一設計常數（UiTokens.kt）與平滑動畫曲線",
+    "version": "1.49.1",
+    "notes": "• ⚡ 鍵盤極致零延遲與詞庫快取升級：設定與 AndroidKeyStore 金鑰改為記憶體快取（每次彈出鍵盤省下 30–150ms 主執行緒凍結）、TextToSpeech 改為延遲載入\n• 🚀 兩階段多核心並行詞庫預熱＋獨立細粒度鎖，注音／嘸蝦米冷啟動秒開不卡頓、同版面切換免重建 View",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.0/TypelessTW_Android_v1.49.0.apk",
-    "apk_size": 28587329,
-    "apk_sha256": "cfc5fa8ae97240d041655d0a466396656a68444526f30ec77f36f649686a8fa0"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.0/TypelessTW_Android_v1.49.1.apk",
+    "apk_size": 28587989,
+    "apk_sha256": "945ccb966c7b1f278b67e30529ebf1aac39b25cf1bd983028b53442ac45ea96c"
   }
 }
