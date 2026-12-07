@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-08T02:52:00+08:00",
+  "updated_at": "2026-12-08T03:17:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.36.14",
-    "notes": "• 🪟 Windows 11 原生 DWM Mica 系統動態材質背景（DWMWA_SYSTEMBACKDROP_TYPE）＋無縫融合標題列底色（DWMWA_CAPTION_COLOR）與 1px 細緻外框光邊（DWMWA_BORDER_COLOR），深／亮雙主題原生融合",
+    "version": "2.36.15",
+    "notes": "• 🪟 Windows 11 真正的「桌布透霧 Mica」左側導覽欄（DwmExtendFrameIntoClientArea + WA_TranslucentBackground）\n• ✨ 設定頁進階折疊區（Progressive Disclosure）＋ 3 步驟快速上手引導卡 ＋ 歷史紀錄極簡空狀態視覺卡片",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.14/TypelessTW_Setup_v2.36.14.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.14/TypelessTW.exe",
-    "installer_sha256": "abe657f5182c3abb3ddfd86728cd42f6c17b1fe788711088cffae7732c51f34e"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.15/TypelessTW_Setup_v2.36.15.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.15/TypelessTW.exe",
+    "installer_sha256": "3218deea9cbc50099d1ef0b9022038ce85f21fea4003f980136901728aa4d4e5"
   },
   "android": {
-    "version": "1.49.15",
-    "notes": "• ✏️ Android 鍵盤 8 大功能鍵全面純向量 SVG 圖示化（Enter／倒退／Shift 三態／麥克風／地球／表情符號，對齊 SF Symbols 精準線寬，跨品牌手機 100% 銳利一致）\n• ✨ 設定頁全面升級 Material 3 圓弧膠囊開關（42×24dp）與分頁方向感知滑動淡入轉場動畫",
+    "version": "1.49.16",
+    "notes": "• 🎨 Android 12+ Material You 桌布動態取色（主按鈕、分頁與開關自動呼應桌布色調）\n• 🧲 真正可手勢左右拖曳＋Overshoot 物理彈性回彈 Material 3 開關 ＋ Android 14+ 預測性返回手勢動畫\n• ⌨️ 鍵盤分級觸覺震動（字鍵／功能鍵／送出鍵三級回饋）＋ 68ms 微阻尼彈性回彈\n• ✨ 設定頁進階折疊區、3 步驟快速上手引導卡與歷史紀錄極簡空狀態視覺卡片",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.14/TypelessTW_Android_v1.49.15.apk",
-    "apk_size": 28613767,
-    "apk_sha256": "fd353700add41f05fffefa0593a00644cb91781ee30dfb62af0e5c90ecd4629c"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.15/TypelessTW_Android_v1.49.16.apk",
+    "apk_size": 28620807,
+    "apk_sha256": "0f20d36b84615f6b6d2099338384ca462f5b649f8a85b9b3e41cdae0bfd68599"
   }
 }
