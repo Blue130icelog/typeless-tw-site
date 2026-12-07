@@ -112,22 +112,44 @@ async function syncWithGoogleDrive() {
     // Adopt API keys from cloud if local is empty
     const rKey = remote.shared_settings?.providers?.gemini?.api_key || '';
     if (!state.apiKey && rKey) state.apiKey = rKey;
+    const localTs = Number(state.settingsUpdatedAt || 0);
+    const remoteTs = Number(remote.settings_updated_at || remote.updated_at || 0);
+    const localIsNewer = localTs > remoteTs && localTs > 0;
+    const remoteHasKeys = Boolean(remote.shared_settings?.sync_api_keys_enabled);
+    const remoteIsNewer = !localIsNewer && remoteTs > localTs && remoteTs > 0;
+
+    const rGem = remote.shared_settings?.providers?.gemini?.api_key || '';
     const rGroq = remote.shared_settings?.custom_stt_api_key || '';
-    if (!state.groqKey && rGroq) state.groqKey = rGroq;
     const rDg = remote.shared_settings?.deepgram_api_key || '';
-    if (!state.deepgramKey && rDg) state.deepgramKey = rDg;
+    if (!localIsNewer) {
+      if (remoteIsNewer && remoteHasKeys) {
+        state.apiKey = rGem;
+        state.groqKey = rGroq;
+        state.deepgramKey = rDg;
+      } else {
+        if (!state.apiKey && rGem) state.apiKey = rGem;
+        if (!state.groqKey && rGroq) state.groqKey = rGroq;
+        if (!state.deepgramKey && rDg) state.deepgramKey = rDg;
+      }
+    }
     if (!state.customInst && remote.shared_settings?.custom_instruction) state.customInst = remote.shared_settings.custom_instruction;
 
-    const mergedShared = { ...(remote.shared_settings || {}) };
-    if (state.groqKey) mergedShared.custom_stt_api_key = state.groqKey;
-    if (state.deepgramKey) mergedShared.deepgram_api_key = state.deepgramKey;
-    if (state.apiKey) {
-      mergedShared.providers = { ...(mergedShared.providers || {}), gemini: { ...(mergedShared.providers?.gemini || {}), api_key: state.apiKey, model: state.model } };
-    }
+    const mergedShared = { ...(remote.shared_settings || {}), sync_api_keys_enabled: true };
+    mergedShared.custom_stt_api_key = localIsNewer ? (state.groqKey || '') : (state.groqKey || rGroq || '');
+    mergedShared.deepgram_api_key = localIsNewer ? (state.deepgramKey || '') : (state.deepgramKey || rDg || '');
+    mergedShared.providers = {
+      ...(mergedShared.providers || {}),
+      gemini: {
+        ...(mergedShared.providers?.gemini || {}),
+        api_key: localIsNewer ? (state.apiKey || '') : (state.apiKey || rGem || ''),
+        model: state.model
+      }
+    };
 
     const merged = {
       ...remote,
       schema_version: 1,
+      settings_updated_at: Math.max(localTs, remoteTs, Date.now()),
       updated_at: Date.now(),
       updated_by_device: state.deviceId,
       shared_settings: mergedShared,

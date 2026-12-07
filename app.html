@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Typeless TW Web v2.36.1 — 跨平台 AI 語音輸入、查注音、口譯與雲端接力</title>
+  <title>Typeless TW Web v2.36.2 — 跨平台 AI 語音輸入、查注音、口譯與雲端接力</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -13,7 +13,7 @@
 </head>
 <body>
   <div class="header">
-    <h1>🎙 Typeless TW <span class="ver-pill">Web v2.36.1</span></h1>
+    <h1>🎙 Typeless TW <span class="ver-pill">Web v2.36.2</span></h1>
     <div class="header-actions">
       <button id="hdrUiModeBtn" class="header-btn" onclick="toggleWebUiMode()">🩺 進階／醫療</button>
       <button id="hdrThemeBtn" class="header-btn" onclick="toggleWebTheme()">🌙 深色</button>
@@ -960,6 +960,7 @@ function saveSettings() {
   state.targetLang = document.getElementById('targetLang').value;
   state.customInst = document.getElementById('customInstInput').value;
   state.googleClientId = document.getElementById('googleClientIdInput').value.trim() || DEFAULT_GOOGLE_CLIENT_ID;
+  state.settingsUpdatedAt = Date.now();
   saveState();
   document.getElementById('settingsStatus').className = 'status ok';
   document.getElementById('settingsStatus').textContent = '✅ 設定已儲存！';
@@ -1048,7 +1049,7 @@ document.addEventListener('keydown', e => {
 </script>
 <script src="voice-engine.js?v=2182"></script>
 <script src="srt-engine.js?v=2183"></script>
-<script src="cloud-sync.js?v=2361"></script>
+<script src="cloud-sync.js?v=2362"></script>
 <script src="zhuyin-med-web.js?v=2361"></script>
 </body>
 </html>

@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-07T19:43:00+08:00",
+  "updated_at": "2026-12-07T21:03:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.36.1",
-    "notes": "• ⚡ 極速冷啟動優化（啟動快約 1.85 秒）：設定視窗、快速搜尋、醫療懸浮窗與 TTS 改為按需延遲建構，節省啟動時間與待機記憶體\n• 🚀 PortAudio（sounddevice）改為系統匣顯示後背景執行緒預熱，啟動即就緒且首次錄音零延遲",
+    "version": "2.36.2",
+    "notes": "• 🔧 修復清空填錯的 API Key 後儲存，會被雲端同步覆蓋回舊金鑰的問題（本機較新時確實清空並同步清空雲端）\n• ⚡ 包含 v2.36.1 極速冷啟動優化（省 ~1.85 秒）與 PortAudio 背景預熱",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.1/TypelessTW_Setup_v2.36.1.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.1/TypelessTW.exe",
-    "installer_sha256": "92f0879591b33c3b128612e0947da4a18e01ea1d8c8ef5a46dd4a9c86a6474e6"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.2/TypelessTW_Setup_v2.36.2.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.2/TypelessTW.exe",
+    "installer_sha256": "61ccb520b32d76519be98b057dab1c70a32d933a3871b0a0386baf75065dc661"
   },
   "android": {
-    "version": "1.49.1",
-    "notes": "• ⚡ 鍵盤極致零延遲與詞庫快取升級：設定與 AndroidKeyStore 金鑰改為記憶體快取（每次彈出鍵盤省下 30–150ms 主執行緒凍結）、TextToSpeech 改為延遲載入\n• 🚀 兩階段多核心並行詞庫預熱＋獨立細粒度鎖，注音／嘸蝦米冷啟動秒開不卡頓、同版面切換免重建 View",
+    "version": "1.49.2",
+    "notes": "• 🔧 修復清空填錯的 API Key 後儲存，會被雲端同步覆蓋回舊金鑰的問題（本機較新時確實清空並同步清空雲端）\n• ⚡ 包含 v1.49.1 鍵盤極致零延遲與多核心並行詞庫預熱",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.1/TypelessTW_Android_v1.49.1.apk",
-    "apk_size": 28587989,
-    "apk_sha256": "945ccb966c7b1f278b67e30529ebf1aac39b25cf1bd983028b53442ac45ea96c"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.2/TypelessTW_Android_v1.49.2.apk",
+    "apk_size": 28589037,
+    "apk_sha256": "33413a77ccaf2dfae4eae4394c6d99623c748eff1e74108d914a16e3667c32a2"
   }
 }
