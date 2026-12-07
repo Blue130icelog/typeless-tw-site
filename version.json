@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-07T14:40:00+08:00",
+  "updated_at": "2026-12-07T15:14:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.30.0",
-    "notes": "• 🏥 設定新增「複製 ICD-10 代碼預設不包含小數點」（如 N80.03 → N8003，相容台灣診所 HIS，預設開啟並支援雲端同步）\n• 🎯 修復口述結束 ICD 碼偏少問題（清空錄音中片段預覽舊碼、避免重複塞文、立即顯示精算中狀態），與「讀病歷」完全同級\n• 🩺 修復「骨盆腔發炎」(N73.9 女性骨盆炎性疾病) 無法出現，以及手動常用碼搜尋無小數點／口語關鍵字查不到問題\n• 🪟 補齊 Windows 工作列系統匣右鍵選單至與懸浮球一樣完整，並統一所有桌機使用正圓光暈懸浮球（中文置於正下方）",
+    "version": "2.30.1",
+    "notes": "• 🪟 修復 Windows 工作列系統匣（Tray Icon）右鍵無法彈出選單問題（改用固定選單＋aboutToShow 原地更新，完整同步懸浮球全部功能）\n• 🔍 全面升級手動管理常用 ICD-10／健保碼視窗：新增「🔍 搜尋」按鈕、官方字典載入筆數與搜尋狀態列、高對比清單樣式，並修正按 Enter 誤觸關閉問題\n• 🩺 全面盤點 90 個全台常見婦產科與門診口語病名，補齊 13 個零命中盲區（菜花/尖圭濕疣、亂經、先兆流產、胎停、萎縮卵/空包彈、妊娠劇吐、膽汁淤積、帶狀皰疹、LSIL/HSIL、卵巢早衰、內膜薄等）與異體字自動正規化（皰/疱、瘜/息、癲/癇、瘙/搔）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.30.0/TypelessTW_Setup_v2.30.0.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.30.0/TypelessTW.exe",
-    "installer_sha256": "cc1d7be0eca19b54cb989988e7684fe74c8c448a739232c25dd13ac38f3e84dd"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.30.1/TypelessTW_Setup_v2.30.1.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.30.1/TypelessTW.exe",
+    "installer_sha256": "d187e7bb4994d842d0a2778e4749cd3028ff4c230ed303fa7a33262649290458"
   },
   "android": {
-    "version": "1.42.0",
-    "notes": "• 🏥 設定新增「複製 ICD-10 代碼預設不包含小數點」（如 N80.03 → N8003，相容診所醫療系統，支援雲端同步）\n• 🎯 修復口述結束 ICD 碼偏少問題，與「讀病歷」完全同級\n• 🩺 修復「骨盆腔發炎」(N73.9 女性骨盆炎性疾病) 無法出現，以及手動常用碼搜尋無小數點／口語關鍵字查不到問題",
+    "version": "1.42.1",
+    "notes": "• 🩺 全面盤點 90 個全台常見婦產科與門診口語病名，補齊 13 個零命中盲區（菜花/尖圭濕疣、亂經、先兆流產、胎停、萎縮卵/空包彈、妊娠劇吐、膽汁淤積、帶狀皰疹、LSIL/HSIL、卵巢早衰、內膜薄等）\n• 🔍 新增台灣醫療異體字自動正規化（皰/疱、瘜/息、癲/癇、瘙/搔、周/週），搜尋與預測 90/90 全命中",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.30.0/TypelessTW_Android_v1.42.0.apk",
-    "apk_size": 28051315,
-    "apk_sha256": "e7157c351151d4564c1addf9cd831e61713ec66988f7ccc911c35b25d1169806"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.30.1/TypelessTW_Android_v1.42.1.apk",
+    "apk_size": 28052919,
+    "apk_sha256": "52a3fa020a22b720c7af997fcf0c9c85aae8fc835806c2deb5bc9a5d33b15632"
   }
 }
