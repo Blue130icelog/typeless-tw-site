@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-08T09:45:10+08:00",
+  "updated_at": "2026-12-08T09:53:30+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.36.18",
-    "notes": "• 修復 Win11 透霧 Mica 左側導覽欄切換分頁時舊文字重疊雙影模糊問題",
+    "version": "2.36.19",
+    "notes": "• 全新「極光紫藍（#6366F1→#0EA5E9）」3D 漸層玻璃球圖示全面統一工作列、系統匣、設定頁左上雙標誌與軟體主 .ico 圖示",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.18/TypelessTW_Setup_v2.36.18.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.18/TypelessTW.exe",
-    "installer_sha256": "47beba993b008ae7428b552a77353497d12fbb45f356aafcce2bd6d2276739b6"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.19/TypelessTW_Setup_v2.36.19.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.19/TypelessTW.exe",
+    "installer_sha256": "c638a07a3339a1f1e146b672829412779f54a15adb3129512637a23c535d9095"
   },
   "android": {
-    "version": "1.49.24",
-    "notes": "• 修復白色主題下 ICD-10／健保碼歷史彈窗底部按鈕低對比問題，並精準置中 8 款懸浮球配色文字\n• 精簡設定頁懸浮球配色、中心樣式與待機不透明度括號文案",
+    "version": "1.49.25",
+    "notes": "• App 桌面圖示同步升級「極光紫藍」3D 漸層玻璃球，與 Windows 軟體圖示跨平台 100% 一致\n• 設定分頁「精簡模式／進階醫療」移除左側標籤，與上方黑白主題列對齊等寬並排",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.18/TypelessTW_Android_v1.49.24.apk",
-    "apk_size": 28635400,
-    "apk_sha256": "4f77b7fff7c11347545f3ff1665764aad26f184f99d9408f4e739403728e3784"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.19/TypelessTW_Android_v1.49.25.apk",
+    "apk_size": 28635132,
+    "apk_sha256": "eaa7f017bca36e1cc9098f98d5b42b1ca9f9e36226a437e87b87db5caf33d6ee"
   }
 }
