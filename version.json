@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-08T12:16:30+08:00",
+  "updated_at": "2026-12-08T12:29:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.36.29",
-    "notes": "• 設定頁全部 35 處開關升級為 Android 同款 Material 3 圓弧膠囊彈性開關（44×24px、OutBack 回彈動畫、深淺色即時連動）\n• 全面統一設定頁按鈕、單選鈕與下拉選單色票與 10px 圓角，移除雜亂行內樣式",
+    "version": "2.36.31",
+    "notes": "• 修復 App 內靜默一鍵更新完成後自動重新啟動 Typeless TW\n• 切換語言、AI 引擎與各類設定時，懸浮框改顯示「翻譯語言已切換／設定已更新」，不再誤顯示「已輸入完成」",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.29/TypelessTW_Setup_v2.36.29.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.29/TypelessTW.exe",
-    "installer_sha256": "9b7c308ecad2a46e234ec514452424317473f3e73a3c86ca6b8b2c9309bad008"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.31/TypelessTW_Setup_v2.36.31.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.31/TypelessTW.exe",
+    "installer_sha256": "62f8745c65c6f0cfed325461d0ab1023cde2c59fdf845d9c810417d0a9996462"
   },
   "android": {
-    "version": "1.49.34",
-    "notes": "• 測試分頁、雲端分頁與詞庫分頁（4 列 × 2 欄等寬格線）全部按鈕統一等寬、等高（42dp）且單行不折行\n• 同步包含懸浮球 5×2 等寬選單、雙向口譯主題連動與 123 鍵盤按鈕精簡",
+    "version": "1.49.35",
+    "notes": "• 預設翻譯目標語言與雙向口譯對方語言統一改為英文（en），重裝或首次同步不再跳成其他語言\n• 完整包含測試／雲端／詞庫分頁等寬等高按鈕重整",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.29/TypelessTW_Android_v1.49.34.apk",
-    "apk_size": 28649872,
-    "apk_sha256": "9e9a79c8dfe1599b1652eaf94002535b21014d8c39de5a80b34ef21e81224a2e"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.31/TypelessTW_Android_v1.49.35.apk",
+    "apk_size": 28649868,
+    "apk_sha256": "b06c825997163253964fe3dc3a1f04c7473161fb1af00d22eee40ddc8c2dba22"
   }
 }
