@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T10:08:00+08:00",
+  "updated_at": "2026-12-08T10:11:30+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.20",
@@ -10,11 +10,11 @@
     "installer_sha256": "713374efb1935f7a46e5750a14ce2f60d6c2487b9912998c6926fa4570c59732"
   },
   "android": {
-    "version": "1.49.26",
-    "notes": "• 新增「外語跟讀練習」AI 發音評分（1.0x/0.75x 示範＋自己錄音對照＋逐字紅綠燈標色）並統一紀錄按鈕大小\n• 統一平板「⌨ 分離／⌨ 合併」鍵盤圖示，並移除離線語音模型清單前 3 個 Emoji",
+    "version": "1.49.27",
+    "notes": "• 新增「外語跟讀練習」AI 發音評分（1.0x/0.75x 示範＋自己錄音對照＋逐字紅綠燈標色）並統一紀錄按鈕大小\n• 實體鍵盤選字列「注音／嘸蝦米」去 Emoji、統一平板「⌨ 分離／⌨ 合併」圖示並移除離線模型清單 Emoji",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.20/TypelessTW_Android_v1.49.26.apk",
-    "apk_size": 28648268,
-    "apk_sha256": "af29375f67d5be947bee3004704c798d83e79de5057e322b8ac5d4ed5f8fdc87"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.20/TypelessTW_Android_v1.49.27.apk",
+    "apk_size": 28648364,
+    "apk_sha256": "56386f4b8276ef91873bc7fdcd859d406ec62c47033e789441bb9bfb4f52d2fb"
   }
 }
