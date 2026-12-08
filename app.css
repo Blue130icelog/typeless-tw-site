@@ -60,10 +60,49 @@
     .status { font-size: 13px; color: var(--muted); min-height: 20px; margin: 6px 0 8px; }
     .status.ok { color: var(--ok); font-weight: 600; }
     .status.err { color: var(--danger); font-weight: 600; }
-    .wave-wrap { background: #0f172a; border-radius: 10px; padding: 6px 10px; margin-bottom: 10px; display: none; align-items: center; gap: 10px; }
+    .wave-wrap {
+      background: linear-gradient(135deg, rgba(15, 23, 42, .96), rgba(30, 27, 75, .94));
+      border: 1px solid rgba(129, 140, 248, .32);
+      box-shadow: 0 10px 28px -8px rgba(79, 70, 229, .38), inset 0 1px 0 rgba(255, 255, 255, .08);
+      border-radius: 16px; padding: 9px 14px; margin-bottom: 10px;
+      display: none; align-items: center; gap: 12px;
+      animation: ttwFadeIn .22s ease-out;
+    }
     .wave-wrap.active { display: flex; }
-    #waveCanvas { flex: 1; height: 34px; display: block; }
-    .wave-badge { color: #fde047; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .wave-wrap.paused {
+      border-color: rgba(245, 158, 11, .45);
+      box-shadow: 0 8px 22px -8px rgba(245, 158, 11, .32);
+    }
+    .rec-dot {
+      width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+      background: #fb7185; box-shadow: 0 0 0 0 rgba(251, 113, 133, .75);
+      animation: ttwRecPulse 1.4s cubic-bezier(.4, 0, .6, 1) infinite;
+    }
+    .wave-wrap.paused .rec-dot {
+      background: #f59e0b; animation: none; box-shadow: 0 0 8px rgba(245, 158, 11, .6);
+    }
+    @keyframes ttwRecPulse {
+      0% { box-shadow: 0 0 0 0 rgba(251, 113, 133, .75); transform: scale(1); }
+      70% { box-shadow: 0 0 0 8px rgba(251, 113, 133, 0); transform: scale(1.08); }
+      100% { box-shadow: 0 0 0 0 rgba(251, 113, 133, 0); transform: scale(1); }
+    }
+    #waveCanvas { flex: 1; height: 42px; width: 100%; display: block; }
+    .wave-badge { color: #e0e7ff; font-size: 12.5px; font-weight: 700; white-space: nowrap; letter-spacing: .02em; }
+    .wave-wrap.paused .wave-badge { color: #fde68a; }
+    .wave-timer {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px; font-weight: 700; color: #94a3b8;
+      background: rgba(255, 255, 255, .07); border-radius: 999px;
+      padding: 3px 9px; white-space: nowrap;
+    }
+    #btnVoiceRec.btn-danger {
+      box-shadow: 0 0 0 0 rgba(220, 38, 38, .45);
+      animation: ttwBtnGlow 1.8s ease-in-out infinite;
+    }
+    @keyframes ttwBtnGlow {
+      0%, 100% { box-shadow: 0 4px 14px rgba(220, 38, 38, .32); }
+      50% { box-shadow: 0 4px 22px rgba(220, 38, 38, .55); }
+    }
     .quick-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
     .learn-banner { display: none; background: #0f172a; color: #fff; border: 2px solid #10b981; border-radius: 12px; padding: 12px 14px; margin-top: 10px; }
     .learn-banner.show { display: block; }

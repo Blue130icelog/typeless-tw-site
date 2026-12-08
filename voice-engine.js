@@ -187,23 +187,88 @@ let mediaRec = null, mediaStream = null, audioCtx = null, analyser = null, scrip
 let chunks = [], isVoiceRec = false, isPaused = false, isCancelled = false;
 let liveWs = null, liveRec = null, liveTranscript = '', recStartMs = 0, editSourceText = '';
 
+const WAVE_BAR_COUNT = 36;
+const waveSmoothed = new Float32Array(WAVE_BAR_COUNT);
+let wavePhase = 0;
+
 function drawWave() {
   if (!isVoiceRec || !analyser) return;
   const cvs = document.getElementById('waveCanvas');
-  const ctx = cvs.getContext('2d');
-  const data = new Uint8Array(analyser.frequencyBinCount);
-  analyser.getByteTimeDomainData(data);
-  ctx.fillStyle = '#0f172a';
-  ctx.fillRect(0, 0, cvs.width, cvs.height);
-  ctx.lineWidth = 2;
-  ctx.strokeStyle = isPaused ? '#f59e0b' : '#38bdf8';
-  ctx.beginPath();
-  const slice = cvs.width / data.length;
-  for (let i = 0; i < data.length; i++) {
-    const y = (data[i] / 128.0) * (cvs.height / 2);
-    if (i === 0) ctx.moveTo(0, y); else ctx.lineTo(i * slice, y);
+  if (!cvs) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const cssW = Math.max(180, cvs.clientWidth || 420);
+  const cssH = Math.max(36, cvs.clientHeight || 42);
+  if (cvs.width !== Math.round(cssW * dpr) || cvs.height !== Math.round(cssH * dpr)) {
+    cvs.width = Math.round(cssW * dpr);
+    cvs.height = Math.round(cssH * dpr);
   }
-  ctx.stroke();
+  const ctx = cvs.getContext('2d');
+  ctx.save();
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, cssW, cssH);
+
+  // Update elapsed recording timer
+  const timerEl = document.getElementById('waveTimer');
+  if (timerEl && recStartMs > 0) {
+    const sec = Math.max(0, Math.floor((Date.now() - recStartMs) / 1000));
+    const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+    const ss = String(sec % 60).padStart(2, '0');
+    timerEl.textContent = `${mm}:${ss}`;
+  }
+
+  const freq = new Uint8Array(analyser.frequencyBinCount);
+  analyser.getByteFrequencyData(freq);
+  wavePhase += isPaused ? 0.03 : 0.11;
+
+  const half = WAVE_BAR_COUNT / 2;
+  const gap = 4;
+  const barW = Math.max(3, Math.min(5.5, (cssW - gap * (WAVE_BAR_COUNT - 1)) / WAVE_BAR_COUNT));
+  const totalW = WAVE_BAR_COUNT * barW + (WAVE_BAR_COUNT - 1) * gap;
+  const startX = (cssW - totalW) / 2;
+  const centerY = cssH / 2;
+  const maxH = cssH - 8;
+
+  const grad = ctx.createLinearGradient(startX, 0, startX + totalW, 0);
+  if (isPaused) {
+    grad.addColorStop(0, '#f59e0b');
+    grad.addColorStop(0.5, '#fbbf24');
+    grad.addColorStop(1, '#f59e0b');
+  } else {
+    grad.addColorStop(0, '#818cf8');
+    grad.addColorStop(0.5, '#38bdf8');
+    grad.addColorStop(1, '#34d399');
+  }
+  ctx.fillStyle = grad;
+
+  for (let i = 0; i < WAVE_BAR_COUNT; i++) {
+    // Mirror symmetry from center outward (Dynamic Island / Siri feel)
+    const distFromCenter = Math.abs(i - (WAVE_BAR_COUNT - 1) / 2) / half;
+    const envelope = Math.pow(Math.max(0.18, 1 - distFromCenter * 0.78), 1.15);
+    const binIdx = Math.min(freq.length - 1, Math.floor(2 + distFromCenter * Math.min(44, freq.length - 4)));
+    const rawEnergy = isPaused ? 0 : (freq[binIdx] / 255);
+    const idleBreath = 0.08 + 0.05 * Math.sin(wavePhase + i * 0.35);
+    const target = isPaused
+      ? 0.10
+      : Math.min(1, Math.max(idleBreath, Math.pow(rawEnergy, 0.85) * 1.18)) * envelope;
+
+    // Fast attack, smooth silky release
+    const alpha = target > waveSmoothed[i] ? 0.38 : 0.16;
+    waveSmoothed[i] += (target - waveSmoothed[i]) * alpha;
+
+    const h = Math.max(4, waveSmoothed[i] * maxH);
+    const x = startX + i * (barW + gap);
+    const y = centerY - h / 2;
+    const r = Math.min(barW / 2, h / 2);
+
+    ctx.beginPath();
+    if (ctx.roundRect) {
+      ctx.roundRect(x, y, barW, h, r);
+    } else {
+      ctx.rect(x, y, barW, h);
+    }
+    ctx.fill();
+  }
+  ctx.restore();
   rafId = requestAnimationFrame(drawWave);
 }
 
@@ -269,7 +334,10 @@ function cleanupAudioGraph() {
     mediaStream = null;
   }
   analyser = null;
-  document.getElementById('waveWrap').classList.remove('active');
+  document.getElementById('waveWrap').classList.remove('active', 'paused');
+  waveSmoothed.fill(0);
+  const timerEl = document.getElementById('waveTimer');
+  if (timerEl) timerEl.textContent = '00:00';
   document.getElementById('btnVoicePause').style.display = 'none';
   document.getElementById('btnVoiceCancel').style.display = 'none';
 }
@@ -480,7 +548,7 @@ async function toggleVoiceRecord() {
           speakText(toSpeak, lang.id);
         }
         st.className = 'status ok';
-        st.textContent = `✅ 完成（${durSec}s）· 下方可一鍵快修或直接送到電腦貼上！`;
+        st.textContent = `✅ 完成（${durSec}s）· 已自動複製到剪貼簿，可直接貼上！`;
       } catch (err) {
         st.className = 'status err';
         st.textContent = '❌ ' + err.message;
@@ -494,7 +562,8 @@ async function toggleVoiceRecord() {
     document.getElementById('btnVoicePause').textContent = '⏸ 暫停';
     document.getElementById('btnVoiceCancel').style.display = 'inline-flex';
     document.getElementById('waveWrap').classList.add('active');
-    document.getElementById('waveBadge').textContent = '⚡ 聆聽中';
+    document.getElementById('waveWrap').classList.remove('paused');
+    document.getElementById('waveBadge').textContent = '聆聽中';
     st.className = 'status';
     st.textContent = '🎙 錄音中... 說完再按一次按鈕（或 Alt+Space）精修';
 
@@ -563,12 +632,14 @@ function toggleVoicePause() {
     isPaused = true;
     try { if (mediaRec.state === 'recording') mediaRec.pause(); } catch {}
     btn.textContent = '▶ 繼續錄音';
-    document.getElementById('waveBadge').textContent = '⏸ 已暫停';
+    document.getElementById('waveWrap').classList.add('paused');
+    document.getElementById('waveBadge').textContent = '已暫停';
   } else {
     isPaused = false;
     try { if (mediaRec.state === 'paused') mediaRec.resume(); } catch {}
     btn.textContent = '⏸ 暫停';
-    document.getElementById('waveBadge').textContent = '⚡ 聆聽中';
+    document.getElementById('waveWrap').classList.remove('paused');
+    document.getElementById('waveBadge').textContent = '聆聽中';
   }
 }
 
@@ -582,6 +653,30 @@ function cancelVoiceRecord() {
   cleanupAudioGraph();
 }
 
+async function autoCopyToClipboard(txt) {
+  const clean = (txt || '').trim();
+  if (!clean) return false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(clean);
+      return true;
+    }
+  } catch {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = clean;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
 function applyFinalVoiceOutput(text, mode, durSec) {
   const out = document.getElementById('voiceOutput');
   // Check snippet trigger match (ignoring trailing punctuation added by AI polish)
@@ -592,6 +687,11 @@ function applyFinalVoiceOutput(text, mode, durSec) {
   state.prevOutput = state.lastOutput;
   state.lastOutput = finalOut;
   out.value = finalOut;
+  if ((finalOut || '').trim()) {
+    autoCopyToClipboard(finalOut).then(ok => {
+      if (ok && !trigMatch) showToast('📋 已自動複製到剪貼簿');
+    });
+  }
   if (!document.getElementById('chkIncognito').checked) {
     const langId = document.getElementById('targetLang').value;
     const normNew = (finalOut || '').trim().replace(/\s+/g, ' ');
