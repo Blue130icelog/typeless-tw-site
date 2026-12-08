@@ -66,12 +66,13 @@
             <option value="soap">🏥 醫療 SOAP 病歷整理</option>
             <option value="email">📧 商務正式 Email</option>
           </select>
-          <select id="stylePreset" style="flex:0.9;min-width:120px;">
-            <option value="natural">風格：自然流暢</option>
-            <option value="formal">風格：正式書面</option>
-            <option value="casual">風格：親切口語</option>
-            <option value="concise">風格：極簡重點</option>
-            <option value="medical">風格：醫療專業</option>
+          <select id="stylePreset" style="flex:0.95;min-width:130px;">
+            <option value="natural">語氣：自然日常</option>
+            <option value="casual_chat">語氣：輕鬆聊天</option>
+            <option value="concise_bullets">語氣：重點條列</option>
+            <option value="polite_business">語氣：禮貌商務</option>
+            <option value="warm_explain">語氣：溫暖好懂</option>
+            <option value="medical_formal">語氣：專業正式</option>
           </select>
           <select id="polishLevel" style="flex:0.95;min-width:130px;">
             <option value="verbatim">潤稿：逐字稿</option>
@@ -387,11 +388,16 @@ const LANGUAGES = [
 ];
 
 const STYLE_MAP = {
-  natural: '自然流暢的台灣日常繁體中文書面語。',
-  formal: '正式、精準、有禮貌的台灣繁體中文商務／公文書面語。',
-  casual: '親切自然、輕鬆好讀的台灣繁體中文口語風格。',
-  concise: '極度精簡、重點明確，必要時使用短句與條列。',
-  medical: '台灣臨床醫療專業用語風格，精準保留醫學術語與數據單位。'
+  natural: '自然日常：順暢自然、不生硬、不誇張的台灣日常繁體中文口吻。',
+  casual_chat: '輕鬆聊天：親切口語、短句好讀、溫暖有溫度，適合 LINE 訊息或社群互動，絕不官腔。',
+  concise_bullets: '重點條列：去蕪存菁，若包含多個項目、清單或步驟，自動換行整理成清楚的條列或編號清單。',
+  polite_business: '禮貌商務：委婉得體、有禮貌、結構清楚，適合 Email、公事協調與正式請託。',
+  warm_explain: '溫暖好懂：用淺顯白話把複雜事情講清楚，口吻溫和有耐心，適合衛教、教學或跟長輩說明。',
+  medical_formal: '專業正式：精準、客觀、有條理的醫療與正式書面語氣，保留正確專業術語與英文縮寫。',
+  formal: '禮貌商務：委婉得體、有禮貌、結構清楚的台灣繁體中文書面語。',
+  casual: '輕鬆聊天：親切自然、輕鬆好讀的台灣繁體中文口語風格。',
+  concise: '重點條列：極度精簡、重點明確，必要時使用短句與條列。',
+  medical: '專業正式：台灣臨床醫療專業用語風格，精準保留醫學術語與數據單位。',
 };
 
 const HALLUCINATIONS = new Set([
@@ -1235,7 +1241,7 @@ async function evaluateShadowBlob(blob) {
     <div id="shadowResult" style="max-height:240px;overflow-y:auto;padding:10px 12px;border-radius:10px;border:1px solid var(--border,#cbd5e1);font-size:13.5px;line-height:1.65;"></div>
   </div>
 </div>
-<script src="voice-engine.js?v=2363"></script>
+<script src="voice-engine.js?v=2364"></script>
 <script src="srt-engine.js?v=2183"></script>
 <script src="cloud-sync.js?v=2362"></script>
 <script src="zhuyin-med-web.js?v=2361"></script>

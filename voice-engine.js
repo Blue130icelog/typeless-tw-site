@@ -350,13 +350,13 @@ async function toggleVoiceRecord() {
       const polishDesc = POLISH_MAP[polishId] || POLISH_MAP.medium;
       let sys = '', userTxt = '';
       if (mode === 'dictate') {
-        sys = `你是中英雙語自動識別・原語言忠實轉錄語音輸入引擎。**嚴格依照使用者實際說出的語言輸出**（絕對禁止私自翻譯）：說中文（或中英夾雜）時中文部分一律使用台灣繁體中文（zh-TW）與全形標點；說整句或整段英文（如朗讀英文小說、英文句子）時**必須完整輸出英文原文**與標準英文半形標點（, . ? ! " "），**絕對不可把英文翻譯成中文**！交替說中英文句子時各自保留原本語言。只輸出最終文字。中文句子數字規範：描述性、慣用語、成語、概數、星期與口語虛指用中文數字；精確計量、單位、醫學數值與劑量、日期時間、年齡金額、編號電話與條列序號用阿拉伯數字；英文句子則依標準英文書寫習慣呈現數字。風格：${styleDesc} ${polishDesc}${buildVocabPrompt()}${buildContextPrompt()}${buildCustomInst()}`;
+        sys = `你是中英雙語自動識別・原語言忠實轉錄語音輸入引擎（類似 Typeless）。**嚴格依照使用者實際說出的語言輸出**（絕對禁止私自翻譯）：說中文（或中英夾雜）時中文部分一律使用台灣繁體中文（zh-TW）與全形標點；說整句或整段英文時**必須完整輸出英文原文**與標準英文半形標點，**絕對不可把英文翻譯成中文**！若講到一半反悔或自我更正（如「約星期二…喔不對改星期三兩點」），請清除整個猶豫過程只留最終定案意圖；若口述出現明顯列舉（第一、第二、步驟…）請自動換行條列。只輸出最終文字。中文數字規範：概數、成語、星期用中文數字，時間、日期、金額、劑量、單位用阿拉伯數字。語氣：${styleDesc} ${polishDesc}${buildVocabPrompt()}${buildContextPrompt()}${buildCustomInst()}`;
         userTxt = '請依說話者實際使用的語言，將這段語音從頭到尾完整轉為乾淨流暢的文字（說中文輸出台灣繁體中文，說英文直接輸出英文原文、絕不可翻譯成中文），切勿遺漏前半段任何句子。';
       } else if (mode === 'translate') {
-        sys = `Translate spoken input directly into ${lang.prompt}. Strip fillers/self-corrections. ${bi ? 'Output cleaned Traditional Chinese (Taiwan) first, then a newline, then the translation.' : 'Output ONLY the translation.'}${buildVocabPrompt()}${buildCustomInst()}`;
-        userTxt = 'Translate this speech.';
+        sys = `Translate spoken input directly into ${lang.prompt}. Strip filler words, repetitions, and discarded mid-sentence self-corrections (translate only the final intended meaning). Apply tone and rewrite depth: ${styleDesc} ${polishDesc} Auto-format spoken lists or steps cleanly. ${bi ? 'Output cleaned Traditional Chinese (Taiwan) first, then a newline, then the translation.' : 'Output ONLY the translation.'}${buildVocabPrompt()}${buildCustomInst()}`;
+        userTxt = 'Translate and polish this speech according to the target tone and rewrite level.';
       } else if (mode === 'edit') {
-        sys = `你是台灣繁體中文語音改寫助手。請完全依照使用者語音中的修改指令改寫提供的原文，只輸出改寫後的最終文字，不要加任何說明。${buildVocabPrompt()}${buildCustomInst()}`;
+        sys = `你是台灣繁體中文精準語音改寫助手（Speak-to-Edit）。請區分兩種指令：(1) 局部微調（如改時間、改字詞、加標點）：採最小改動原則，只改指定處、其餘原文原封不動；(2) 整段重寫／換語氣／摘要／翻譯：依指令重構語氣與結構並保留所有關鍵事實與數據。只輸出最終文字，不加任何說明。${buildVocabPrompt()}${buildCustomInst()}`;
         userTxt = `以下是需要改寫的原文：\n${editSourceText}\n\n請依照語音指令改寫上述原文。`;
       } else if (mode === 'summary') {
         sys = `你是台灣繁體中文重點摘要專家，請整理為【核心結論】【重點條列】【待辦事項】，只輸出結果。${buildVocabPrompt()}${buildCustomInst()}`;
