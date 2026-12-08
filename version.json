@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T08:49:00+08:00",
+  "updated_at": "2026-12-08T09:04:30+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.17",
@@ -10,11 +10,11 @@
     "installer_sha256": "bb1765218faf0cfe4bb37bf9e44bf5be4ffa3221b16e4ebd950b9cd07cbeebb5"
   },
   "android": {
-    "version": "1.49.19",
-    "notes": "• 免填別名・注音同音自動校正＋全路徑詞庫強制覆蓋＋鍵盤即時熱載入最新詞庫，講話與打字自訂詞庫命中率直逼 100%\n• 修復專有名詞替換／編輯等所有彈窗在深黑模式下的黑白衝突，全面統一深／亮雙主題彈窗風格\n• 語音輸入「點擊開始說話／點一下完成並輸入」改為低飽和度莫蘭迪霧面玻璃膠囊，並清除全介面多餘舊版 Emoji",
+    "version": "1.49.20",
+    "notes": "• 鍵盤頂部模式列全面 SF Symbols 級純向量化（語音麥克風／剪貼簿／設定皆改純向量圖示，徹底淘汰 Emoji）；123 數字鍵盤與符號頁左下角麥克風與ㄅㄆㄇ／嘸蝦米／ABC 100% 統一\n• 「點擊開始說話／點一下完成並輸入」改為黃金平衡中飽和鋼青藍／珊瑚玫瑰紅＋純白字＋4dp 柔影，明確醒目又不刺眼\n• 修復詞庫明亮白模式「全部分類」變黑問題，並新增詞庫「一鍵去重」與「修改分類名稱」",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.17/TypelessTW_Android_v1.49.19.apk",
-    "apk_size": 28628775,
-    "apk_sha256": "49e7917d3f2da7c36b4877d1ab202008bb6572e4a9a429a3ab53bd041bf946b6"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.17/TypelessTW_Android_v1.49.20.apk",
+    "apk_size": 28632755,
+    "apk_sha256": "864d15205aabde163c3cf82837257d970c70fea44f6da06a198160a75a38767a"
   }
 }
