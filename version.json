@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-08T10:52:00+08:00",
+  "updated_at": "2026-12-08T11:09:15+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.36.24",
-    "notes": "• 徹底修復白→黑主題背景殘白問題，語音測試台與歷史紀錄新增並精簡為「重播／跟讀」按鈕",
+    "version": "2.36.25",
+    "notes": "• 離線語音新增「Cohere Transcribe 14語旗艦 INT8 ONNX」按需一鍵下載（中英日韓越＋原生標點），並精簡跟讀練習彈窗",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.24/TypelessTW_Setup_v2.36.24.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.24/TypelessTW.exe",
-    "installer_sha256": "7c3ac80366f80b60d9bcb978f443e6dde9b59b9450853a977c3fef919bcdba0c"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.25/TypelessTW_Setup_v2.36.25.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.25/TypelessTW.exe",
+    "installer_sha256": "c2d9aed0c9a36102a51e6b6a5f169a717007d5702c1d2b6e363dccffcc5842fc"
   },
   "android": {
     "version": "1.49.30",
