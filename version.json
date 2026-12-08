@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T09:28:30+08:00",
+  "updated_at": "2026-12-08T09:38:30+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.18",
@@ -10,11 +10,11 @@
     "installer_sha256": "47beba993b008ae7428b552a77353497d12fbb45f356aafcce2bd6d2276739b6"
   },
   "android": {
-    "version": "1.49.22",
-    "notes": "• 詞庫搜尋框精簡為單行「搜尋詞庫」與分類選單俐落齊平\n• 更新彈窗改大顆醒目主按鈕、極光海洋語音鈕、純向量大頭釘與圓形展開鈕",
+    "version": "1.49.23",
+    "notes": "• 修復「一鍵系統健檢」電池最佳化誤報驚嘆號問題，與設定頁完全同步\n• 全介面文案極簡化（精簡設定頁、雲端頁按鈕與長按懸浮球快速選單語言名稱）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.18/TypelessTW_Android_v1.49.22.apk",
-    "apk_size": 28635388,
-    "apk_sha256": "46aee66481e1a182f0c42f927dfe689eecc4cba2750b7a2b63a25141eb66e3fb"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.18/TypelessTW_Android_v1.49.23.apk",
+    "apk_size": 28635304,
+    "apk_sha256": "2960c4e0d797a310ff296c8c7897c18f3b32d71a518e4b5dc37da18e9533abb1"
   }
 }
