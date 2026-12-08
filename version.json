@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T09:38:30+08:00",
+  "updated_at": "2026-12-08T09:45:10+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.18",
@@ -10,11 +10,11 @@
     "installer_sha256": "47beba993b008ae7428b552a77353497d12fbb45f356aafcce2bd6d2276739b6"
   },
   "android": {
-    "version": "1.49.23",
-    "notes": "• 修復「一鍵系統健檢」電池最佳化誤報驚嘆號問題，與設定頁完全同步\n• 全介面文案極簡化（精簡設定頁、雲端頁按鈕與長按懸浮球快速選單語言名稱）",
+    "version": "1.49.24",
+    "notes": "• 修復白色主題下 ICD-10／健保碼歷史彈窗底部按鈕低對比問題，並精準置中 8 款懸浮球配色文字\n• 精簡設定頁懸浮球配色、中心樣式與待機不透明度括號文案",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.18/TypelessTW_Android_v1.49.23.apk",
-    "apk_size": 28635304,
-    "apk_sha256": "2960c4e0d797a310ff296c8c7897c18f3b32d71a518e4b5dc37da18e9533abb1"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.18/TypelessTW_Android_v1.49.24.apk",
+    "apk_size": 28635400,
+    "apk_sha256": "4f77b7fff7c11347545f3ff1665764aad26f184f99d9408f4e739403728e3784"
   }
 }
