@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T01:08:00+08:00",
+  "updated_at": "2026-12-09T01:18:10+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.53",
@@ -10,11 +10,11 @@
     "installer_sha256": "1cac7782fa03f546e371739d40b8d0bd3382c9a23cd6cdbf96482fbe72d1d37c"
   },
   "android": {
-    "version": "1.49.60",
-    "notes": "• 徹底解決平板與手機在「嘸蝦米／ABC／123」鍵盤下方留白過多問題：全鍵盤分頁統一收斂至等高區間，切換分頁自動重算視窗高度、緊貼螢幕底部\n• 平板選字／標點列最右側新增「收起鍵盤／打開鍵盤」一鍵切換按鈕（外接實體鍵盤與純觸控平板皆適用），可隨時收合虛擬按鍵只留超薄選字標點條",
+    "version": "1.49.61",
+    "notes": "• 修正平板「打開鍵盤／收起鍵盤」邏輯並收斂為單一狀態機：展開時隱藏上方重複選字列並直接展開 Typeless TW 虛擬鍵盤，收合時切回超薄選字標點條，且按鈕右側增加安全邊距避免誤觸系統輸入法切換鈕\n• 包含修復平板與手機「嘸蝦米／ABC／123」鍵盤下方留白問題",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.60.apk",
-    "apk_size": 28704844,
-    "apk_sha256": "57fd7ae7dc05f1b2ae27278f8138b3b61b3c05132ad09de12081f78aefb579df"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.61.apk",
+    "apk_size": 28704796,
+    "apk_sha256": "c8fe1eb589135caa5dafba5523ccf6b5a8c03b94ce964b03da623603dc05f8bd"
   }
 }
