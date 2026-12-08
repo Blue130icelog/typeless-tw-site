@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-08T13:46:00+08:00",
+  "updated_at": "2026-12-08T13:56:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.36.37",
-    "notes": "• 輸入完畢懸浮窗「翻譯」按鈕升級為目標語言選擇選單，點擊可自由挑選任意語系即時翻譯並原地替換\n• 系統匣與懸浮球右鍵選單將「改寫程度」與「輸出語氣」獨立抽離並列為專屬群組，層次更清晰",
+    "version": "2.36.38",
+    "notes": "• 設定頁左側導覽欄「AI 引擎與一般設定」精簡為「一般設定」，並移除底部重複的「檢查更新」與「雙向口譯」按鈕\n• 將「雙向即時口譯」直接內嵌至左側導覽欄（專有名詞與片語下方），點選直接在右側呈現免彈新視窗\n• 「複製 ICD-10 代碼時預設不包含小數點」移除左側箭頭並整體內縮 28px 呈現清晰子選項層次",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.37/TypelessTW_Setup_v2.36.37.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.37/TypelessTW.exe",
-    "installer_sha256": "1da453c03bab94c7d9c896b1e6838d7563ee5e8fa3bc8fa86487bde6a4c4675b"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.38/TypelessTW_Setup_v2.36.38.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.38/TypelessTW.exe",
+    "installer_sha256": "519101d9884ba0885918700611917de073f2a021a778e726386d229ba5e95ddc"
   },
   "android": {
     "version": "1.49.41",
     "notes": "• 懸浮球長按快捷選單左下角「開啟設定與詞庫」精簡為俐落的「設定」\n• 鍵盤語音分頁「改寫／語氣」統一中性配色，懸浮球快捷選單升級「改寫程度＋輸出語氣」明確雙鈕",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.37/TypelessTW_Android_v1.49.41.apk",
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.38/TypelessTW_Android_v1.49.41.apk",
     "apk_size": 28657844,
     "apk_sha256": "39e5e604e81dc94166fa99eefec15d76637ccc894113a6b40cdfcc38be5ae052"
   }
