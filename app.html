@@ -146,23 +146,29 @@
           <span style="font-weight:700;">對方語言：</span>
           <select id="interpLang" style="max-width:240px;"></select>
           <label class="check-lbl"><input type="checkbox" id="chkInterpAutoSpeak" checked> 🔊 口譯完成自動朗讀</label>
-          <span class="hint" style="margin:0;">面對面輪流點擊各自麥克風，自動翻譯並可朗讀。</span>
+          <div class="interp-zoom-group" title="調整左右口譯對話框字體大小">
+            <span style="font-size:12px;color:var(--muted);padding:0 4px;">字體</span>
+            <button type="button" class="btn btn-sm btn-outline" style="padding:3px 9px;border-radius:999px;" onclick="adjustInterpFont(-4)">A−</button>
+            <span id="interpFontLabel" class="interp-zoom-label">20px</span>
+            <button type="button" class="btn btn-sm btn-outline" style="padding:3px 9px;border-radius:999px;" onclick="adjustInterpFont(4)">A+</button>
+            <button type="button" class="btn btn-sm btn-ghost" style="padding:3px 8px;border-radius:999px;" onclick="resetInterpFont()">重置</button>
+          </div>
         </div>
         <div class="interp-grid">
-          <div class="card" style="margin:0;background:#eef2ff;border-color:#c7d2fe;">
-            <h2 style="color:#312e81;">🇹🇼 我方（台灣繁體中文）</h2>
-            <button id="btnInterpA" class="btn btn-primary" style="width:100%;margin-bottom:8px;" onclick="toggleInterp('A')">🎙 我方開始說話</button>
-            <textarea id="interpOutA" style="min-height:110px;" placeholder="顯示原文與對方語言翻譯..."></textarea>
+          <div class="card interp-card interp-card-a">
+            <h2 style="color:var(--primary);">🇹🇼 我方（台灣繁體中文）</h2>
+            <button id="btnInterpA" class="btn btn-primary" style="width:100%;margin-bottom:10px;padding:11px 16px;font-size:15px;" onclick="toggleInterp('A')">🎙 我方開始說話</button>
+            <textarea id="interpOutA" class="interp-textarea" placeholder="顯示原文與對方語言翻譯..."></textarea>
             <div class="quick-bar">
               <button class="btn btn-sm btn-ghost" onclick="speakText(document.getElementById('interpOutA').dataset.trans || document.getElementById('interpOutA').value, document.getElementById('interpLang').value)">🔊 朗讀譯文</button>
               <button class="btn btn-sm btn-ok" onclick="copyEl('interpOutA')">📋 複製</button>
               <button class="btn btn-sm btn-teal" onclick="sendRelayFromEl('interpOutA')">📡 送電腦</button>
             </div>
           </div>
-          <div class="card" style="margin:0;background:#ecfeff;border-color:#a5f3fc;">
-            <h2 style="color:#115e59;">🌏 對方（外語 → 台灣繁中）</h2>
-            <button id="btnInterpB" class="btn btn-teal" style="width:100%;margin-bottom:8px;" onclick="toggleInterp('B')">🎙 對方開始說話</button>
-            <textarea id="interpOutB" style="min-height:110px;" placeholder="顯示外語原文與繁體中文翻譯..."></textarea>
+          <div class="card interp-card interp-card-b">
+            <h2 style="color:var(--teal);">🌏 對方（外語 → 台灣繁中）</h2>
+            <button id="btnInterpB" class="btn btn-teal" style="width:100%;margin-bottom:10px;padding:11px 16px;font-size:15px;" onclick="toggleInterp('B')">🎙 對方開始說話</button>
+            <textarea id="interpOutB" class="interp-textarea" placeholder="顯示外語原文與繁體中文翻譯..."></textarea>
             <div class="quick-bar">
               <button class="btn btn-sm btn-ghost" onclick="speakText(document.getElementById('interpOutB').dataset.trans || document.getElementById('interpOutB').value, 'zh_tw')">🔊 朗讀繁中</button>
               <button class="btn btn-sm btn-ok" onclick="copyEl('interpOutB')">📋 複製</button>

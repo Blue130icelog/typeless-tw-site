@@ -852,5 +852,32 @@ async function toggleInterp(side) {
   } catch (err) { st.className = 'status err'; st.textContent = '無法存取麥克風：' + err.message; }
 }
 
+// ---------- Interpreter Font Zoom ----------
+const INTERP_FONT_DEFAULT = 20;
+function applyInterpFont(px) {
+  const clamped = Math.max(14, Math.min(64, Math.round(Number(px) || INTERP_FONT_DEFAULT)));
+  document.documentElement.style.setProperty('--interp-font', clamped + 'px');
+  const lbl = document.getElementById('interpFontLabel');
+  if (lbl) lbl.textContent = clamped + 'px';
+  try { localStorage.setItem('ttw_interp_font_px', String(clamped)); } catch {}
+}
+function adjustInterpFont(delta) {
+  let cur = INTERP_FONT_DEFAULT;
+  try { cur = Number(localStorage.getItem('ttw_interp_font_px')) || INTERP_FONT_DEFAULT; } catch {}
+  applyInterpFont(cur + delta);
+}
+function resetInterpFont() {
+  applyInterpFont(INTERP_FONT_DEFAULT);
+}
+(function initInterpFont() {
+  let saved = INTERP_FONT_DEFAULT;
+  try { saved = Number(localStorage.getItem('ttw_interp_font_px')) || INTERP_FONT_DEFAULT; } catch {}
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => applyInterpFont(saved));
+  } else {
+    applyInterpFont(saved);
+  }
+})();
+
 // Audio / SRT / Preview Engine moved to srt-engine.js
 
