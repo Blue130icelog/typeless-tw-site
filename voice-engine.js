@@ -5,11 +5,36 @@ function buildVocabPrompt() {
   const items = state.vocab.slice(0, 80).map(v => v.aliases ? `${v.term}（常見誤認：${v.aliases}）` : v.term);
   return `\n專有名詞詞庫（務必優先採用正確寫法）：${items.join('、')}`;
 }
+let lastSameSessionText = '', lastSameSessionTs = 0;
+
 function buildContextPrompt() {
   if (!document.getElementById('chkCtxMemory').checked) return '';
-  const recent = state.history.slice(0, 2).map(h => h.output_text).filter(Boolean).join('\n');
-  if (!recent) return '';
-  return `\n<recent_context>\n${recent.slice(0, 260)}\n</recent_context>\n（上述為前文參考，僅供對齊人名、專有名詞與語氣，切勿重複輸出前文）`;
+  if (document.getElementById('chkIncognito')?.checked) return '';
+  const blocks = [];
+  const samePrev = (Date.now() - lastSameSessionTs <= 300000 && lastSameSessionText) ? lastSameSessionText : '';
+  if (samePrev) {
+    blocks.push(`[同一對話剛說完的前一句（請自然銜接人稱、稱謂與語境）]\n${samePrev.slice(0, 240)}`);
+  }
+  const recent = state.history.slice(0, 2).map(h => (h.output_text || '').trim()).filter(t => t && t !== samePrev).join('\n');
+  if (recent) {
+    blocks.push(`[近期剛輸入的內容]\n${recent.slice(0, 220)}`);
+  }
+  const styleSamples = [];
+  const seenStyle = new Set();
+  for (const h of state.history) {
+    if (!h.starred) continue;
+    if ((h.mode || '').startsWith('translate') || (h.mode || '').startsWith('interpret')) continue;
+    const norm = (h.output_text || '').trim().replace(/\s+/g, ' ');
+    if (norm.length < 8 || seenStyle.has(norm)) continue;
+    seenStyle.add(norm);
+    styleSamples.push(norm.slice(0, 120));
+    if (styleSamples.length >= 4) break;
+  }
+  if (styleSamples.length) {
+    blocks.push(`[使用者個人寫作風格指紋（僅供微妙模仿口吻、句長、稱謂與標點習慣，切勿照抄內容）]\n${styleSamples.map(s => `- 「${s}」`).join('\n')}`);
+  }
+  if (!blocks.length) return '';
+  return `\n<previous_context>\n${blocks.join('\n\n')}\n</previous_context>\n（上述為唯讀對話脈絡與個人風格參考，請銜接前一句語境並微妙模仿風格，切勿重複輸出前文）`;
 }
 function buildCustomInst() {
   return state.customInst.trim() ? `\n使用者自訂指令：${state.customInst.trim()}` : '';
@@ -263,12 +288,8 @@ async function toggleVoiceRecord() {
   }
   dismissLearnedVocab();
   const mode = document.getElementById('voiceMode').value;
+  // 有原文時進入 Speak-to-Edit 改寫；空欄時自動進入 Typeless 同款 Ask Anything 語音指令生成
   editSourceText = (mode === 'edit') ? out.value.trim() : '';
-  if (mode === 'edit' && !editSourceText) {
-    st.className = 'status err';
-    st.textContent = '請先在下方文字框貼上要改寫的原文，再點錄音下達語音指令！';
-    return;
-  }
   let extraStreams = [];
   let mixCtx = null;
   try {
@@ -339,8 +360,12 @@ async function toggleVoiceRecord() {
     const buildModePrompt = () => {
       const lang = LANGUAGES.find(l => l.id === document.getElementById('targetLang').value) || LANGUAGES[0];
       const bi = document.getElementById('chkBilingual').checked;
-      const styleDesc = STYLE_MAP[document.getElementById('stylePreset').value] || STYLE_MAP.natural;
+      const styleId = document.getElementById('stylePreset').value || 'natural';
+      const styleDesc = STYLE_MAP[styleId] || STYLE_MAP.natural;
       const polishId = document.getElementById('polishLevel')?.value || 'medium';
+      const antiAiRule = (styleId !== 'polite_business' && styleId !== 'medical_formal')
+        ? '【去 AI 腔與微語氣保留】嚴禁無故冒出「總而言之、值得注意的是、此外、然而、綜上所述、不僅如此、不勝感激」等典型 AI 公文翻譯腔連接詞；忠實保留說話者原本的口語溫度、情緒起伏、台灣日常用語（如「超扯、先這樣、好喔、沒關係」）、反問與真人打字節奏，絕不過度正經或像作文。'
+        : '【去 AI 腔】避免空洞冗長的 AI 套話與過度客套，維持精煉、真實、自然的台灣職場／醫療專業口吻。';
       const POLISH_MAP = {
         verbatim: '【潤稿強度：逐字稿】忠實逐字保留使用者實際說出的字詞、語氣與語序，不要改寫句型或刪減口語表現，僅補上正確標點符號與詞庫校正。',
         light: '【潤稿強度：輕度修正】僅刪除明顯贅詞（嗯、啊、那個、um、uh）、口吃與講錯自我修正處，完整保留原句結構與語序。',
@@ -350,14 +375,19 @@ async function toggleVoiceRecord() {
       const polishDesc = POLISH_MAP[polishId] || POLISH_MAP.medium;
       let sys = '', userTxt = '';
       if (mode === 'dictate') {
-        sys = `你是中英雙語自動識別・原語言忠實轉錄語音輸入引擎（類似 Typeless）。**嚴格依照使用者實際說出的語言輸出**（絕對禁止私自翻譯）：說中文（或中英夾雜）時中文部分一律使用台灣繁體中文（zh-TW）與全形標點；說整句或整段英文時**必須完整輸出英文原文**與標準英文半形標點，**絕對不可把英文翻譯成中文**！若講到一半反悔或自我更正（如「約星期二…喔不對改星期三兩點」），請清除整個猶豫過程只留最終定案意圖；若口述出現明顯列舉（第一、第二、步驟…）請自動換行條列。只輸出最終文字。中文數字規範：概數、成語、星期用中文數字，時間、日期、金額、劑量、單位用阿拉伯數字。語氣：${styleDesc} ${polishDesc}${buildVocabPrompt()}${buildContextPrompt()}${buildCustomInst()}`;
+        sys = `你是中英雙語自動識別・原語言忠實轉錄語音輸入引擎（類似 Typeless）。**嚴格依照使用者實際說出的語言輸出**（絕對禁止私自翻譯）：說中文（或中英夾雜）時中文部分一律使用台灣繁體中文（zh-TW）與全形標點；說整句或整段英文時**必須完整輸出英文原文**與標準英文半形標點，**絕對不可把英文翻譯成中文**！若講到一半反悔或自我更正（如「約星期二…喔不對改星期三兩點」），請清除整個猶豫過程只留最終定案意圖；若口述出現明顯列舉（第一、第二、步驟…）請自動換行條列。只輸出最終文字。中文數字規範：概數、成語、星期用中文數字，時間、日期、金額、劑量、單位用阿拉伯數字。語氣：${styleDesc} ${polishDesc} ${antiAiRule}${buildVocabPrompt()}${buildContextPrompt()}${buildCustomInst()}`;
         userTxt = '請依說話者實際使用的語言，將這段語音從頭到尾完整轉為乾淨流暢的文字（說中文輸出台灣繁體中文，說英文直接輸出英文原文、絕不可翻譯成中文），切勿遺漏前半段任何句子。';
       } else if (mode === 'translate') {
         sys = `Translate spoken input directly into ${lang.prompt}. Strip filler words, repetitions, and discarded mid-sentence self-corrections (translate only the final intended meaning). Apply tone and rewrite depth: ${styleDesc} ${polishDesc} Auto-format spoken lists or steps cleanly. ${bi ? 'Output cleaned Traditional Chinese (Taiwan) first, then a newline, then the translation.' : 'Output ONLY the translation.'}${buildVocabPrompt()}${buildCustomInst()}`;
         userTxt = 'Translate and polish this speech according to the target tone and rewrite level.';
       } else if (mode === 'edit') {
-        sys = `你是台灣繁體中文精準語音改寫助手（Speak-to-Edit）。請區分兩種指令：(1) 局部微調（如改時間、改字詞、加標點）：採最小改動原則，只改指定處、其餘原文原封不動；(2) 整段重寫／換語氣／摘要／翻譯：依指令重構語氣與結構並保留所有關鍵事實與數據。只輸出最終文字，不加任何說明。${buildVocabPrompt()}${buildCustomInst()}`;
-        userTxt = `以下是需要改寫的原文：\n${editSourceText}\n\n請依照語音指令改寫上述原文。`;
+        if (editSourceText) {
+          sys = `你是台灣繁體中文精準語音改寫助手（Speak-to-Edit）。請區分兩種指令：(1) 局部微調（如改時間、改字詞、加標點）：採最小改動原則，只改指定處、其餘原文原封不動；(2) 整段重寫／換語氣／摘要／翻譯：依指令重構語氣與結構並保留所有關鍵事實與數據。只輸出最終文字，不加任何說明。${buildVocabPrompt()}${buildCustomInst()}`;
+          userTxt = `以下是需要改寫的原文：\n${editSourceText}\n\n請依照語音指令改寫上述原文。`;
+        } else {
+          sys = `你是全能的「語音指令即時撰寫助手（Ask Anything）」。使用者未提供原文，正在口述撰寫、草擬、條列或問答指令。預設語氣偏好：${styleDesc} ${antiAiRule} 若語音指令明確指定其他語言或語氣，請以指令為優先。直接輸出可直接貼上使用的最終成品文字，絕對不要加上「好的，以下是…」等寒暄或 Markdown 外框。${buildVocabPrompt()}${buildCustomInst()}`;
+          userTxt = '請直接執行這段語音中的撰寫、草擬或問答指令，只輸出最終成品文字。';
+        }
       } else if (mode === 'summary') {
         sys = `你是台灣繁體中文重點摘要專家，請整理為【核心結論】【重點條列】【待辦事項】，只輸出結果。${buildVocabPrompt()}${buildCustomInst()}`;
         userTxt = '請將這段語音整理為重點摘要。';
@@ -564,13 +594,26 @@ function applyFinalVoiceOutput(text, mode, durSec) {
   out.value = finalOut;
   if (!document.getElementById('chkIncognito').checked) {
     const langId = document.getElementById('targetLang').value;
+    const normNew = (finalOut || '').trim().replace(/\s+/g, ' ');
+    let wasStarred = false;
+    if (normNew) {
+      lastSameSessionText = finalOut.trim().slice(0, 240);
+      lastSameSessionTs = Date.now();
+      state.history = state.history.filter(old => {
+        const same = (old.output_text || '').trim().replace(/\s+/g, ' ') === normNew;
+        if (same && old.starred) wasStarred = true;
+        return !same;
+      });
+    }
     state.history.unshift({
       id: Date.now().toString(36),
       created_at: new Date().toLocaleString('zh-TW'),
+      timestamp: new Date().toISOString().replace('T', ' ').slice(0, 19),
       mode: mode === 'translate' ? `translate:${langId}` : mode,
       output_text: finalOut,
       duration_sec: durSec || 0,
-      model: state.apiKey ? `gemini:${state.model}` : 'browser:speech'
+      model: state.apiKey ? `gemini:${state.model}` : 'browser:speech',
+      starred: wasStarred
     });
     state.history = state.history.slice(0, 500);
     saveState();

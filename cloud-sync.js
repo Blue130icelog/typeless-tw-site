@@ -146,6 +146,32 @@ async function syncWithGoogleDrive() {
       }
     };
 
+    // Merge history safely with source-level deduplication by normalized output_text
+    const histMap = new Map();
+    const combinedHist = [...(state.history || []), ...(Array.isArray(remote.history) ? remote.history : [])];
+    for (const h of combinedHist) {
+      const norm = (h && h.output_text ? String(h.output_text) : '').trim().replace(/\s+/g, ' ');
+      if (!norm) continue;
+      const prev = histMap.get(norm);
+      const hTs = String(h.timestamp || h.created_at || '');
+      if (!prev) {
+        histMap.set(norm, { ...h });
+      } else {
+        const prevTs = String(prev.timestamp || prev.created_at || '');
+        histMap.set(norm, {
+          ...prev,
+          timestamp: hTs > prevTs ? (h.timestamp || prev.timestamp) : prev.timestamp,
+          created_at: hTs > prevTs ? (h.created_at || prev.created_at) : prev.created_at,
+          starred: Boolean(prev.starred || h.starred),
+          model: prev.model || h.model || '',
+          duration_sec: prev.duration_sec > 0 ? prev.duration_sec : (h.duration_sec || 0)
+        });
+      }
+    }
+    state.history = Array.from(histMap.values())
+      .sort((a, b) => String(b.timestamp || b.created_at || '').localeCompare(String(a.timestamp || a.created_at || '')))
+      .slice(0, 200);
+
     const merged = {
       ...remote,
       schema_version: 1,
@@ -154,7 +180,8 @@ async function syncWithGoogleDrive() {
       updated_by_device: state.deviceId,
       shared_settings: mergedShared,
       vocab: state.vocab,
-      snippets: state.snippets
+      snippets: state.snippets,
+      history: state.history.slice(0, 100)
     };
     await driveUploadJson(SYNC_MAIN_FILENAME, merged, fid);
     if (Array.isArray(remote.med_code_history) && typeof window.setWebMedCodeHistory === 'function') {
