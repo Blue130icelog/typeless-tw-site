@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T00:14:00+08:00",
+  "updated_at": "2026-12-09T00:47:15+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.52",
@@ -10,11 +10,11 @@
     "installer_sha256": "520432dfce0efbd9b2ea62861da761d41e7d633ef2bb2cfe122b5021a8e1f53c"
   },
   "android": {
-    "version": "1.49.58",
-    "notes": "• 符號鍵盤全面大升級：擴充為 10 大分類、超過 600 顆完整符號（常用／中文／英文／數學／醫療科學單位／箭頭／幾何／圈號與羅馬編號／希臘字母／顏文字），並本機永久記憶最近常用 32 顆\n• 包含全鍵盤點擊空白處自動收起、設定頁「跨平台網頁版」按鈕、「翻譯測試」目標語言下拉選單與「深色模式／淺色模式」命名統一",
+    "version": "1.49.59",
+    "notes": "• 打出 @ 即時在候選列顯示常見 Email 網域（gmail.com／yahoo.com.tw／hotmail.com／outlook.com／edu.tw 等），支援開頭即時篩選、點選補齊剩餘字元並本機記憶最常用排第一\n• 「符號」鍵盤獨立至頂部頁籤列一鍵直達；符號大幅擴充至 1,200+ 顆、Emoji 擴充至 1,700+ 顆（含完整國旗與 Unicode 15/16）\n• 設定頁移除「跨平台網頁版」按鈕、懸浮語音按鈕 4 項狀態改為 2×2 兩欄精簡排列；快速選單移除「（詞庫 XX 筆）」",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.52/TypelessTW_Android_v1.49.58.apk",
-    "apk_size": 28694528,
-    "apk_sha256": "cf7fc234c2459a3ab6b51e6966a2e815676006b9c75a995c13fe6203f379d2aa"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.52/TypelessTW_Android_v1.49.59.apk",
+    "apk_size": 28704404,
+    "apk_sha256": "2c4f279e0f6eaac8f309cae2f89098dbd728bff729618a9f689728d4f7e6acc8"
   }
 }
