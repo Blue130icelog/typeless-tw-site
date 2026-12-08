@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T23:20:30+08:00",
+  "updated_at": "2026-12-08T23:28:30+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.51",
@@ -10,11 +10,11 @@
     "installer_sha256": "7b7933e084e65870841e6591590ca00144be9d59c0a3ef40d0baa28db06aaa03"
   },
   "android": {
-    "version": "1.49.54",
-    "notes": "• ABC 英文鍵盤 Shift 鍵升級超注音邏輯：輕按單次大寫（再按回小寫），長按立即鎖定全大寫（⇪＋震動回饋）\n• 長按懸浮球快速選單支援「點擊選單外任意空白處立即關閉」\n• 包含懸浮選單 4×2 精簡等大格線、單一「貼上常用片語 ▾」可滑動選單與螢幕旋轉自動適應",
+    "version": "1.49.55",
+    "notes": "• 修復 ABC 英文鍵盤 Shift 鍵長按未觸發問題：改於觸控事件內建 0.38s 長按計時，長按鎖定全大寫（⇪，無額外長按震動），輕按單次大寫／取消\n• 包含長按懸浮球快速選單點擊空白處關閉、4×2 精簡格線、單一「貼上常用片語 ▾」可滑動選單與螢幕旋轉適應",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.51/TypelessTW_Android_v1.49.54.apk",
-    "apk_size": 28674468,
-    "apk_sha256": "b42d381d21f06bf00695518a3d803910c191c4a80f606a63a24fb84af1330d85"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.51/TypelessTW_Android_v1.49.55.apk",
+    "apk_size": 28675008,
+    "apk_sha256": "a15428df9e3f2fe8cd635cbe3160faa9bcd9198ecd574880fab3689e2dda62dc"
   }
 }
