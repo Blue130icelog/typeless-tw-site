@@ -50,13 +50,15 @@
     </div>
 
     <div class="card">
-      <h2>Windows 電腦版 <span class="badge">v2.36.26 設定視窗預設寬度 1200×740 完整顯示</span><span class="badge-perm">永久直連</span></h2>
+      <h2>Windows 電腦版 <span class="badge">v2.36.28 修復右鍵子選單失效＆設定頁金鑰加密行高</span><span class="badge-perm">永久直連</span></h2>
       <p style="margin: 0; color: #475569; font-size: 14px;">支援 Windows 10 / 11（64 位元）｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.26/TypelessTW_Setup_v2.36.26.exe">下載標準安裝程式（46.6 MB・推薦）</a>
-        <a class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.26/TypelessTW.exe">下載免安裝可攜版（64.3 MB）</a>
+        <a class="btn btn-primary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.28/TypelessTW_Setup_v2.36.28.exe">下載標準安裝程式（46.6 MB・推薦）</a>
+        <a class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.28/TypelessTW.exe">下載免安裝可攜版（64.4 MB）</a>
       </div>
       <ul>
+        <li><strong>修復設定頁「金鑰加密」說明文字行高被裁切（v2.36.28）</strong>：為進階設定表單加上垂直間距、最小高度與展開時強制重算版面，完整顯示 DPAPI 加密說明！</li>
+        <li><strong>徹底修復右鍵選單與所有子選單點擊失效（v2.36.27）</strong>：修正 Win11 全域標題列攔截器誤套用於 <code>QMenu</code>／子選單導致點擊無效的重大 Bug，改為延後重建系統匣選單、懸浮球放開右鍵再彈出選單，並讓「常用片語一鍵快貼」自動等待選單關閉並還原原目標視窗焦點！</li>
         <li><strong>設定視窗預設寬度加大至 1200×740（v2.36.26）</strong>：依螢幕可用區域自動套用上限保護，開啟設定即可一次完整顯示所有分頁內容，無須手動往右拉寬；捲動區改為自動顯示橫向捲軸避免窄視窗裁切！</li>
         <li><strong>離線引擎新增 Cohere Transcribe 14 語旗艦 INT8 ONNX（v2.36.25）</strong>：透過官方 <code>sherpa-onnx</code> Windows 獨立引擎按需一鍵下載（零膨脹主安裝包），支援中英日韓越等 14 語高精準辨識＋原生標點＋數字正規化；同步移除「跟讀練習」彈窗內「目標句子（...）」多餘標題！</li>
         <li><strong>徹底修復白→黑主題背景殘白＆語音測試台「重播／跟讀」（v2.36.24）</strong>：切換主題時先釋放舊 Win11 DWM Mica 緩衝區再重繪深色柔霧底層，徹底消除白切黑殘白；語音測試台新增等寬「重播／跟讀」按鈕，並將全頁按鈕精簡為俐落「重播／跟讀」！</li>

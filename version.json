@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-08T11:32:00+08:00",
+  "updated_at": "2026-12-08T11:48:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.36.26",
-    "notes": "• 設定視窗預設寬度加大至 1200×740（依螢幕自動上限保護），開啟即可完整顯示各分頁內容，無須手動拉寬",
+    "version": "2.36.28",
+    "notes": "• 徹底修復 Windows 11 右鍵選單與所有子選單點擊失效（翻譯語言、AI 引擎、深淺色主題、常用片語快貼全恢復正常）\n• 修復設定頁「金鑰加密」說明文字行高不足被吃掉的問題",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.26/TypelessTW_Setup_v2.36.26.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.26/TypelessTW.exe",
-    "installer_sha256": "dea5f4a0ec5e9003a49b2afe96708fbbd9f225acf68ab227fa8eda78507cb895"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.28/TypelessTW_Setup_v2.36.28.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.28/TypelessTW.exe",
+    "installer_sha256": "70a1d0183033d7e8ed1e583b59f560c904e4ca8f1f9bedecac5de1096256eeb9"
   },
   "android": {
     "version": "1.49.32",
