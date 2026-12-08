@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T14:45:30+08:00",
+  "updated_at": "2026-12-08T14:58:30+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.44",
@@ -10,11 +10,11 @@
     "installer_sha256": "e10c9e65a275cce0e312307af509c05c5138e25cd2efb611d7799e3558f479df"
   },
   "android": {
-    "version": "1.49.44",
-    "notes": "• 去 AI 腔（Anti-AI-Slop）與微語氣保留：完整保留台灣日常口語溫度與真人打字節奏\n• 個人寫作風格自動模仿（從星號收藏擷取語氣指紋）＋ 同一 App 5 分鐘連續對話脈絡深度銜接",
+    "version": "1.49.45",
+    "notes": "• 懸浮球長按快速選單「傳送結果給電腦」精簡為「傳送到電腦」，並移除「正式改寫上次結果」（面對面雙向口譯改為滿版按鈕）\n• 包含 v1.49.44 三大演算法升級（去 AI 腔、個人寫作風格模仿、同一 App 連續對話脈絡銜接）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.44/TypelessTW_Android_v1.49.44.apk",
-    "apk_size": 28659016,
-    "apk_sha256": "ca7fa351d2344d048df3b7104b743f2911dd2f1a0a1ee91765828b911d89266b"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.44/TypelessTW_Android_v1.49.45.apk",
+    "apk_size": 28659196,
+    "apk_sha256": "2c210d3caa5bab5d1cea4d273ef72f73dce8e7d339851fa34204b1559a7f2f8f"
   }
 }
