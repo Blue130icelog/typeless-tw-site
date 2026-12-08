@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-08T10:36:00+08:00",
+  "updated_at": "2026-12-08T10:52:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.36.23",
-    "notes": "• 新增 Windows 專屬 App 語氣規則跨電腦 Google Drive 雲端同步（含跟讀練習視窗修復）",
+    "version": "2.36.24",
+    "notes": "• 徹底修復白→黑主題背景殘白問題，語音測試台與歷史紀錄新增並精簡為「重播／跟讀」按鈕",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.23/TypelessTW_Setup_v2.36.23.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.23/TypelessTW.exe",
-    "installer_sha256": "74305112a0a2317c28a0b57bf96a378a515e0aeeedaa3cae4637971a796a2a63"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.24/TypelessTW_Setup_v2.36.24.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.24/TypelessTW.exe",
+    "installer_sha256": "7c3ac80366f80b60d9bcb978f443e6dde9b59b9450853a977c3fef919bcdba0c"
   },
   "android": {
-    "version": "1.49.29",
-    "notes": "• 雲端同步自動完整保留 Windows App 語氣規則（不會因手機同步而遺失電腦規則）\n• 含「跟讀練習」標題精簡、AI 發音評分與均勻紀錄按鈕",
+    "version": "1.49.30",
+    "notes": "• 測試分頁新增等寬「重播／跟讀」按鈕，測完即刻跟讀練發音\n• 平板外接實體鍵盤底部選字列完整連動深黑／亮白主題，不再固定黑底",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.23/TypelessTW_Android_v1.49.29.apk",
-    "apk_size": 28648328,
-    "apk_sha256": "bd0a46c6367621ef7e67755666b40f2e68cdaa782bf4b5bc4234efa90074b9e0"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.24/TypelessTW_Android_v1.49.30.apk",
+    "apk_size": 28649156,
+    "apk_sha256": "29a33829e1f211a6bb15bc9fe66995e29116289d7c8dc84106a28f6de6cdbf6e"
   }
 }

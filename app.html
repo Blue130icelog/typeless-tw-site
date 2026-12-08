@@ -110,7 +110,8 @@
           <button class="btn btn-sm btn-ghost" onclick="quickRewrite('casual')">😊 更親切</button>
           <button class="btn btn-sm btn-ghost" onclick="quickRewrite('bullets')">📝 條列重點</button>
           <button class="btn btn-sm btn-ghost" onclick="quickRewrite('translate')">🌐 翻譯</button>
-          <button class="btn btn-sm btn-warn" onclick="speakVoiceOutput()">🔊 朗讀</button>
+          <button class="btn btn-sm btn-warn" onclick="speakVoiceOutput()">朗讀</button>
+      <button class="btn btn-sm btn-primary" onclick="openShadowFromVoice()">跟讀</button>
           <button class="btn btn-sm btn-ok" onclick="copyEl('voiceOutput')">📋 複製</button>
           <button class="btn btn-sm btn-teal" onclick="sendRelayFromEl('voiceOutput')">📡 送到電腦貼上</button>
           <button class="btn btn-sm btn-outline" onclick="clearVoiceOutput()">🗑 清空</button>
@@ -747,7 +748,7 @@ function speakVoiceOutput() {
   }
   speakText(txt, langId);
 }
-function speakText(text, langId) {
+function speakText(text, langId, rate = 1.0) {
   if (!text) return;
   if (langId === 'nan_tw' || langId === 'taiwanese') {
     const tailo = extractTailoForTts(text) || text.trim();
@@ -758,6 +759,7 @@ function speakText(text, langId) {
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text.trim());
   u.lang = info.bcp47;
+  u.rate = Math.max(0.5, Math.min(1.5, Number(rate) || 1.0));
   window.speechSynthesis.speak(u);
 }
 
@@ -868,7 +870,7 @@ function renderHistory() {
   const box = document.getElementById('historyList');
   box.innerHTML = list.length ? list.slice(0, 40).map((h) => {
     const idx = state.history.indexOf(h);
-    return `<div class="hist-item"><div class="hist-meta"><span>${esc(h.created_at)} · ${esc(h.mode)}</span><span style="display:flex;gap:5px;"><button class="btn btn-sm btn-warn" style="padding:2px 8px;" onclick="replayHistoryItem(${idx})">🔊 重播</button><button class="btn btn-sm btn-outline" style="padding:2px 8px;" onclick="navigator.clipboard.writeText(state.history[${idx}].output_text).then(()=>showToast('✅ 已複製'))">複製</button></span></div><div style="white-space:pre-wrap;font-size:13.5px;">${esc(h.output_text)}</div></div>`;
+    return `<div class="hist-item"><div class="hist-meta"><span>${esc(h.created_at)} · ${esc(h.mode)}</span><span style="display:flex;gap:5px;"><button class="btn btn-sm btn-warn" style="padding:2px 8px;" onclick="replayHistoryItem(${idx})">重播</button><button class="btn btn-sm btn-primary" style="padding:2px 8px;" onclick="openShadowFromHistory(${idx})">跟讀</button><button class="btn btn-sm btn-outline" style="padding:2px 8px;" onclick="navigator.clipboard.writeText(state.history[${idx}].output_text).then(()=>showToast('✅ 已複製'))">複製</button></span></div><div style="white-space:pre-wrap;font-size:13.5px;">${esc(h.output_text)}</div></div>`;
   }).join('') : '<p class="hint">尚無歷史紀錄。</p>';
 }
 function exportHistoryMd() {
@@ -1046,7 +1048,181 @@ document.addEventListener('keydown', e => {
     if (document.getElementById('tab-voice').classList.contains('active')) toggleVoiceRecord();
   }
 });
+
+// ---------- Shadowing / Pronunciation Coach (跟讀練習) ----------
+let _shadowTarget = '';
+let _shadowLang = 'en';
+let _shadowRec = null;
+let _shadowStream = null;
+let _shadowChunks = [];
+let _shadowAudioUrl = null;
+let _shadowAudioEl = null;
+
+function openShadowCoach(text, langId) {
+  const clean = (text || '').trim();
+  if (!clean) return showToast('目前沒有可供跟讀的文字');
+  _shadowTarget = clean;
+  _shadowLang = langId || 'en';
+  document.getElementById('shadowTargetText').textContent = clean;
+  document.getElementById('shadowStatus').textContent = '先聽一次標準發音，再點「開始跟讀錄音」照著念，完成後立即進行 AI 發音評分。';
+  document.getElementById('shadowResult').innerHTML = '完成跟讀後會顯示：<b>總分 / 準確 / 流暢 / 語調</b>、逐字紅綠燈標記（<span style="color:#16a34a;font-weight:700;">綠＝清楚</span>、<span style="color:#d97706;font-weight:700;">黃＝接近</span>、<span style="color:#dc2626;font-weight:700;">紅＝加強</span>）與繁體中文嘴型建議。';
+  const mineBtn = document.getElementById('btnShadowMine');
+  mineBtn.disabled = true;
+  mineBtn.style.opacity = '0.45';
+  const recBtn = document.getElementById('btnShadowRec');
+  recBtn.textContent = '開始跟讀錄音';
+  recBtn.style.background = 'linear-gradient(135deg,#3b82f6,#249be0,#14b8a6)';
+  document.getElementById('shadowModal').classList.add('show');
+}
+function openShadowFromVoice() {
+  const txt = (document.getElementById('voiceOutput').value || '').trim();
+  const mode = document.getElementById('voiceMode').value;
+  const langId = mode === 'translate' ? document.getElementById('targetLang').value : 'zh_tw';
+  openShadowCoach(txt, langId);
+}
+function openShadowFromHistory(idx) {
+  const h = state.history[idx];
+  if (!h) return;
+  const m = String(h.mode || '');
+  const langId = m.startsWith('translate:') ? m.split(':')[1] : (m === 'translate' ? (document.getElementById('targetLang').value || 'en') : 'zh_tw');
+  openShadowCoach(h.output_text, langId);
+}
+function closeShadowCoach() {
+  try { if (_shadowRec && _shadowRec.state === 'recording') _shadowRec.stop(); } catch (_) {}
+  try { _shadowStream?.getTracks().forEach(t => t.stop()); } catch (_) {}
+  try { _shadowAudioEl?.pause(); } catch (_) {}
+  try { window.speechSynthesis?.cancel(); } catch (_) {}
+  _shadowRec = null; _shadowStream = null;
+  document.getElementById('shadowModal').classList.remove('show');
+}
+function playShadowRef(rate) {
+  try { _shadowAudioEl?.pause(); } catch (_) {}
+  speakText(_shadowTarget, _shadowLang, rate);
+  document.getElementById('shadowStatus').textContent = rate < 1 ? '正在播放 0.75x 慢速示範...' : '正在播放 1.0x 標準示範...';
+}
+function playShadowMine() {
+  if (!_shadowAudioUrl) return;
+  try { window.speechSynthesis?.cancel(); } catch (_) {}
+  try { _shadowAudioEl?.pause(); } catch (_) {}
+  _shadowAudioEl = new Audio(_shadowAudioUrl);
+  _shadowAudioEl.play().catch(() => showToast('無法播放錄音'));
+  document.getElementById('shadowStatus').textContent = '正在重播你剛剛的跟讀錄音（可與標準發音 A/B 對照）...';
+}
+async function toggleShadowRecord() {
+  const recBtn = document.getElementById('btnShadowRec');
+  const statusEl = document.getElementById('shadowStatus');
+  if (_shadowRec && _shadowRec.state === 'recording') {
+    _shadowRec.stop();
+    recBtn.textContent = '開始跟讀錄音';
+    recBtn.style.background = 'linear-gradient(135deg,#3b82f6,#249be0,#14b8a6)';
+    return;
+  }
+  try { window.speechSynthesis?.cancel(); } catch (_) {}
+  try { _shadowAudioEl?.pause(); } catch (_) {}
+  try {
+    _shadowStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : (MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '');
+    _shadowRec = mime ? new MediaRecorder(_shadowStream, { mimeType: mime }) : new MediaRecorder(_shadowStream);
+    _shadowChunks = [];
+    _shadowRec.ondataavailable = e => { if (e.data && e.data.size > 0) _shadowChunks.push(e.data); };
+    _shadowRec.onstop = async () => {
+      try { _shadowStream?.getTracks().forEach(t => t.stop()); } catch (_) {}
+      _shadowStream = null;
+      const blob = new Blob(_shadowChunks, { type: _shadowRec?.mimeType || 'audio/webm' });
+      if (blob.size < 800) { statusEl.textContent = '錄音時間過短，請唸完整句後再停止。'; return; }
+      if (_shadowAudioUrl) URL.revokeObjectURL(_shadowAudioUrl);
+      _shadowAudioUrl = URL.createObjectURL(blob);
+      const mineBtn = document.getElementById('btnShadowMine');
+      mineBtn.disabled = false; mineBtn.style.opacity = '1';
+      await evaluateShadowBlob(blob);
+    };
+    _shadowRec.start();
+    recBtn.textContent = '停止錄音並進行 AI 發音評分';
+    recBtn.style.background = 'linear-gradient(135deg,#e05263,#c43e74)';
+    statusEl.textContent = '正在錄音中... 請自然唸出上方句子，唸完再按一次按鈕。';
+  } catch (err) {
+    statusEl.textContent = '無法啟動麥克風：' + (err.message || err);
+  }
+}
+async function evaluateShadowBlob(blob) {
+  const statusEl = document.getElementById('shadowStatus');
+  const resEl = document.getElementById('shadowResult');
+  const recBtn = document.getElementById('btnShadowRec');
+  const apiKey = (state.apiKey || '').trim();
+  if (!apiKey) {
+    statusEl.textContent = '已錄下你的聲音（可點「聽我的錄音」對照）；填入 Gemini API Key 後即可啟用 AI 評分。';
+    return;
+  }
+  recBtn.disabled = true;
+  statusEl.textContent = 'Gemini 正在仔細聆聽你的發音、重音與語調...';
+  try {
+    const b64 = await blobToBase64(blob);
+    const mimeClean = (blob.type || 'audio/webm').split(';')[0];
+    const langObj = LANGUAGES.find(l => l.id === _shadowLang) || LANGUAGES[0];
+    const model = (state.model && state.model.includes('gemini')) ? state.model : 'gemini-flash-latest';
+    const sysPrompt = '你是一位嚴格但親切的母語級外語發音教練，擅長教導台灣學習者改善口音、連音、重音與語調。請直接聆聽附檔原始錄音並嚴格只回傳單一 JSON：{"score":0到100,"accuracy":0到100,"fluency":0到100,"intonation":0到100,"heard":"實際聽到的內容","words":[{"text":"單字","status":"good|warn|bad","note":"10字內繁中提示"}],"tips":["給台灣學習者的嘴型/重音修正建議"],"summary":"簡短繁中總評"}。';
+    const userPrompt = `目標語言：${langObj.label}\n目標句子：\n${_shadowTarget}\n\n請聆聽錄音並回傳 JSON 發音診斷。`;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+    const resp = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: sysPrompt }] },
+        contents: [{ role: 'user', parts: [{ text: userPrompt }, { inlineData: { mimeType: mimeClean, data: b64 } }] }],
+        generationConfig: { temperature: 0.15, responseMimeType: 'application/json' },
+      }),
+    });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const data = await resp.json();
+    const raw = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+    const sIdx = raw.indexOf('{'), eIdx = raw.lastIndexOf('}');
+    const obj = JSON.parse(sIdx >= 0 && eIdx > sIdx ? raw.slice(sIdx, eIdx + 1) : raw);
+    const score = Math.max(0, Math.min(100, Math.round(Number(obj.score || 0))));
+    const acc = Math.round(Number(obj.accuracy ?? score));
+    const flu = Math.round(Number(obj.fluency ?? score));
+    const into = Math.round(Number(obj.intonation ?? score));
+    const scColor = score >= 85 ? '#16a34a' : (score >= 65 ? '#d97706' : '#dc2626');
+    const notes = [];
+    const wordsHtml = (obj.words || []).map(w => {
+      const st = String(w.status || 'good').toLowerCase();
+      const fg = st === 'good' ? '#15803d' : (st === 'warn' ? '#b45309' : '#b91c1c');
+      const bg = st === 'good' ? '#dcfce7' : (st === 'warn' ? '#fef3c7' : '#fee2e2');
+      if (w.note && st !== 'good') notes.push(`<li><b>${esc(w.text)}</b>：${esc(w.note)}</li>`);
+      return `<span style="display:inline-block;background:${bg};color:${fg};padding:2px 7px;border-radius:6px;font-weight:700;margin:2px 4px 2px 0;">${esc(w.text)}</span>`;
+    }).join('');
+    const tipsHtml = (obj.tips || []).map(t => `<li>${esc(t)}</li>`).join('');
+    resEl.innerHTML =
+      `<div style="margin-bottom:8px;"><span style="font-size:26px;font-weight:800;color:${scColor};">${score}</span> <span style="opacity:.7;font-size:12.5px;">/ 100 · 準確 ${acc} · 流暢 ${flu} · 語調 ${into}</span></div>` +
+      `<div style="margin:6px 0;line-height:1.9;">${wordsHtml}</div>` +
+      (obj.heard ? `<div style="font-size:12px;opacity:.75;margin-top:6px;">AI 實際聽到：${esc(obj.heard)}</div>` : '') +
+      (obj.summary ? `<div style="margin-top:8px;font-weight:700;">${esc(obj.summary)}</div>` : '') +
+      (notes.length ? `<div style="margin-top:8px;font-weight:700;">重點單字提醒</div><ul style="margin:4px 0 0 18px;">${notes.join('')}</ul>` : '') +
+      (tipsHtml ? `<div style="margin-top:8px;font-weight:700;">發音與語調建議</div><ul style="margin:4px 0 0 18px;">${tipsHtml}</ul>` : '');
+    statusEl.textContent = `評分完成！總分 ${score} 分 — 可點「聽我的錄音」對照標準音後再挑戰。`;
+  } catch (err) {
+    statusEl.textContent = 'AI 評分失敗：' + (err.message || err);
+  } finally {
+    recBtn.disabled = false;
+  }
+}
 </script>
+<div id="shadowModal" class="modal" onclick="if(event.target===this)closeShadowCoach()">
+  <div class="modal-card" style="max-width:540px;width:92%;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 style="margin:0;font-size:17px;">跟讀練習</h3>
+      <button class="btn btn-sm btn-outline" onclick="closeShadowCoach()">關閉</button>
+    </div>
+    <div id="shadowTargetText" style="padding:10px 12px;border-radius:10px;border:1px solid var(--border,#cbd5e1);font-size:15px;font-weight:700;margin-bottom:10px;white-space:pre-wrap;"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px;">
+      <button class="btn btn-sm btn-outline" onclick="playShadowRef(1.0)">1.0x 標準</button>
+      <button class="btn btn-sm btn-outline" onclick="playShadowRef(0.75)">0.75x 慢速</button>
+      <button id="btnShadowMine" class="btn btn-sm btn-outline" onclick="playShadowMine()" disabled>聽我的錄音</button>
+    </div>
+    <button id="btnShadowRec" class="btn" style="width:100%;padding:11px;font-size:14.5px;font-weight:700;color:#fff;border:none;border-radius:10px;margin-bottom:8px;background:linear-gradient(135deg,#3b82f6,#249be0,#14b8a6);" onclick="toggleShadowRecord()">開始跟讀錄音</button>
+    <div id="shadowStatus" class="hint" style="margin:0 0 8px;"></div>
+    <div id="shadowResult" style="max-height:240px;overflow-y:auto;padding:10px 12px;border-radius:10px;border:1px solid var(--border,#cbd5e1);font-size:13.5px;line-height:1.65;"></div>
+  </div>
+</div>
 <script src="voice-engine.js?v=2182"></script>
 <script src="srt-engine.js?v=2183"></script>
 <script src="cloud-sync.js?v=2362"></script>
