@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T01:30:00+08:00",
+  "updated_at": "2026-12-09T07:08:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.53",
@@ -10,11 +10,11 @@
     "installer_sha256": "1cac7782fa03f546e371739d40b8d0bd3382c9a23cd6cdbf96482fbe72d1d37c"
   },
   "android": {
-    "version": "1.49.63",
-    "notes": "• 平板僅於外接實體鍵盤時才顯示超薄選字標點條與「打開鍵盤／收起鍵盤」切換鈕（含語音分頁「語音改寫」右側）；未接實體鍵盤時完全比照手機版精簡邏輯，不顯示多餘按鈕\n• 包含修正平板與手機「嘸蝦米／ABC／123」鍵盤下方留白問題",
+    "version": "1.49.64",
+    "notes": "• 移除「點擊鍵盤外空白處自動收起鍵盤」，徹底恢復長按選取文字與複製貼上手勢\n• 修正游標與反白選取文字時多餘呼叫 finishComposingText 導致選取中斷或異常刪字的問題",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.63.apk",
-    "apk_size": 28705284,
-    "apk_sha256": "3505fd771278a8b7dec3f6ce3d5abd594af538e8a5a8780a79476468e98b280c"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.64.apk",
+    "apk_size": 28704236,
+    "apk_sha256": "e02d9a35123f0aab4a59cccfddafc1116a00b448124a0019d91b0a16113c10cc"
   }
 }
