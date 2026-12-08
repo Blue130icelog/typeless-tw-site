@@ -50,13 +50,14 @@
     </div>
 
     <div class="card">
-      <h2>Windows 電腦版 <span class="badge">v2.36.17 免填別名注音同音自動校正＋全介面去 Emoji 極簡化</span><span class="badge-perm">永久直連</span></h2>
+      <h2>Windows 電腦版 <span class="badge">v2.36.18 修復 Win11 Mica 側欄切換分頁文字雙影模糊</span><span class="badge-perm">永久直連</span></h2>
       <p style="margin: 0; color: #475569; font-size: 14px;">支援 Windows 10 / 11（64 位元）｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.17/TypelessTW_Setup_v2.36.17.exe">下載標準安裝程式（46.6 MB・推薦）</a>
-        <a class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.17/TypelessTW.exe">下載免安裝可攜版（64.3 MB）</a>
+        <a class="btn btn-primary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.18/TypelessTW_Setup_v2.36.18.exe">下載標準安裝程式（46.6 MB・推薦）</a>
+        <a class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.18/TypelessTW.exe">下載免安裝可攜版（64.3 MB）</a>
       </div>
       <ul>
+        <li><strong>修復 Win11 透霧 Mica 左側欄雙影殘影（v2.36.18）</strong>：在 `SettingsDialog.paintEvent()` 中以 `CompositionMode_Source` 每次重繪前徹底清空透明底層緩衝區，徹底根治切換分頁時舊文字與新文字重疊模糊的問題！</li>
         <li><strong>免填別名・注音同音自動校正＆全介面去 Emoji 極簡化（v2.36.17）</strong>：善用內建 CNS11643 注音字庫，專有名詞同音錯字不用手填別名也能自動鎖定校正，並於緊鄰音訊的 User Prompt 強化詞庫提醒＋全路徑強制覆蓋；全面清除全系統多餘舊版 Emoji，統一極簡幾何符號！</li>
         <li><strong>零遺失保險＆自訂詞庫無條件最高優先（v2.36.16）</strong>：新增本機自動滾動 DPAPI 硬體加密設定快照（自動保留最新 5 份，防誤刪一鍵還原）與「一鍵系統健檢」；語音辨識加入確定性後處理器，100% 優先套用自訂詞庫別名與英文大小寫！</li>
         <li><strong>🪟 Win11 桌布透霧 Mica 側欄＆漸進式極簡設定頁（v2.36.15）</strong>：左側 184px 導覽欄透過 DWM 延伸客戶區真正透出桌布柔霧色調；低頻進階引擎／串流／安全選項收進折疊區大幅增加呼吸留白；新增 3 步驟快速上手引導卡與歷史紀錄極簡空狀態視覺卡片！</li>
@@ -78,20 +79,22 @@
         <li><strong>🏆 醫療編碼 v8 ＋ 50 診歷史雲端同步 ＋ 全靜默免確認自動更新 ＋ Windows DPAPI 硬體加密</strong>。</li>
       </ul>
       <div class="meta">
-        Setup SHA-256：<code>bb1765218faf0cfe4bb37bf9e44bf5be4ffa3221b16e4ebd950b9cd07cbeebb5</code><br>
-        Portable SHA-256：<code>759d720f34bc6c7606e6b594732149a0502a47007b5e8dca6cef703870dcca49</code>
+        Setup SHA-256：<code>47beba993b008ae7428b552a77353497d12fbb45f356aafcce2bd6d2276739b6</code><br>
+        Portable SHA-256：<code>6efe6d2237432979202c30a9f0e7d8bb25567b877ac681ca0dbcc0eb171826e7</code>
       </div>
     </div>
 
     <div class="card">
-      <h2>Android 手機／平板通用版 <span class="badge">v1.49.20 頂部純向量圖示＋黃金中飽和語音鈕＋詞庫去重與改分類</span><span class="badge-perm">永久直連</span></h2>
-      <p style="margin: 0; color: #475569; font-size: 14px;">檔案大小：27.3 MB（28,632,755 bytes）｜ 支援 Android 8 以上 ｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
+      <h2>Android 手機／平板通用版 <span class="badge">v1.49.21 極光海洋語音鈕＋純向量大頭釘＆圓形展開鈕＋可捲動更新窗</span><span class="badge-perm">永久直連</span></h2>
+      <p style="margin: 0; color: #475569; font-size: 14px;">檔案大小：27.3 MB（28,635,308 bytes）｜ 支援 Android 8 以上 ｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
       <div class="btn-row">
-        <a class="btn btn-teal" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.17/TypelessTW_Android_v1.49.20.apk">下載 Android 手機／平板通用 APK（GitHub 永久直連）</a>
-        <a class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/tag/v2.36.17" target="_blank" rel="noopener">查看 v2.36.17 完整 Release 說明</a>
+        <a class="btn btn-teal" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.18/TypelessTW_Android_v1.49.21.apk">下載 Android 手機／平板通用 APK（GitHub 永久直連）</a>
+        <a class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/tag/v2.36.18" target="_blank" rel="noopener">查看 v2.36.18 完整 Release 說明</a>
       </div>
       <ul>
-        <li><strong>鍵盤頂部全面純向量化＆黃金中飽和語音鈕（v1.49.20）</strong>：頂部「語音」「剪貼簿」「設定」改為 SF Symbols 級純向量圖示；123 數字鍵盤與符號頁左下角麥克風與 ㄅㄆㄇ／嘸蝦米／ABC 100% 統一；「點擊開始說話／點一下完成並輸入」改為鋼青藍／珊瑚玫瑰紅＋純白字＋4dp 柔影，醒目又耐看！</li>
+        <li><strong>極光海洋語音鈕＆純向量大頭釘＆圓形展開折角鈕（v1.49.21）</strong>：「點擊開始說話」升級 3 段斜向天藍→蔚藍→冰川青琉璃漸層（錄音中為溫潤珊瑚玫瑰）；剪貼簿歷史改用純向量大頭釘圖示；候選／標點列右側改為圓形霧面純向量折角展開鈕；頂部「語音」與 Emoji 頁「返回鍵盤」改為純淨文字；Emoji 笑臉分頁恢復原生一致樣式！</li>
+        <li><strong>修復檢查更新彈窗按鈕消失問題（v1.49.21）</strong>：更新說明改為固定高度可捲動區塊，底部「立即下載並安裝」按鈕永遠清楚固定顯示！</li>
+        <li><strong>鍵盤頂部全面純向量化＆黃金中飽和語音鈕（v1.49.20）</strong>：頂部「語音」「剪貼簿」「設定」改為 SF Symbols 級純向量圖示；123 數字鍵盤與符號頁左下角麥克風與 ㄅㄆㄇ／嘸蝦米／ABC 100% 統一；詞庫新增一鍵去重與修改分類名稱！</li>
         <li><strong>詞庫一鍵去重＆修改分類名稱＆修復亮白模式分類按鈕（v1.49.20）</strong>：修復明亮白主題下「全部分類」下拉選單變黑問題；新增詞庫「一鍵去重（自動合併別名）」與「修改分類名稱（批次更新該分類所有詞條）」！</li>
         <li><strong>免填別名・注音同音自動校正＋鍵盤即時熱載入最新詞庫（v1.49.19）</strong>：專有名詞同音錯字不用手動填別名也能自動校正，語音即時字幕與主辨識全路徑強制覆蓋；新增或同步詞庫後鍵盤立刻熱載入生效！</li>
         <li><strong>低飽和莫蘭迪語音膠囊鈕＆全彈窗深淺統一＆去 Emoji 極簡化（v1.49.19）</strong>：「點擊開始說話／點一下完成並輸入」改為沉穩低飽和煙灰靛藍／莫蘭迪酒紅霧面玻璃；修復專有名詞編輯／替換等所有彈窗黑白衝突；全面清除多餘舊版 Emoji！</li>
@@ -121,7 +124,7 @@
         <li><strong>☁️ 50 診 ICD-10／健保碼歷史跨裝置同步 ＋ 22,777 碼嘸蝦米鍵盤 ＋ 注音滑行輸入</strong>。</li>
       </ul>
       <div class="meta">
-        Android APK SHA-256：<code>864d15205aabde163c3cf82837257d970c70fea44f6da06a198160a75a38767a</code>
+        Android APK SHA-256：<code>831a27dd3fed75fe0e25339b7bc3b942b06dd9fde3420d17d72568cfffc5e667</code>
       </div>
     </div>
 
