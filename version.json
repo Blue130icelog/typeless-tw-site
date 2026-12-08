@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T23:28:30+08:00",
+  "updated_at": "2026-12-08T23:36:20+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.51",
@@ -10,11 +10,11 @@
     "installer_sha256": "7b7933e084e65870841e6591590ca00144be9d59c0a3ef40d0baa28db06aaa03"
   },
   "android": {
-    "version": "1.49.55",
-    "notes": "• 修復 ABC 英文鍵盤 Shift 鍵長按未觸發問題：改於觸控事件內建 0.38s 長按計時，長按鎖定全大寫（⇪，無額外長按震動），輕按單次大寫／取消\n• 包含長按懸浮球快速選單點擊空白處關閉、4×2 精簡格線、單一「貼上常用片語 ▾」可滑動選單與螢幕旋轉適應",
+    "version": "1.49.56",
+    "notes": "• Emoji 鍵盤全面大升級：擴充為 9 大分類、超過 1,000 顆常用 Emoji（含最新 Unicode 14/15/16 表情、完整手勢與愛心、動物自然、美食飲品、旅遊地點、活動節慶、醫療物件與各國國旗）\n• 新增獨立「🕒 最近常用」分頁並永久記憶在本機（最多 32 顆，重開不消失），平板自動 10 欄排版\n• 包含英文鍵盤 Shift 長按鎖定全大寫（無額外長按震動）與點擊空白處關閉懸浮選單",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.51/TypelessTW_Android_v1.49.55.apk",
-    "apk_size": 28675008,
-    "apk_sha256": "a15428df9e3f2fe8cd635cbe3160faa9bcd9198ecd574880fab3689e2dda62dc"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.51/TypelessTW_Android_v1.49.56.apk",
+    "apk_size": 28680304,
+    "apk_sha256": "7293fc4f86d31b72e7bb0b5adf152809ec31143818157ab575ce0b396ac7e1e1"
   }
 }
