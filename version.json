@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-08T11:09:15+08:00",
+  "updated_at": "2026-12-08T11:32:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.36.25",
-    "notes": "• 離線語音新增「Cohere Transcribe 14語旗艦 INT8 ONNX」按需一鍵下載（中英日韓越＋原生標點），並精簡跟讀練習彈窗",
+    "version": "2.36.26",
+    "notes": "• 設定視窗預設寬度加大至 1200×740（依螢幕自動上限保護），開啟即可完整顯示各分頁內容，無須手動拉寬",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.25/TypelessTW_Setup_v2.36.25.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.25/TypelessTW.exe",
-    "installer_sha256": "c2d9aed0c9a36102a51e6b6a5f169a717007d5702c1d2b6e363dccffcc5842fc"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.26/TypelessTW_Setup_v2.36.26.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.26/TypelessTW.exe",
+    "installer_sha256": "dea5f4a0ec5e9003a49b2afe96708fbbd9f225acf68ab227fa8eda78507cb895"
   },
   "android": {
-    "version": "1.49.30",
-    "notes": "• 測試分頁新增等寬「重播／跟讀」按鈕，測完即刻跟讀練發音\n• 平板外接實體鍵盤底部選字列完整連動深黑／亮白主題，不再固定黑底",
+    "version": "1.49.32",
+    "notes": "• 面對面雙向口譯全面連動深黑／亮白主題（狀態列、中央控制條、對話卡片與文字色）\n• 鍵盤 123／符號分頁按鈕精簡為「全形／半形」、「123」、「符號」",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.24/TypelessTW_Android_v1.49.30.apk",
-    "apk_size": 28649156,
-    "apk_sha256": "29a33829e1f211a6bb15bc9fe66995e29116289d7c8dc84106a28f6de6cdbf6e"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.26/TypelessTW_Android_v1.49.32.apk",
+    "apk_size": 28649328,
+    "apk_sha256": "98cd66854237f1549706a773d75d3389314f9c5f9c1d62daf6923baf4b724b68"
   }
 }
