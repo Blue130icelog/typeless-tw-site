@@ -10,11 +10,11 @@
     "installer_sha256": "70a1d0183033d7e8ed1e583b59f560c904e4ca8f1f9bedecac5de1096256eeb9"
   },
   "android": {
-    "version": "1.49.32",
-    "notes": "• 面對面雙向口譯全面連動深黑／亮白主題（狀態列、中央控制條、對話卡片與文字色）\n• 鍵盤 123／符號分頁按鈕精簡為「全形／半形」、「123」、「符號」",
+    "version": "1.49.33",
+    "notes": "• 懸浮球快速選單重整為 5 列 × 2 欄等寬等高格線，手機與平板按鈕種類 100% 同步一致\n• 面對面雙向口譯全面連動深黑／亮白主題，鍵盤 123／符號按鈕精簡",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.26/TypelessTW_Android_v1.49.32.apk",
-    "apk_size": 28649328,
-    "apk_sha256": "98cd66854237f1549706a773d75d3389314f9c5f9c1d62daf6923baf4b724b68"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.28/TypelessTW_Android_v1.49.33.apk",
+    "apk_size": 28649860,
+    "apk_sha256": "ce5a3ffd15dac30cbc3a3823a97eb4f87724045bf70f92fe2f600f65f1c76161"
   }
 }
