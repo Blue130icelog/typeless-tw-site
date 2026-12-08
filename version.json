@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T13:36:00+08:00",
+  "updated_at": "2026-12-08T13:46:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.37",
@@ -10,11 +10,11 @@
     "installer_sha256": "1da453c03bab94c7d9c896b1e6838d7563ee5e8fa3bc8fa86487bde6a4c4675b"
   },
   "android": {
-    "version": "1.49.40",
-    "notes": "• 鍵盤「語音輸入」分頁「改寫」與「語氣」按鈕去除彩色底色，與 AI 模型統一極簡中性配色\n• 懸浮球長按快捷選單重構為「改寫程度：中度 ▾ ｜ 輸出語氣：自然日常 ▾」明確雙鈕，點擊展開完整說明選項",
+    "version": "1.49.41",
+    "notes": "• 懸浮球長按快捷選單左下角「開啟設定與詞庫」精簡為俐落的「設定」\n• 鍵盤語音分頁「改寫／語氣」統一中性配色，懸浮球快捷選單升級「改寫程度＋輸出語氣」明確雙鈕",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.37/TypelessTW_Android_v1.49.40.apk",
-    "apk_size": 28657780,
-    "apk_sha256": "38a5485917636a6104afee45b54ac08e841ef4e91bf5b985d613da960e32107a"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.37/TypelessTW_Android_v1.49.41.apk",
+    "apk_size": 28657844,
+    "apk_sha256": "39e5e604e81dc94166fa99eefec15d76637ccc894113a6b40cdfcc38be5ae052"
   }
 }
