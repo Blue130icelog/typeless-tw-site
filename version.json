@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-09T00:47:15+08:00",
+  "updated_at": "2026-12-09T00:52:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.36.52",
-    "notes": "• 全面統一主題名稱為「深色模式／淺色模式」，並精簡右鍵選單「介面與運作模式」與快捷鍵分頁冗餘括號\n• 語音測試台「語音翻譯測試」新增即時目標語言下拉式選單（與 25 語系設定雙向同步）",
+    "version": "2.36.53",
+    "notes": "• 「專有名詞與片語」內的「常用語音片語」子分頁移除右側括號\n• 語音測試台「另存 .srt 字幕檔」按鈕放大並整合至底部，與「重播、跟讀、複製結果、傳到手機、清除」排成等寬等高 6 顆整齊按鈕列",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.52/TypelessTW_Setup_v2.36.52.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.52/TypelessTW.exe",
-    "installer_sha256": "520432dfce0efbd9b2ea62861da761d41e7d633ef2bb2cfe122b5021a8e1f53c"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Setup_v2.36.53.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW.exe",
+    "installer_sha256": "1cac7782fa03f546e371739d40b8d0bd3382c9a23cd6cdbf96482fbe72d1d37c"
   },
   "android": {
     "version": "1.49.59",
