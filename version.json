@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-08T09:53:30+08:00",
+  "updated_at": "2026-12-08T10:08:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.36.19",
-    "notes": "• 全新「極光紫藍（#6366F1→#0EA5E9）」3D 漸層玻璃球圖示全面統一工作列、系統匣、設定頁左上雙標誌與軟體主 .ico 圖示",
+    "version": "2.36.20",
+    "notes": "• 新增「外語跟讀練習」AI 發音評分（1.0x/0.75x 示範＋自己錄音 A/B 回放＋逐字紅綠燈標色）、統一紀錄按鈕大小並修復白切黑主題殘留白色問題",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.19/TypelessTW_Setup_v2.36.19.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.19/TypelessTW.exe",
-    "installer_sha256": "c638a07a3339a1f1e146b672829412779f54a15adb3129512637a23c535d9095"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.20/TypelessTW_Setup_v2.36.20.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.20/TypelessTW.exe",
+    "installer_sha256": "713374efb1935f7a46e5750a14ce2f60d6c2487b9912998c6926fa4570c59732"
   },
   "android": {
-    "version": "1.49.25",
-    "notes": "• App 桌面圖示同步升級「極光紫藍」3D 漸層玻璃球，與 Windows 軟體圖示跨平台 100% 一致\n• 設定分頁「精簡模式／進階醫療」移除左側標籤，與上方黑白主題列對齊等寬並排",
+    "version": "1.49.26",
+    "notes": "• 新增「外語跟讀練習」AI 發音評分（1.0x/0.75x 示範＋自己錄音對照＋逐字紅綠燈標色）並統一紀錄按鈕大小\n• 統一平板「⌨ 分離／⌨ 合併」鍵盤圖示，並移除離線語音模型清單前 3 個 Emoji",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.19/TypelessTW_Android_v1.49.25.apk",
-    "apk_size": 28635132,
-    "apk_sha256": "eaa7f017bca36e1cc9098f98d5b42b1ca9f9e36226a437e87b87db5caf33d6ee"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.20/TypelessTW_Android_v1.49.26.apk",
+    "apk_size": 28648268,
+    "apk_sha256": "af29375f67d5be947bee3004704c798d83e79de5057e322b8ac5d4ed5f8fdc87"
   }
 }
