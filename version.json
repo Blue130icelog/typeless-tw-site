@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-08T11:48:00+08:00",
+  "updated_at": "2026-12-08T12:16:30+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.36.28",
-    "notes": "• 徹底修復 Windows 11 右鍵選單與所有子選單點擊失效（翻譯語言、AI 引擎、深淺色主題、常用片語快貼全恢復正常）\n• 修復設定頁「金鑰加密」說明文字行高不足被吃掉的問題",
+    "version": "2.36.29",
+    "notes": "• 設定頁全部 35 處開關升級為 Android 同款 Material 3 圓弧膠囊彈性開關（44×24px、OutBack 回彈動畫、深淺色即時連動）\n• 全面統一設定頁按鈕、單選鈕與下拉選單色票與 10px 圓角，移除雜亂行內樣式",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.28/TypelessTW_Setup_v2.36.28.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.28/TypelessTW.exe",
-    "installer_sha256": "70a1d0183033d7e8ed1e583b59f560c904e4ca8f1f9bedecac5de1096256eeb9"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.29/TypelessTW_Setup_v2.36.29.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.29/TypelessTW.exe",
+    "installer_sha256": "9b7c308ecad2a46e234ec514452424317473f3e73a3c86ca6b8b2c9309bad008"
   },
   "android": {
-    "version": "1.49.33",
-    "notes": "• 懸浮球快速選單重整為 5 列 × 2 欄等寬等高格線，手機與平板按鈕種類 100% 同步一致\n• 面對面雙向口譯全面連動深黑／亮白主題，鍵盤 123／符號按鈕精簡",
+    "version": "1.49.34",
+    "notes": "• 測試分頁、雲端分頁與詞庫分頁（4 列 × 2 欄等寬格線）全部按鈕統一等寬、等高（42dp）且單行不折行\n• 同步包含懸浮球 5×2 等寬選單、雙向口譯主題連動與 123 鍵盤按鈕精簡",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.28/TypelessTW_Android_v1.49.33.apk",
-    "apk_size": 28649860,
-    "apk_sha256": "ce5a3ffd15dac30cbc3a3823a97eb4f87724045bf70f92fe2f600f65f1c76161"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.29/TypelessTW_Android_v1.49.34.apk",
+    "apk_size": 28649872,
+    "apk_sha256": "9e9a79c8dfe1599b1652eaf94002535b21014d8c39de5a80b34ef21e81224a2e"
   }
 }
