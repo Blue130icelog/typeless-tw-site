@@ -1,19 +1,19 @@
 {
-  "updated_at": "2026-12-08T14:08:00+08:00",
+  "updated_at": "2026-12-08T14:13:30+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.36.40",
-    "notes": "• 設定視窗補上縮到最小／放大到最大按鈕，雙向即時口譯新增全域＋逐句 A−／A+ 字體縮放（最高 56pt，診間給病人看清醫囑超輕鬆）\n• 全新高階滑鼠／軌跡球風格（Ctrl／Alt／Shift 切換鍵＋全量鍵鼠選單）快捷鍵設定器，右上角基本／進階模式整合單鍵\n• 修復「一鍵系統健檢」無反應 Bug，並從寫入與雲端同步源頭徹底自動去重歷史紀錄",
+    "version": "2.36.41",
+    "notes": "• 語音測試台「轉成 SRT 字幕檔」按鈕樣式統一為與「轉成逐字稿」一致的主色樣式，整體視覺更和諧\n• 設定視窗補上縮到最小／放大到最大按鈕，雙向即時口譯新增全域＋逐句 A−／A+ 字體縮放（最高 56pt）\n• 高階鍵鼠組合快捷鍵設定器、右上角基本／進階模式單鍵、修復系統健檢 Bug 並從源頭杜絕重複歷史紀錄",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.40/TypelessTW_Setup_v2.36.40.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.40/TypelessTW.exe",
-    "installer_sha256": "3058ca73bea8289fab344b8678d92df23d37b8cf40d3375128627ad021b4f10a"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.41/TypelessTW_Setup_v2.36.41.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.41/TypelessTW.exe",
+    "installer_sha256": "879c2a9b38db5d1820550abf08d1d1e94bfa9ca3c3960e28ef5d726514114b18"
   },
   "android": {
     "version": "1.49.42",
     "notes": "• 歷史紀錄與 Google Drive 雲端同步從源頭自動去重（保留星號與最新時間），不再累積重複紀錄\n• 懸浮球長按快捷選單左下角精簡為「設定」，並升級「改寫程度＋輸出語氣」明確雙鈕",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.40/TypelessTW_Android_v1.49.42.apk",
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.41/TypelessTW_Android_v1.49.42.apk",
     "apk_size": 28657884,
     "apk_sha256": "e51a2a9ea0173c6cd6bf0c311c29c45c1f002b72961fe0402880525cb52cd8c9"
   }
