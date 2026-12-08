@@ -16,7 +16,7 @@
     <h1>🎙 Typeless TW <span class="ver-pill">Web v2.36.2</span></h1>
     <div class="header-actions">
       <button id="hdrUiModeBtn" class="header-btn" onclick="toggleWebUiMode()">🩺 進階／醫療</button>
-      <button id="hdrThemeBtn" class="header-btn" onclick="toggleWebTheme()">🌙 深色</button>
+      <button id="hdrThemeBtn" class="header-btn" onclick="toggleWebTheme()">深色模式</button>
       <button id="hdrGoogleBtn" class="header-btn" onclick="onHeaderGoogleClick()">☁️ 一鍵登入 Google 同步</button>
       <a href="./downloads.html">⬇ 下載 Win／Android 版</a>
     </div>
@@ -33,7 +33,7 @@
         <a class="btn btn-sm btn-ghost" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">🌐 前往取得免費金鑰</a>
       </div>
       <div style="background:var(--sub-bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:12.5px;margin-bottom:12px;">
-        <strong>2️⃣ 開始說話：</strong>按下「🎙 開始錄音」或快捷鍵 <span class="kbd">Alt</span>+<span class="kbd">Space</span>，說完按停止即可自動精修並複製！右上角可隨時切換「🌙 深色模式」。
+        <strong>2️⃣ 開始說話：</strong>按下「🎙 開始錄音」或快捷鍵 <span class="kbd">Alt</span>+<span class="kbd">Space</span>，說完按停止即可自動精修並複製！右上角可隨時切換「深色模式／淺色模式」。
       </div>
       <div class="row" style="justify-content:flex-end;margin-bottom:0;">
         <button class="btn btn-sm btn-outline" onclick="closeWebOnboarding(false)">略過</button>
@@ -1034,7 +1034,7 @@ function applyWebTheme(theme) {
   const effective = theme === 'dark' ? 'dark' : 'light';
   document.documentElement.setAttribute('data-theme', effective);
   const btn = document.getElementById('hdrThemeBtn');
-  if (btn) btn.textContent = effective === 'dark' ? '☀️ 亮色' : '🌙 深色';
+  if (btn) btn.textContent = effective === 'dark' ? '淺色模式' : '深色模式';
 }
 function toggleWebTheme() {
   const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';

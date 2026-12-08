@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-08T23:36:20+08:00",
+  "updated_at": "2026-12-09T00:04:30+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.36.51",
-    "notes": "• ICD-10／健保碼懸浮卡片支援深炭黑／亮白雙主題自動連動，圓角與玻璃質感與動態島 100% 一致\n• 快捷鍵設定滑鼠中鍵／第四鍵／第五鍵右側括號全數清除\n• 設定頁 PIN 密碼輸錯不再清除 API Key 與歷史紀錄（僅拒絕進入設定視窗）",
+    "version": "2.36.52",
+    "notes": "• 全面統一主題名稱為「深色模式／淺色模式」，並精簡右鍵選單「介面與運作模式」與快捷鍵分頁冗餘括號\n• 語音測試台「語音翻譯測試」新增即時目標語言下拉式選單（與 25 語系設定雙向同步）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.51/TypelessTW_Setup_v2.36.51.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.51/TypelessTW.exe",
-    "installer_sha256": "7b7933e084e65870841e6591590ca00144be9d59c0a3ef40d0baa28db06aaa03"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.52/TypelessTW_Setup_v2.36.52.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.52/TypelessTW.exe",
+    "installer_sha256": "520432dfce0efbd9b2ea62861da761d41e7d633ef2bb2cfe122b5021a8e1f53c"
   },
   "android": {
-    "version": "1.49.56",
-    "notes": "• Emoji 鍵盤全面大升級：擴充為 9 大分類、超過 1,000 顆常用 Emoji（含最新 Unicode 14/15/16 表情、完整手勢與愛心、動物自然、美食飲品、旅遊地點、活動節慶、醫療物件與各國國旗）\n• 新增獨立「🕒 最近常用」分頁並永久記憶在本機（最多 32 顆，重開不消失），平板自動 10 欄排版\n• 包含英文鍵盤 Shift 長按鎖定全大寫（無額外長按震動）與點擊空白處關閉懸浮選單",
+    "version": "1.49.57",
+    "notes": "• 全鍵盤（語音／ㄅㄆㄇ／嘸蝦米／ABC／123／Emoji）點擊鍵盤以外空白處自動往下收起，並具輸入框游標防誤收保護\n• 設定頁「檢查更新」下方新增「跨平台網頁版」直連按鈕；「語音測試台」移除括號並於「翻譯測試」新增目標語言下拉式選單\n• 全 App 與鍵盤主題名稱全面統一為「深色模式／淺色模式」",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.51/TypelessTW_Android_v1.49.56.apk",
-    "apk_size": 28680304,
-    "apk_sha256": "7293fc4f86d31b72e7bb0b5adf152809ec31143818157ab575ce0b396ac7e1e1"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.52/TypelessTW_Android_v1.49.57.apk",
+    "apk_size": 28683060,
+    "apk_sha256": "68ac50f8a889898f016a7c183230ea7e4732340772570bd299d4374942445a3c"
   }
 }
