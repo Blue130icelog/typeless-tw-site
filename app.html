@@ -73,6 +73,12 @@
             <option value="concise">風格：極簡重點</option>
             <option value="medical">風格：醫療專業</option>
           </select>
+          <select id="polishLevel" style="flex:0.95;min-width:130px;">
+            <option value="verbatim">潤稿：逐字稿</option>
+            <option value="light">潤稿：輕度修正</option>
+            <option value="medium" selected>潤稿：中度整理</option>
+            <option value="heavy">潤稿：重度重寫</option>
+          </select>
           <select id="targetLang" style="flex:0.95;min-width:125px;"></select>
           <select id="audioSourceSelect" style="flex:1;min-width:155px;" title="電腦瀏覽器支援錄製分頁或系統聲音（請勾選分享音訊）">
             <option value="mic">🎤 僅錄麥克風</option>
@@ -914,6 +920,7 @@ function exportBackupJson() {
     provider: 'gemini',
     providers: { gemini: { api_key: state.apiKey, model: state.model, base_url: '' } },
     style_preset: state.style,
+    polish_level: state.polishLevel || 'medium',
     translate_target_lang: state.targetLang,
     custom_instruction: state.customInst,
     vocab: state.vocab,
@@ -932,6 +939,7 @@ function importBackupJson(ev) {
       if (gKey) state.apiKey = gKey;
       if (ss.providers?.gemini?.model) state.model = normalizeWebModel(ss.providers.gemini.model);
       if (ss.style_preset) state.style = ss.style_preset;
+      if (ss.polish_level && ['verbatim','light','medium','heavy'].includes(ss.polish_level)) state.polishLevel = ss.polish_level;
       if (ss.translate_target_lang) state.targetLang = ss.translate_target_lang;
       if (typeof ss.custom_instruction === 'string') state.customInst = ss.custom_instruction;
       if (Array.isArray(obj.vocab)) obj.vocab.forEach(v => upsertVocab(v.term || '', v.aliases || '', v.category || ''));
@@ -959,6 +967,8 @@ function saveSettings() {
   state.deepgramKey = (document.getElementById('webDeepgramKeyInput')?.value || '').trim();
   state.model = document.getElementById('modelSelect').value;
   state.style = document.getElementById('stylePreset').value;
+  state.polishLevel = document.getElementById('polishLevel').value || 'medium';
+  localStorage.setItem('ttw_polish_level', state.polishLevel);
   state.targetLang = document.getElementById('targetLang').value;
   state.customInst = document.getElementById('customInstInput').value;
   state.googleClientId = document.getElementById('googleClientIdInput').value.trim() || DEFAULT_GOOGLE_CLIENT_ID;
@@ -980,6 +990,8 @@ function syncUiFromState() {
   }
   document.getElementById('modelSelect').value = normalizeWebModel(state.model);
   document.getElementById('stylePreset').value = state.style;
+  const plEl = document.getElementById('polishLevel');
+  if (plEl) plEl.value = state.polishLevel || localStorage.getItem('ttw_polish_level') || 'medium';
   document.getElementById('targetLang').value = state.targetLang;
   document.getElementById('customInstInput').value = state.customInst;
   document.getElementById('googleClientIdInput').value = state.googleClientId;
@@ -1223,7 +1235,7 @@ async function evaluateShadowBlob(blob) {
     <div id="shadowResult" style="max-height:240px;overflow-y:auto;padding:10px 12px;border-radius:10px;border:1px solid var(--border,#cbd5e1);font-size:13.5px;line-height:1.65;"></div>
   </div>
 </div>
-<script src="voice-engine.js?v=2182"></script>
+<script src="voice-engine.js?v=2363"></script>
 <script src="srt-engine.js?v=2183"></script>
 <script src="cloud-sync.js?v=2362"></script>
 <script src="zhuyin-med-web.js?v=2361"></script>

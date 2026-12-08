@@ -340,9 +340,17 @@ async function toggleVoiceRecord() {
       const lang = LANGUAGES.find(l => l.id === document.getElementById('targetLang').value) || LANGUAGES[0];
       const bi = document.getElementById('chkBilingual').checked;
       const styleDesc = STYLE_MAP[document.getElementById('stylePreset').value] || STYLE_MAP.natural;
+      const polishId = document.getElementById('polishLevel')?.value || 'medium';
+      const POLISH_MAP = {
+        verbatim: '【潤稿強度：逐字稿】忠實逐字保留使用者實際說出的字詞、語氣與語序，不要改寫句型或刪減口語表現，僅補上正確標點符號與詞庫校正。',
+        light: '【潤稿強度：輕度修正】僅刪除明顯贅詞（嗯、啊、那個、um、uh）、口吃與講錯自我修正處，完整保留原句結構與語序。',
+        medium: '【潤稿強度：中度整理】去除口語贅詞與重複，適度梳理跳躍或倒裝的句子、補上自然連接詞與分段，完整保留所有資訊重點。',
+        heavy: '【潤稿強度：重度重寫】即使口語非常凌亂或前後跳題，請主動重組邏輯脈絡、去蕪存菁並潤飾為結構清晰流暢的書面段落（不可編造事實）。',
+      };
+      const polishDesc = POLISH_MAP[polishId] || POLISH_MAP.medium;
       let sys = '', userTxt = '';
       if (mode === 'dictate') {
-        sys = `你是中英雙語自動識別・原語言忠實轉錄語音輸入引擎。**嚴格依照使用者實際說出的語言輸出**（絕對禁止私自翻譯）：說中文（或中英夾雜）時中文部分一律使用台灣繁體中文（zh-TW）與全形標點；說整句或整段英文（如朗讀英文小說、英文句子）時**必須完整輸出英文原文**與標準英文半形標點（, . ? ! " "），**絕對不可把英文翻譯成中文**！交替說中英文句子時各自保留原本語言。去除無意義語助詞（呃、嗯、那個、um、uh）與口吃，**務必從頭到尾完整保留使用者說出的每一句話與所有段落，絕對不可擅自刪減前半段、濃縮摘要或只保留最後一句**（僅在使用者明確自我更正同一細節時才替換該處）；只輸出最終文字。中文句子數字規範：描述性、慣用語、成語、概數、星期與口語虛指用中文數字（如：一心一意、一般來說、等一下、這兩天、兩三次、星期三、週五）；精確計量、單位、醫學數值與劑量、日期時間、年齡金額、編號電話與條列序號用阿拉伯數字（如：37.5°C、500 mg、28 週、15 分鐘、30%、一天 3 次每次 1 顆、下午 3:30、32 歲、1,500 元、第 3 診間）；大數字可採阿拉伯＋中文單位混寫（如：3 萬 5 千元、120 萬）；英文句子則依標準英文書寫習慣呈現數字。風格：${styleDesc}${buildVocabPrompt()}${buildContextPrompt()}${buildCustomInst()}`;
+        sys = `你是中英雙語自動識別・原語言忠實轉錄語音輸入引擎。**嚴格依照使用者實際說出的語言輸出**（絕對禁止私自翻譯）：說中文（或中英夾雜）時中文部分一律使用台灣繁體中文（zh-TW）與全形標點；說整句或整段英文（如朗讀英文小說、英文句子）時**必須完整輸出英文原文**與標準英文半形標點（, . ? ! " "），**絕對不可把英文翻譯成中文**！交替說中英文句子時各自保留原本語言。只輸出最終文字。中文句子數字規範：描述性、慣用語、成語、概數、星期與口語虛指用中文數字；精確計量、單位、醫學數值與劑量、日期時間、年齡金額、編號電話與條列序號用阿拉伯數字；英文句子則依標準英文書寫習慣呈現數字。風格：${styleDesc} ${polishDesc}${buildVocabPrompt()}${buildContextPrompt()}${buildCustomInst()}`;
         userTxt = '請依說話者實際使用的語言，將這段語音從頭到尾完整轉為乾淨流暢的文字（說中文輸出台灣繁體中文，說英文直接輸出英文原文、絕不可翻譯成中文），切勿遺漏前半段任何句子。';
       } else if (mode === 'translate') {
         sys = `Translate spoken input directly into ${lang.prompt}. Strip fillers/self-corrections. ${bi ? 'Output cleaned Traditional Chinese (Taiwan) first, then a newline, then the translation.' : 'Output ONLY the translation.'}${buildVocabPrompt()}${buildCustomInst()}`;

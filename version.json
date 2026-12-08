@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-08T12:29:00+08:00",
+  "updated_at": "2026-12-08T12:45:30+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.36.31",
-    "notes": "• 修復 App 內靜默一鍵更新完成後自動重新啟動 Typeless TW\n• 切換語言、AI 引擎與各類設定時，懸浮框改顯示「翻譯語言已切換／設定已更新」，不再誤顯示「已輸入完成」",
+    "version": "2.36.33",
+    "notes": "• 右鍵「中英雙語語音輸入」升級可展開子選單，一鍵切換 4 段潤稿程度（逐字稿／輕度修正／中度整理／重度重寫）\n• 徹底修復亮色主題開關與文字配色連動、單選項目升級圓角卡片、下拉選單換上極簡抗鋸齒折角箭頭，並強化靜默更新自動重啟（淨化環境變數＋runasoriginaluser）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.31/TypelessTW_Setup_v2.36.31.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.31/TypelessTW.exe",
-    "installer_sha256": "62f8745c65c6f0cfed325461d0ab1023cde2c59fdf845d9c810417d0a9996462"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.33/TypelessTW_Setup_v2.36.33.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.33/TypelessTW.exe",
+    "installer_sha256": "ea7a52087a032b2880f2cefca6f526ac55667e3b1ee9e5386a049e69d5dd272d"
   },
   "android": {
-    "version": "1.49.35",
-    "notes": "• 預設翻譯目標語言與雙向口譯對方語言統一改為英文（en），重裝或首次同步不再跳成其他語言\n• 完整包含測試／雲端／詞庫分頁等寬等高按鈕重整",
+    "version": "1.49.36",
+    "notes": "• 新增 4 段式語音潤稿程度（逐字稿／輕度／中度／重度），支援懸浮球 4 欄膠囊列、設定頁下拉選單與雲端同步\n• 紀錄分頁「AI 合併勾選成文章」精簡為「合併勾選」並與「匯出 .md 檔案」1:1 等寬對齊",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.31/TypelessTW_Android_v1.49.35.apk",
-    "apk_size": 28649868,
-    "apk_sha256": "b06c825997163253964fe3dc3a1f04c7473161fb1af00d22eee40ddc8c2dba22"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.33/TypelessTW_Android_v1.49.36.apk",
+    "apk_size": 28652968,
+    "apk_sha256": "12352d261704363ef1e60f80ae28860e1e881dcc29ba3b98013d1e08545163ab"
   }
 }
