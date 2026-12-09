@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T13:34:00+08:00",
+  "updated_at": "2026-12-09T13:55:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.53",
@@ -10,11 +10,11 @@
     "installer_sha256": "1cac7782fa03f546e371739d40b8d0bd3382c9a23cd6cdbf96482fbe72d1d37c"
   },
   "android": {
-    "version": "1.49.70",
-    "notes": "• 懸浮球快捷選單升級 3 大邏輯分組（語音與 AI 設定／即時工具／前往頁面）並附極細分隔線與區段標題，層次清晰不雜亂\n• 「設定」按鈕升級為全選單唯一實心極光漸層主按鈕（#4F46E5 → #0EA5E9＋純白粗體字），未點擊即醒目好認",
+    "version": "1.49.71",
+    "notes": "• 懸浮球快捷選單頂級質感重製：「設定」改為克制無漸層的高對比黑白反轉主按鈕（深色純白底深墨字／淺色深墨底純白字）\n• 所有下拉選單升級為帶頂部指向尖角（精準對準觸發鈕）的內凹抽屜＋無框浮起選項卡，一眼識別歸屬與範圍\n• 「貼上常用片語」展開項目改為優雅細體搭配雙色層次（觸發詞清晰、預覽柔和灰）；AI 模型下拉選單 4 大選項全面移除括號",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.70.apk",
-    "apk_size": 28715268,
-    "apk_sha256": "7103f31da42dbebed851a9484931b54a3360088e306887b7eab3bf62b58e69e0"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.71.apk",
+    "apk_size": 28715452,
+    "apk_sha256": "2533a15ac0eea4d239ea118bb67f137d8e3fb8cefe8f0c99f72fd8075617c942"
   }
 }
