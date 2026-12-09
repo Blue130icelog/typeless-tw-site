@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-09T19:57:00+08:00",
+  "updated_at": "2026-12-09T20:07:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.1",
-    "notes": "• 「快速搜尋歷史／片語」與「螢幕框選查注音」補齊深淺色雙模即時同步＋純向量圓形 × 關閉鈕，全系統達成 100% 無死角深淺色同步\n• 「專有名詞詞庫」升級 Android 同款「依分類分組 ＋ 流式膠囊標籤牆（點膠囊編輯、右側純向量 × 刪除）」，「常用語音片語」升級細體雙色極簡卡片\n• 「歷史紀錄」新增「刪除選取」與誤刪一鍵「復原」還原列（單筆刪除或清除全部皆可一鍵復原）\n• 「一般設定」與「快捷鍵」開關全面去除冗餘括號說明，版面更俐落",
+    "version": "2.37.2",
+    "notes": "• 移除詞庫與常用片語分頁底部 5 顆指向舊隱藏表格的冗餘按鈕，並精簡「複製 JSON／貼上 JSON」括號文案\n• 修復醫療編碼懸浮窗在「淺色模式」下載入與提示文字仍用亮色字導致對比偏低的問題，全面高對比清晰易讀",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.1/TypelessTW_Setup_v2.37.1.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.1/TypelessTW.exe",
-    "installer_sha256": "7a43a31b4cc0540c08b8acf24ffa09a5471f86d5d4d3f32b5cac91043a36bf08"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.2/TypelessTW_Setup_v2.37.2.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.2/TypelessTW.exe",
+    "installer_sha256": "5dceec20bd667f88607c695863d423607276fec7c2ea0f3ce9a2fb29f9bbcb12"
   },
   "android": {
     "version": "1.49.97",
