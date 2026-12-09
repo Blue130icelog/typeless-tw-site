@@ -245,7 +245,7 @@
       <div class="eyebrow">Windows 11 ・ Android 手機／平板 ・ Mac / iPhone PWA Web v2.38.0</div>
       <h1>Typeless TW</h1>
       <p class="sub">
-        專為台灣繁體中文與 25 語系打造的旗艦級跨平台 AI 語音輸入、極速串流翻譯、離線語音引擎與純向量注音／嘸蝦米鍵盤套件。
+        專為台灣繁體中文與 <span data-lang-count>25</span> 語系打造的旗艦級跨平台 AI 語音輸入、即時串流翻譯、面對面雙向口譯、離線語音引擎與純向量注音／嘸蝦米鍵盤套件。
       </p>
       <div class="cta-row">
         <a id="idxDownloadCta" class="btn btn-primary" href="./downloads.html">前往下載中心（Win v2.37.12 / Android v1.49.101）</a>
@@ -260,8 +260,8 @@
         <img src="./assets/showcase_win11_settings.jpg?v=2" alt="Windows 11 淺色模式透霧 Mica 左側導覽欄設定介面" loading="lazy">
         <div class="shot-body">
           <div class="shot-tag">WINDOWS 11 NATIVE MICA</div>
-          <h3>Win11 桌布透霧 Mica 側欄設定頁</h3>
-          <p>184px 左側導覽欄真正透出系統桌布柔霧色調，搭配深色模式／淺色模式 100% 同步、漸進式進階折疊與 3 步驟快速引導。</p>
+          <h3>Win11 透霧 Mica 側欄與無框標頭</h3>
+          <p>184px 左側導覽欄透出系統桌布柔霧色調，搭配無框透明頂部標頭、無切線內嵌標題卡片、3x 向量下拉與膠囊步進器，以及 4 大邏輯分區右鍵選單。</p>
         </div>
       </article>
 
@@ -269,37 +269,45 @@
         <img src="./assets/showcase_dynamic_island.jpg?v=2" alt="珍珠霧白毛玻璃動態島錄音懸浮框" loading="lazy">
         <div class="shot-body">
           <div class="shot-tag">DYNAMIC ISLAND MOTION</div>
-          <h3>毛玻璃動態島與 3D 極光球</h3>
-          <p>雙平台統一 3D 極光玻璃球、高斯羽化外陰影、11 條對稱聲波與微彈阻尼動態，支援深／亮色連動與 0.2 秒邊講邊出字。</p>
+          <h3>動態島懸浮窗與講完快修列</h3>
+          <p>雙平台統一 3D 極光球、高斯柔焦陰影與流體聲波；講完話即刻浮現快修按鈕，支援一鍵重播、AI 發音跟讀、雙語前後順序切換、改寫與語氣微調。</p>
         </div>
       </article>
 
       <article class="shot-card" onclick="openLightbox(this.querySelector('img').src)">
         <img src="./assets/showcase_android_keyboard.jpg?v=2" alt="Android 淺色模式純向量 SVG 鍵盤與滿版 3D 極光 App 圖示" loading="lazy">
         <div class="shot-body">
-          <div class="shot-tag">ANDROID VECTOR IME &amp; MATERIAL YOU</div>
-          <h3>純向量 SVG 鍵盤與 Material You 體驗</h3>
-          <p>無框明度分層鍵帽、8 大純向量功能圖示、雙層微光滑行軌跡、三級觸覺震動＋68ms 彈性回彈，以及桌布動態取色與物理拖曳開關。</p>
+          <div class="shot-tag">ANDROID VECTOR IME</div>
+          <h3>純向量滑動鍵盤與零跳動切換</h3>
+          <p>無框明度分層鍵帽與純向量功能圖示，頂部頁籤手指滑過即可秒切語音／注音／嘸蝦米／英數／符號與剪貼簿歷史，全分頁鎖定等高零跳動。</p>
         </div>
       </article>
     </section>
 
     <section class="features">
       <div class="feat-card">
-        <h4>自然語言語音潤飾與 25 語系翻譯</h4>
-        <p>自動去除贅詞、補全標點、對齊專業詞庫與醫學名詞，支援雙語對照輸出與台語媠聲真人發音／臺羅提示。</p>
+        <h4>自然語音潤飾與 <span data-lang-count>25</span> 語系＋任意語言翻譯</h4>
+        <p>自動去贅詞、補標點並對齊個人詞庫；支援雙語順序（中文／外語在前）、台語媠聲真人發音、面對面雙向口譯、AI 發音跟讀評分與再潤飾自由指定任意語言。</p>
       </div>
       <div class="feat-card">
         <h4>純離線 Whisper + 本機 AI 小模型</h4>
-        <p>內建一鍵下載離線語音辨識（Whisper.cpp / Sherpa-ONNX）與本機 Qwen2.5 GGUF 潤飾，斷網也能流暢運作。</p>
+        <p>內建一鍵下載離線語音辨識（Whisper.cpp / Sherpa-ONNX）與本機 Qwen2.5 GGUF 潤飾，無網路環境也能順暢辨識與整理文字。</p>
+      </div>
+      <div class="feat-card">
+        <h4>醫療專業編碼、分類詞庫牆與 SRT 字幕</h4>
+        <p>支援即時 AI 預測 ICD-10-CM 診斷碼與健保代碼、分類流式膠囊詞庫牆，以及長篇錄音／影片檔轉繁中摘要與雙語 SRT 字幕。</p>
+      </div>
+      <div class="feat-card">
+        <h4>跨平台旗艦網頁版（Mac / iPhone 免安裝）</h4>
+        <p>打開瀏覽器即享 210px 側欄、Ctrl+K 全站快搜、流體即時串流聲波、剪貼簿歷史與多選歷史紀錄合併，完整對齊桌面與行動端操作邏輯。</p>
       </div>
       <div class="feat-card">
         <h4>零遺失保險：本機滾動加密快照</h4>
-        <p>硬體級 DPAPI / Android Keystore 自動滾動保留最近 5 份加密設定快照，搭配一鍵系統健檢，30 秒安心還原。</p>
+        <p>硬體級 DPAPI / Android Keystore 自動滾動保留最近 5 份加密設定快照，搭配一鍵系統健檢與單筆紀錄誤刪復原，安心不漏資料。</p>
       </div>
       <div class="feat-card">
         <h4>個人 Google Drive 隱藏空間同步</h4>
-        <p>詞庫、片語、歷史與跨裝置剪貼簿直連個人 Google Drive 專屬空間，完全不經第三方中繼伺服器。</p>
+        <p>詞庫、片語與歷史紀錄直連個人 Google Drive 專屬隱藏空間，完全不經第三方中繼伺服器，換機或跨裝置即刻無縫接軌。</p>
       </div>
     </section>
 
@@ -338,7 +346,11 @@
     })();
     (function(){
       fetch('./version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
-        if(!d||!d.windows||!d.android) return;
+        if(!d) return;
+        if(d.language_count){
+          document.querySelectorAll('[data-lang-count]').forEach(function(el){el.textContent=String(d.language_count);});
+        }
+        if(!d.windows||!d.android) return;
         var tag='（Win v'+d.windows.version+' / Android v'+d.android.version+'）';
         var cta=document.getElementById('idxDownloadCta'); if(cta) cta.textContent='前往下載中心'+tag;
         var ft=document.getElementById('idxFooterDl'); if(ft) ft.textContent='最新版本下載中心'+tag;

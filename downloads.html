@@ -130,7 +130,7 @@
   <div class="wrap">
     <div class="card">
       <h1>Typeless TW 官方更新與下載中心</h1>
-      <p class="sub">專為台灣繁體中文與 25 語系打造的跨平台 AI 語音輸入、即時串流預覽、純離線語音、面對面雙向口譯與長篇摘要套件。</p>
+      <p class="sub">專為台灣繁體中文與 <span data-lang-count>25</span> 語系打造的跨平台 AI 語音輸入、即時串流預覽、純離線語音、面對面雙向口譯與長篇摘要套件。</p>
       <div class="notice-box">
         所有檔案皆託管於 <strong>GitHub Releases 永久直連</strong>（無廣告、不過期），並提供 SHA-256 校驗碼與雙平台 App 內一鍵下載更新；Mac 與 iPhone 使用者可直接開啟下方跨平台網頁版。
       </div>
@@ -402,6 +402,9 @@
       }
       fetch('./version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
         if(!d) return;
+        if(d.language_count){
+          document.querySelectorAll('[data-lang-count]').forEach(function(el){el.textContent=String(d.language_count);});
+        }
         if(d.windows){
           var w=d.windows;
           var wb=document.getElementById('winBadge'); if(wb&&w.version) wb.textContent='v'+w.version;

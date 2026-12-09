@@ -49,6 +49,15 @@ def main() -> int:
         if not m or m.group(1) != and_ver:
             errors.append(f"Android build.gradle.kts ({m.group(1) if m else '?'}) != version.json ({and_ver})")
 
+    # 1b. 核對 language_count 與網頁版 LANGUAGES 清單一致
+    lang_cnt = vj.get("language_count")
+    app_html = (SITE_DIR / "app.html").read_text(encoding="utf-8")
+    m_langs = re.search(r"const\s+LANGUAGES\s*=\s*\[(.*?)\];", app_html, re.S)
+    if m_langs and isinstance(lang_cnt, int):
+        web_cnt = len(re.findall(r"\{\s*id:\s*'", m_langs.group(1)))
+        if web_cnt != lang_cnt:
+            errors.append(f"app.html LANGUAGES ({web_cnt}) != version.json language_count ({lang_cnt})")
+
     # 2. 核對網址檔名版號
     if f"v{win_ver}" not in vj["windows"]["direct_installer_url"]:
         errors.append("Windows direct_installer_url 未包含最新版本號")
