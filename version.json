@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T14:36:00+08:00",
+  "updated_at": "2026-12-09T14:57:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.53",
@@ -10,11 +10,11 @@
     "installer_sha256": "1cac7782fa03f546e371739d40b8d0bd3382c9a23cd6cdbf96482fbe72d1d37c"
   },
   "android": {
-    "version": "1.49.73",
-    "notes": "• 全設定頁 20+ 個選單（含設定／測試／詞庫／雲端／音檔匯入／雙向口譯）全面升級為自製 TypelessDropdownSpinner，與鍵盤（無框明度分層鍵帽）＆快捷選單（指向尖角抽屜＋柔紫展開高亮＋翡翠青綠選中）100% 同家族，純向量折角且自動上下翻轉不裁切、深淺色即時同步\n• 徹底修復懸浮球偶爾因畫面變動或靠邊待機被截成半顆球的問題：取消視窗根部 translationX 裁切並改用 currentWindowMetrics 即時可視邊界＋延遲補校，隨時保持 100% 完整圓球",
+    "version": "1.49.74",
+    "notes": "• 全 App 五大分頁頂級視覺統一（對齊鍵盤 × 快捷選單）：徹底消滅花花綠綠按鈕與線框噪音，按鈕嚴格收斂為三級制（每頁唯一主按鈕：深色白底黑字／淺色品牌紫底白字；一般鈕升級鍵盤同款無框明度分層鍵帽；危險鈕採克制珊瑚微紅描邊）\n• 主題／模式／測試／詞庫全數升級 Apple 風格內凹槽 Segmented Control；頂部換上純向量 24dp 品牌聲波球標頭；輸入框與下拉選單 42dp／12dp 像素級對齊；精簡過長按鈕文案杜絕截斷；底部導覽列升級極細頂線＋無框微膠囊選中態",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.73.apk",
-    "apk_size": 28728368,
-    "apk_sha256": "509909ee6df84ddfd2e296fb5916f4868c79131e1da6c8ed62a527c8060243f7"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.74.apk",
+    "apk_size": 28729904,
+    "apk_sha256": "541f87eed268fac0042651ffc04ed2614a79901e7218d440fe0b0a5c67b5d1a6"
   }
 }
