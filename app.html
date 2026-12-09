@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <script>(function(){try{var s=localStorage.getItem('ttw_web_theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content',d?'#141923':'#ffffff');}catch(_){}})();</script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <link rel="stylesheet" href="app.css?v=2382">
+  <link rel="stylesheet" href="app.css?v=2383">
 </head>
 <body>
   <div class="header">
@@ -144,7 +144,6 @@
             <div id="popQuickTrans" class="quick-pop-menu"></div>
           </div>
           <button class="btn btn-sm btn-primary" onclick="copyEl('voiceOutput')">複製</button>
-          <button class="btn btn-sm btn-outline" onclick="clearVoiceOutput()">清空</button>
         </div>
 
         <!-- 自動學習個人詞庫（清楚顯示原辨識 ➔ 改為） -->
@@ -156,9 +155,6 @@
             <button class="btn btn-sm btn-outline" onclick="dismissLearnedVocab()">略過</button>
           </div>
         </div>
-
-        <!-- 快捷片語列 -->
-        <div id="quickSnippetsBar" class="pill-list" style="margin-top:10px;"></div>
       </div>
     </div>
 
@@ -1007,9 +1003,11 @@ function renderVocabAndSnippets() {
   ).join('') : '<span class="hint">尚無常用片語。</span>';
 
   const qb = document.getElementById('quickSnippetsBar');
-  qb.innerHTML = state.snippets.slice(0, 8).map((s, i) =>
-    `<button class="btn btn-sm btn-outline" onclick="insertSnippet(${i})">${esc(s.trigger)}</button>`
-  ).join('');
+  if (qb) {
+    qb.innerHTML = state.snippets.slice(0, 8).map((s, i) =>
+      `<button class="btn btn-sm btn-outline" onclick="insertSnippet(${i})">${esc(s.trigger)}</button>`
+    ).join('');
+  }
   updateCloudSummaryCounts();
 }
 
@@ -1606,10 +1604,10 @@ async function runHistoryRewrite() {
     </div>
   </div>
 </div>
-<script src="voice-engine.js?v=2382"></script>
-<script src="srt-engine.js?v=2382"></script>
-<script src="cloud-sync.js?v=2382"></script>
-<script src="zhuyin-med-web.js?v=2382"></script>
-<script src="web-pro-modules.js?v=2382"></script>
+<script src="voice-engine.js?v=2383"></script>
+<script src="srt-engine.js?v=2383"></script>
+<script src="cloud-sync.js?v=2383"></script>
+<script src="zhuyin-med-web.js?v=2383"></script>
+<script src="web-pro-modules.js?v=2383"></script>
 </body>
 </html>

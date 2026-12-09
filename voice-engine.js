@@ -187,17 +187,18 @@ let mediaRec = null, mediaStream = null, audioCtx = null, analyser = null, scrip
 let chunks = [], isVoiceRec = false, isPaused = false, isCancelled = false;
 let liveWs = null, liveRec = null, liveTranscript = '', recStartMs = 0, editSourceText = '';
 
-const WAVE_BAR_COUNT = 15;
+const WAVE_BAR_COUNT = 13;
 const waveSmoothed = new Float32Array(WAVE_BAR_COUNT);
 let wavePhase = 0;
+let waveRmsSmooth = 0;
 
 function drawWave() {
   if (!isVoiceRec || !analyser) return;
   const cvs = document.getElementById('waveCanvas');
   if (!cvs) return;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const cssW = Math.max(96, cvs.clientWidth || 160);
-  const cssH = Math.max(20, cvs.clientHeight || 24);
+  const cssW = Math.max(120, cvs.clientWidth || 200);
+  const cssH = Math.max(30, cvs.clientHeight || 36);
   if (cvs.width !== Math.round(cssW * dpr) || cvs.height !== Math.round(cssH * dpr)) {
     cvs.width = Math.round(cssW * dpr);
     cvs.height = Math.round(cssH * dpr);
@@ -216,31 +217,54 @@ function drawWave() {
     timerEl.textContent = `${mm}:${ss}`;
   }
 
-  const freq = new Uint8Array(analyser.frequencyBinCount);
-  analyser.getByteFrequencyData(freq);
-  wavePhase += isPaused ? 0.03 : 0.11;
+  // 即時時域 RMS 音量（對人聲極高靈敏度，徹底解決高頻 FFT 看起來不動的問題）
+  const timeData = new Uint8Array(analyser.fftSize);
+  analyser.getByteTimeDomainData(timeData);
+  let sumSq = 0;
+  for (let i = 0; i < timeData.length; i++) {
+    const norm = (timeData[i] - 128) / 128;
+    sumSq += norm * norm;
+  }
+  const rms = isPaused ? 0 : Math.sqrt(sumSq / timeData.length);
+  // 自動增益曲線：輕聲說話也能流暢拉升至 0.45~0.95
+  const boosted = Math.min(1, Math.pow(rms * 5.8, 0.72));
+  waveRmsSmooth += (boosted - waveRmsSmooth) * (boosted > waveRmsSmooth ? 0.42 : 0.16);
+  wavePhase += isPaused ? 0.025 : (0.14 + waveRmsSmooth * 0.14);
 
-  const half = WAVE_BAR_COUNT / 2;
-  const barW = 3;
-  const gap = 5;
+  const half = (WAVE_BAR_COUNT - 1) / 2;
+  const barW = 3.5;
+  const gap = 5.5;
   const totalW = WAVE_BAR_COUNT * barW + (WAVE_BAR_COUNT - 1) * gap;
   const startX = (cssW - totalW) / 2;
   const centerY = cssH / 2;
-  const maxH = cssH - 4;
+  const maxH = cssH - 6;
   const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-  ctx.fillStyle = isPaused ? '#f59e0b' : (isLight ? '#4f46e5' : '#818cf8');
+
+  const grad = ctx.createLinearGradient(0, centerY - maxH / 2, 0, centerY + maxH / 2);
+  if (isPaused) {
+    grad.addColorStop(0, '#fbbf24');
+    grad.addColorStop(1, '#f59e0b');
+  } else if (isLight) {
+    grad.addColorStop(0, '#6366f1');
+    grad.addColorStop(0.5, '#4f46e5');
+    grad.addColorStop(1, '#3b82f6');
+  } else {
+    grad.addColorStop(0, '#a5b4fc');
+    grad.addColorStop(0.5, '#818cf8');
+    grad.addColorStop(1, '#38bdf8');
+  }
+  ctx.fillStyle = grad;
 
   for (let i = 0; i < WAVE_BAR_COUNT; i++) {
-    const distFromCenter = Math.abs(i - (WAVE_BAR_COUNT - 1) / 2) / half;
-    const envelope = Math.pow(Math.max(0.22, 1 - distFromCenter * 0.72), 1.15);
-    const binIdx = Math.min(freq.length - 1, Math.floor(2 + distFromCenter * Math.min(36, freq.length - 4)));
-    const rawEnergy = isPaused ? 0 : (freq[binIdx] / 255);
-    const idleBreath = 0.14 + 0.06 * Math.sin(wavePhase + i * 0.45);
-    const target = isPaused
-      ? 0.14
-      : Math.min(1, Math.max(idleBreath, Math.pow(rawEnergy, 0.85) * 1.15)) * envelope;
+    const dist = Math.abs(i - half) / half; // 0 at center, 1 at edges
+    const envelope = 1 - dist * 0.55;
+    // 有機行進波 ＋ 雙諧波起伏（Apple Dynamic Island / Windows 動態島同款流體律動）
+    const ripple = 0.5 + 0.35 * Math.sin(wavePhase - dist * 2.6 + i * 0.35) + 0.15 * Math.cos(wavePhase * 1.7 + i * 0.8);
+    const idleWave = (0.18 + 0.10 * Math.sin(wavePhase * 0.85 + i * 0.55)) * envelope;
+    const activeWave = (0.20 + waveRmsSmooth * 0.85 * ripple) * envelope;
+    const target = isPaused ? (0.16 * envelope) : Math.min(1, Math.max(idleWave, activeWave));
 
-    const alpha = target > waveSmoothed[i] ? 0.36 : 0.16;
+    const alpha = target > waveSmoothed[i] ? 0.40 : 0.18;
     waveSmoothed[i] += (target - waveSmoothed[i]) * alpha;
 
     const h = Math.max(4, waveSmoothed[i] * maxH);
@@ -548,7 +572,7 @@ async function toggleVoiceRecord() {
     };
     recInstance.start(250);
     isVoiceRec = true;
-    btn.textContent = '停止';
+    btn.textContent = '停止語音輸入';
     btn.classList.remove('btn-primary'); btn.classList.add('btn-danger');
     document.getElementById('btnVoicePause').style.display = 'inline-flex';
     document.getElementById('btnVoicePause').textContent = '⏸ 暫停';

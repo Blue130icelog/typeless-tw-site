@@ -363,6 +363,12 @@
       const res = await callGeminiStream([{ text: txt }], sys, p => { out.value = p; });
       out.value = res;
       if (res) addHistory('translate:' + langId, res);
+      // 翻譯完成後自動切換成翻譯模式 5 鈕（重播／跟讀／翻譯／改寫／語氣），與 Windows／Android 完全一致
+      const vm = document.getElementById('voiceMode');
+      if (vm && vm.value !== 'translate') {
+        vm.value = 'translate';
+        window.syncVoiceQuickBarMode();
+      }
       st.textContent = `已完成翻譯（${info.label}）。`;
     } catch (e) { st.textContent = '翻譯失敗：' + e.message; }
   };
