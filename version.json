@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T15:54:00+08:00",
+  "updated_at": "2026-12-09T16:23:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.53",
@@ -10,11 +10,11 @@
     "installer_sha256": "1cac7782fa03f546e371739d40b8d0bd3382c9a23cd6cdbf96482fbe72d1d37c"
   },
   "android": {
-    "version": "1.49.77",
-    "notes": "• 修復鍵盤頂部「剪貼簿歷史」按鈕點開後圖示消失的問題：改採雙層向量圖示疊加（展開高亮圓角底＋置中剪貼簿圖示，收起恢復透明底置中圖示），圖示永遠清晰顯示\n• 「測試」分頁文字結果區依螢幕高度自動擴大充分利用下方空間，並於手機／平板直橫向旋轉時即時自適應重算高度",
+    "version": "1.49.78",
+    "notes": "• 鍵盤頂部頁籤新增「滑過即切換（Scrub-to-Switch）」：手指滑過語音／ㄅㄆㄇ／嘸蝦米／ABC／123／符號／剪貼簿，底下面板立即跟著無縫切換並附細緻觸覺回饋\n• 鎖定鍵盤「語音」與「剪貼簿」面板高度與打字分頁完全等高（零像素跳動），所有分頁切換再也不會忽高忽低\n• 「測試」分頁文字結果框改依 tabContainer 實際剩餘高度精準計算，剛好填滿畫面、免上下捲動即可看到底部所有按鈕（長文可在框內獨立捲動，且支援直橫向旋轉即時自適應）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.77.apk",
-    "apk_size": 28730360,
-    "apk_sha256": "b390e7b66bbdea6fc304578ad29abc271905a1c6d07eae31462afbc976c708fa"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.78.apk",
+    "apk_size": 28733316,
+    "apk_sha256": "4da339afd8371798232de480ad859d162540d8ac177b44ccba2c622be31177c2"
   }
 }
