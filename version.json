@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-09T19:25:00+08:00",
+  "updated_at": "2026-12-09T19:57:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.0",
-    "notes": "• 全面對齊 Android 精品極簡深淺色設計系統（冷灰中性畫布、去漸層純色主按鈕、扁平次要按鈕、6px 極細圓角捲軸、保留 Win11 原生 Mica 透霧）\n• 徹底解決全視窗深色／淺色主題不同步：全域廣播同步設定視窗、雙向口譯、跟讀練習、醫療歷史／常用、更新視窗、懸浮框與右鍵選單\n• 系統匣與懸浮球右鍵選單全面重組為 4 大清晰邏輯群組，並將高頻「顯示懸浮語音按鈕」開關置頂一鍵切換\n• 歷史紀錄升級 3 欄極簡 KPI 生產力統計卡、「加詞庫」純文字精簡；雲端同步收斂為極簡雲端狀態摘要卡",
+    "version": "2.37.1",
+    "notes": "• 「快速搜尋歷史／片語」與「螢幕框選查注音」補齊深淺色雙模即時同步＋純向量圓形 × 關閉鈕，全系統達成 100% 無死角深淺色同步\n• 「專有名詞詞庫」升級 Android 同款「依分類分組 ＋ 流式膠囊標籤牆（點膠囊編輯、右側純向量 × 刪除）」，「常用語音片語」升級細體雙色極簡卡片\n• 「歷史紀錄」新增「刪除選取」與誤刪一鍵「復原」還原列（單筆刪除或清除全部皆可一鍵復原）\n• 「一般設定」與「快捷鍵」開關全面去除冗餘括號說明，版面更俐落",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.0/TypelessTW_Setup_v2.37.0.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.0/TypelessTW.exe",
-    "installer_sha256": "a6f56495a5db2bfdf5f45b686ee332b15e699633ed8add22bc28a3085bacf1ca"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.1/TypelessTW_Setup_v2.37.1.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.1/TypelessTW.exe",
+    "installer_sha256": "7a43a31b4cc0540c08b8acf24ffa09a5471f86d5d4d3f32b5cac91043a36bf08"
   },
   "android": {
     "version": "1.49.97",
