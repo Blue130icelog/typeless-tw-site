@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T15:43:00+08:00",
+  "updated_at": "2026-12-09T15:54:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.53",
@@ -10,11 +10,11 @@
     "installer_sha256": "1cac7782fa03f546e371739d40b8d0bd3382c9a23cd6cdbf96482fbe72d1d37c"
   },
   "android": {
-    "version": "1.49.76",
-    "notes": "• 鍵盤「剪貼簿歷史」保留頂部頁籤列並移除「返回」鈕，點選任意頁籤（語音／ㄅㄆㄇ／嘸蝦米／ABC／123／符號）或再點一次剪貼簿圖示即可直接切換離開\n• 頂部「懸浮語音按鈕」卡片僅於設定分頁顯示（四項權限通過後自動收折權限列），切至測試／詞庫／雲端／紀錄分頁自動收起釋放 25%+ 瀏覽視野\n• 長開關文字自動轉為 iOS 風格「短主標 ＋ 細灰副標」兩層排版；醫療代碼管理彈窗同步升級 Apple Segmented Control 與純平按鈕；詞庫搜尋列 42dp 像素對齊",
+    "version": "1.49.77",
+    "notes": "• 修復鍵盤頂部「剪貼簿歷史」按鈕點開後圖示消失的問題：改採雙層向量圖示疊加（展開高亮圓角底＋置中剪貼簿圖示，收起恢復透明底置中圖示），圖示永遠清晰顯示\n• 「測試」分頁文字結果區依螢幕高度自動擴大充分利用下方空間，並於手機／平板直橫向旋轉時即時自適應重算高度",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.76.apk",
-    "apk_size": 28730104,
-    "apk_sha256": "5c0fda5d22e3b9a35068af48c1f293dc19bc6e419173f43aa8d5571fd3cf5572"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.77.apk",
+    "apk_size": 28730360,
+    "apk_sha256": "b390e7b66bbdea6fc304578ad29abc271905a1c6d07eae31462afbc976c708fa"
   }
 }
