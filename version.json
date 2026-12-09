@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T23:27:00+08:00",
+  "updated_at": "2026-12-09T23:33:30+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.37.11",
@@ -10,11 +10,11 @@
     "installer_sha256": "160b88974c57c65b41222801ee8ff2e755c9c72db73240c55178517165abd29d"
   },
   "android": {
-    "version": "1.49.99",
-    "notes": "• 講完話後的懸浮窗比照 Windows 升級並移除「複製」鈕：翻譯模式提供「重播、跟讀、翻譯、改寫、語氣」，一般模式提供「改寫、語氣、翻譯」\n• 懸浮窗「翻譯」選單新增雙語對照翻譯開關與中文／外語順序設定，右上角升級無框極簡 ✕，並將語系數量全面改為動態自動計算",
+    "version": "1.49.100",
+    "notes": "• 修正懸浮球講完話時若游標未停在可輸入欄位、自動改為複製到剪貼簿的情況下，底下快修按鈕列（重播／跟讀／翻譯／改寫／語氣）未顯示的問題，現在無論游標位置皆完整顯示",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.10/TypelessTW_Android_v1.49.99.apk",
-    "apk_size": 28743408,
-    "apk_sha256": "506ceccbd2c9d72bc55fbe6542bfc18586bdf70d5697df9d6b1a89072dd6db69"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.11/TypelessTW_Android_v1.49.100.apk",
+    "apk_size": 28743244,
+    "apk_sha256": "670826afa1339c335b1520cfbee6e2043889cf26a22f4467e0b587da84d7a5d0"
   }
 }
