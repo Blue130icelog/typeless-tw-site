@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-09T19:06:00+08:00",
+  "updated_at": "2026-12-09T19:25:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.36.53",
-    "notes": "• 「專有名詞與片語」內的「常用語音片語」子分頁移除右側括號\n• 語音測試台「另存 .srt 字幕檔」按鈕放大並整合至底部，與「重播、跟讀、複製結果、傳到手機、清除」排成等寬等高 6 顆整齊按鈕列",
+    "version": "2.37.0",
+    "notes": "• 全面對齊 Android 精品極簡深淺色設計系統（冷灰中性畫布、去漸層純色主按鈕、扁平次要按鈕、6px 極細圓角捲軸、保留 Win11 原生 Mica 透霧）\n• 徹底解決全視窗深色／淺色主題不同步：全域廣播同步設定視窗、雙向口譯、跟讀練習、醫療歷史／常用、更新視窗、懸浮框與右鍵選單\n• 系統匣與懸浮球右鍵選單全面重組為 4 大清晰邏輯群組，並將高頻「顯示懸浮語音按鈕」開關置頂一鍵切換\n• 歷史紀錄升級 3 欄極簡 KPI 生產力統計卡、「加詞庫」純文字精簡；雲端同步收斂為極簡雲端狀態摘要卡",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Setup_v2.36.53.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW.exe",
-    "installer_sha256": "1cac7782fa03f546e371739d40b8d0bd3382c9a23cd6cdbf96482fbe72d1d37c"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.0/TypelessTW_Setup_v2.37.0.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.0/TypelessTW.exe",
+    "installer_sha256": "a6f56495a5db2bfdf5f45b686ee332b15e699633ed8add22bc28a3085bacf1ca"
   },
   "android": {
-    "version": "1.49.96",
-    "notes": "• 修復全 App 彈窗（含新增詞彙／新增片語／醫療編碼等確認鈕）因 AppCompatButton 預設 backgroundTintList 蓋掉底色導致文字白底白字或深底深字的問題，深淺色模式皆清晰高對比",
+    "version": "1.49.97",
+    "notes": "• 紀錄分頁每張卡片右上角星號左側新增純向量垃圾桶刪除鈕，支援單筆刪除，並附上誤刪一鍵「復原」還原列（單筆刪除與清除全部皆可一鍵復原）\n• 修正「記錄 → 紀錄」錯字（快捷選單與醫療編碼歷史按鈕）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.96.apk",
-    "apk_size": 28739624,
-    "apk_sha256": "f1e5c9794b3999b362244b7fa4b919c7ca41f1bfda98c967091a279703100fc6"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.0/TypelessTW_Android_v1.49.97.apk",
+    "apk_size": 28740644,
+    "apk_sha256": "b93bdc18a31fda8b23f722a5f944fd0ad4a48f467cabaee7f0ada9a3fab270c2"
   }
 }
