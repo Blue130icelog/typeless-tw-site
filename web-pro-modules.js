@@ -230,7 +230,67 @@
     showToast(cnt ? `已加入 ${cnt} 筆 AI 推薦詞彙` : '未勾選任何詞彙');
   };
 
-  // ---------- 2. Voice Quick-bar 6-Tone & 25-Lang Popovers ----------
+  // ---------- 2. Voice Quick-bar (對齊 Windows／Android 邏輯：翻譯模式 5 鈕 / 一般模式 3 鈕 + 雙語順序) ----------
+  const POLISH_PROMPTS = {
+    verbatim: '逐字稿：忠實保留原話每一字詞，僅補上正確台灣繁體中文標點與專有名詞校正，不刪減不改寫。',
+    light: '輕度修正：去除明顯口吃、贅詞與錯別字，保留原本口語語序與自然風格。',
+    medium: '中度整理：使句子更通順精練、結構清楚，保留所有關鍵事實與專有名詞。',
+    heavy: '重度重寫：深度潤飾文句與邏輯結構，呈現高度專業流暢的台灣繁體中文書面品質。',
+  };
+  window._getBilingualOrder = function () {
+    return localStorage.getItem('ttw_bilingual_order') === 'target_first' ? 'target_first' : 'zh_first';
+  };
+  window.syncVoiceQuickBarMode = function () {
+    const mode = document.getElementById('voiceMode')?.value || 'dictate';
+    const isTrans = (mode === 'translate');
+    const bar = document.getElementById('voiceQuickBar');
+    const btnReplay = document.getElementById('btnQuickReplay');
+    const btnCoach = document.getElementById('btnQuickCoach');
+    const wPolish = document.getElementById('wrapQuickPolish');
+    const wTone = document.getElementById('wrapQuickTone');
+    const wTrans = document.getElementById('wrapQuickTrans');
+    if (btnReplay) btnReplay.style.display = isTrans ? '' : 'none';
+    if (btnCoach) btnCoach.style.display = isTrans ? '' : 'none';
+    if (bar && wPolish && wTone && wTrans && btnReplay && btnCoach) {
+      // 翻譯模式順序：重播、跟讀、翻譯、改寫、語氣；一般模式順序：改寫、語氣、翻譯
+      const anchor = bar.querySelector('.btn-primary');
+      const ordered = isTrans
+        ? [btnReplay, btnCoach, wTrans, wPolish, wTone]
+        : [wPolish, wTone, wTrans, btnReplay, btnCoach];
+      ordered.forEach(node => { if (anchor) bar.insertBefore(node, anchor); });
+    }
+  };
+  const _vmSel = document.getElementById('voiceMode');
+  if (_vmSel) _vmSel.addEventListener('change', window.syncVoiceQuickBarMode);
+  window.syncVoiceQuickBarMode();
+
+  function _renderQuickTransMenu(el) {
+    const chkBi = document.getElementById('chkBilingual');
+    const isBi = !!(chkBi && chkBi.checked);
+    const order = window._getBilingualOrder();
+    const biHeader = `
+      <div style="padding:6px 8px;border-bottom:1px solid var(--border);margin-bottom:4px;display:flex;flex-wrap:wrap;gap:4px;" onclick="event.stopPropagation()">
+        <button type="button" class="btn btn-sm ${isBi ? 'btn-primary' : 'btn-outline'}" style="padding:3px 8px;font-size:11.5px;" onclick="toggleQuickBilingual()">${isBi ? '✓ ' : ''}雙語翻譯</button>
+        <button type="button" class="btn btn-sm ${isBi && order === 'zh_first' ? 'btn-primary' : 'btn-outline'}" style="padding:3px 8px;font-size:11.5px;" onclick="setQuickBilingualOrder('zh_first')">中文在前</button>
+        <button type="button" class="btn btn-sm ${isBi && order === 'target_first' ? 'btn-primary' : 'btn-outline'}" style="padding:3px 8px;font-size:11.5px;" onclick="setQuickBilingualOrder('target_first')">外語在前</button>
+      </div>`;
+    el.innerHTML = biHeader + LANGUAGES.map(l =>
+      `<button type="button" class="quick-pop-item" onclick="quickTranslateToLang('${l.id}')">${esc(l.label)}</button>`
+    ).join('') + `<div style="padding:4px 6px;border-top:1px solid var(--border);margin-top:4px;"><button type="button" class="quick-pop-item" style="width:100%;font-weight:600;color:var(--primary);" onclick="quickTranslateCustom()">自訂任意語言...</button></div>`;
+  }
+  window.toggleQuickBilingual = function () {
+    const chk = document.getElementById('chkBilingual');
+    if (chk) chk.checked = !chk.checked;
+    const curLang = document.getElementById('targetLang')?.value || 'en';
+    window.quickTranslateToLang(curLang);
+  };
+  window.setQuickBilingualOrder = function (order) {
+    const chk = document.getElementById('chkBilingual');
+    if (chk) chk.checked = true;
+    localStorage.setItem('ttw_bilingual_order', order);
+    const curLang = document.getElementById('targetLang')?.value || 'en';
+    window.quickTranslateToLang(curLang);
+  };
   window.toggleQuickPop = function (id, ev) {
     if (ev) ev.stopPropagation();
     document.querySelectorAll('.quick-pop-menu').forEach(el => {
@@ -238,24 +298,35 @@
     });
     const el = document.getElementById(id);
     if (!el) return;
-    if (id === 'popQuickTrans' && !el.dataset.built) {
-      el.innerHTML = LANGUAGES.map(l =>
-        `<button type="button" class="quick-pop-item" onclick="quickTranslateToLang('${l.id}')">${esc(l.label)}</button>`
-      ).join('') + `<div style="padding:4px 6px;border-top:1px solid var(--border);margin-top:4px;"><button type="button" class="quick-pop-item" style="width:100%;font-weight:600;color:var(--primary);" onclick="quickTranslateCustom()">自訂任意語言...</button></div>`;
-      el.dataset.built = '1';
-    }
+    if (id === 'popQuickTrans') _renderQuickTransMenu(el);
     el.classList.toggle('show');
   };
   document.addEventListener('click', () => {
     document.querySelectorAll('.quick-pop-menu.show').forEach(el => el.classList.remove('show'));
   });
+  window.quickRewritePolish = async function (levelId) {
+    document.querySelectorAll('.quick-pop-menu.show').forEach(el => el.classList.remove('show'));
+    const out = document.getElementById('voiceOutput');
+    const txt = (out?.value || '').trim();
+    if (!txt) return showToast('目前沒有可改寫的文字');
+    if (!state.apiKey) return showToast('請先填入 Gemini API Key');
+    const st = document.getElementById('voiceStatus');
+    st.textContent = 'AI 正在改寫文字...';
+    try {
+      const desc = POLISH_PROMPTS[levelId] || POLISH_PROMPTS.medium;
+      const sys = `你是台灣繁體中文文字潤飾專家。請依照以下改寫程度整理文字：${desc}。保留原意與專有名詞，只輸出改寫結果本身。${buildVocabPrompt()}`;
+      const res = await callGeminiStream([{ text: txt }], sys, p => { out.value = p; });
+      out.value = res;
+      if (res) addHistory('rewrite', res);
+      st.textContent = '已完成文字改寫。';
+    } catch (e) { st.textContent = '改寫失敗：' + e.message; }
+  };
   window.quickRewriteTone = async function (styleId) {
     document.querySelectorAll('.quick-pop-menu.show').forEach(el => el.classList.remove('show'));
     const out = document.getElementById('voiceOutput');
     const txt = (out?.value || '').trim();
     if (!txt) return showToast('目前沒有可改寫的文字');
     if (!state.apiKey) return showToast('請先填入 Gemini API Key');
-    state.prevOutput = txt;
     const st = document.getElementById('voiceStatus');
     st.textContent = 'AI 正在轉換語氣...';
     try {
@@ -267,18 +338,28 @@
       st.textContent = '已完成語氣轉換。';
     } catch (e) { st.textContent = '改寫失敗：' + e.message; }
   };
+  function _buildBilingualInstruction() {
+    const chkBi = document.getElementById('chkBilingual');
+    if (!chkBi || !chkBi.checked) return '';
+    if (window._getBilingualOrder() === 'target_first') {
+      return ' Bilingual Output (REQUIRED — Translation First, Traditional Chinese Second): Output the translation first, then a blank line, then the polished Traditional Chinese (Taiwan zh-TW) version. Do NOT add language labels.';
+    }
+    return ' Bilingual Output (REQUIRED — Traditional Chinese First, Translation Second): Output the polished Traditional Chinese (Taiwan zh-TW) version first, then a blank line, then the translation. Do NOT add language labels.';
+  }
   window.quickTranslateToLang = async function (langId) {
     document.querySelectorAll('.quick-pop-menu.show').forEach(el => el.classList.remove('show'));
     const out = document.getElementById('voiceOutput');
     const txt = (out?.value || '').trim();
     if (!txt) return showToast('目前沒有可翻譯的文字');
     if (!state.apiKey) return showToast('請先填入 Gemini API Key');
-    state.prevOutput = txt;
+    const targetSel = document.getElementById('targetLang');
+    if (targetSel) targetSel.value = langId;
     const info = LANGUAGES.find(l => l.id === langId) || LANGUAGES[2];
     const st = document.getElementById('voiceStatus');
     st.textContent = `正在翻譯為 ${info.label}...`;
     try {
-      const sys = `You are a professional translator. Translate the user's text directly into ${info.prompt}. Output ONLY the translated text without explanations.${buildVocabPrompt()}`;
+      const biRule = _buildBilingualInstruction();
+      const sys = `You are a professional translator. Translate the user's text directly into ${info.prompt}.${biRule} Output ONLY the final text without explanations.${buildVocabPrompt()}`;
       const res = await callGeminiStream([{ text: txt }], sys, p => { out.value = p; });
       out.value = res;
       if (res) addHistory('translate:' + langId, res);
@@ -293,11 +374,11 @@
     const txt = (out?.value || '').trim();
     if (!txt) return showToast('目前沒有可翻譯的文字');
     if (!state.apiKey) return showToast('請先填入 Gemini API Key');
-    state.prevOutput = txt;
     const st = document.getElementById('voiceStatus');
     st.textContent = `正在翻譯為 ${custom.trim()}...`;
     try {
-      const sys = `You are a professional translator. Translate the user's text directly into ${custom.trim()}. Output ONLY the translated text without explanations.${buildVocabPrompt()}`;
+      const biRule = _buildBilingualInstruction();
+      const sys = `You are a professional translator. Translate the user's text directly into ${custom.trim()}.${biRule} Output ONLY the final text without explanations.${buildVocabPrompt()}`;
       const res = await callGeminiStream([{ text: txt }], sys, p => { out.value = p; });
       out.value = res;
       if (res) addHistory('translate:custom', res);

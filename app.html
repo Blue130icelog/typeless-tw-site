@@ -65,7 +65,7 @@
         <div class="row">
           <select id="voiceMode" style="flex:1.2;min-width:155px;">
             <option value="dictate">中英雙語語音輸入</option>
-            <option value="translate">語音即時翻譯（25 語）</option>
+            <option value="translate" id="optVoiceModeTranslate">語音即時翻譯（25 語）</option>
             <option value="edit">語音改寫／指令生成</option>
             <option value="summary">重點條列摘要</option>
           </select>
@@ -115,11 +115,21 @@
 
         <textarea id="voiceOutput" placeholder="辨識與 AI 精修結果會即時顯示在這裡；若選擇「語音改寫」，請先貼入原文再按錄音下指令（例如：幫我改得更委婉正式）..."></textarea>
 
-        <!-- 講完快修浮動工具列 -->
-        <div class="quick-bar">
-          <button class="btn btn-sm btn-outline" onclick="undoVoiceOutput()">復原</button>
-          <div class="quick-pop-wrap">
-            <button class="btn btn-sm btn-outline" onclick="toggleQuickPop('popQuickTone', event)">轉換語氣 ▾</button>
+        <!-- 講完快修浮動工具列（與 Windows／Android 按鈕邏輯 100% 同步，已移除復原鈕） -->
+        <div class="quick-bar" id="voiceQuickBar">
+          <button id="btnQuickReplay" class="btn btn-sm btn-outline" style="display:none;" onclick="speakVoiceOutput()">重播</button>
+          <button id="btnQuickCoach" class="btn btn-sm btn-outline" style="display:none;" onclick="openShadowFromVoice()">跟讀</button>
+          <div id="wrapQuickPolish" class="quick-pop-wrap">
+            <button class="btn btn-sm btn-outline" onclick="toggleQuickPop('popQuickPolish', event)">改寫 ▾</button>
+            <div id="popQuickPolish" class="quick-pop-menu">
+              <button type="button" class="quick-pop-item" onclick="quickRewritePolish('verbatim')">逐字稿</button>
+              <button type="button" class="quick-pop-item" onclick="quickRewritePolish('light')">輕度修正</button>
+              <button type="button" class="quick-pop-item" onclick="quickRewritePolish('medium')">中度整理</button>
+              <button type="button" class="quick-pop-item" onclick="quickRewritePolish('heavy')">重度重寫</button>
+            </div>
+          </div>
+          <div id="wrapQuickTone" class="quick-pop-wrap">
+            <button class="btn btn-sm btn-outline" onclick="toggleQuickPop('popQuickTone', event)">語氣 ▾</button>
             <div id="popQuickTone" class="quick-pop-menu">
               <button type="button" class="quick-pop-item" onclick="quickRewriteTone('natural')">自然日常</button>
               <button type="button" class="quick-pop-item" onclick="quickRewriteTone('casual_chat')">輕鬆聊天</button>
@@ -129,12 +139,10 @@
               <button type="button" class="quick-pop-item" onclick="quickRewriteTone('medical_formal')">專業正式</button>
             </div>
           </div>
-          <div class="quick-pop-wrap">
+          <div id="wrapQuickTrans" class="quick-pop-wrap">
             <button class="btn btn-sm btn-outline" onclick="toggleQuickPop('popQuickTrans', event)">翻譯 ▾</button>
             <div id="popQuickTrans" class="quick-pop-menu"></div>
           </div>
-          <button class="btn btn-sm btn-outline" onclick="speakVoiceOutput()">朗讀</button>
-          <button class="btn btn-sm btn-outline" onclick="openShadowFromVoice()">跟讀</button>
           <button class="btn btn-sm btn-primary" onclick="copyEl('voiceOutput')">複製</button>
           <button class="btn btn-sm btn-outline" onclick="sendRelayFromEl('voiceOutput')">送到電腦貼上</button>
           <button class="btn btn-sm btn-outline" onclick="clearVoiceOutput()">清空</button>
@@ -498,6 +506,8 @@ const LANGUAGES = [
   { id: 'zh_tw', label: '台灣繁體中文', bcp47: 'zh-TW', prompt: 'natural Traditional Chinese (Taiwan zh-TW)' }
 ];
 document.querySelectorAll('[data-lang-count]').forEach(el => { el.textContent = String(LANGUAGES.length); });
+const _optTrans = document.getElementById('optVoiceModeTranslate');
+if (_optTrans) _optTrans.textContent = `語音即時翻譯（${LANGUAGES.length} 語）`;
 
 const STYLE_MAP = {
   natural: '自然日常：順暢自然、不生硬、不誇張的台灣日常繁體中文口吻。',
