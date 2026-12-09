@@ -187,7 +187,7 @@ let mediaRec = null, mediaStream = null, audioCtx = null, analyser = null, scrip
 let chunks = [], isVoiceRec = false, isPaused = false, isCancelled = false;
 let liveWs = null, liveRec = null, liveTranscript = '', recStartMs = 0, editSourceText = '';
 
-const WAVE_BAR_COUNT = 36;
+const WAVE_BAR_COUNT = 15;
 const waveSmoothed = new Float32Array(WAVE_BAR_COUNT);
 let wavePhase = 0;
 
@@ -196,8 +196,8 @@ function drawWave() {
   const cvs = document.getElementById('waveCanvas');
   if (!cvs) return;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const cssW = Math.max(180, cvs.clientWidth || 420);
-  const cssH = Math.max(36, cvs.clientHeight || 42);
+  const cssW = Math.max(96, cvs.clientWidth || 160);
+  const cssH = Math.max(20, cvs.clientHeight || 24);
   if (cvs.width !== Math.round(cssW * dpr) || cvs.height !== Math.round(cssH * dpr)) {
     cvs.width = Math.round(cssW * dpr);
     cvs.height = Math.round(cssH * dpr);
@@ -221,38 +221,26 @@ function drawWave() {
   wavePhase += isPaused ? 0.03 : 0.11;
 
   const half = WAVE_BAR_COUNT / 2;
-  const gap = 4;
-  const barW = Math.max(3, Math.min(5.5, (cssW - gap * (WAVE_BAR_COUNT - 1)) / WAVE_BAR_COUNT));
+  const barW = 3;
+  const gap = 5;
   const totalW = WAVE_BAR_COUNT * barW + (WAVE_BAR_COUNT - 1) * gap;
   const startX = (cssW - totalW) / 2;
   const centerY = cssH / 2;
-  const maxH = cssH - 8;
-
-  const grad = ctx.createLinearGradient(startX, 0, startX + totalW, 0);
-  if (isPaused) {
-    grad.addColorStop(0, '#f59e0b');
-    grad.addColorStop(0.5, '#fbbf24');
-    grad.addColorStop(1, '#f59e0b');
-  } else {
-    grad.addColorStop(0, '#818cf8');
-    grad.addColorStop(0.5, '#38bdf8');
-    grad.addColorStop(1, '#34d399');
-  }
-  ctx.fillStyle = grad;
+  const maxH = cssH - 4;
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+  ctx.fillStyle = isPaused ? '#f59e0b' : (isLight ? '#4f46e5' : '#818cf8');
 
   for (let i = 0; i < WAVE_BAR_COUNT; i++) {
-    // Mirror symmetry from center outward (Dynamic Island / Siri feel)
     const distFromCenter = Math.abs(i - (WAVE_BAR_COUNT - 1) / 2) / half;
-    const envelope = Math.pow(Math.max(0.18, 1 - distFromCenter * 0.78), 1.15);
-    const binIdx = Math.min(freq.length - 1, Math.floor(2 + distFromCenter * Math.min(44, freq.length - 4)));
+    const envelope = Math.pow(Math.max(0.22, 1 - distFromCenter * 0.72), 1.15);
+    const binIdx = Math.min(freq.length - 1, Math.floor(2 + distFromCenter * Math.min(36, freq.length - 4)));
     const rawEnergy = isPaused ? 0 : (freq[binIdx] / 255);
-    const idleBreath = 0.08 + 0.05 * Math.sin(wavePhase + i * 0.35);
+    const idleBreath = 0.14 + 0.06 * Math.sin(wavePhase + i * 0.45);
     const target = isPaused
-      ? 0.10
-      : Math.min(1, Math.max(idleBreath, Math.pow(rawEnergy, 0.85) * 1.18)) * envelope;
+      ? 0.14
+      : Math.min(1, Math.max(idleBreath, Math.pow(rawEnergy, 0.85) * 1.15)) * envelope;
 
-    // Fast attack, smooth silky release
-    const alpha = target > waveSmoothed[i] ? 0.38 : 0.16;
+    const alpha = target > waveSmoothed[i] ? 0.36 : 0.16;
     waveSmoothed[i] += (target - waveSmoothed[i]) * alpha;
 
     const h = Math.max(4, waveSmoothed[i] * maxH);
@@ -348,7 +336,7 @@ async function toggleVoiceRecord() {
   const out = document.getElementById('voiceOutput');
   if (isVoiceRec) {
     isVoiceRec = false; isPaused = false;
-    btn.textContent = '🎙 開始語音輸入（快捷鍵 Alt+Space）';
+    btn.textContent = '開始語音輸入';
     btn.classList.remove('btn-danger'); btn.classList.add('btn-primary');
     if (mediaRec && mediaRec.state !== 'inactive') mediaRec.stop();
     cleanupAudioGraph();
@@ -560,7 +548,7 @@ async function toggleVoiceRecord() {
     };
     recInstance.start(250);
     isVoiceRec = true;
-    btn.textContent = '⏹ 停止並送出 AI 精修（Alt+Space）';
+    btn.textContent = '停止';
     btn.classList.remove('btn-primary'); btn.classList.add('btn-danger');
     document.getElementById('btnVoicePause').style.display = 'inline-flex';
     document.getElementById('btnVoicePause').textContent = '⏸ 暫停';
@@ -588,7 +576,7 @@ async function toggleVoiceRecord() {
         if (!isVoiceRec || isPaused) return;
         liveTranscript = txt;
         out.value = txt;
-        document.getElementById('waveBadge').textContent = '⚡ Live 串流中';
+        document.getElementById('waveBadge').textContent = '即時串流中';
       });
       liveWs.start();
     } else if (useLiveWs && mode !== 'edit') {
@@ -651,7 +639,7 @@ function cancelVoiceRecord() {
   if (!isVoiceRec) return;
   isCancelled = true; isVoiceRec = false; isPaused = false;
   const btn = document.getElementById('btnVoiceRec');
-  btn.textContent = '🎙 開始語音輸入（快捷鍵 Alt+Space）';
+  btn.textContent = '開始語音輸入';
   btn.classList.remove('btn-danger'); btn.classList.add('btn-primary');
   if (mediaRec && mediaRec.state !== 'inactive') mediaRec.stop();
   cleanupAudioGraph();
