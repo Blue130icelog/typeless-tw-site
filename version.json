@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T11:45:00+08:00",
+  "updated_at": "2026-12-09T12:06:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.53",
@@ -10,11 +10,11 @@
     "installer_sha256": "1cac7782fa03f546e371739d40b8d0bd3382c9a23cd6cdbf96482fbe72d1d37c"
   },
   "android": {
-    "version": "1.49.65",
-    "notes": "• 懸浮球快捷選單精簡重整：移除台語注音／無痕／長篇摘要，新增「跨裝置剪貼簿同步」開關、「音源（麥克風／系統聲音／兩者兼具）」與「AI 模型」下拉選單，全選單等寬等高整齊排齊\n• 主設定頁面支援手指左右滑動切換分頁\n• 鍵盤「剪貼簿歷史」移除標題括號並新增多步「復原」按鈕，誤按清除未釘選／刪除／釘選皆可隨時復原",
+    "version": "1.49.66",
+    "notes": "• 懸浮球快捷選單「多語翻譯 ▾」改為下拉展開選單，將 25 語系收納進按鈕正下方、大幅精簡選單高度\n• 修正「改寫程度／輸出語氣」與「音源／AI」下拉選單各自緊貼所屬按鈕列正下方展開（手風琴互斥展開）\n• 統一「雙語／純離線／剪貼簿同步」三顆開關啟用配色為一致的柔霧靛紫和諧色系",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.65.apk",
-    "apk_size": 28707664,
-    "apk_sha256": "59d7eda1abcf85f76b52a71222111ee41d42629b450abc72669e3cb2c495d069"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.66.apk",
+    "apk_size": 28709248,
+    "apk_sha256": "e59b11ba0a4a98bf8ccb014d16c821578939cbe3ed17277313225c4b3916871f"
   }
 }
