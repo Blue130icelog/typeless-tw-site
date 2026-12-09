@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T18:01:00+08:00",
+  "updated_at": "2026-12-09T18:18:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.53",
@@ -10,11 +10,11 @@
     "installer_sha256": "1cac7782fa03f546e371739d40b8d0bd3382c9a23cd6cdbf96482fbe72d1d37c"
   },
   "android": {
-    "version": "1.49.90",
-    "notes": "• 詞庫清單全面升級「依分類分組 ＋ 流式膠囊標籤牆（Flow Chip Cloud）」：每分類只顯示一次極簡標題與筆數，底下詞條依字數自動伸縮自然換行、0% 浪費空白，自動適應手機與平板寬度\n• 設定分頁刪除底部兩行「小技巧：下拉手機狀態列…」提示文字，畫面更俐落\n• 測試分頁按鈕文字精簡為「開始錄音」、「中英語輸入」與「翻譯」",
+    "version": "1.49.91",
+    "notes": "• 「跟讀練習」彈窗全面重製：對齊最新精品極簡風（純向量圓形 × 關閉鈕、雙色高對比排版、扁平雙層按鈕、去漸層純色錄音鈕，完整深淺色同步）\n• 「常用語音片語」卡片對齊新詞庫極簡風格：細體主次雙色層次＋分類微膠囊＋純向量圓形 × 刪除鈕\n• 「紀錄」分頁星號收藏移至卡片右上角，底部操作列整合成 3×2 完全對稱扁平按鈕網格\n• 鍵盤語音分頁「點擊開始說話」按鈕去漸層統一純色品牌風格（深色純白底黑字／淺色品牌紫底白字，錄音切珊瑚紅），並徹底修正按鈕偶爾被壓扁截字的問題",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.90.apk",
-    "apk_size": 28735308,
-    "apk_sha256": "a338fe3c319b2d032a1bd8ff03e8daf2f669313f632263a5e850bc9c9cfa9a95"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.91.apk",
+    "apk_size": 28736496,
+    "apk_sha256": "1d66c5117b11c12b7aeae86a587672ffb998e3eecd43a1130153cd174f2a7d90"
   }
 }
