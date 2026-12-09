@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T12:29:00+08:00",
+  "updated_at": "2026-12-09T12:45:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.53",
@@ -10,11 +10,11 @@
     "installer_sha256": "1cac7782fa03f546e371739d40b8d0bd3382c9a23cd6cdbf96482fbe72d1d37c"
   },
   "android": {
-    "version": "1.49.67",
-    "notes": "• 懸浮球快捷選單頂部改為「輸出模式 ▾（中英文／翻譯／改寫）」與「翻譯語言 ▾（25 語系）」雙下拉選單，徹底修正翻譯模式切換\n• 「查注音 ▾」合併為 3 選項下拉選單（相機拍照／手機畫面截圖／從相簿選擇）並移除中繼入口頁；「ICD 碼／健保碼 ▾」合併為 2 選項下拉選單（從剪貼簿讀取編碼／歷史紀錄）\n• 新增「詞庫」與「記錄」直達按鈕，全選單所有按鈕統一等寬等高整齊對齊",
+    "version": "1.49.68",
+    "notes": "• 快捷選單所有下拉按鈕未展開時統一無色，展開中即時變色高亮＋▴ 箭頭，來源一目了然\n• 移除「傳送到電腦」按鈕並將底部排齊為「詞庫｜記錄｜設定」3 欄等寬；輸出模式第一項精簡為「中英文」\n• 「查注音」畫面完整同步系統深色模式／淺色模式配色，不再固定黑底",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.67.apk",
-    "apk_size": 28712520,
-    "apk_sha256": "af54aa58924f855f8019c6478057e0c98ce00e264a90622d18b303a28290748a"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.68.apk",
+    "apk_size": 28713584,
+    "apk_sha256": "935679b6ffe74750fe88a301d03df24f2f79b3fe15d816eea3a7fe3196fdf74f"
   }
 }
