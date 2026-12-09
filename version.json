@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T14:57:00+08:00",
+  "updated_at": "2026-12-09T15:23:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.53",
@@ -10,11 +10,11 @@
     "installer_sha256": "1cac7782fa03f546e371739d40b8d0bd3382c9a23cd6cdbf96482fbe72d1d37c"
   },
   "android": {
-    "version": "1.49.74",
-    "notes": "• 全 App 五大分頁頂級視覺統一（對齊鍵盤 × 快捷選單）：徹底消滅花花綠綠按鈕與線框噪音，按鈕嚴格收斂為三級制（每頁唯一主按鈕：深色白底黑字／淺色品牌紫底白字；一般鈕升級鍵盤同款無框明度分層鍵帽；危險鈕採克制珊瑚微紅描邊）\n• 主題／模式／測試／詞庫全數升級 Apple 風格內凹槽 Segmented Control；頂部換上純向量 24dp 品牌聲波球標頭；輸入框與下拉選單 42dp／12dp 像素級對齊；精簡過長按鈕文案杜絕截斷；底部導覽列升級極細頂線＋無框微膠囊選中態",
+    "version": "1.49.75",
+    "notes": "• 懸浮球全面改為全螢幕任意自由移動、隨放隨停（解除強制磁吸左右邊緣，畫面旋轉時僅保護完整圓球不截斷）\n• 徹底根治設定頁色彩雜亂與按鈕樣式分裂：停用 Android Material You 隨機桌布染色並鎖定單一品牌色；加入全視窗強制雙階中性字色掃描（深色／淺色模式同步鎖死主字色與次要灰，徹底清零所有彩色文字、薄荷綠區塊與紀錄卡片 5 色彩虹按鈕）\n• 全頁按鈕收斂為「純平面、零漸層、僅 2 種層級」，懸浮球中心樣式同步整合為 Apple Segmented Control",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.74.apk",
-    "apk_size": 28729904,
-    "apk_sha256": "541f87eed268fac0042651ffc04ed2614a79901e7218d440fe0b0a5c67b5d1a6"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.75.apk",
+    "apk_size": 28729636,
+    "apk_sha256": "634bdc12084af7072060987558413b487e0d4c43c1864dbce55e3f49881d5253"
   }
 }
