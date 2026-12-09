@@ -29,7 +29,7 @@
     <div class="modal-card">
       <div style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:4px;">Typeless TW 快速設定</div>
       <h3>1. 貼上免費 Google Gemini 金鑰</h3>
-      <p class="hint" style="margin-bottom:10px;">填寫 Google AI Studio 免費金鑰即可啟用中英雙語語音輸入與 25 語系即時翻譯（金鑰僅儲存在瀏覽器本機，不會傳給第三方）。</p>
+      <p class="hint" style="margin-bottom:10px;">填寫 Google AI Studio 免費金鑰即可啟用中英雙語語音輸入與 <span data-lang-count>25</span> 語系即時翻譯（金鑰僅儲存在瀏覽器本機，不會傳給第三方）。</p>
       <input id="onboardKeyInput" type="password" placeholder="貼上 Gemini API Key（AIza...）" style="margin-bottom:8px;" />
       <div class="row" style="margin-bottom:12px;">
         <a class="btn btn-sm btn-outline" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">前往取得免費金鑰</a>
@@ -497,6 +497,7 @@ const LANGUAGES = [
   { id: 'ar', label: '🇸🇦 阿拉伯文 (العربية)', bcp47: 'ar-SA', prompt: 'clear polite Modern Standard Arabic' },
   { id: 'zh_tw', label: '台灣繁體中文', bcp47: 'zh-TW', prompt: 'natural Traditional Chinese (Taiwan zh-TW)' }
 ];
+document.querySelectorAll('[data-lang-count]').forEach(el => { el.textContent = String(LANGUAGES.length); });
 
 const STYLE_MAP = {
   natural: '自然日常：順暢自然、不生硬、不誇張的台灣日常繁體中文口吻。',
