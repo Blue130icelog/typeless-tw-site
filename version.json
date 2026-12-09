@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-09T22:07:00+08:00",
+  "updated_at": "2026-12-09T22:27:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.6",
-    "notes": "• 歷史紀錄「再潤飾 → 翻譯成指定語言」目標語言改為標準下拉選單（點選單中間任一處即可展開，與全站其他下拉選單一致）＋ 右側獨立自由輸入任意語言框",
+    "version": "2.37.7",
+    "notes": "• 地毯式修正全專案 3 處可編輯下拉選單（模型選擇、詞庫分類、批次貼上分類），現在全軟體每一個下拉選單點中間皆可展開\n• 放大檢查更新視窗至 600×420 並將更新說明升級為可捲動唯讀文字區，完整顯示不裁切\n• 移除講完話懸浮視窗的「復原」按鈕，並將「改寫程度／譯英文」精簡為「改寫／翻譯」",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.6/TypelessTW_Setup_v2.37.6.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.6/TypelessTW.exe",
-    "installer_sha256": "e65a2ce2903355624309257489fc929c9635d6415d11a5d1695a1b40c95c7029"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.7/TypelessTW_Setup_v2.37.7.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.7/TypelessTW.exe",
+    "installer_sha256": "046eea7927d738507091223e2664817adaf7890780054a763569bfa563616c1d"
   },
   "android": {
     "version": "1.49.98",
