@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Typeless TW Web v2.37.2 — 跨平台 AI 語音輸入、查注音、口譯與雲端接力</title>
+  <title>Typeless TW Web v2.37.3 — 跨平台 AI 語音輸入、查注音、口譯與雲端接力</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <meta id="metaThemeColor" name="theme-color" content="#ffffff" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -14,7 +14,7 @@
 </head>
 <body>
   <div class="header">
-    <h1>Typeless TW <span class="ver-pill">Web v2.37.2</span></h1>
+    <h1>Typeless TW <span class="ver-pill">Web v2.37.3</span></h1>
     <div class="header-actions">
       <button id="hdrUiModeBtn" class="header-btn" onclick="toggleWebUiMode()">進階／醫療</button>
       <button id="hdrThemeBtn" class="header-btn" onclick="toggleWebTheme()">深色模式</button>
@@ -991,7 +991,7 @@ function renderHistory() {
     const idx = state.history.indexOf(h);
     const starCls = h.starred ? 'icon-btn starred' : 'icon-btn';
     const starIcon = h.starred ? SVG_STAR_FILLED : SVG_STAR_OUTLINE;
-    return `<div class="hist-item"><div class="hist-meta"><span>${esc(h.created_at)} · ${esc(h.mode)}</span><div class="hist-actions"><button class="btn btn-sm btn-outline" style="padding:3px 8px;" onclick="replayHistoryItem(${idx})">重播</button><button class="btn btn-sm btn-outline" style="padding:3px 8px;" onclick="openShadowFromHistory(${idx})">跟讀</button><button class="btn btn-sm btn-outline" style="padding:3px 8px;" onclick="addHistoryToVocab(${idx})">加詞庫</button><button class="btn btn-sm btn-outline" style="padding:3px 8px;" onclick="navigator.clipboard.writeText(state.history[${idx}].output_text).then(()=>showToast('已複製'))">複製</button><button class="icon-btn trash" onclick="deleteHistoryItem(${idx})" title="刪除此筆紀錄" aria-label="刪除">${SVG_TRASH}</button><button class="${starCls}" onclick="toggleStarHistory(${idx})" title="星號收藏（風格學習）" aria-label="星號收藏">${starIcon}</button></div></div><div style="white-space:pre-wrap;font-size:13.5px;color:var(--text);">${esc(h.output_text)}</div></div>`;
+    return `<div class="hist-item"><div class="hist-meta"><span>${esc(h.created_at)} · ${esc(h.mode)}</span><div class="hist-actions"><button class="btn btn-sm btn-outline" style="padding:3px 8px;" onclick="replayHistoryItem(${idx})">重播</button><button class="btn btn-sm btn-outline" style="padding:3px 8px;" onclick="openShadowFromHistory(${idx})">跟讀</button><button class="btn btn-sm btn-outline" style="padding:3px 8px;" onclick="openRewriteFromHistory(${idx})">再潤飾</button><button class="btn btn-sm btn-outline" style="padding:3px 8px;" onclick="addHistoryToVocab(${idx})">加詞庫</button><button class="btn btn-sm btn-outline" style="padding:3px 8px;" onclick="navigator.clipboard.writeText(state.history[${idx}].output_text).then(()=>showToast('已複製'))">複製</button><button class="icon-btn trash" onclick="deleteHistoryItem(${idx})" title="刪除此筆紀錄" aria-label="刪除">${SVG_TRASH}</button><button class="${starCls}" onclick="toggleStarHistory(${idx})" title="星號收藏（風格學習）" aria-label="星號收藏">${starIcon}</button></div></div><div style="white-space:pre-wrap;font-size:13.5px;color:var(--text);">${esc(h.output_text)}</div></div>`;
   }).join('') : '<p class="hint">尚無歷史紀錄。</p>';
 }
 function exportHistoryMd() {
@@ -1342,7 +1342,109 @@ async function evaluateShadowBlob(blob) {
     recBtn.disabled = false;
   }
 }
+
+// ---------- History Rewrite & Custom Language Translation (歷史再潤飾／自訂任意語言翻譯) ----------
+function openRewriteFromHistory(idx) {
+  const h = state.history[idx];
+  if (!h || !h.output_text) return;
+  if (!state.apiKey) return showToast('請先在「同步／設定」填入 Gemini API Key');
+  document.getElementById('rwOrigText').value = h.output_text;
+  document.getElementById('rwResultText').value = '';
+  document.getElementById('rwStatus').textContent = '選擇潤飾方式或指定任意翻譯語言後，點擊「開始 AI 改寫」。';
+  const langSel = document.getElementById('rwLangSelect');
+  if (langSel && !langSel.options.length) {
+    LANGUAGES.forEach(l => {
+      const o = document.createElement('option');
+      o.value = l.id; o.textContent = l.label;
+      langSel.appendChild(o);
+    });
+  }
+  if (langSel) langSel.value = state.targetLang || 'en';
+  document.getElementById('rwCustomLangInput').value = '';
+  syncRewriteLangRow();
+  document.getElementById('rewriteModal').classList.add('show');
+}
+function closeRewriteModal() {
+  document.getElementById('rewriteModal')?.classList.remove('show');
+}
+function syncRewriteLangRow() {
+  const isTrans = document.getElementById('rwActionSelect')?.value === 'translate';
+  const row = document.getElementById('rwLangRow');
+  if (row) row.style.display = isTrans ? 'flex' : 'none';
+}
+async function runHistoryRewrite() {
+  const src = (document.getElementById('rwOrigText').value || '').trim();
+  if (!src) return;
+  const act = document.getElementById('rwActionSelect').value;
+  const runBtn = document.getElementById('btnRwRun');
+  const stEl = document.getElementById('rwStatus');
+  const outEl = document.getElementById('rwResultText');
+  runBtn.disabled = true; runBtn.textContent = '改寫中...';
+  stEl.textContent = 'AI 處理中...'; outEl.value = '';
+  try {
+    let sys = '';
+    if (act === 'translate') {
+      const customLang = (document.getElementById('rwCustomLangInput').value || '').trim();
+      if (customLang) {
+        sys = `You are a professional translator. Translate the user's text directly into ${customLang}. Keep all proper nouns, technical terms, and numbers accurate, using natural and idiomatic phrasing. Output ONLY the final translated text without explanations or Markdown fences.${buildVocabPrompt()}`;
+      } else {
+        const lid = document.getElementById('rwLangSelect').value || 'en';
+        const linfo = LANGUAGES.find(l => l.id === lid) || LANGUAGES[2];
+        sys = `You are a professional translator. Translate the user's text directly into ${linfo.prompt}. Output ONLY the final translated text without explanations or Markdown fences.${buildVocabPrompt()}`;
+      }
+    } else {
+      const instMap = {
+        formal: '改寫為禮貌得體、結構清楚的商務／正式書面台灣繁體中文。',
+        casual: '改寫為親切自然、短句好讀的台灣繁體中文日常口吻。',
+        bullets: '去蕪存菁，整理成條理分明的重點條列清單（台灣繁體中文）。',
+        concise: '大幅精簡冗言贅字，保留核心重點與所有專有名詞（台灣繁體中文）。',
+      };
+      sys = `你是一位專業的台灣繁體中文文字潤飾助手。任務要求：${instMap[act] || instMap.formal} 只輸出改寫後的最終文字本身，不要加前言或引號。${buildVocabPrompt()}`;
+    }
+    const res = await callGeminiStream([{ text: src }], sys, partial => { outEl.value = partial; });
+    outEl.value = res;
+    if (res) {
+      addHistory('rewrite', res);
+      stEl.textContent = '改寫完成並已存入歷史紀錄。';
+    }
+  } catch (err) {
+    stEl.textContent = '改寫失敗：' + (err.message || err);
+  } finally {
+    runBtn.disabled = false; runBtn.textContent = '開始 AI 改寫';
+  }
+}
 </script>
+<div id="rewriteModal" class="modal-backdrop" onclick="if(event.target===this)closeRewriteModal()">
+  <div class="modal-card" style="max-width:560px;width:92%;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 style="margin:0;font-size:16.5px;">AI 再潤飾／自訂翻譯</h3>
+      <button class="chip-x" style="width:28px;height:28px;font-size:17px;" onclick="closeRewriteModal()" aria-label="關閉">×</button>
+    </div>
+    <label style="font-size:12.5px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">原始文字</label>
+    <textarea id="rwOrigText" style="min-height:76px;margin-bottom:10px;"></textarea>
+    <div class="row" style="margin-bottom:8px;">
+      <select id="rwActionSelect" style="flex:1;" onchange="syncRewriteLangRow()">
+        <option value="translate">翻譯成指定語言（25 語／自訂）</option>
+        <option value="formal">更正式禮貌</option>
+        <option value="casual">更親切自然</option>
+        <option value="bullets">整理成重點條列</option>
+        <option value="concise">精簡濃縮重點</option>
+      </select>
+      <button id="btnRwRun" class="btn btn-primary" onclick="runHistoryRewrite()">開始 AI 改寫</button>
+    </div>
+    <div id="rwLangRow" class="row" style="margin-bottom:10px;">
+      <select id="rwLangSelect" style="flex:1;min-width:160px;"></select>
+      <input type="text" id="rwCustomLangInput" style="flex:1.1;min-width:170px;" placeholder="或自由輸入任意語言（如：拉丁文、文言文）" />
+    </div>
+    <div id="rwStatus" class="hint" style="margin:0 0 8px;"></div>
+    <label style="font-size:12.5px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">改寫結果</label>
+    <textarea id="rwResultText" style="min-height:110px;margin-bottom:10px;" placeholder="改寫結果將顯示於此..."></textarea>
+    <div class="row" style="justify-content:flex-end;margin-bottom:0;">
+      <button class="btn btn-sm btn-outline" onclick="closeRewriteModal()">關閉</button>
+      <button class="btn btn-sm btn-primary" onclick="copyEl('rwResultText')">複製結果</button>
+    </div>
+  </div>
+</div>
 <div id="shadowModal" class="modal-backdrop" onclick="if(event.target===this)closeShadowCoach()">
   <div class="modal-card" style="max-width:540px;width:92%;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">

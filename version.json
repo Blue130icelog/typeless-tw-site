@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-09T20:07:00+08:00",
+  "updated_at": "2026-12-09T20:47:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.2",
-    "notes": "• 移除詞庫與常用片語分頁底部 5 顆指向舊隱藏表格的冗餘按鈕，並精簡「複製 JSON／貼上 JSON」括號文案\n• 修復醫療編碼懸浮窗在「淺色模式」下載入與提示文字仍用亮色字導致對比偏低的問題，全面高對比清晰易讀",
+    "version": "2.37.3",
+    "notes": "• 下拉式選單箭頭全面升級 3x 抗鋸齒極細向量折線（⌄），移除原生老舊方框與實心三角\n• 數字調整輸入框全面升級 Apple／Linear 風格左右「− 數字 ＋」膠囊步進器\n• 歷史紀錄「再潤飾」新增「翻譯成指定語言」，支援 25 語系一鍵選取與自由輸入任意語言",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.2/TypelessTW_Setup_v2.37.2.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.2/TypelessTW.exe",
-    "installer_sha256": "5dceec20bd667f88607c695863d423607276fec7c2ea0f3ce9a2fb29f9bbcb12"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.3/TypelessTW_Setup_v2.37.3.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.3/TypelessTW.exe",
+    "installer_sha256": "ee1755bd7ee0ffc2b259d59d8c4b5b7c1a277ffd508009719e98d2cc71143686"
   },
   "android": {
-    "version": "1.49.97",
-    "notes": "• 紀錄分頁每張卡片右上角星號左側新增純向量垃圾桶刪除鈕，支援單筆刪除，並附上誤刪一鍵「復原」還原列（單筆刪除與清除全部皆可一鍵復原）\n• 修正「記錄 → 紀錄」錯字（快捷選單與醫療編碼歷史按鈕）",
+    "version": "1.49.98",
+    "notes": "• 全 App 35+ 彈出小視窗底部「確定／取消」按鈕列統一升級對稱 20dp 底部與左右呼吸留白，不再貼底擁擠\n• 紀錄分頁「再潤飾」升級「翻譯成指定語言」，支援一鍵點選 25 語系或自由輸入任意語言即時翻譯",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.0/TypelessTW_Android_v1.49.97.apk",
-    "apk_size": 28740644,
-    "apk_sha256": "b93bdc18a31fda8b23f722a5f944fd0ad4a48f467cabaee7f0ada9a3fab270c2"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.3/TypelessTW_Android_v1.49.98.apk",
+    "apk_size": 28742324,
+    "apk_sha256": "2db2084b39e9aa2b28843e2793845f356597e7900abad153173c29c0e9ed3196"
   }
 }
