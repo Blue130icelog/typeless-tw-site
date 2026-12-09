@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T18:59:00+08:00",
+  "updated_at": "2026-12-09T19:06:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.53",
@@ -10,11 +10,11 @@
     "installer_sha256": "1cac7782fa03f546e371739d40b8d0bd3382c9a23cd6cdbf96482fbe72d1d37c"
   },
   "android": {
-    "version": "1.49.95",
-    "notes": "• 紀錄分頁每張卡片的「＋ 加詞庫」按鈕移除左側加號，精簡為純文字「加詞庫」",
+    "version": "1.49.96",
+    "notes": "• 修復全 App 彈窗（含新增詞彙／新增片語／醫療編碼等確認鈕）因 AppCompatButton 預設 backgroundTintList 蓋掉底色導致文字白底白字或深底深字的問題，深淺色模式皆清晰高對比",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.95.apk",
-    "apk_size": 28739724,
-    "apk_sha256": "fc01f65d36076a089af5178bff21a6f46492b53e5c0e2b2fe835cd212b39fe18"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.96.apk",
+    "apk_size": 28739624,
+    "apk_sha256": "f1e5c9794b3999b362244b7fa4b919c7ca41f1bfda98c967091a279703100fc6"
   }
 }
