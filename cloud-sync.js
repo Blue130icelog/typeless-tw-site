@@ -53,7 +53,7 @@ function updateGoogleUi() {
   document.getElementById('btnGoogleLogout').style.display = ok ? 'inline-flex' : 'none';
   if (ok) {
     document.getElementById('googleStatus').className = 'status ok';
-    document.getElementById('googleStatus').textContent = `已連線 Google 帳號：${state.googleEmail}（雲端同步與送到電腦貼上已就緒）`;
+    document.getElementById('googleStatus').textContent = `已連線 Google 帳號：${state.googleEmail}（雲端同步已就緒）`;
   }
   if (typeof updateCloudSummaryCounts === 'function') updateCloudSummaryCounts();
 }

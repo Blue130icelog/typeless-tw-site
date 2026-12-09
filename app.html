@@ -144,7 +144,6 @@
             <div id="popQuickTrans" class="quick-pop-menu"></div>
           </div>
           <button class="btn btn-sm btn-primary" onclick="copyEl('voiceOutput')">複製</button>
-          <button class="btn btn-sm btn-outline" onclick="sendRelayFromEl('voiceOutput')">送到電腦貼上</button>
           <button class="btn btn-sm btn-outline" onclick="clearVoiceOutput()">清空</button>
         </div>
 
@@ -186,7 +185,6 @@
             <div class="quick-bar">
               <button class="btn btn-sm btn-outline" onclick="speakText(document.getElementById('interpOutA').dataset.trans || document.getElementById('interpOutA').value, document.getElementById('interpLang').value)">朗讀譯文</button>
               <button class="btn btn-sm btn-outline" onclick="copyEl('interpOutA')">複製</button>
-              <button class="btn btn-sm btn-outline" onclick="sendRelayFromEl('interpOutA')">送電腦</button>
             </div>
           </div>
           <div class="card interp-card interp-card-b">
@@ -196,7 +194,6 @@
             <div class="quick-bar">
               <button class="btn btn-sm btn-outline" onclick="speakText(document.getElementById('interpOutB').dataset.trans || document.getElementById('interpOutB').value, 'zh_tw')">朗讀繁中</button>
               <button class="btn btn-sm btn-outline" onclick="copyEl('interpOutB')">複製</button>
-              <button class="btn btn-sm btn-outline" onclick="sendRelayFromEl('interpOutB')">送電腦</button>
             </div>
           </div>
         </div>
@@ -234,7 +231,6 @@
         <textarea id="fileOutput" style="min-height:200px;" placeholder="轉錄與摘要結果（直接修改 SRT 文字會即時同步上方預覽字幕）..." oninput="if(document.getElementById('srtPreviewBox').style.display!=='none'){refreshWebSrtPreviewFromText();}"></textarea>
         <div class="quick-bar">
           <button class="btn btn-sm btn-primary" onclick="copyEl('fileOutput')">複製全文</button>
-          <button class="btn btn-sm btn-outline" onclick="sendRelayFromEl('fileOutput')">送到電腦貼上</button>
           <button class="btn btn-sm btn-outline" onclick="downloadTextFile('TypelessTW_摘要.md', document.getElementById('fileOutput').value)">匯出 Markdown</button>
           <button class="btn btn-sm btn-outline" onclick="downloadWebSrtFile()">下載 .srt 字幕檔</button>
         </div>
