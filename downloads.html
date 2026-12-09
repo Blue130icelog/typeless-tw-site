@@ -80,6 +80,34 @@
       border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
       margin-top: 12px; word-break: break-all;
     }
+    details.changelog-fold {
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--sub-bg);
+      padding: 8px 12px;
+    }
+    details.changelog-fold summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    details.changelog-fold summary::-webkit-details-marker { display: none; }
+    details.changelog-fold summary::after {
+      content: "▾";
+      font-size: 12px;
+      opacity: .75;
+      transition: transform .15s ease;
+    }
+    details.changelog-fold[open] summary::after { transform: rotate(180deg); }
+    details.changelog-fold[open] summary { color: var(--text); margin-bottom: 8px; }
+    details.changelog-fold ul { margin-top: 4px; font-size: 13px; }
     .guide {
       background: var(--guide-bg); border: 1px solid var(--guide-border);
       border-radius: 12px; padding: 14px 16px; font-size: 13.5px; color: var(--guide-fg);
@@ -118,14 +146,18 @@
     </div>
 
     <div class="card">
-      <h2>Windows 電腦版 <span class="badge">v2.37.12 全平台「紀錄」正字統一・右鍵分類延伸線・無框透明頂部標頭</span><span class="badge-perm">永久直連</span></h2>
+      <h2>Windows 電腦版 <span id="winBadge" class="badge">v2.37.12</span><span class="badge-perm">永久直連</span></h2>
       <p style="margin: 0; color: var(--muted); font-size: 14px;">支援 Windows 10 / 11（64 位元）｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.12/TypelessTW_Setup_v2.37.12.exe">下載標準安裝程式（46.7 MB・推薦）</a>
-        <a class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.12/TypelessTW.exe">下載免安裝可攜版（64.4 MB）</a>
+        <a id="winSetupBtn" class="btn btn-primary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.12/TypelessTW_Setup_v2.37.12.exe">下載標準安裝程式（推薦）</a>
+        <a id="winPortableBtn" class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.12/TypelessTW.exe">下載免安裝可攜版</a>
       </div>
-      <ul>
-        <li><strong>全平台「紀錄」標準正字統一（v2.37.12）</strong>：依教育部繁體中文標準用法，將 Windows 右鍵選單、設定與歷史視窗內所有名詞統一為糸字旁「紀錄」（動詞保留「記錄」），與 Android 與網頁版 100% 一致！</li>
+      <ul id="winLatestList">
+        <li><strong>最新更新（v2.37.12）</strong>：全介面名詞統一正字為「紀錄」（歷史紀錄／語音紀錄／紀錄，動詞保留「記錄」），與 Android 及網頁版 100% 統一對齊台灣繁體中文標準用法。</li>
+      </ul>
+      <details class="changelog-fold">
+        <summary>展開過往版本更新紀錄</summary>
+        <ul>
         <li><strong>右鍵分類延伸線標頭＆無框透明設定標頭＆動態語系數（v2.37.11）</strong>：右鍵選單 4 大分類標題升級 Linear／Raycast 風格（品牌微色小標＋右側極細延伸水平線，取代冗餘分隔線讓高度更緊湊）；設定視窗頂部標題列移除外框與卡片底色升級無框透明標頭，並將所有翻譯語系數量改為動態自動計算！</li>
         <li><strong>4 大邏輯分區右鍵選單＆翻譯懸浮窗完整升級（v2.37.10）</strong>：右鍵選單拆散雜物抽屜重組為「語音與輸出、常用工具、快捷開關、資料與系統」4 大純粹分區並加上微灰小標題，實測高度精控 621px 不溢位；翻譯模式講完話後的懸浮窗升級為「重播、跟讀、翻譯、改寫、語氣」並移除「學詞彙」！</li>
         <li><strong>懸浮窗雙語翻譯順序・右上角無框極簡 ×・移除空狀態圖案（v2.37.9）</strong>：徹底清除歷史紀錄空狀態上方拉伸圖案；講完話懸浮窗「翻譯」選單新增「雙語翻譯」與「中文在前／外語在前」即時切換；關閉按鈕移至右上角改為 Windows 11 無框極簡純向量 ×！</li>
@@ -189,21 +221,25 @@
         <li><strong>🎨 現代商業級 UI 視覺精修（v2.36.0）</strong>：設定頁升級膠囊分頁、12px 柔滑卡片圓角、8px 細緻卷軸與現代核取方塊；注音浮動窗加上 24px 立體柔焦外陰影！</li>
         <li><strong>🛡️ 全專案 ruff + mypy 靜態把關＆GitHub Actions CI ＋ 精簡／醫療雙模式 ＋ 長文螢幕框選查注音（Alt+Q）</strong>。</li>
         <li><strong>🏆 醫療編碼 v8 ＋ 50 診歷史雲端同步 ＋ 全靜默免確認自動更新 ＋ Windows DPAPI 硬體加密</strong>。</li>
-      </ul>
+        </ul>
+      </details>
       <div class="meta">
-        Setup SHA-256：<code>87f36853c6357b890b74d665bf067fda163aeb2d7b8164b02b5f46e8b4cd4068</code>
+        Setup SHA-256：<code id="winShaCode">87f36853c6357b890b74d665bf067fda163aeb2d7b8164b02b5f46e8b4cd4068</code>
       </div>
     </div>
 
     <div class="card">
-      <h2>Android 手機／平板通用版 <span class="badge">v1.49.101 全 App 彈窗滿寬直排防跑版・重製自動貼上教學窗</span><span class="badge-perm">永久直連</span></h2>
-      <p style="margin: 0; color: var(--muted); font-size: 14px;">檔案大小：27.4 MB（28,745,232 bytes）｜ 支援 Android 8 以上 ｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
+      <h2>Android 手機／平板通用版 <span id="andBadge" class="badge">v1.49.101</span><span class="badge-perm">永久直連</span></h2>
+      <p id="andMetaLine" style="margin: 0; color: var(--muted); font-size: 14px;">檔案大小：27.4 MB（28,745,232 bytes）｜ 支援 Android 8 以上 ｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
       <div class="btn-row">
-        <a class="btn btn-teal" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.11/TypelessTW_Android_v1.49.101.apk">下載 Android 手機／平板通用 APK（GitHub 永久直連）</a>
-        <a class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/tag/v2.37.11" target="_blank" rel="noopener">查看 v2.37.11 完整 Release 說明</a>
+        <a id="andApkBtn" class="btn btn-teal" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.11/TypelessTW_Android_v1.49.101.apk">下載 Android 手機／平板通用 APK（GitHub 永久直連）</a>
       </div>
-      <ul>
-        <li><strong>重製「自動貼上教學」彈窗＆全 App 3 鈕／長字彈窗防跑版升級（v1.49.101）</strong>：將「自動貼上未開啟」教學視窗重製為最新深淺色極簡圓角卡片，底部 3 顆按鈕整齊滿寬直排（1. 開啟 App 資訊頁解鎖、2. 直接前往無障礙、3. 取消）；同步從底層升級全 App 所有 3 鈕或長字彈窗（新手引導、雲端還原、同步衝突、設定匯出等），一律自動滿寬直排絕不錯位折行！</li>
+      <ul id="andLatestList">
+        <li><strong>最新更新（v1.49.101）</strong>：重製「自動貼上未開啟教學」小視窗為最新極簡圓角卡片與滿寬直排 3 鈕；全面升級全 App 彈窗底層排版，凡 3 鈕或長文字按鈕自動滿寬直排絕不跑版。</li>
+      </ul>
+      <details class="changelog-fold">
+        <summary>展開過往版本更新紀錄</summary>
+        <ul>
         <li><strong>無游標停駐輸入框時照常顯示完整快修按鈕列（v1.49.100）</strong>：修正按懸浮球講完話、若游標未停在可輸入欄位而改為自動複製到剪貼簿時，底下「重播、跟讀、翻譯、改寫、語氣」按鈕列被隱藏的問題；現在無論游標是否在輸入框內，所有按鈕與選項皆完整呈現並同步更新剪貼簿！</li>
         <li><strong>講完話懸浮窗比照 Windows 升級＆支援跟讀與雙語翻譯（v1.49.99）</strong>：移除講完話後多餘的「複製」按鈕；翻譯模式懸浮窗升級為「重播、跟讀、翻譯、改寫、語氣」5 鈕並支援一鍵啟動跟讀練習；「翻譯」抽屜內新增「雙語翻譯／中文在前／外語在前」即時切換，右上角升級無框極簡 <code>✕</code>，語系數量改為動態自動計算！</li>
         <li><strong>全 App 彈窗底部留白優化＆紀錄「再潤飾」自訂任意翻譯語言（v1.49.98）</strong>：統一將全 App 35+ 彈出小視窗底部「確定／取消」按鈕列拉開為對稱 <code>20dp</code> 底部與左右呼吸留白、按鈕間距加大至 <code>10dp</code>；紀錄分頁「再潤飾」升級「翻譯成指定語言」，支援一鍵點選 25 語系或自由輸入任意語言即時翻譯！</li>
@@ -305,9 +341,10 @@
       <li><strong>🎨 商業級 UI 質感與微彈觸控動畫（v1.49.0）</strong>：主要膠囊按鈕與模式切換鈕加上 0.96x 按壓微彈手感，卡片全面升級 14dp 圓角與細緻陰影層次！</li>
         <li><strong>✨ 精簡模式 vs 進階／醫療專業模式 ＋ 長文截圖＆拍照框選查注音（4096 tokens＋2048px）＋ 選配漢語拼音／22,777 碼嘸蝦米字根</strong>。</li>
         <li><strong>☁️ 50 診 ICD-10／健保碼歷史跨裝置同步 ＋ 22,777 碼嘸蝦米鍵盤 ＋ 注音滑行輸入</strong>。</li>
-      </ul>
+        </ul>
+      </details>
       <div class="meta">
-        Android APK SHA-256：<code>a338fe3c319b2d032a1bd8ff03e8daf2f669313f632263a5e850bc9c9cfa9a95</code>
+        Android APK SHA-256：<code id="andShaCode">4e85d1eda5a6af16000bd308055edba89e0294583c0d2aa017fcbc40b332872b</code>
       </div>
     </div>
 
@@ -344,6 +381,48 @@
       var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
       applySiteTheme(saved||(mq&&mq.matches?'dark':'light'));
       if(mq&&mq.addEventListener){mq.addEventListener('change',function(e){if(!localStorage.getItem('ttw_web_theme'))applySiteTheme(e.matches?'dark':'light');});}
+    })();
+    // 單一資料來源即時同步：每次開啟自動向 version.json 抓最新板號、下載連結、SHA-256 與最新更新摘要（完全繞過瀏覽器快取）
+    (function(){
+      function renderNotes(ulId, ver, notes){
+        var ul=document.getElementById(ulId);
+        if(!ul||!notes) return;
+        var lines=String(notes).split('\n').map(function(s){return s.replace(/^[•・\-\s]+/,'').trim();}).filter(Boolean);
+        if(!lines.length) return;
+        ul.innerHTML=lines.map(function(line,idx){
+          var li=document.createElement('li');
+          if(idx===0){
+            var st=document.createElement('strong');
+            st.textContent='最新更新（v'+ver+'）：';
+            li.appendChild(st);
+          }
+          li.appendChild(document.createTextNode(line));
+          return li.outerHTML;
+        }).join('');
+      }
+      fetch('./version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+        if(!d) return;
+        if(d.windows){
+          var w=d.windows;
+          var wb=document.getElementById('winBadge'); if(wb&&w.version) wb.textContent='v'+w.version;
+          var ws=document.getElementById('winSetupBtn'); if(ws&&w.direct_installer_url) ws.href=w.direct_installer_url;
+          var wp=document.getElementById('winPortableBtn'); if(wp&&w.portable_url) wp.href=w.portable_url;
+          var wc=document.getElementById('winShaCode'); if(wc&&w.installer_sha256) wc.textContent=w.installer_sha256;
+          if(w.version&&w.notes) renderNotes('winLatestList',w.version,w.notes);
+        }
+        if(d.android){
+          var a=d.android;
+          var ab=document.getElementById('andBadge'); if(ab&&a.version) ab.textContent='v'+a.version;
+          var aa=document.getElementById('andApkBtn'); if(aa&&a.direct_apk_url) aa.href=a.direct_apk_url;
+          var ac=document.getElementById('andShaCode'); if(ac&&a.apk_sha256) ac.textContent=a.apk_sha256;
+          var am=document.getElementById('andMetaLine');
+          if(am&&a.apk_size){
+            var mb=(a.apk_size/1048576).toFixed(1);
+            am.textContent='檔案大小：'+mb+' MB（'+Number(a.apk_size).toLocaleString()+' bytes）｜ 支援 Android 8 以上 ｜ 直接覆蓋安裝，原設定與詞庫完整保留。';
+          }
+          if(a.version&&a.notes) renderNotes('andLatestList',a.version,a.notes);
+        }
+      }).catch(function(){});
     })();
   </script>
 </body>
