@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T17:33:00+08:00",
+  "updated_at": "2026-12-09T17:44:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.53",
@@ -10,11 +10,11 @@
     "installer_sha256": "1cac7782fa03f546e371739d40b8d0bd3382c9a23cd6cdbf96482fbe72d1d37c"
   },
   "android": {
-    "version": "1.49.87",
-    "notes": "• 語音鍵盤「語音」分頁底部 4 顆按鈕（切換鍵盤｜重貼上次｜刪除｜換行）全面統一 1:1 等寬 38dp 等高，並移除「刪除／換行」左側老氣系統符號\n• 修正鍵盤「語音」分頁上方與「中英輸入／翻譯／語音改寫」之間留白過大的問題（靠頂對齊並由中央語音卡自然撐滿等高零跳動）\n• 詞庫卡片精品重製（13.5sp 細體字＋圓角分類小標籤＋右側純向量圓形「×」鈕，並移除「貼上 JSON」）；醫療數量選單升級清晰「1 個～10 個」5×2 對稱滿格；「複製 ICD-10 代碼預設不包含小數點」含開關左縮排 24dp",
+    "version": "1.49.88",
+    "notes": "• 緊縮鍵盤頂部頁籤列與標點符號列之間的垂直留白（由 12dp 收斂至 4dp），整體鍵盤更緊湊順眼\n• 設定頁醫療開關精簡更名為「懸浮框顯示 ICD-10 診斷碼」、「複製 ICD-10 代碼不含小數點」、「懸浮框顯示健保代碼」；右側數量下拉選單微調寬度與內距，完整顯示「5 個／10 個」不再截斷成「5..」\n• 詞庫卡片改為超緊湊單行排版：分類微標籤緊跟詞彙後方徹底消除中間大片空白，隱藏卡片上的別名與註記（點擊詞條仍可完整編輯）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.87.apk",
-    "apk_size": 28734412,
-    "apk_sha256": "cbd4d9d9d749c818343c16678b9e6c50ea89c21fbbf6f5adb1bdde6d751d7a34"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.88.apk",
+    "apk_size": 28734284,
+    "apk_sha256": "34f7b32fd7bce8d508a27d0de1bc53200ba6ec7ae39002d7232dbc1549102eb2"
   }
 }
