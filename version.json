@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-09T22:31:00+08:00",
+  "updated_at": "2026-12-09T22:46:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.8",
-    "notes": "• 全面淘汰傳統框線切字 QGroupBox，升級為 Apple／Linear 無切線連續圓角內嵌標題卡片\n• 全設定頁表單欄位（輸入框、下拉選單、數字步進器）嚴格統一 36px 等高對齊\n• 全軟體每一個下拉選單點中間皆可直接展開（含模型選擇、詞庫分類、批次貼上分類）\n• 更新視窗加大至 600×420 並升級可捲動說明區不裁切；移除講完話懸浮框「復原」鈕",
+    "version": "2.37.9",
+    "notes": "• 移除歷史紀錄空狀態卡片上方拉伸變形的醜陋圖案（全專案僅此一處已徹底清除）\n• 講完話懸浮窗「翻譯」選單新增「雙語翻譯（中文＋外語同時呈現）」開關與「中文在前／外語在前」順序切換\n• 講完話懸浮窗關閉鈕移至右上角，升級為 Windows 11 標題列風格無框極簡純向量 ×（Hover 浮現柔和圓角微底）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.8/TypelessTW_Setup_v2.37.8.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.8/TypelessTW.exe",
-    "installer_sha256": "ebe326c26fc93f5d845e34eaad55f2f3ae119a81d130573b9278ad6af7994f3c"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.9/TypelessTW_Setup_v2.37.9.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.9/TypelessTW.exe",
+    "installer_sha256": "70cda6205106acb41c126df8db5836ac4655bbfd0e7c0f53396863174941bb0c"
   },
   "android": {
     "version": "1.49.98",
