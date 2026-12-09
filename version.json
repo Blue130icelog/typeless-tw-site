@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T13:20:30+08:00",
+  "updated_at": "2026-12-09T13:34:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.53",
@@ -10,11 +10,11 @@
     "installer_sha256": "1cac7782fa03f546e371739d40b8d0bd3382c9a23cd6cdbf96482fbe72d1d37c"
   },
   "android": {
-    "version": "1.49.69",
-    "notes": "• 快捷選單下拉展開區全面升級為內嵌子抽屜視覺區隔（獨立底板＋左側指示條小標題），並以「極光靛紫展開鈕 vs 翡翠青綠已選中選項」雙色層次區隔\n• 全面改採等寬置中滿格排版（含奇數末項跨滿全寬），徹底消除展開按鈕右側大片空白\n• 「查注音」框選畫面右上角移除多餘的拍照與選圖按鈕，僅保留俐落關閉鈕（✕）",
+    "version": "1.49.70",
+    "notes": "• 懸浮球快捷選單升級 3 大邏輯分組（語音與 AI 設定／即時工具／前往頁面）並附極細分隔線與區段標題，層次清晰不雜亂\n• 「設定」按鈕升級為全選單唯一實心極光漸層主按鈕（#4F46E5 → #0EA5E9＋純白粗體字），未點擊即醒目好認",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.69.apk",
-    "apk_size": 28714704,
-    "apk_sha256": "1b377eae4834cbe121da54ec7e807c01d1a57428973a7c73d5b8f0cb35d33817"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.70.apk",
+    "apk_size": 28715268,
+    "apk_sha256": "7103f31da42dbebed851a9484931b54a3360088e306887b7eab3bf62b58e69e0"
   }
 }
