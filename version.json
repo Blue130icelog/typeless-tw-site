@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T18:52:00+08:00",
+  "updated_at": "2026-12-09T18:59:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.53",
@@ -10,11 +10,11 @@
     "installer_sha256": "1cac7782fa03f546e371739d40b8d0bd3382c9a23cd6cdbf96482fbe72d1d37c"
   },
   "android": {
-    "version": "1.49.94",
-    "notes": "• 鍵盤內嵌「選擇翻譯目標語言」面板同步鎖定打字鍵盤高度（展開／收合零跳動）、精簡標題並換上純向量圓形 × 關閉鈕\n• 「鍵盤外觀主題」移除舊版「深海靛藍」，精簡統一為「自動（跟隨系統）」、「淺色模式」與「深色模式」",
+    "version": "1.49.95",
+    "notes": "• 紀錄分頁每張卡片的「＋ 加詞庫」按鈕移除左側加號，精簡為純文字「加詞庫」",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.94.apk",
-    "apk_size": 28739596,
-    "apk_sha256": "f9965f3e66f97ea778695752b51efdbf84af2dfed05436a8a3d199eb56472b0a"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.95.apk",
+    "apk_size": 28739724,
+    "apk_sha256": "fc01f65d36076a089af5178bff21a6f46492b53e5c0e2b2fe835cd212b39fe18"
   }
 }
