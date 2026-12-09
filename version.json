@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-09T23:15:00+08:00",
+  "updated_at": "2026-12-09T23:27:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.10",
-    "notes": "• 右鍵選單重構為 4 大純粹邏輯分區（語音與輸出、常用工具、快捷開關、資料與系統）並加上微灰分區小標題，拆散雜物抽屜且精控總高度不溢位\n• 翻譯模式講完話後的懸浮窗按鈕升級為：重播、跟讀、翻譯、改寫、語氣（移除學詞彙、右上角無框極簡 ×）",
+    "version": "2.37.11",
+    "notes": "• 右鍵選單 4 大分類標題升級 Linear／Raycast 風格（品牌微色小標＋右側延伸極細水平線），視覺更鮮明且選單高度更精簡\n• 設定視窗頂部標題列移除外框與卡片底色，升級無框透明頂部標頭\n• 全介面「紀錄 → 記錄」更正完成，並將所有翻譯語系數量改為依資料來源自動動態計算",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.10/TypelessTW_Setup_v2.37.10.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.10/TypelessTW.exe",
-    "installer_sha256": "fc810d18dcdc3e581ea153c2143ae00be0e46816e9ab0cfaa3b781e76323ceff"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.11/TypelessTW_Setup_v2.37.11.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.11/TypelessTW.exe",
+    "installer_sha256": "160b88974c57c65b41222801ee8ff2e755c9c72db73240c55178517165abd29d"
   },
   "android": {
     "version": "1.49.99",
