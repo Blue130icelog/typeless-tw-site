@@ -198,14 +198,12 @@ function refreshWebSrtPreviewFromText(overrideText) {
     listEl.innerHTML = '';
     cues.forEach((c, i) => {
       const row = document.createElement('div');
-      row.style.cssText = 'display:flex;gap:8px;padding:5px 8px;border-bottom:1px solid #f1f5f9;align-items:center;';
-      row.onmouseenter = () => { row.style.background = '#f0fdfa'; };
-      row.onmouseleave = () => { row.style.background = '#fff'; };
+      row.className = 'srt-cue-row';
 
       const playBtn = document.createElement('button');
       playBtn.type = 'button';
+      playBtn.className = 'srt-cue-btn';
       playBtn.title = '點擊跳轉至此句播放';
-      playBtn.style.cssText = 'border:1px solid #99f6e4;background:#f0fdfa;color:#0f766e;font-family:monospace;font-size:11.5px;padding:3px 7px;border-radius:6px;cursor:pointer;white-space:nowrap;flex-shrink:0;';
       playBtn.textContent = `▶ ${String(i + 1).padStart(2, '0')} | ${formatWebSrtTime(c.st).slice(3, 11)}`;
       playBtn.onclick = () => {
         if (vid) { vid.currentTime = Math.max(0, c.st + 0.01); vid.play().catch(() => {}); }
@@ -213,17 +211,11 @@ function refreshWebSrtPreviewFromText(overrideText) {
 
       const txtInp = document.createElement('input');
       txtInp.type = 'text';
+      txtInp.className = 'srt-cue-input';
       txtInp.value = c.text;
       txtInp.placeholder = '直接輸入修改此句字幕（按 Enter 跳轉播放驗證）';
-      txtInp.style.cssText = 'flex:1;min-width:0;border:1px solid transparent;background:transparent;color:#0f172a;font-size:13px;padding:4px 6px;border-radius:6px;outline:none;';
       txtInp.onfocus = () => {
-        txtInp.style.borderColor = '#14b8a6';
-        txtInp.style.background = '#fff';
         if (vid) { vid.currentTime = Math.max(0, c.st + 0.01); }
-      };
-      txtInp.onblur = () => {
-        txtInp.style.borderColor = 'transparent';
-        txtInp.style.background = 'transparent';
       };
       txtInp.oninput = () => {
         if (_webSrtCues[i]) {

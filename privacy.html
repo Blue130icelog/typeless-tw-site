@@ -4,21 +4,66 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Typeless TW 隱私權政策（Privacy Policy）</title>
+  <meta id="metaThemeColor" name="theme-color" content="#ffffff">
+  <script>(function(){try{var s=localStorage.getItem('ttw_web_theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content',d?'#141923':'#ffffff');}catch(_){}})();</script>
   <style>
-    body { font-family: "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; background: #f4f6fa; color: #0f172a; line-height: 1.75; }
-    .wrap { max-width: 760px; margin: 48px auto; padding: 0 20px; }
-    .card { background: #ffffff; border: 1px solid #dce3ee; border-radius: 16px; padding: 36px 32px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06); }
-    h1 { margin: 0 0 8px; color: #312e81; font-size: 26px; }
-    h2 { font-size: 18px; color: #1e293b; margin-top: 24px; }
-    p, li { color: #334155; }
-    a { color: #4f46e5; text-decoration: none; font-weight: 600; }
+    :root {
+      color-scheme: light;
+      --bg: #f2f4f8; --card: #ffffff; --text: #0f172a; --muted: #64748b;
+      --primary: #4f46e5; --border: #e6eaf0; --border-strong: #d5dde8;
+      --sub-bg: #f8fafc; --btn-bg: #ffffff; --btn-hover: #f1f5f9;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b0e14; --card: #141923; --text: #f8fafc; --muted: #8b95a9;
+      --primary: #818cf8; --border: #1f2636; --border-strong: #2e3850;
+      --sub-bg: #0e121b; --btn-bg: #1d2434; --btn-hover: #263044;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei UI", sans-serif;
+      margin: 0; background: var(--bg); color: var(--text); line-height: 1.75;
+      transition: background-color .18s ease, color .18s ease;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .topbar a.brand { font-size: 15.5px; font-weight: 700; color: var(--text); text-decoration: none; }
+    .top-actions { display: flex; gap: 8px; align-items: center; }
+    .pill-btn {
+      background: var(--btn-bg); color: var(--text); border: 1px solid var(--border-strong);
+      border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; text-decoration: none; transition: background-color .14s;
+    }
+    .pill-btn:hover { background: var(--btn-hover); }
+    .wrap { max-width: 780px; margin: 28px auto 48px; padding: 0 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px 28px; }
+    h1 { margin: 0 0 8px; color: var(--text); font-size: 24px; letter-spacing: -.01em; }
+    h2 { font-size: 17px; color: var(--text); margin-top: 24px; margin-bottom: 8px; }
+    p, li { color: var(--muted); font-size: 14.5px; }
+    strong { color: var(--text); }
+    code {
+      background: var(--sub-bg); border: 1px solid var(--border); color: var(--text);
+      padding: 1px 6px; border-radius: 6px; font-size: 13px;
+    }
+    a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
+  <div class="topbar">
+    <a class="brand" href="./index.html">Typeless TW</a>
+    <div class="top-actions">
+      <button id="themeToggleBtn" class="pill-btn" onclick="toggleSiteTheme()">深色模式</button>
+      <a class="pill-btn" href="./app.html">開啟網頁版</a>
+    </div>
+  </div>
   <div class="wrap">
     <div class="card">
       <h1>Typeless TW 隱私權政策（Privacy Policy）</h1>
-      <p>最後更新日期：2026-11-28</p>
+      <p>最後更新日期：2026-12-09</p>
 
       <h2>1. 資料存取與儲存位置</h2>
       <p>Typeless TW 為使用者自用之跨平台語音輸入工具。當您選擇登入 Google 帳號啟用雲端同步時，本應用程式僅要求以下最小必要權限：</p>
@@ -37,5 +82,27 @@
       <p>若對本隱私權政策有任何疑問，請聯繫：blue130@gmail.com。<br><a href="./index.html">← 返回 Typeless TW 首頁</a></p>
     </div>
   </div>
+  <script>
+    function applySiteTheme(t){
+      var eff=t==='dark'?'dark':'light';
+      document.documentElement.setAttribute('data-theme',eff);
+      var m=document.getElementById('metaThemeColor');
+      if(m) m.setAttribute('content',eff==='dark'?'#141923':'#ffffff');
+      var b=document.getElementById('themeToggleBtn');
+      if(b) b.textContent=eff==='dark'?'淺色模式':'深色模式';
+    }
+    function toggleSiteTheme(){
+      var cur=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
+      var next=cur==='dark'?'light':'dark';
+      localStorage.setItem('ttw_web_theme',next);
+      applySiteTheme(next);
+    }
+    (function(){
+      var saved=localStorage.getItem('ttw_web_theme');
+      var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+      applySiteTheme(saved||(mq&&mq.matches?'dark':'light'));
+      if(mq&&mq.addEventListener){mq.addEventListener('change',function(e){if(!localStorage.getItem('ttw_web_theme'))applySiteTheme(e.matches?'dark':'light');});}
+    })();
+  </script>
 </body>
 </html>

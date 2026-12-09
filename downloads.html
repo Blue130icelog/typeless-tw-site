@@ -4,54 +4,122 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Typeless TW — 官方更新與下載中心</title>
+  <meta id="metaThemeColor" name="theme-color" content="#ffffff">
+  <script>(function(){try{var s=localStorage.getItem('ttw_web_theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content',d?'#141923':'#ffffff');}catch(_){}})();</script>
   <style>
-    body { font-family: "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; background: #f4f6fa; color: #0f172a; line-height: 1.7; }
-    .wrap { max-width: 840px; margin: 36px auto; padding: 0 18px; }
-    .card { background: #ffffff; border: 1px solid #dce3ee; border-radius: 16px; padding: 28px 26px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06); margin-bottom: 18px; }
-    .hero-pwa { background: linear-gradient(135deg, #eef2ff 0%, #ffffff 55%, #f0fdfa 100%); border: 1.5px solid #c7d2fe; }
-    h1 { margin: 0 0 6px; color: #312e81; font-size: 26px; }
-    h2 { font-size: 19px; color: #1e293b; margin: 0 0 8px; }
-    .sub { color: #475569; margin: 0 0 16px; font-size: 15px; }
-    .badge { display: inline-block; background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 700; margin-left: 8px; vertical-align: middle; }
-    .badge-perm { display: inline-block; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 700; margin-left: 6px; vertical-align: middle; }
+    :root {
+      color-scheme: light;
+      --bg: #f2f4f8; --card: #ffffff; --sub-bg: #f8fafc;
+      --text: #0f172a; --muted: #64748b; --primary: #4f46e5;
+      --border: #e6eaf0; --border-strong: #d5dde8;
+      --cta-bg: #4f46e5; --cta-hover: #4338ca; --cta-fg: #ffffff;
+      --btn-sec-bg: #ffffff; --btn-sec-hover: #f1f5f9; --btn-sec-fg: #0f172a;
+      --guide-bg: #f8fafc; --guide-border: #d5dde8; --guide-fg: #334155;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b0e14; --card: #141923; --sub-bg: #0e121b;
+      --text: #f8fafc; --muted: #8b95a9; --primary: #818cf8;
+      --border: #1f2636; --border-strong: #2e3850;
+      --cta-bg: #f8fafc; --cta-hover: #e2e8f0; --cta-fg: #0f172a;
+      --btn-sec-bg: #1d2434; --btn-sec-hover: #263044; --btn-sec-fg: #e2e8f0;
+      --guide-bg: #0e121b; --guide-border: #2e3850; --guide-fg: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei UI", sans-serif;
+      margin: 0; background: var(--bg); color: var(--text); line-height: 1.7;
+      transition: background-color .18s ease, color .18s ease;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .topbar .brand { font-size: 16px; font-weight: 700; color: var(--text); text-decoration: none; }
+    .top-actions { display: flex; gap: 8px; align-items: center; }
+    .pill-btn {
+      background: var(--btn-sec-bg); color: var(--btn-sec-fg); border: 1px solid var(--border-strong);
+      border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; text-decoration: none; transition: background-color .14s;
+    }
+    .pill-btn:hover { background: var(--btn-sec-hover); }
+    .wrap { max-width: 860px; margin: 28px auto 48px; padding: 0 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px 24px; margin-bottom: 16px; }
+    .hero-pwa { background: var(--card); border: 1px solid var(--border-strong); }
+    h1 { margin: 0 0 6px; color: var(--text); font-size: 24px; letter-spacing: -.01em; }
+    h2 { font-size: 18px; color: var(--text); margin: 0 0 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .sub { color: var(--muted); margin: 0 0 14px; font-size: 14.5px; }
+    .notice-box {
+      font-size: 13.5px; color: var(--muted); background: var(--sub-bg);
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px;
+    }
+    .notice-box strong { color: var(--text); }
+    .badge, .badge-perm {
+      display: inline-block; background: var(--sub-bg); color: var(--muted);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 2px 10px; font-size: 12px; font-weight: 600;
+    }
     .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
-    .btn { display: inline-block; padding: 11px 18px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 14px; }
-    .btn-primary { background: #4f46e5; color: #ffffff; }
-    .btn-primary:hover { background: #4338ca; }
-    .btn-teal { background: #0d9488; color: #ffffff; }
-    .btn-teal:hover { background: #0f766e; }
-    .btn-secondary { background: #f8fafc; color: #1e293b; border: 1px solid #cbd5e1; }
-    .btn-secondary:hover { background: #eef2ff; border-color: #818cf8; }
-    ul { padding-left: 20px; color: #334155; margin: 8px 0 0; }
+    .btn {
+      display: inline-block; padding: 10px 18px; border-radius: 10px;
+      text-decoration: none; font-weight: 600; font-size: 14px;
+      border: 1px solid transparent; transition: background-color .14s;
+    }
+    .btn-primary { background: var(--cta-bg); color: var(--cta-fg); border-color: var(--cta-bg); font-weight: 700; }
+    .btn-primary:hover { background: var(--cta-hover); }
+    .btn-teal, .btn-secondary {
+      background: var(--btn-sec-bg); color: var(--btn-sec-fg); border: 1px solid var(--border-strong);
+    }
+    .btn-teal:hover, .btn-secondary:hover { background: var(--btn-sec-hover); }
+    ul { padding-left: 20px; color: var(--muted); margin: 8px 0 0; font-size: 14px; }
     li { margin-bottom: 6px; }
-    .meta { font-size: 12px; color: #64748b; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; margin-top: 12px; word-break: break-all; }
-    .guide { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 14px 16px; font-size: 13.5px; color: #78350f; }
-    .footer { text-align: center; font-size: 13.5px; color: #64748b; margin-top: 18px; }
-    .footer a { color: #4f46e5; text-decoration: none; font-weight: 600; }
+    li strong { color: var(--text); }
+    .meta {
+      font-size: 12px; color: var(--muted); background: var(--sub-bg);
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+      margin-top: 12px; word-break: break-all;
+    }
+    .guide {
+      background: var(--guide-bg); border: 1px solid var(--guide-border);
+      border-radius: 12px; padding: 14px 16px; font-size: 13.5px; color: var(--guide-fg);
+    }
+    .guide strong { color: var(--text); }
+    .footer { text-align: center; font-size: 13.5px; color: var(--muted); margin-top: 20px; }
+    .footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
+  <div class="topbar">
+    <a class="brand" href="./index.html">Typeless TW</a>
+    <div class="top-actions">
+      <button id="themeToggleBtn" class="pill-btn" onclick="toggleSiteTheme()">深色模式</button>
+      <a class="pill-btn" href="./index.html">回首頁</a>
+      <a class="pill-btn" href="./app.html">開啟網頁版</a>
+    </div>
+  </div>
   <div class="wrap">
     <div class="card">
       <h1>Typeless TW 官方更新與下載中心</h1>
-      <p class="sub">專為台灣繁體中文與 21 語系打造的跨平台 AI 語音輸入、即時串流預覽、純離線語音、面對面雙向口譯與長篇摘要套件。</p>
-      <div style="font-size: 13.5px; color: #0f766e; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 10px; padding: 10px 14px;">
-        ✅ 所有檔案皆託管於 <strong>GitHub Releases 永久直連</strong>（無廣告、不過期），並提供 SHA-256 校驗碼與雙平台 App 內一鍵下載更新；Mac 與 iPhone 使用者可直接開啟下方跨平台網頁版！
+      <p class="sub">專為台灣繁體中文與 25 語系打造的跨平台 AI 語音輸入、即時串流預覽、純離線語音、面對面雙向口譯與長篇摘要套件。</p>
+      <div class="notice-box">
+        所有檔案皆託管於 <strong>GitHub Releases 永久直連</strong>（無廣告、不過期），並提供 SHA-256 校驗碼與雙平台 App 內一鍵下載更新；Mac 與 iPhone 使用者可直接開啟下方跨平台網頁版。
       </div>
     </div>
 
     <div class="card hero-pwa">
-      <h2>🌐 跨平台網頁版 PWA <span class="badge">Mac / iPhone / iPad</span><span class="badge-perm">免安裝・零警告</span></h2>
-      <p style="margin: 0; color: #475569; font-size: 14px;">打開瀏覽器即可使用，無須任何安裝與系統簽章提示！支援 Gemini Live 0.3 秒即時串流、輕聲耳語模式、21 語系雙向口譯＋媠聲台語發音，以及錄音檔轉逐字稿／重點摘要。</p>
+      <h2>跨平台網頁版 PWA <span class="badge">Web v2.37.2</span><span class="badge">Mac / iPhone / iPad</span><span class="badge-perm">免安裝・零警告</span></h2>
+      <p style="margin: 0; color: var(--muted); font-size: 14px;">打開瀏覽器即可使用，無須任何安裝與系統簽章提示。已全面同步最新極簡深／淺雙主題設計語言、分類詞庫膠囊牆、極簡片語卡與歷史單筆刪除＋一鍵復原，支援 Gemini Live 0.3 秒即時串流、輕聲耳語模式、25 語系雙向口譯＋媠聲台語發音與錄音檔轉逐字稿／SRT。</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="./app.html">🚀 立即開啟 Typeless TW 網頁版</a>
+        <a class="btn btn-primary" href="./app.html">立即開啟 Typeless TW 網頁版</a>
       </div>
-      <div style="font-size: 12.5px; color: #475569;">小技巧：在 iPhone / iPad Safari 點底部「分享 → 加入主畫面」，即可變成桌面獨立 App 一鍵啟動。</div>
+      <div style="font-size: 12.5px; color: var(--muted);">小技巧：在 iPhone / iPad Safari 點底部「分享 → 加入主畫面」，即可變成桌面獨立 App 一鍵啟動。</div>
     </div>
 
     <div class="card">
       <h2>Windows 電腦版 <span class="badge">v2.37.2 詞庫片語底部精簡・醫療懸浮窗淺色高對比修復</span><span class="badge-perm">永久直連</span></h2>
-      <p style="margin: 0; color: #475569; font-size: 14px;">支援 Windows 10 / 11（64 位元）｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
+      <p style="margin: 0; color: var(--muted); font-size: 14px;">支援 Windows 10 / 11（64 位元）｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.2/TypelessTW_Setup_v2.37.2.exe">下載標準安裝程式（46.7 MB・推薦）</a>
         <a class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.2/TypelessTW.exe">下載免安裝可攜版（64.4 MB）</a>
@@ -120,7 +188,7 @@
 
     <div class="card">
       <h2>Android 手機／平板通用版 <span class="badge">v1.49.97 紀錄單筆垃圾桶刪除＋一鍵復原・錯字修正</span><span class="badge-perm">永久直連</span></h2>
-      <p style="margin: 0; color: #475569; font-size: 14px;">檔案大小：27.4 MB（28,740,644 bytes）｜ 支援 Android 8 以上 ｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
+      <p style="margin: 0; color: var(--muted); font-size: 14px;">檔案大小：27.4 MB（28,740,644 bytes）｜ 支援 Android 8 以上 ｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
       <div class="btn-row">
         <a class="btn btn-teal" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.0/TypelessTW_Android_v1.49.97.apk">下載 Android 手機／平板通用 APK（GitHub 永久直連）</a>
         <a class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/tag/v2.37.0" target="_blank" rel="noopener">查看 v2.37.0 完整 Release 說明</a>
@@ -240,8 +308,30 @@
     </div>
 
     <div class="footer">
-      <a href="./app.html">🌐 跨平台網頁版</a> ｜ <a href="./index.html">回首頁</a> ｜ <a href="./privacy.html">隱私權政策</a> ｜ <a href="https://github.com/Blue130icelog/typeless-tw-site/releases" target="_blank" rel="noopener">GitHub Releases</a> ｜ <a href="./version.json">版本檢查 API</a>
+      <a href="./app.html">跨平台網頁版（Web v2.37.2）</a> ｜ <a href="./index.html">回首頁</a> ｜ <a href="./privacy.html">隱私權政策</a> ｜ <a href="https://github.com/Blue130icelog/typeless-tw-site/releases" target="_blank" rel="noopener">GitHub Releases</a> ｜ <a href="./version.json">版本檢查 API</a>
     </div>
   </div>
+  <script>
+    function applySiteTheme(t){
+      var eff=t==='dark'?'dark':'light';
+      document.documentElement.setAttribute('data-theme',eff);
+      var m=document.getElementById('metaThemeColor');
+      if(m) m.setAttribute('content',eff==='dark'?'#141923':'#ffffff');
+      var b=document.getElementById('themeToggleBtn');
+      if(b) b.textContent=eff==='dark'?'淺色模式':'深色模式';
+    }
+    function toggleSiteTheme(){
+      var cur=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
+      var next=cur==='dark'?'light':'dark';
+      localStorage.setItem('ttw_web_theme',next);
+      applySiteTheme(next);
+    }
+    (function(){
+      var saved=localStorage.getItem('ttw_web_theme');
+      var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+      applySiteTheme(saved||(mq&&mq.matches?'dark':'light'));
+      if(mq&&mq.addEventListener){mq.addEventListener('change',function(e){if(!localStorage.getItem('ttw_web_theme'))applySiteTheme(e.matches?'dark':'light');});}
+    })();
+  </script>
 </body>
 </html>

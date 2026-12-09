@@ -46,15 +46,16 @@ function googleSignOut() {
 }
 function updateGoogleUi() {
   const ok = !!state.googleToken;
-  document.getElementById('hdrGoogleBtn').textContent = ok ? `☁️ ${state.googleEmail}` : '☁️ 一鍵登入 Google 同步';
+  document.getElementById('hdrGoogleBtn').textContent = ok ? state.googleEmail : 'Google 同步';
   document.getElementById('btnGoogleLogin').style.display = ok ? 'none' : 'inline-flex';
   document.getElementById('btnGoogleSync').style.display = ok ? 'inline-flex' : 'none';
   document.getElementById('btnPollRelay').style.display = ok ? 'inline-flex' : 'none';
   document.getElementById('btnGoogleLogout').style.display = ok ? 'inline-flex' : 'none';
   if (ok) {
     document.getElementById('googleStatus').className = 'status ok';
-    document.getElementById('googleStatus').textContent = `✅ 已連線 Google 帳號：${state.googleEmail}（雲端同步與送到電腦貼上已就緒）`;
+    document.getElementById('googleStatus').textContent = `已連線 Google 帳號：${state.googleEmail}（雲端同步與送到電腦貼上已就緒）`;
   }
+  if (typeof updateCloudSummaryCounts === 'function') updateCloudSummaryCounts();
 }
 
 async function driveFindFile(filename) {

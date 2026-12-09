@@ -809,8 +809,8 @@ async function toggleInterp(side) {
     const recToStop = interpRec;
     interpRec = null; interpSide = '';
     if (prevBtn) {
-      prevBtn.textContent = prevSide === 'A' ? '🎙 我方開始說話' : '🎙 對方開始說話';
-      prevBtn.classList.remove('btn-danger'); prevBtn.classList.add(prevSide === 'A' ? 'btn-primary' : 'btn-teal');
+      prevBtn.textContent = prevSide === 'A' ? '我方開始說話' : '對方開始說話';
+      prevBtn.classList.remove('btn-danger', 'btn-teal'); prevBtn.classList.add('btn-primary');
     }
     try { if (recToStop.state !== 'inactive') recToStop.stop(); } catch {}
     if (prevSide === side) return;
@@ -850,9 +850,9 @@ async function toggleInterp(side) {
       } catch (err) { st.className = 'status err'; st.textContent = '❌ ' + err.message; }
     };
     recLocal.start();
-    btn.textContent = '⏹ 結束說話並口譯';
+    btn.textContent = '結束說話並口譯';
     btn.classList.remove('btn-primary', 'btn-teal'); btn.classList.add('btn-danger');
-    st.className = 'status'; st.textContent = `🎙 ${side === 'A' ? '我方' : '對方'}聆聽中...`;
+    st.className = 'status'; st.textContent = `${side === 'A' ? '我方' : '對方'}聆聽中...`;
   } catch (err) { st.className = 'status err'; st.textContent = '無法存取麥克風：' + err.message; }
 }
 

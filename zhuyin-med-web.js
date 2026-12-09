@@ -24,7 +24,7 @@
     localStorage.setItem(UI_MODE_KEY, eff);
     const btn = document.getElementById('hdrUiModeBtn');
     if (btn) {
-      btn.textContent = eff === 'simple' ? '✨ 精簡模式' : '🩺 進階／醫療';
+      btn.textContent = eff === 'simple' ? '精簡模式' : '進階／醫療';
       btn.title = eff === 'simple'
         ? '目前為精簡模式（點擊切換為進階／醫療專業模式）'
         : '目前為進階／醫療專業模式（點擊切換為精簡模式）';

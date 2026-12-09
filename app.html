@@ -3,55 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Typeless TW Web v2.36.2 — 跨平台 AI 語音輸入、查注音、口譯與雲端接力</title>
+  <title>Typeless TW Web v2.37.2 — 跨平台 AI 語音輸入、查注音、口譯與雲端接力</title>
   <link rel="manifest" href="./manifest.webmanifest" />
-  <meta name="theme-color" content="#4f46e5" />
+  <meta id="metaThemeColor" name="theme-color" content="#ffffff" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <script>(function(){try{var s=localStorage.getItem('ttw_web_theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content',d?'#141923':'#ffffff');}catch(_){}})();</script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <link rel="stylesheet" href="app.css?v=2361">
+  <link rel="stylesheet" href="app.css?v=2372">
 </head>
 <body>
   <div class="header">
-    <h1>🎙 Typeless TW <span class="ver-pill">Web v2.36.2</span></h1>
+    <h1>Typeless TW <span class="ver-pill">Web v2.37.2</span></h1>
     <div class="header-actions">
-      <button id="hdrUiModeBtn" class="header-btn" onclick="toggleWebUiMode()">🩺 進階／醫療</button>
+      <button id="hdrUiModeBtn" class="header-btn" onclick="toggleWebUiMode()">進階／醫療</button>
       <button id="hdrThemeBtn" class="header-btn" onclick="toggleWebTheme()">深色模式</button>
-      <button id="hdrGoogleBtn" class="header-btn" onclick="onHeaderGoogleClick()">☁️ 一鍵登入 Google 同步</button>
-      <a href="./downloads.html">⬇ 下載 Win／Android 版</a>
+      <button id="hdrGoogleBtn" class="header-btn" onclick="onHeaderGoogleClick()">Google 同步</button>
+      <a href="./downloads.html">下載 Win／Android 版</a>
     </div>
   </div>
 
   <!-- 一鍵 2 步驟新手設定精靈 Modal -->
   <div id="onboardModal" class="modal-backdrop">
     <div class="modal-card">
-      <div style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:4px;">🚀 Typeless TW 2 步驟快速設定</div>
-      <h3>1️⃣ 貼上免費 Google Gemini 金鑰</h3>
-      <p class="hint" style="margin-bottom:10px;">填寫 Google AI Studio 免費金鑰即可啟用中英雙語語音輸入（講中文出繁中、講整句英文直出英文）與 21 國即時翻譯（金鑰僅儲存在你自己的瀏覽器本機，不會傳給第三方）。</p>
+      <div style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:4px;">Typeless TW 快速設定</div>
+      <h3>1. 貼上免費 Google Gemini 金鑰</h3>
+      <p class="hint" style="margin-bottom:10px;">填寫 Google AI Studio 免費金鑰即可啟用中英雙語語音輸入與 25 語系即時翻譯（金鑰僅儲存在瀏覽器本機，不會傳給第三方）。</p>
       <input id="onboardKeyInput" type="password" placeholder="貼上 Gemini API Key（AIza...）" style="margin-bottom:8px;" />
       <div class="row" style="margin-bottom:12px;">
-        <a class="btn btn-sm btn-ghost" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">🌐 前往取得免費金鑰</a>
+        <a class="btn btn-sm btn-outline" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">前往取得免費金鑰</a>
       </div>
       <div style="background:var(--sub-bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:12.5px;margin-bottom:12px;">
-        <strong>2️⃣ 開始說話：</strong>按下「🎙 開始錄音」或快捷鍵 <span class="kbd">Alt</span>+<span class="kbd">Space</span>，說完按停止即可自動精修並複製！右上角可隨時切換「深色模式／淺色模式」。
+        <strong>2. 開始說話：</strong>按下「開始語音輸入」或快捷鍵 <span class="kbd">Alt</span>+<span class="kbd">Space</span>，說完按停止即可自動精修並複製；右上角可隨時切換深色／淺色模式。
       </div>
       <div class="row" style="justify-content:flex-end;margin-bottom:0;">
         <button class="btn btn-sm btn-outline" onclick="closeWebOnboarding(false)">略過</button>
-        <button class="btn btn-sm btn-primary" onclick="closeWebOnboarding(true)">🎉 儲存並開始使用</button>
+        <button class="btn btn-sm btn-primary" onclick="closeWebOnboarding(true)">儲存並開始使用</button>
       </div>
     </div>
   </div>
 
   <div class="wrap">
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('voice', this)">🎙 語音輸入</button>
-      <button class="tab-btn" onclick="switchTab('interp', this)">🌐 雙向口譯</button>
-      <button class="tab-btn" onclick="switchTab('zhuyin', this); onZhuyinTabOpened()">🔤 查注音</button>
-      <button class="tab-btn" onclick="switchTab('file', this)">📁 錄音檔／SRT</button>
-      <button id="tabBtnMed" class="tab-btn" onclick="switchTab('med', this); renderWebMedHistory()">🏥 醫療編碼</button>
-      <button class="tab-btn" onclick="switchTab('vocab', this)">📚 詞庫與片語</button>
-      <button id="tabBtnSync" class="tab-btn" onclick="switchTab('sync', this)">☁️ 同步／設定</button>
-      <button class="tab-btn" style="background:#fee2e2;color:#b91c1c;border-color:#fca5a5;" onclick="wipeWebKeysAndData()" title="離開公用電腦前立即抹除所有金鑰與紀錄">🔒 清除金鑰</button>
+      <button class="tab-btn active" onclick="switchTab('voice', this)">語音輸入</button>
+      <button class="tab-btn" onclick="switchTab('interp', this)">雙向口譯</button>
+      <button class="tab-btn" onclick="switchTab('zhuyin', this); onZhuyinTabOpened()">查注音</button>
+      <button class="tab-btn" onclick="switchTab('file', this)">錄音檔／SRT</button>
+      <button id="tabBtnMed" class="tab-btn" onclick="switchTab('med', this); renderWebMedHistory()">醫療編碼</button>
+      <button class="tab-btn" onclick="switchTab('vocab', this)">詞庫與片語</button>
+      <button id="tabBtnSync" class="tab-btn" onclick="switchTab('sync', this)">同步／設定</button>
+      <button class="tab-btn tab-btn-danger" onclick="wipeWebKeysAndData()" title="離開公用電腦前立即抹除所有金鑰與紀錄">清除金鑰</button>
     </div>
 
     <!-- 1. 語音輸入 -->
@@ -59,10 +60,10 @@
       <div class="card">
         <div class="row">
           <select id="voiceMode" style="flex:1.2;min-width:155px;">
-            <option value="dictate">✨ 中英雙語語音輸入（中／整句英）</option>
-            <option value="translate">🌐 語音即時翻譯（21 語）</option>
-            <option value="edit">🎙 語音改寫／指令生成（Ask Anything）</option>
-            <option value="summary">📝 重點條列摘要</option>
+            <option value="dictate">中英雙語語音輸入</option>
+            <option value="translate">語音即時翻譯（25 語）</option>
+            <option value="edit">語音改寫／指令生成</option>
+            <option value="summary">重點條列摘要</option>
           </select>
           <select id="stylePreset" style="flex:0.95;min-width:130px;">
             <option value="natural">語氣：自然日常</option>
@@ -80,24 +81,24 @@
           </select>
           <select id="targetLang" style="flex:0.95;min-width:125px;"></select>
           <select id="audioSourceSelect" style="flex:1;min-width:155px;" title="電腦瀏覽器支援錄製分頁或系統聲音（請勾選分享音訊）">
-            <option value="mic">🎤 僅錄麥克風</option>
-            <option value="system">🔊 僅錄分頁／系統音</option>
-            <option value="both">🎙️ 麥克風＋系統音混音</option>
+            <option value="mic">僅錄麥克風</option>
+            <option value="system">僅錄分頁／系統音</option>
+            <option value="both">麥克風＋系統音混音</option>
           </select>
         </div>
-        <div class="row" style="margin-bottom:8px;">
-          <label class="check-lbl"><input type="checkbox" id="chkLiveWs" checked> ⚡ Gemini Live 0.3s 即時串流</label>
+        <div class="row" style="margin-bottom:10px;">
+          <label class="check-lbl"><input type="checkbox" id="chkLiveWs" checked> Gemini Live 0.3s 即時串流</label>
           <label class="check-lbl"><input type="checkbox" id="chkBilingual"> 雙語對照</label>
-          <label class="check-lbl"><input type="checkbox" id="chkAutoSpeak" onchange="localStorage.setItem('ttw_auto_speak', this.checked ? '1' : '0')"> 🔊 翻譯後自動朗讀</label>
-          <label class="check-lbl"><input type="checkbox" id="chkCtxMemory" checked> 🧠 延續前文上下文</label>
-          <label class="check-lbl"><input type="checkbox" id="chkIncognito"> 🕵 無痕模式</label>
-          <label class="check-lbl"><input type="checkbox" id="chkWhisperMode" onchange="localStorage.setItem('ttw_whisper_mode', this.checked ? '1' : '0')"> 🤫 耳語模式（小聲也能收音）</label>
+          <label class="check-lbl"><input type="checkbox" id="chkAutoSpeak" onchange="localStorage.setItem('ttw_auto_speak', this.checked ? '1' : '0')"> 翻譯後自動朗讀</label>
+          <label class="check-lbl"><input type="checkbox" id="chkCtxMemory" checked> 延續前文上下文</label>
+          <label class="check-lbl"><input type="checkbox" id="chkIncognito"> 無痕模式</label>
+          <label class="check-lbl"><input type="checkbox" id="chkWhisperMode" onchange="localStorage.setItem('ttw_whisper_mode', this.checked ? '1' : '0')"> 耳語模式</label>
         </div>
 
         <div class="row">
-          <button id="btnVoiceRec" class="btn btn-primary btn-big" onclick="toggleVoiceRecord()">🎙 開始語音輸入（快捷鍵 Alt+Space）</button>
-          <button id="btnVoicePause" class="btn btn-warn" style="display:none;" onclick="toggleVoicePause()">⏸ 暫停</button>
-          <button id="btnVoiceCancel" class="btn btn-outline" style="display:none;" onclick="cancelVoiceRecord()">✕ 取消</button>
+          <button id="btnVoiceRec" class="btn btn-primary btn-big" onclick="toggleVoiceRecord()">開始語音輸入（Alt+Space）</button>
+          <button id="btnVoicePause" class="btn btn-outline" style="display:none;" onclick="toggleVoicePause()">暫停</button>
+          <button id="btnVoiceCancel" class="btn btn-outline" style="display:none;" onclick="cancelVoiceRecord()">取消</button>
         </div>
 
         <div id="waveWrap" class="wave-wrap">
@@ -112,25 +113,25 @@
 
         <!-- 講完快修浮動工具列 -->
         <div class="quick-bar">
-          <button class="btn btn-sm btn-outline" onclick="undoVoiceOutput()">↩ 復原</button>
-          <button class="btn btn-sm btn-ghost" onclick="quickRewrite('formal')">✨ 更正式</button>
-          <button class="btn btn-sm btn-ghost" onclick="quickRewrite('casual')">😊 更親切</button>
-          <button class="btn btn-sm btn-ghost" onclick="quickRewrite('bullets')">📝 條列重點</button>
-          <button class="btn btn-sm btn-ghost" onclick="quickRewrite('translate')">🌐 翻譯</button>
-          <button class="btn btn-sm btn-warn" onclick="speakVoiceOutput()">朗讀</button>
-      <button class="btn btn-sm btn-primary" onclick="openShadowFromVoice()">跟讀</button>
-          <button class="btn btn-sm btn-ok" onclick="copyEl('voiceOutput')">📋 複製</button>
-          <button class="btn btn-sm btn-teal" onclick="sendRelayFromEl('voiceOutput')">📡 送到電腦貼上</button>
-          <button class="btn btn-sm btn-outline" onclick="clearVoiceOutput()">🗑 清空</button>
+          <button class="btn btn-sm btn-outline" onclick="undoVoiceOutput()">復原</button>
+          <button class="btn btn-sm btn-outline" onclick="quickRewrite('formal')">更正式</button>
+          <button class="btn btn-sm btn-outline" onclick="quickRewrite('casual')">更親切</button>
+          <button class="btn btn-sm btn-outline" onclick="quickRewrite('bullets')">條列重點</button>
+          <button class="btn btn-sm btn-outline" onclick="quickRewrite('translate')">翻譯</button>
+          <button class="btn btn-sm btn-outline" onclick="speakVoiceOutput()">朗讀</button>
+          <button class="btn btn-sm btn-outline" onclick="openShadowFromVoice()">跟讀</button>
+          <button class="btn btn-sm btn-primary" onclick="copyEl('voiceOutput')">複製</button>
+          <button class="btn btn-sm btn-outline" onclick="sendRelayFromEl('voiceOutput')">送到電腦貼上</button>
+          <button class="btn btn-sm btn-outline" onclick="clearVoiceOutput()">清空</button>
         </div>
 
         <!-- 自動學習個人詞庫（清楚顯示原辨識 ➔ 改為） -->
         <div id="learnBanner" class="learn-banner">
-          <div style="font-size:13px;font-weight:700;color:#cbd5e1;">💡 偵測到你手動修正了文字，要永久記住進詞庫嗎？</div>
+          <div style="font-size:13px;font-weight:700;color:var(--text);">偵測到手動修正文字，要永久記住進詞庫嗎？</div>
           <div id="learnDiffText" class="learn-diff"></div>
           <div class="row" style="margin:0;">
-            <button id="btnAcceptLearn" class="btn btn-sm btn-ok" onclick="acceptLearnedVocab()">✅ 記住進詞庫</button>
-            <button class="btn btn-sm btn-outline" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25);" onclick="dismissLearnedVocab()">❌ 略過</button>
+            <button id="btnAcceptLearn" class="btn btn-sm btn-primary" onclick="acceptLearnedVocab()">記住進詞庫</button>
+            <button class="btn btn-sm btn-outline" onclick="dismissLearnedVocab()">略過</button>
           </div>
         </div>
 
@@ -143,36 +144,36 @@
     <div id="tab-interp" class="section">
       <div class="card">
         <div class="row">
-          <span style="font-weight:700;">對方語言：</span>
+          <span style="font-weight:600;font-size:13.5px;">對方語言</span>
           <select id="interpLang" style="max-width:240px;"></select>
-          <label class="check-lbl"><input type="checkbox" id="chkInterpAutoSpeak" checked> 🔊 口譯完成自動朗讀</label>
+          <label class="check-lbl"><input type="checkbox" id="chkInterpAutoSpeak" checked> 口譯完成自動朗讀</label>
           <div class="interp-zoom-group" title="調整左右口譯對話框字體大小">
             <span style="font-size:12px;color:var(--muted);padding:0 4px;">字體</span>
             <button type="button" class="btn btn-sm btn-outline" style="padding:3px 9px;border-radius:999px;" onclick="adjustInterpFont(-4)">A−</button>
             <span id="interpFontLabel" class="interp-zoom-label">20px</span>
             <button type="button" class="btn btn-sm btn-outline" style="padding:3px 9px;border-radius:999px;" onclick="adjustInterpFont(4)">A+</button>
-            <button type="button" class="btn btn-sm btn-ghost" style="padding:3px 8px;border-radius:999px;" onclick="resetInterpFont()">重置</button>
+            <button type="button" class="btn btn-sm btn-outline" style="padding:3px 8px;border-radius:999px;" onclick="resetInterpFont()">重置</button>
           </div>
         </div>
         <div class="interp-grid">
           <div class="card interp-card interp-card-a">
-            <h2 style="color:var(--primary);">🇹🇼 我方（台灣繁體中文）</h2>
-            <button id="btnInterpA" class="btn btn-primary" style="width:100%;margin-bottom:10px;padding:11px 16px;font-size:15px;" onclick="toggleInterp('A')">🎙 我方開始說話</button>
+            <h2>我方（台灣繁體中文）</h2>
+            <button id="btnInterpA" class="btn btn-primary" style="width:100%;margin-bottom:10px;padding:11px 16px;font-size:14.5px;" onclick="toggleInterp('A')">我方開始說話</button>
             <textarea id="interpOutA" class="interp-textarea" placeholder="顯示原文與對方語言翻譯..."></textarea>
             <div class="quick-bar">
-              <button class="btn btn-sm btn-ghost" onclick="speakText(document.getElementById('interpOutA').dataset.trans || document.getElementById('interpOutA').value, document.getElementById('interpLang').value)">🔊 朗讀譯文</button>
-              <button class="btn btn-sm btn-ok" onclick="copyEl('interpOutA')">📋 複製</button>
-              <button class="btn btn-sm btn-teal" onclick="sendRelayFromEl('interpOutA')">📡 送電腦</button>
+              <button class="btn btn-sm btn-outline" onclick="speakText(document.getElementById('interpOutA').dataset.trans || document.getElementById('interpOutA').value, document.getElementById('interpLang').value)">朗讀譯文</button>
+              <button class="btn btn-sm btn-outline" onclick="copyEl('interpOutA')">複製</button>
+              <button class="btn btn-sm btn-outline" onclick="sendRelayFromEl('interpOutA')">送電腦</button>
             </div>
           </div>
           <div class="card interp-card interp-card-b">
-            <h2 style="color:var(--teal);">🌏 對方（外語 → 台灣繁中）</h2>
-            <button id="btnInterpB" class="btn btn-teal" style="width:100%;margin-bottom:10px;padding:11px 16px;font-size:15px;" onclick="toggleInterp('B')">🎙 對方開始說話</button>
+            <h2>對方（外語 → 台灣繁中）</h2>
+            <button id="btnInterpB" class="btn btn-primary" style="width:100%;margin-bottom:10px;padding:11px 16px;font-size:14.5px;" onclick="toggleInterp('B')">對方開始說話</button>
             <textarea id="interpOutB" class="interp-textarea" placeholder="顯示外語原文與繁體中文翻譯..."></textarea>
             <div class="quick-bar">
-              <button class="btn btn-sm btn-ghost" onclick="speakText(document.getElementById('interpOutB').dataset.trans || document.getElementById('interpOutB').value, 'zh_tw')">🔊 朗讀繁中</button>
-              <button class="btn btn-sm btn-ok" onclick="copyEl('interpOutB')">📋 複製</button>
-              <button class="btn btn-sm btn-teal" onclick="sendRelayFromEl('interpOutB')">📡 送電腦</button>
+              <button class="btn btn-sm btn-outline" onclick="speakText(document.getElementById('interpOutB').dataset.trans || document.getElementById('interpOutB').value, 'zh_tw')">朗讀繁中</button>
+              <button class="btn btn-sm btn-outline" onclick="copyEl('interpOutB')">複製</button>
+              <button class="btn btn-sm btn-outline" onclick="sendRelayFromEl('interpOutB')">送電腦</button>
             </div>
           </div>
         </div>
@@ -183,36 +184,36 @@
     <!-- 3. 錄音檔摘要 -->
     <div id="tab-file" class="section">
       <div class="card">
-        <h2>📁 錄音檔／影片檔轉逐字稿與重點摘要</h2>
+        <h2>錄音檔／影片檔轉逐字稿與重點摘要</h2>
         <div class="row">
           <input type="file" id="audioFileInput" accept="audio/*,video/*,.mp4,.mov,.webm,.mkv,.m4v,.avi,.m4a,.mp3,.wav,.ogg,.aac" style="flex:1;" onchange="onWebAudioFileChanged()" />
         </div>
         <div class="row">
-          <button class="btn btn-primary" onclick="processAudioFile('transcript')">📝 完整繁中逐字稿</button>
-          <button class="btn btn-teal" onclick="processAudioFileSrt()">🎬 產出專業 SRT 字幕</button>
-          <button class="btn btn-ghost" onclick="processAudioFile('summary')">📌 重點與待辦事項</button>
+          <button class="btn btn-primary" onclick="processAudioFile('transcript')">完整繁中逐字稿</button>
+          <button class="btn btn-outline" onclick="processAudioFileSrt()">產出專業 SRT 字幕</button>
+          <button class="btn btn-outline" onclick="processAudioFile('summary')">重點與待辦事項</button>
         </div>
         <div id="fileStatus" class="status">支援 .m4a / .mp3 / .wav / .ogg / .webm 與 .mp4 / .mov / .mkv 影片（瀏覽器本機自動抽離音軌、超長影片自動分段處理）。</div>
-        <div id="srtPreviewBox" style="display:none;margin:10px 0;padding:10px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;">
+        <div id="srtPreviewBox" class="srt-preview-box">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
-            <span style="font-size:13px;font-weight:700;color:#0f172a;">🎬 影片／音訊＋字幕即時預覽校對器（點時間跳轉播放、點文字直接原地修改）</span>
+            <span style="font-size:13px;font-weight:700;color:var(--text);">字幕即時預覽校對器（點時間跳轉播放、點文字直接修改）</span>
             <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">
-              <span style="font-size:12px;color:#475569;">整軌微調：</span>
-              <button class="btn btn-sm btn-outline" type="button" onclick="shiftWebSrtTime(-0.5)">⏪ -0.5s</button>
-              <button class="btn btn-sm btn-outline" type="button" onclick="shiftWebSrtTime(-0.1)">◀ -0.1s</button>
-              <button class="btn btn-sm btn-outline" type="button" onclick="shiftWebSrtTime(0.1)">▶ +0.1s</button>
-              <button class="btn btn-sm btn-outline" type="button" onclick="shiftWebSrtTime(0.5)">⏩ +0.5s</button>
+              <span style="font-size:12px;color:var(--muted);">整軌微調：</span>
+              <button class="btn btn-sm btn-outline" type="button" onclick="shiftWebSrtTime(-0.5)">-0.5s</button>
+              <button class="btn btn-sm btn-outline" type="button" onclick="shiftWebSrtTime(-0.1)">-0.1s</button>
+              <button class="btn btn-sm btn-outline" type="button" onclick="shiftWebSrtTime(0.1)">+0.1s</button>
+              <button class="btn btn-sm btn-outline" type="button" onclick="shiftWebSrtTime(0.5)">+0.5s</button>
             </div>
           </div>
-          <video id="srtPreviewVideo" controls playsinline style="width:100%;max-height:280px;background:#0f172a;border-radius:8px;display:block;"></video>
-          <div id="srtCueList" style="max-height:190px;overflow-y:auto;margin-top:8px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;font-size:12.5px;"></div>
+          <video id="srtPreviewVideo" controls playsinline style="width:100%;max-height:280px;background:#0b0e14;border-radius:8px;display:block;"></video>
+          <div id="srtCueList" class="srt-cue-list"></div>
         </div>
         <textarea id="fileOutput" style="min-height:200px;" placeholder="轉錄與摘要結果（直接修改 SRT 文字會即時同步上方預覽字幕）..." oninput="if(document.getElementById('srtPreviewBox').style.display!=='none'){refreshWebSrtPreviewFromText();}"></textarea>
         <div class="quick-bar">
-          <button class="btn btn-sm btn-ok" onclick="copyEl('fileOutput')">📋 複製全文</button>
-          <button class="btn btn-sm btn-teal" onclick="sendRelayFromEl('fileOutput')">📡 送到電腦貼上</button>
-          <button class="btn btn-sm btn-outline" onclick="downloadTextFile('TypelessTW_摘要.md', document.getElementById('fileOutput').value)">💾 匯出 Markdown</button>
-          <button class="btn btn-sm btn-teal" onclick="downloadWebSrtFile()">💾 下載 .srt 字幕檔</button>
+          <button class="btn btn-sm btn-primary" onclick="copyEl('fileOutput')">複製全文</button>
+          <button class="btn btn-sm btn-outline" onclick="sendRelayFromEl('fileOutput')">送到電腦貼上</button>
+          <button class="btn btn-sm btn-outline" onclick="downloadTextFile('TypelessTW_摘要.md', document.getElementById('fileOutput').value)">匯出 Markdown</button>
+          <button class="btn btn-sm btn-outline" onclick="downloadWebSrtFile()">下載 .srt 字幕檔</button>
         </div>
       </div>
     </div>
@@ -220,46 +221,46 @@
     <!-- 4. 詞庫與片語 -->
     <div id="tab-vocab" class="section">
       <div class="card">
-        <h2>📖 自訂專有名詞詞庫（與電腦／手機版 100% 互通）</h2>
+        <h2>自訂專有名詞詞庫</h2>
         <div class="row">
           <input type="text" id="vTerm" placeholder="正確專有名詞（如：子癇前症、程小姐）" style="flex:1.2;min-width:160px;" />
-          <input type="text" id="vAliases" placeholder="常見誤認別名（如：子癲前症, 陳小姐）" style="flex:1.2;min-width:160px;" />
+          <input type="text" id="vAliases" placeholder="常見誤認別名（選填，以逗號分隔）" style="flex:1.2;min-width:160px;" />
           <input type="text" id="vCat" placeholder="分類（選填）" style="flex:0.6;min-width:90px;" />
-          <button class="btn btn-primary" onclick="addVocabItem()">＋ 新增</button>
+          <button class="btn btn-primary" onclick="addVocabItem()">新增</button>
         </div>
-        <div id="vocabList" class="pill-list"></div>
-        <p class="hint">詞庫會自動注入 Gemini Live 即時串流（customVocabulary）與最終 AI 精修提示詞，並在 Google Drive 同步時與電腦／手機版安全合併。</p>
+        <div id="vocabList"></div>
+        <p class="hint" style="margin-top:10px;">點擊任一詞彙膠囊可帶回上方編輯；詞庫自動同步至電腦／手機版並注入 AI 精修提示詞。</p>
       </div>
 
       <div class="card">
-        <h2>⚡ 常用片語快捷展開（Snippets）</h2>
+        <h2>常用語音片語</h2>
         <div class="row">
           <input type="text" id="snTrigger" placeholder="觸發詞（如：診所地址、簽名檔）" style="flex:0.8;min-width:130px;" />
           <input type="text" id="snContent" placeholder="展開內容（點擊片語或口述觸發詞即自動帶出）" style="flex:1.8;min-width:200px;" />
-          <button class="btn btn-teal" onclick="addSnippetItem()">＋ 新增</button>
+          <button class="btn btn-primary" onclick="addSnippetItem()">新增</button>
         </div>
-        <div id="snippetList" class="pill-list"></div>
+        <div id="snippetList" class="snippet-list"></div>
       </div>
 
       <div class="card">
-        <h2>🧭 全域自訂 AI 指令（選填）</h2>
+        <h2>全域自訂 AI 指令</h2>
         <textarea id="customInstInput" style="min-height:72px;" placeholder="例如：所有醫學專有名詞保留英文括號對照；一律使用敬語..."></textarea>
         <div class="row" style="margin-top:8px;margin-bottom:0;">
-          <button class="btn btn-primary btn-sm" onclick="saveSettings()">💾 儲存自訂指令</button>
+          <button class="btn btn-primary btn-sm" onclick="saveSettings()">儲存自訂指令</button>
         </div>
       </div>
     </div>
 
-    <!-- 2.5. 96,840 字離線查注音（＋漢語拼音＋22,777 碼嘸蝦米＋貼圖／拍照 OCR） -->
+    <!-- 2.5. 96,840 字離線查注音 -->
     <div id="tab-zhuyin" class="section">
       <div class="card">
-        <h2>🔤 96,840 字查注音／生僻字（CNS11643 台灣標準字庫）</h2>
+        <h2>96,840 字查注音／生僻字（CNS11643 台灣標準字庫）</h2>
         <div class="row">
           <label class="btn btn-primary btn-sm" style="cursor:pointer;">
-            📷 上傳圖片／手機拍照辨識
+            上傳圖片／拍照辨識
             <input type="file" accept="image/*" style="display:none;" onchange="if(this.files && this.files[0]) handleZhuyinImageFile(this.files[0]); this.value='';" />
           </label>
-          <span class="hint" style="margin:0;">或在此分頁直接按 <span class="kbd">Ctrl</span>+<span class="kbd">V</span>（Mac：<span class="kbd">⌘</span>+<span class="kbd">V</span>）貼上截圖！</span>
+          <span class="hint" style="margin:0;">或直接按 <span class="kbd">Ctrl</span>+<span class="kbd">V</span>（Mac：<span class="kbd">⌘</span>+<span class="kbd">V</span>）貼上截圖</span>
         </div>
         <div class="row" style="margin-bottom:8px;">
           <label class="check-lbl"><input type="checkbox" id="chkZhuyinPinyin" onchange="runWebZhuyinLookup()"> 顯示漢語拼音</label>
@@ -269,23 +270,23 @@
         <div id="zhuyinStatus" class="status">首次開啟將自動載入 96,840 字 CNS11643 標準注音庫。</div>
         <div id="zhuyinResultGrid" class="zy-grid"></div>
         <div class="quick-bar">
-          <button class="btn btn-sm btn-ok" onclick="copyZhuyinPlain()">📋 複製純文字</button>
-          <button class="btn btn-sm btn-ghost" onclick="copyZhuyinAnnotated()">📋 複製含注音版本</button>
-          <button class="btn btn-sm btn-outline" onclick="document.getElementById('zhuyinInput').value=''; runWebZhuyinLookup();">🗑 清空</button>
+          <button class="btn btn-sm btn-primary" onclick="copyZhuyinPlain()">複製純文字</button>
+          <button class="btn btn-sm btn-outline" onclick="copyZhuyinAnnotated()">複製含注音版本</button>
+          <button class="btn btn-sm btn-outline" onclick="document.getElementById('zhuyinInput').value=''; runWebZhuyinLookup();">清空</button>
         </div>
       </div>
     </div>
 
-    <!-- 4.5. 50 診醫療編碼歷史（ICD-10／健保碼跨裝置雲端同步檢視） -->
+    <!-- 4.5. 50 診醫療編碼歷史 -->
     <div id="tab-med" class="section">
       <div class="card">
-        <h2>🏥 50 診醫療編碼歷史（ICD-10／健保碼） <span id="medHistCount" class="ver-pill" style="background:var(--primary);color:#fff;">0 診</span></h2>
+        <h2>50 診醫療編碼歷史（ICD-10／健保碼） <span id="medHistCount" class="ver-pill">0 診</span></h2>
         <div class="row">
           <input type="text" id="medSearchInput" placeholder="搜尋 ICD-10 代碼、健保碼或病歷關鍵字..." style="flex:1;min-width:180px;" oninput="renderWebMedHistory()" />
           <label class="check-lbl"><input type="checkbox" id="chkWebIcdNoDot" onchange="toggleWebIcdNoDot(this.checked)"> 複製 ICD-10 不含小數點</label>
-          <button class="btn btn-sm btn-primary" onclick="if(typeof syncGoogleDriveNow==='function') syncGoogleDriveNow();">🔄 同步雲端最新 50 診</button>
+          <button class="btn btn-sm btn-primary" onclick="if(typeof syncGoogleDriveNow==='function') syncGoogleDriveNow();">同步雲端最新 50 診</button>
         </div>
-        <p class="hint" style="margin-bottom:10px;">點擊任一 ICD-10 或健保碼膠囊即可一鍵複製；完整與 Windows／Android 版 50 診雲端歷史即時互通。</p>
+        <p class="hint" style="margin-bottom:10px;">點擊任一 ICD-10 或健保碼膠囊即可一鍵複製；與 Windows／Android 版 50 診雲端歷史即時互通。</p>
         <div id="medHistoryList"></div>
       </div>
     </div>
@@ -293,63 +294,66 @@
     <!-- 5. 紀錄／同步／設定 -->
     <div id="tab-sync" class="section">
       <div class="card">
-        <h2>☁️ Google Drive 跨裝置同步 ＆ 📡 送到電腦貼上</h2>
-        <div id="googleStatus" class="status">尚未登入 Google 帳號。登入後可與電腦版／手機版雙向同步詞庫、片語、設定與歷史紀錄，並使用「送到電腦貼上」。</div>
-        <div class="row">
-          <button id="btnGoogleLogin" class="btn btn-primary" onclick="googleSignIn()">🔐 使用 Google 帳號登入</button>
-          <button id="btnGoogleSync" class="btn btn-ok" style="display:none;" onclick="syncWithGoogleDrive()">🔄 立即雙向同步</button>
-          <button id="btnPollRelay" class="btn btn-teal" style="display:none;" onclick="pollRelayFromDrive()">📥 接收電腦傳來的文字</button>
+        <h2>Google Drive 跨裝置同步與雲端接力</h2>
+        <div class="cloud-summary-card">
+          <div id="googleStatus" class="status" style="margin:0;flex:1;min-width:220px;">尚未登入 Google 帳號。登入後可與電腦版／手機版雙向同步詞庫、片語、設定與歷史紀錄。</div>
+          <span id="cloudSummaryCounts" class="cloud-summary-counts">詞庫 0 筆 · 片語 0 筆 · 紀錄 0 筆</span>
+        </div>
+        <div class="row" style="margin-bottom:6px;">
+          <button id="btnGoogleLogin" class="btn btn-primary" onclick="googleSignIn()">使用 Google 帳號登入</button>
+          <button id="btnGoogleSync" class="btn btn-primary" style="display:none;" onclick="syncWithGoogleDrive()">立即雙向同步</button>
+          <button id="btnPollRelay" class="btn btn-outline" style="display:none;" onclick="pollRelayFromDrive()">接收電腦傳來的文字</button>
           <button id="btnGoogleLogout" class="btn btn-outline" style="display:none;" onclick="googleSignOut()">登出</button>
         </div>
         <details style="margin-top:6px;">
-          <summary style="cursor:pointer;font-size:12px;color:#94a3b8;">進階：自架站專用 OAuth Client ID（一般使用者完全免填）</summary>
+          <summary style="cursor:pointer;font-size:12px;color:var(--muted);">進階：自架站專用 OAuth Client ID（一般使用者免填）</summary>
           <div style="margin-top:8px;">
-            <input type="text" id="googleClientIdInput" placeholder="已內建 Typeless TW Web 專用憑證，留空即可直接一鍵登入" />
+            <input type="text" id="googleClientIdInput" placeholder="已內建 Typeless TW Web 專用憑證，留空即可直接登入" />
           </div>
         </details>
       </div>
 
       <div class="card">
-        <h2>⚙ Gemini API 與模型設定</h2>
+        <h2>API 金鑰與 AI 模型設定</h2>
         <div class="row">
           <div style="flex:1.4;min-width:220px;">
-            <label style="font-size:12.5px;font-weight:700;">Gemini API Key（支援公用電腦即焚／AES-GCM 加密）</label>
+            <label style="font-size:12.5px;font-weight:600;display:block;margin-bottom:4px;">Gemini API Key</label>
             <input type="password" id="apiKeyInput" placeholder="AIza..." oninput="validateWebApiKeys()" />
-            <label style="font-size:12.5px;font-weight:700;display:block;margin-top:8px;">Groq Whisper Key（SRT 時間軸用・免費・與雲端同步）</label>
-            <input type="password" id="webGroqKeyInput" placeholder="gsk_...（console.groq.com/keys 免費申請）" oninput="validateWebApiKeys()" />
-            <label style="font-size:12.5px;font-weight:700;display:block;margin-top:8px;">Deepgram API Key（選填：優先高精度毫秒時間軸・額度用完自動退回 Groq）</label>
-            <input type="password" id="webDeepgramKeyInput" placeholder="Deepgram Token（與電腦／手機版雲端同步）" oninput="validateWebApiKeys()" />
-            <div id="keyFormatWarn" style="display:none;margin-top:6px;padding:6px 8px;border-radius:6px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:12px;line-height:1.5;"></div>
-            <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-              <label style="font-size:12px;display:flex;align-items:center;gap:4px;cursor:pointer;">
+            <label style="font-size:12.5px;font-weight:600;display:block;margin-top:10px;margin-bottom:4px;">Groq Whisper Key（SRT 時間軸用・免費）</label>
+            <input type="password" id="webGroqKeyInput" placeholder="gsk_...（console.groq.com/keys）" oninput="validateWebApiKeys()" />
+            <label style="font-size:12.5px;font-weight:600;display:block;margin-top:10px;margin-bottom:4px;">Deepgram API Key（選填・高精度毫秒時間軸）</label>
+            <input type="password" id="webDeepgramKeyInput" placeholder="Deepgram Token" oninput="validateWebApiKeys()" />
+            <div id="keyFormatWarn" class="warn-box"></div>
+            <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <label class="check-lbl" style="font-size:12.5px;">
                 <input type="checkbox" id="chkPublicPcMode" onchange="togglePublicPcMode()" />
-                🖥️ 公用電腦模式（關分頁即清除金鑰）
+                公用電腦模式（關分頁即清除金鑰）
               </label>
-              <button class="btn btn-sm btn-outline" type="button" onclick="encryptWebApiKeyWithPassword()">🔐 密碼加密金鑰</button>
-              <button class="btn btn-sm btn-outline" id="btnUnlockEncKey" type="button" style="display:none;" onclick="unlockEncryptedWebKey()">🔓 解鎖金鑰</button>
+              <button class="btn btn-sm btn-outline" type="button" onclick="encryptWebApiKeyWithPassword()">密碼加密金鑰</button>
+              <button class="btn btn-sm btn-outline" id="btnUnlockEncKey" type="button" style="display:none;" onclick="unlockEncryptedWebKey()">解鎖金鑰</button>
             </div>
           </div>
           <div style="flex:1;min-width:190px;">
-            <label style="font-size:12.5px;font-weight:700;">AI 精修模型</label>
+            <label style="font-size:12.5px;font-weight:600;display:block;margin-bottom:4px;">AI 精修模型</label>
             <select id="modelSelect">
-              <option value="gemini-flash-latest">Gemini Flash Latest（推薦：自動對應最新穩定 Flash）</option>
-              <option value="gemini-3.8-flash">Gemini 3.8 Flash（Google 官方最新主力模型）</option>
-              <option value="gemini-flash-lite-latest">Gemini Flash-Lite Latest（極速省額度）</option>
-              <option value="gemini-pro-latest">Gemini Pro Latest（複雜改寫與專業術語最精準）</option>
+              <option value="gemini-flash-latest">Gemini Flash Latest</option>
+              <option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
+              <option value="gemini-flash-lite-latest">Gemini Flash-Lite Latest</option>
+              <option value="gemini-pro-latest">Gemini Pro Latest</option>
             </select>
           </div>
         </div>
         <div class="row" style="margin-bottom:0;">
-          <button class="btn btn-primary" onclick="saveSettings()">💾 儲存設定</button>
-          <button class="btn btn-outline" onclick="exportBackupJson()">📤 匯出備份 JSON（互通 Win／Android）</button>
-          <button class="btn btn-outline" onclick="document.getElementById('importJsonInput').click()">📥 匯入備份 JSON</button>
+          <button class="btn btn-primary" onclick="saveSettings()">儲存設定</button>
+          <button class="btn btn-outline" onclick="exportBackupJson()">匯出備份 JSON</button>
+          <button class="btn btn-outline" onclick="document.getElementById('importJsonInput').click()">匯入備份 JSON</button>
           <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;" onchange="importBackupJson(event)" />
         </div>
         <div id="settingsStatus" class="status"></div>
       </div>
 
       <div class="card">
-        <h2>📜 語音輸入歷史紀錄與統計</h2>
+        <h2>語音輸入歷史紀錄與統計</h2>
         <div class="stat-grid">
           <div class="stat-box"><div id="statCount" class="stat-num">0</div><div class="stat-lbl">累計口述次數</div></div>
           <div class="stat-box"><div id="statChars" class="stat-num">0</div><div class="stat-lbl">累計產出字數</div></div>
@@ -357,9 +361,16 @@
         </div>
         <div class="row">
           <input type="text" id="histSearch" placeholder="搜尋歷史紀錄..." oninput="renderHistory()" style="flex:1;" />
-          <button class="btn btn-sm btn-outline" onclick="deduplicateHistory()">🧹 一鍵去重</button>
-          <button class="btn btn-sm btn-outline" onclick="exportHistoryMd()">💾 匯出紀錄</button>
-          <button class="btn btn-sm btn-outline" onclick="clearHistory()">🗑 清空</button>
+          <button class="btn btn-sm btn-outline" onclick="deduplicateHistory()">一鍵去重</button>
+          <button class="btn btn-sm btn-outline" onclick="exportHistoryMd()">匯出紀錄</button>
+          <button class="btn btn-sm btn-outline" onclick="clearHistory()">清空</button>
+        </div>
+        <div id="histUndoBanner" class="undo-banner">
+          <span id="histUndoText">已刪除紀錄</span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button class="btn btn-sm btn-primary" onclick="undoHistoryDelete()">復原</button>
+            <button class="chip-x" onclick="dismissHistoryUndo()" aria-label="關閉">×</button>
+          </div>
         </div>
         <div id="historyList"></div>
       </div>
@@ -854,21 +865,55 @@ function insertSnippet(i) {
   showToast(`⚡ 已插入片語「${sn.trigger}」`);
 }
 
+function editVocabItem(i) {
+  const v = state.vocab[i];
+  if (!v) return;
+  document.getElementById('vTerm').value = v.term || '';
+  document.getElementById('vAliases').value = v.aliases || '';
+  document.getElementById('vCat').value = v.category || '';
+  document.getElementById('vTerm').focus();
+  showToast(`已帶入「${v.term}」，修改後按新增即可更新`);
+}
+function copySnippetContent(i) {
+  const sn = state.snippets[i];
+  if (!sn) return;
+  const expanded = expandSnippetVariables(sn.content);
+  navigator.clipboard.writeText(expanded).then(() => showToast(`已複製片語「${sn.trigger}」`));
+}
+function updateCloudSummaryCounts() {
+  const el = document.getElementById('cloudSummaryCounts');
+  if (!el) return;
+  el.textContent = `詞庫 ${(state.vocab || []).length} 筆 · 片語 ${(state.snippets || []).length} 筆 · 紀錄 ${(state.history || []).length} 筆`;
+}
+
 function renderVocabAndSnippets() {
   const vl = document.getElementById('vocabList');
-  vl.innerHTML = state.vocab.length ? state.vocab.map((v, i) =>
-    `<span class="chip"><b>${esc(v.term)}</b>${v.aliases ? ` <span style="color:#64748b;">(${esc(v.aliases)})</span>` : ''}<button onclick="deleteVocabItem(${i})">×</button></span>`
-  ).join('') : '<span class="hint">尚無自訂詞庫，可於上方新增或由「自動學習」一鍵加入。</span>';
+  if (!state.vocab.length) {
+    vl.innerHTML = '<span class="hint">尚無自訂詞庫，可於上方新增或由「自動學習」一鍵加入。</span>';
+  } else {
+    const groups = new Map();
+    state.vocab.forEach((v, i) => {
+      const cat = String(v.category || '').trim() || '未分類';
+      if (!groups.has(cat)) groups.set(cat, []);
+      groups.get(cat).push({ v, i });
+    });
+    vl.innerHTML = Array.from(groups.entries()).map(([cat, items]) =>
+      `<div class="vocab-group"><div class="vocab-group-hdr">${esc(cat)} · ${items.length}</div><div class="pill-list">${items.map(({ v, i }) =>
+        `<span class="chip clickable" onclick="editVocabItem(${i})" title="點擊帶入上方編輯">${esc(v.term)}<button class="chip-x" type="button" onclick="event.stopPropagation();deleteVocabItem(${i})" aria-label="刪除">×</button></span>`
+      ).join('')}</div></div>`
+    ).join('');
+  }
 
   const sl = document.getElementById('snippetList');
   sl.innerHTML = state.snippets.length ? state.snippets.map((s, i) =>
-    `<span class="chip"><b>${esc(s.trigger)}</b> → ${esc(s.content.slice(0, 22))}${s.content.length > 22 ? '…' : ''}<button onclick="deleteSnippetItem(${i})">×</button></span>`
+    `<div class="snippet-card"><div class="snippet-body"><div class="snippet-trigger">${esc(s.trigger)}</div><div class="snippet-preview">${esc(s.content)}</div></div><div class="snippet-actions"><button class="btn btn-sm btn-outline" type="button" onclick="copySnippetContent(${i})">複製</button><button class="chip-x" type="button" onclick="deleteSnippetItem(${i})" aria-label="刪除">×</button></div></div>`
   ).join('') : '<span class="hint">尚無常用片語。</span>';
 
   const qb = document.getElementById('quickSnippetsBar');
   qb.innerHTML = state.snippets.slice(0, 8).map((s, i) =>
-    `<button class="btn btn-sm btn-outline" onclick="insertSnippet(${i})">⚡ ${esc(s.trigger)}</button>`
+    `<button class="btn btn-sm btn-outline" onclick="insertSnippet(${i})">${esc(s.trigger)}</button>`
   ).join('');
+  updateCloudSummaryCounts();
 }
 
 function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
@@ -882,6 +927,57 @@ function replayHistoryItem(idx) {
   speakText(h.output_text, langId);
 }
 
+let _histUndoSnapshot = null;
+function showHistoryUndo(msg) {
+  const b = document.getElementById('histUndoBanner');
+  const t = document.getElementById('histUndoText');
+  if (t) t.textContent = msg;
+  if (b) b.classList.add('show');
+}
+function dismissHistoryUndo() {
+  _histUndoSnapshot = null;
+  document.getElementById('histUndoBanner')?.classList.remove('show');
+}
+function undoHistoryDelete() {
+  if (!_histUndoSnapshot) return;
+  state.history = _histUndoSnapshot.slice();
+  _histUndoSnapshot = null;
+  document.getElementById('histUndoBanner')?.classList.remove('show');
+  saveState(); renderHistory(); showToast('已復原歷史紀錄');
+}
+function deleteHistoryItem(idx) {
+  if (idx < 0 || idx >= state.history.length) return;
+  _histUndoSnapshot = state.history.slice();
+  state.history.splice(idx, 1);
+  saveState(); renderHistory();
+  showHistoryUndo('已刪除 1 筆歷史紀錄');
+}
+function toggleStarHistory(idx) {
+  const h = state.history[idx];
+  if (!h) return;
+  h.starred = !h.starred;
+  saveState(); renderHistory();
+}
+function addHistoryToVocab(idx) {
+  const h = state.history[idx];
+  if (!h || !h.output_text) return;
+  const txt = h.output_text.trim();
+  if (txt.length <= 24) {
+    upsertVocab(txt);
+    showToast(`已加入詞庫「${txt}」`);
+  } else {
+    document.getElementById('vTerm').value = txt.slice(0, 40);
+    const vocabBtn = document.querySelector(".tab-btn[onclick*=\"switchTab('vocab'\"]");
+    if (vocabBtn) switchTab('vocab', vocabBtn);
+    document.getElementById('vTerm').focus();
+    showToast('已帶入詞庫輸入框，可精簡後儲存');
+  }
+}
+
+const SVG_TRASH = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+const SVG_STAR_OUTLINE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+const SVG_STAR_FILLED = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+
 function renderHistory() {
   const q = (document.getElementById('histSearch').value || '').trim().toLowerCase();
   const list = state.history.filter(h => !q || (h.output_text || '').toLowerCase().includes(q));
@@ -889,10 +985,13 @@ function renderHistory() {
   document.getElementById('statCount').textContent = state.history.length;
   document.getElementById('statChars').textContent = totalChars.toLocaleString();
   document.getElementById('statSaved').textContent = `${Math.round(totalChars / 45)} 分`;
+  updateCloudSummaryCounts();
   const box = document.getElementById('historyList');
   box.innerHTML = list.length ? list.slice(0, 40).map((h) => {
     const idx = state.history.indexOf(h);
-    return `<div class="hist-item"><div class="hist-meta"><span>${esc(h.created_at)} · ${esc(h.mode)}</span><span style="display:flex;gap:5px;"><button class="btn btn-sm btn-warn" style="padding:2px 8px;" onclick="replayHistoryItem(${idx})">重播</button><button class="btn btn-sm btn-primary" style="padding:2px 8px;" onclick="openShadowFromHistory(${idx})">跟讀</button><button class="btn btn-sm btn-outline" style="padding:2px 8px;" onclick="navigator.clipboard.writeText(state.history[${idx}].output_text).then(()=>showToast('✅ 已複製'))">複製</button></span></div><div style="white-space:pre-wrap;font-size:13.5px;">${esc(h.output_text)}</div></div>`;
+    const starCls = h.starred ? 'icon-btn starred' : 'icon-btn';
+    const starIcon = h.starred ? SVG_STAR_FILLED : SVG_STAR_OUTLINE;
+    return `<div class="hist-item"><div class="hist-meta"><span>${esc(h.created_at)} · ${esc(h.mode)}</span><div class="hist-actions"><button class="btn btn-sm btn-outline" style="padding:3px 8px;" onclick="replayHistoryItem(${idx})">重播</button><button class="btn btn-sm btn-outline" style="padding:3px 8px;" onclick="openShadowFromHistory(${idx})">跟讀</button><button class="btn btn-sm btn-outline" style="padding:3px 8px;" onclick="addHistoryToVocab(${idx})">加詞庫</button><button class="btn btn-sm btn-outline" style="padding:3px 8px;" onclick="navigator.clipboard.writeText(state.history[${idx}].output_text).then(()=>showToast('已複製'))">複製</button><button class="icon-btn trash" onclick="deleteHistoryItem(${idx})" title="刪除此筆紀錄" aria-label="刪除">${SVG_TRASH}</button><button class="${starCls}" onclick="toggleStarHistory(${idx})" title="星號收藏（風格學習）" aria-label="星號收藏">${starIcon}</button></div></div><div style="white-space:pre-wrap;font-size:13.5px;color:var(--text);">${esc(h.output_text)}</div></div>`;
   }).join('') : '<p class="hint">尚無歷史紀錄。</p>';
 }
 function exportHistoryMd() {
@@ -925,8 +1024,12 @@ function deduplicateHistory() {
   }
 }
 function clearHistory() {
-  if (!confirm('確定要清空所有本機歷史紀錄嗎？')) return;
-  state.history = []; saveState(); renderHistory(); showToast('已清空歷史紀錄');
+  if (!state.history.length) return showToast('目前沒有歷史紀錄');
+  if (!confirm(`確定要清空全部 ${state.history.length} 筆本機歷史紀錄嗎？（清空後仍可按「復原」還原）`)) return;
+  _histUndoSnapshot = state.history.slice();
+  const cnt = state.history.length;
+  state.history = []; saveState(); renderHistory();
+  showHistoryUndo(`已清空 ${cnt} 筆歷史紀錄`);
 }
 
 function exportBackupJson() {
@@ -1033,6 +1136,8 @@ renderHistory();
 function applyWebTheme(theme) {
   const effective = theme === 'dark' ? 'dark' : 'light';
   document.documentElement.setAttribute('data-theme', effective);
+  const meta = document.getElementById('metaThemeColor');
+  if (meta) meta.setAttribute('content', effective === 'dark' ? '#141923' : '#ffffff');
   const btn = document.getElementById('hdrThemeBtn');
   if (btn) btn.textContent = effective === 'dark' ? '淺色模式' : '深色模式';
 }
@@ -1054,7 +1159,7 @@ function closeWebOnboarding(saveKey) {
       state.apiKey = k;
       saveState();
       syncUiFromState();
-      showToast('✅ 金鑰已儲存，可以開始說話了！');
+      showToast('金鑰已儲存，可以開始說話了');
     }
   }
   localStorage.setItem('ttw_web_onboard_done', '1');
@@ -1062,8 +1167,13 @@ function closeWebOnboarding(saveKey) {
 }
 (function initThemeAndOnboard() {
   const saved = localStorage.getItem('ttw_web_theme');
-  const prefDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  applyWebTheme(saved || (prefDark ? 'dark' : 'light'));
+  const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  applyWebTheme(saved || (mq && mq.matches ? 'dark' : 'light'));
+  if (mq && mq.addEventListener) {
+    mq.addEventListener('change', (e) => {
+      if (!localStorage.getItem('ttw_web_theme')) applyWebTheme(e.matches ? 'dark' : 'light');
+    });
+  }
   if (!state.apiKey && !localStorage.getItem('ttw_web_onboard_done')) {
     setTimeout(openWebOnboarding, 400);
   }
@@ -1099,7 +1209,7 @@ function openShadowCoach(text, langId) {
   mineBtn.style.opacity = '0.45';
   const recBtn = document.getElementById('btnShadowRec');
   recBtn.textContent = '開始跟讀錄音';
-  recBtn.style.background = 'linear-gradient(135deg,#3b82f6,#249be0,#14b8a6)';
+  recBtn.className = 'btn btn-primary';
   document.getElementById('shadowModal').classList.add('show');
 }
 function openShadowFromVoice() {
@@ -1142,7 +1252,7 @@ async function toggleShadowRecord() {
   if (_shadowRec && _shadowRec.state === 'recording') {
     _shadowRec.stop();
     recBtn.textContent = '開始跟讀錄音';
-    recBtn.style.background = 'linear-gradient(135deg,#3b82f6,#249be0,#14b8a6)';
+    recBtn.className = 'btn btn-primary';
     return;
   }
   try { window.speechSynthesis?.cancel(); } catch (_) {}
@@ -1166,7 +1276,7 @@ async function toggleShadowRecord() {
     };
     _shadowRec.start();
     recBtn.textContent = '停止錄音並進行 AI 發音評分';
-    recBtn.style.background = 'linear-gradient(135deg,#e05263,#c43e74)';
+    recBtn.className = 'btn btn-danger';
     statusEl.textContent = '正在錄音中... 請自然唸出上方句子，唸完再按一次按鈕。';
   } catch (err) {
     statusEl.textContent = '無法啟動麥克風：' + (err.message || err);
@@ -1213,10 +1323,9 @@ async function evaluateShadowBlob(blob) {
     const notes = [];
     const wordsHtml = (obj.words || []).map(w => {
       const st = String(w.status || 'good').toLowerCase();
-      const fg = st === 'good' ? '#15803d' : (st === 'warn' ? '#b45309' : '#b91c1c');
-      const bg = st === 'good' ? '#dcfce7' : (st === 'warn' ? '#fef3c7' : '#fee2e2');
+      const cls = st === 'good' ? 'shadow-w-good' : (st === 'warn' ? 'shadow-w-warn' : 'shadow-w-bad');
       if (w.note && st !== 'good') notes.push(`<li><b>${esc(w.text)}</b>：${esc(w.note)}</li>`);
-      return `<span style="display:inline-block;background:${bg};color:${fg};padding:2px 7px;border-radius:6px;font-weight:700;margin:2px 4px 2px 0;">${esc(w.text)}</span>`;
+      return `<span class="shadow-word ${cls}">${esc(w.text)}</span>`;
     }).join('');
     const tipsHtml = (obj.tips || []).map(t => `<li>${esc(t)}</li>`).join('');
     resEl.innerHTML =
@@ -1236,24 +1345,24 @@ async function evaluateShadowBlob(blob) {
 </script>
 <div id="shadowModal" class="modal-backdrop" onclick="if(event.target===this)closeShadowCoach()">
   <div class="modal-card" style="max-width:540px;width:92%;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <h3 style="margin:0;font-size:17px;">跟讀練習</h3>
-      <button class="btn btn-sm btn-outline" onclick="closeShadowCoach()">關閉</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 style="margin:0;font-size:16.5px;">跟讀練習</h3>
+      <button class="chip-x" style="width:28px;height:28px;font-size:17px;" onclick="closeShadowCoach()" aria-label="關閉">×</button>
     </div>
-    <div id="shadowTargetText" style="padding:10px 12px;border-radius:10px;border:1px solid var(--border,#cbd5e1);font-size:15px;font-weight:700;margin-bottom:10px;white-space:pre-wrap;"></div>
+    <div id="shadowTargetText" style="padding:12px 14px;border-radius:12px;background:var(--sub-bg);border:1px solid var(--border);font-size:15px;font-weight:600;margin-bottom:10px;white-space:pre-wrap;"></div>
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px;">
       <button class="btn btn-sm btn-outline" onclick="playShadowRef(1.0)">1.0x 標準</button>
       <button class="btn btn-sm btn-outline" onclick="playShadowRef(0.75)">0.75x 慢速</button>
       <button id="btnShadowMine" class="btn btn-sm btn-outline" onclick="playShadowMine()" disabled>聽我的錄音</button>
     </div>
-    <button id="btnShadowRec" class="btn" style="width:100%;padding:11px;font-size:14.5px;font-weight:700;color:#fff;border:none;border-radius:10px;margin-bottom:8px;background:linear-gradient(135deg,#3b82f6,#249be0,#14b8a6);" onclick="toggleShadowRecord()">開始跟讀錄音</button>
+    <button id="btnShadowRec" class="btn btn-primary" style="width:100%;padding:11px;font-size:14.5px;margin-bottom:8px;" onclick="toggleShadowRecord()">開始跟讀錄音</button>
     <div id="shadowStatus" class="hint" style="margin:0 0 8px;"></div>
-    <div id="shadowResult" style="max-height:240px;overflow-y:auto;padding:10px 12px;border-radius:10px;border:1px solid var(--border,#cbd5e1);font-size:13.5px;line-height:1.65;"></div>
+    <div id="shadowResult" style="max-height:240px;overflow-y:auto;padding:12px 14px;border-radius:12px;background:var(--sub-bg);border:1px solid var(--border);font-size:13.5px;line-height:1.65;"></div>
   </div>
 </div>
-<script src="voice-engine.js?v=2364"></script>
-<script src="srt-engine.js?v=2183"></script>
-<script src="cloud-sync.js?v=2362"></script>
-<script src="zhuyin-med-web.js?v=2361"></script>
+<script src="voice-engine.js?v=2372"></script>
+<script src="srt-engine.js?v=2372"></script>
+<script src="cloud-sync.js?v=2372"></script>
+<script src="zhuyin-med-web.js?v=2372"></script>
 </body>
 </html>
