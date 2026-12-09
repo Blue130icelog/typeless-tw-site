@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T00:14:00+08:00",
+  "updated_at": "2026-12-10T01:36:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,11 +11,11 @@
     "installer_sha256": "87f36853c6357b890b74d665bf067fda163aeb2d7b8164b02b5f46e8b4cd4068"
   },
   "android": {
-    "version": "1.49.101",
-    "notes": "• 重製「自動貼上未開啟教學」小視窗為最新極簡圓角卡片與滿寬直排 3 鈕（1. 開啟 App 資訊頁解鎖、2. 直接前往無障礙、3. 取消）\n• 全面升級全 App 彈窗底層按鈕排版：凡 3 顆按鈕或長文字按鈕（新手引導、雲端備份還原、同步衝突、設定分享等）一律自動切換滿寬直排卡片按鈕，徹底根治錯位與折行跑版",
+    "version": "1.49.102",
+    "notes": "• 統一「自動貼上教學」與「匯出設定檔 JSON」3 顆按鈕為一致的極簡圓角按鈕樣式，不再偏心單一選項\n• 全面升級刪除／清除／清空等破壞性確認彈窗（API Key、離線模型、清空詞庫）為柔和警示紅確認鈕，醫療歷史查詢「關閉」改回中性次要色",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.11/TypelessTW_Android_v1.49.101.apk",
-    "apk_size": 28745232,
-    "apk_sha256": "4e85d1eda5a6af16000bd308055edba89e0294583c0d2aa017fcbc40b332872b"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.12/TypelessTW_Android_v1.49.102.apk",
+    "apk_size": 28745200,
+    "apk_sha256": "92e1f275b7bbaac493dda49c82e8baa722367d11f975e547c0b6ac5a4fb5d0fa"
   }
 }
