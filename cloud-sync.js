@@ -173,26 +173,55 @@ async function syncWithGoogleDrive() {
       .sort((a, b) => String(b.timestamp || b.created_at || '').localeCompare(String(a.timestamp || a.created_at || '')))
       .slice(0, 200);
 
+    const syncLimRaw = Number(localStorage.getItem('ttw_sync_hist_limit') || '100');
+    const syncLim = syncLimRaw === 0 ? 500 : Math.max(20, Math.min(500, syncLimRaw || 100));
+    if (typeof window.createLocalSnapshot === 'function') {
+      try { window.createLocalSnapshot('雲端同步前自動備份'); } catch {}
+    }
+
+    // Merge medical favorites safely
+    const localMedFavs = typeof window.getWebMedFavorites === 'function' ? window.getWebMedFavorites() : [];
+    const remoteMedFavs = Array.isArray(remote.medical_favorites) ? remote.medical_favorites : [];
+    const favMap = new Map();
+    for (const f of [...remoteMedFavs, ...localMedFavs]) {
+      if (!f || !f.code) continue;
+      favMap.set(`${f.type || 'icd'}:${f.code}`, f);
+    }
+    const mergedMedFavs = Array.from(favMap.values());
+    if (typeof window.setWebMedFavorites === 'function') window.setWebMedFavorites(mergedMedFavs);
+
+    // Merge med_code_history safely
+    const localMedHist = (() => { try { return JSON.parse(localStorage.getItem('ttw_web_med_code_history') || '[]'); } catch { return []; } })();
+    const remoteMedHist = Array.isArray(remote.med_code_history) ? remote.med_code_history : [];
+    const medKeySet = new Set();
+    const mergedMedHist = [];
+    for (const m of [...localMedHist, ...remoteMedHist]) {
+      const k = `${m?.timestamp || ''}|${m?.summary || ''}`;
+      if (!medKeySet.has(k)) { medKeySet.add(k); mergedMedHist.push(m); }
+    }
+
     const merged = {
       ...remote,
       schema_version: 1,
       settings_updated_at: Math.max(localTs, remoteTs, Date.now()),
       updated_at: Date.now(),
       updated_by_device: state.deviceId,
-      shared_settings: mergedShared,
+      shared_settings: { ...mergedShared, sync_history_limit: syncLimRaw },
       vocab: state.vocab,
       snippets: state.snippets,
-      history: state.history.slice(0, 100)
+      history: state.history.slice(0, syncLim),
+      medical_favorites: mergedMedFavs,
+      med_code_history: mergedMedHist.slice(0, 50)
     };
     await driveUploadJson(SYNC_MAIN_FILENAME, merged, fid);
-    if (Array.isArray(remote.med_code_history) && typeof window.setWebMedCodeHistory === 'function') {
-      window.setWebMedCodeHistory(remote.med_code_history);
+    if (typeof window.setWebMedCodeHistory === 'function') {
+      window.setWebMedCodeHistory(mergedMedHist.slice(0, 50));
     }
-    saveState(); syncUiFromState(); renderVocabAndSnippets();
-    const medCnt = Array.isArray(remote.med_code_history) ? remote.med_code_history.length : 0;
+    saveState(); syncUiFromState(); renderVocabAndSnippets(); renderHistory();
+    const medCnt = mergedMedHist.length;
     st.className = 'status ok';
-    st.textContent = `✅ 雲端同步完成！詞庫 ${state.vocab.length} 筆、片語 ${state.snippets.length} 筆${medCnt ? `、醫療編碼 ${medCnt} 診` : ''}已與電腦／手機版對齊。`;
-    showToast('✅ Google Drive 雙向同步完成');
+    st.textContent = `雲端同步完成：詞庫 ${state.vocab.length} 筆、片語 ${state.snippets.length} 筆、紀錄 ${Math.min(state.history.length, syncLim)} 筆${medCnt ? `、醫療編碼 ${medCnt} 診` : ''}已對齊。`;
+    showToast('Google Drive 雙向同步完成');
   } catch (err) {
     st.className = 'status err'; st.textContent = '❌ 同步失敗：' + err.message;
   }

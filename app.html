@@ -3,19 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Typeless TW Web v2.37.3 — 跨平台 AI 語音輸入、查注音、口譯與雲端接力</title>
+  <title>Typeless TW Web v2.38.0 — 跨平台 AI 語音輸入、查注音、口譯與雲端接力</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <meta id="metaThemeColor" name="theme-color" content="#ffffff" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <script>(function(){try{var s=localStorage.getItem('ttw_web_theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content',d?'#141923':'#ffffff');}catch(_){}})();</script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <link rel="stylesheet" href="app.css?v=2372">
+  <link rel="stylesheet" href="app.css?v=2380">
 </head>
 <body>
   <div class="header">
-    <h1>Typeless TW <span class="ver-pill">Web v2.37.3</span></h1>
+    <h1>Typeless TW <span class="ver-pill">Web v2.38.0</span></h1>
     <div class="header-actions">
+      <button class="header-btn" onclick="openSpotlightSearch()" title="全站快速搜尋（Ctrl+K）">快速搜尋 <span class="kbd" style="margin-left:4px;font-size:10.5px;">Ctrl+K</span></button>
       <button id="hdrUiModeBtn" class="header-btn" onclick="toggleWebUiMode()">進階／醫療</button>
       <button id="hdrThemeBtn" class="header-btn" onclick="toggleWebTheme()">深色模式</button>
       <button id="hdrGoogleBtn" class="header-btn" onclick="onHeaderGoogleClick()">Google 同步</button>
@@ -44,16 +45,19 @@
   </div>
 
   <div class="wrap">
-    <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('voice', this)">語音輸入</button>
-      <button class="tab-btn" onclick="switchTab('interp', this)">雙向口譯</button>
-      <button class="tab-btn" onclick="switchTab('zhuyin', this); onZhuyinTabOpened()">查注音</button>
-      <button class="tab-btn" onclick="switchTab('file', this)">錄音檔／SRT</button>
-      <button id="tabBtnMed" class="tab-btn" onclick="switchTab('med', this); renderWebMedHistory()">醫療編碼</button>
-      <button class="tab-btn" onclick="switchTab('vocab', this)">詞庫與片語</button>
-      <button id="tabBtnSync" class="tab-btn" onclick="switchTab('sync', this)">同步／設定</button>
-      <button class="tab-btn tab-btn-danger" onclick="wipeWebKeysAndData()" title="離開公用電腦前立即抹除所有金鑰與紀錄">清除金鑰</button>
-    </div>
+    <div class="app-shell">
+      <nav class="tabs" aria-label="主要導覽">
+        <button class="tab-btn active" onclick="switchTab('voice', this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>語音輸入</button>
+        <button class="tab-btn" onclick="switchTab('interp', this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>雙向口譯</button>
+        <button class="tab-btn" onclick="switchTab('zhuyin', this); onZhuyinTabOpened()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>查注音</button>
+        <button class="tab-btn" onclick="switchTab('file', this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>錄音檔／SRT</button>
+        <button class="tab-btn" onclick="switchTab('clip', this); if(typeof renderWebClipboard==='function') renderWebClipboard();"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>剪貼簿歷史</button>
+        <button id="tabBtnMed" class="tab-btn" onclick="switchTab('med', this); renderWebMedHistory(); if(typeof renderMedFavorites==='function') renderMedFavorites();"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>醫療編碼</button>
+        <button class="tab-btn" onclick="switchTab('vocab', this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>詞庫與片語</button>
+        <button id="tabBtnSync" class="tab-btn" onclick="switchTab('sync', this); if(typeof renderLocalSnapshots==='function') renderLocalSnapshots();"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>同步／設定／紀錄</button>
+        <button class="tab-btn tab-btn-danger" onclick="wipeWebKeysAndData()" title="離開公用電腦前立即抹除所有金鑰與紀錄"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>清除金鑰</button>
+      </nav>
+      <main class="main-content">
 
     <!-- 1. 語音輸入 -->
     <div id="tab-voice" class="section active">
@@ -114,10 +118,21 @@
         <!-- 講完快修浮動工具列 -->
         <div class="quick-bar">
           <button class="btn btn-sm btn-outline" onclick="undoVoiceOutput()">復原</button>
-          <button class="btn btn-sm btn-outline" onclick="quickRewrite('formal')">更正式</button>
-          <button class="btn btn-sm btn-outline" onclick="quickRewrite('casual')">更親切</button>
-          <button class="btn btn-sm btn-outline" onclick="quickRewrite('bullets')">條列重點</button>
-          <button class="btn btn-sm btn-outline" onclick="quickRewrite('translate')">翻譯</button>
+          <div class="quick-pop-wrap">
+            <button class="btn btn-sm btn-outline" onclick="toggleQuickPop('popQuickTone', event)">轉換語氣 ▾</button>
+            <div id="popQuickTone" class="quick-pop-menu">
+              <button type="button" class="quick-pop-item" onclick="quickRewriteTone('natural')">自然日常</button>
+              <button type="button" class="quick-pop-item" onclick="quickRewriteTone('casual_chat')">輕鬆聊天</button>
+              <button type="button" class="quick-pop-item" onclick="quickRewriteTone('concise_bullets')">重點條列</button>
+              <button type="button" class="quick-pop-item" onclick="quickRewriteTone('polite_business')">禮貌商務</button>
+              <button type="button" class="quick-pop-item" onclick="quickRewriteTone('warm_explain')">溫暖好懂</button>
+              <button type="button" class="quick-pop-item" onclick="quickRewriteTone('medical_formal')">專業正式</button>
+            </div>
+          </div>
+          <div class="quick-pop-wrap">
+            <button class="btn btn-sm btn-outline" onclick="toggleQuickPop('popQuickTrans', event)">翻譯 ▾</button>
+            <div id="popQuickTrans" class="quick-pop-menu"></div>
+          </div>
           <button class="btn btn-sm btn-outline" onclick="speakVoiceOutput()">朗讀</button>
           <button class="btn btn-sm btn-outline" onclick="openShadowFromVoice()">跟讀</button>
           <button class="btn btn-sm btn-primary" onclick="copyEl('voiceOutput')">複製</button>
@@ -218,6 +233,27 @@
       </div>
     </div>
 
+    <!-- 3.5. 剪貼簿歷史（對齊 Android 鍵盤剪貼簿：釘選／搜尋／一鍵復原） -->
+    <div id="tab-clip" class="section">
+      <div class="card">
+        <h2>剪貼簿歷史</h2>
+        <div class="row">
+          <input type="text" id="clipSearchInput" placeholder="搜尋剪貼簿歷史..." style="flex:1;min-width:180px;" oninput="renderWebClipboard()" />
+          <button class="btn btn-sm btn-primary" onclick="captureSystemClipboard()">收錄目前剪貼簿</button>
+          <button class="btn btn-sm btn-outline" onclick="clearUnpinnedClips()">清除未釘選</button>
+        </div>
+        <div id="clipUndoBanner" class="undo-banner">
+          <span id="clipUndoText">已清除剪貼簿紀錄</span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button class="btn btn-sm btn-primary" onclick="undoClipAction()">復原</button>
+            <button class="chip-x" onclick="dismissClipUndo()" aria-label="關閉">×</button>
+          </div>
+        </div>
+        <div id="clipHistoryList"></div>
+        <p class="hint" style="margin-top:8px;">每次在網頁版點擊「複製」皆會自動收錄；開啟「無痕模式」時自動暫停記錄。</p>
+      </div>
+    </div>
+
     <!-- 4. 詞庫與片語 -->
     <div id="tab-vocab" class="section">
       <div class="card">
@@ -228,6 +264,14 @@
           <input type="text" id="vCat" placeholder="分類（選填）" style="flex:0.6;min-width:90px;" />
           <button class="btn btn-primary" onclick="addVocabItem()">新增</button>
         </div>
+        <div class="row">
+          <input type="text" id="vocabSearchInput" placeholder="搜尋詞庫或別名..." style="flex:1;min-width:150px;" oninput="renderVocabAndSnippets()" />
+          <button class="btn btn-sm btn-outline" onclick="openBatchVocabModal()">批次貼上</button>
+          <button class="btn btn-sm btn-outline" onclick="openAiVocabRecommend()">AI 智慧推薦</button>
+          <button class="btn btn-sm btn-outline" onclick="deduplicateVocab()">一鍵去重</button>
+          <button class="btn btn-sm btn-outline" onclick="renameVocabCategory()">修改分類名稱</button>
+        </div>
+        <div id="vocabCatFilterBar" class="filter-row"></div>
         <div id="vocabList"></div>
         <p class="hint" style="margin-top:10px;">點擊任一詞彙膠囊可帶回上方編輯；詞庫自動同步至電腦／手機版並注入 AI 精修提示詞。</p>
       </div>
@@ -238,6 +282,14 @@
           <input type="text" id="snTrigger" placeholder="觸發詞（如：診所地址、簽名檔）" style="flex:0.8;min-width:130px;" />
           <input type="text" id="snContent" placeholder="展開內容（點擊片語或口述觸發詞即自動帶出）" style="flex:1.8;min-width:200px;" />
           <button class="btn btn-primary" onclick="addSnippetItem()">新增</button>
+        </div>
+        <div class="filter-row" style="margin-top:0;margin-bottom:8px;">
+          <span class="hint" style="margin:0;">插入動態變數：</span>
+          <button type="button" class="var-chip" onclick="insertSnippetVar('{今天日期}')">{今天日期}</button>
+          <button type="button" class="var-chip" onclick="insertSnippetVar('{明天日期}')">{明天日期}</button>
+          <button type="button" class="var-chip" onclick="insertSnippetVar('{下週同日}')">{下週同日}</button>
+          <button type="button" class="var-chip" onclick="insertSnippetVar('{星期幾}')">{星期幾}</button>
+          <button type="button" class="var-chip" onclick="insertSnippetVar('{現在時間}')">{現在時間}</button>
         </div>
         <div id="snippetList" class="snippet-list"></div>
       </div>
@@ -277,13 +329,29 @@
       </div>
     </div>
 
-    <!-- 4.5. 50 診醫療編碼歷史 -->
+    <!-- 4.5. 醫療編碼（即時 AI 預測＋常用收藏＋50 診雲端歷史） -->
     <div id="tab-med" class="section">
+      <div class="card">
+        <h2>即時 AI 預測 ICD-10 診斷碼與健保碼</h2>
+        <textarea id="medPredictInput" style="min-height:84px;margin-bottom:8px;" placeholder="輸入或貼上病歷摘要、主訴或處置內容（如：妊娠 32 週合併妊娠高血壓、產檢超音波）..."></textarea>
+        <div class="row" style="margin-bottom:6px;">
+          <button class="btn btn-primary" onclick="runWebMedPredict()">立即預測編碼</button>
+          <button class="btn btn-outline" onclick="document.getElementById('medPredictInput').value='';document.getElementById('medPredictResult').innerHTML='';">清空</button>
+          <label class="check-lbl"><input type="checkbox" id="chkWebIcdNoDot" onchange="toggleWebIcdNoDot(this.checked); if(typeof renderMedFavorites==='function') renderMedFavorites();"> 複製 ICD-10 不含小數點</label>
+        </div>
+        <div id="medPredictStatus" class="status">預測結果自動寫入下方 50 診歷史，點擊膠囊一鍵複製、點「＋」加入常用收藏。</div>
+        <div id="medPredictResult"></div>
+      </div>
+
+      <div class="card">
+        <h2>常用診斷碼／健保碼收藏夾</h2>
+        <div id="medFavList" class="med-pill-row"></div>
+      </div>
+
       <div class="card">
         <h2>50 診醫療編碼歷史（ICD-10／健保碼） <span id="medHistCount" class="ver-pill">0 診</span></h2>
         <div class="row">
           <input type="text" id="medSearchInput" placeholder="搜尋 ICD-10 代碼、健保碼或病歷關鍵字..." style="flex:1;min-width:180px;" oninput="renderWebMedHistory()" />
-          <label class="check-lbl"><input type="checkbox" id="chkWebIcdNoDot" onchange="toggleWebIcdNoDot(this.checked)"> 複製 ICD-10 不含小數點</label>
           <button class="btn btn-sm btn-primary" onclick="if(typeof syncGoogleDriveNow==='function') syncGoogleDriveNow();">同步雲端最新 50 診</button>
         </div>
         <p class="hint" style="margin-bottom:10px;">點擊任一 ICD-10 或健保碼膠囊即可一鍵複製；與 Windows／Android 版 50 診雲端歷史即時互通。</p>
@@ -299,11 +367,20 @@
           <div id="googleStatus" class="status" style="margin:0;flex:1;min-width:220px;">尚未登入 Google 帳號。登入後可與電腦版／手機版雙向同步詞庫、片語、設定與歷史紀錄。</div>
           <span id="cloudSummaryCounts" class="cloud-summary-counts">詞庫 0 筆 · 片語 0 筆 · 紀錄 0 筆</span>
         </div>
-        <div class="row" style="margin-bottom:6px;">
+        <div class="row" style="margin-bottom:8px;">
           <button id="btnGoogleLogin" class="btn btn-primary" onclick="googleSignIn()">使用 Google 帳號登入</button>
           <button id="btnGoogleSync" class="btn btn-primary" style="display:none;" onclick="syncWithGoogleDrive()">立即雙向同步</button>
           <button id="btnPollRelay" class="btn btn-outline" style="display:none;" onclick="pollRelayFromDrive()">接收電腦傳來的文字</button>
           <button id="btnGoogleLogout" class="btn btn-outline" style="display:none;" onclick="googleSignOut()">登出</button>
+          <div style="display:inline-flex;align-items:center;gap:6px;margin-left:auto;">
+            <span class="hint" style="margin:0;">每次同步</span>
+            <select id="syncHistoryLimitSelect" style="width:auto;min-width:96px;padding:6px 10px;" onchange="onSyncLimitChanged(this.value)">
+              <option value="50">50 組</option>
+              <option value="100" selected>100 組</option>
+              <option value="200">200 組</option>
+              <option value="0">全部</option>
+            </select>
+          </div>
         </div>
         <details style="margin-top:6px;">
           <summary style="cursor:pointer;font-size:12px;color:var(--muted);">進階：自架站專用 OAuth Client ID（一般使用者免填）</summary>
@@ -353,6 +430,15 @@
       </div>
 
       <div class="card">
+        <h2>零遺失保險：本機滾動設定快照與系統健檢</h2>
+        <div class="row">
+          <button class="btn btn-sm btn-primary" onclick="createLocalSnapshot('手動建立');showToast('已建立本機快照')">立即建立本機快照</button>
+          <button class="btn btn-sm btn-outline" onclick="runWebHealthCheck()">一鍵系統健檢</button>
+        </div>
+        <div id="localSnapList"></div>
+      </div>
+
+      <div class="card">
         <h2>語音輸入歷史紀錄與統計</h2>
         <div class="stat-grid">
           <div class="stat-box"><div id="statCount" class="stat-num">0</div><div class="stat-lbl">累計口述次數</div></div>
@@ -360,7 +446,9 @@
           <div class="stat-box"><div id="statSaved" class="stat-num">0 分</div><div class="stat-lbl">估計省下打字時間</div></div>
         </div>
         <div class="row">
-          <input type="text" id="histSearch" placeholder="搜尋歷史紀錄..." oninput="renderHistory()" style="flex:1;" />
+          <input type="text" id="histSearch" placeholder="搜尋歷史紀錄..." oninput="renderHistory()" style="flex:1;min-width:160px;" />
+          <button id="btnHistStarFilter" class="filter-pill" onclick="toggleHistStarFilter()">僅看星號</button>
+          <button id="btnHistMerge" class="btn btn-sm btn-outline" onclick="mergeSelectedHistory()">合併勾選</button>
           <button class="btn btn-sm btn-outline" onclick="deduplicateHistory()">一鍵去重</button>
           <button class="btn btn-sm btn-outline" onclick="exportHistoryMd()">匯出紀錄</button>
           <button class="btn btn-sm btn-outline" onclick="clearHistory()">清空</button>
@@ -374,6 +462,8 @@
         </div>
         <div id="historyList"></div>
       </div>
+    </div>
+      </main>
     </div>
   </div>
 
@@ -1462,9 +1552,57 @@ async function runHistoryRewrite() {
     <div id="shadowResult" style="max-height:240px;overflow-y:auto;padding:12px 14px;border-radius:12px;background:var(--sub-bg);border:1px solid var(--border);font-size:13.5px;line-height:1.65;"></div>
   </div>
 </div>
+<div id="spotlightModal" class="modal-backdrop" onclick="if(event.target===this)closeSpotlightSearch()">
+  <div class="modal-card spotlight-card">
+    <input id="spotlightInput" type="text" class="spotlight-input" placeholder="搜尋歷史紀錄、常用片語或專有名詞（Enter 直接複製、Esc 關閉）..." oninput="renderSpotlightResults()" onkeydown="onSpotlightKeydown(event)" />
+    <div id="spotlightList" class="spotlight-list"></div>
+  </div>
+</div>
+<div id="batchVocabModal" class="modal-backdrop" onclick="if(event.target===this)closeBatchVocabModal()">
+  <div class="modal-card" style="max-width:520px;width:92%;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 style="margin:0;font-size:16.5px;">批次貼上詞彙</h3>
+      <button class="chip-x" style="width:28px;height:28px;font-size:17px;" onclick="closeBatchVocabModal()" aria-label="關閉">×</button>
+    </div>
+    <p class="hint" style="margin:0 0 8px;">每行一筆，支援 <code>正確詞=別名1,別名2</code> 或直接輸入專有名詞。</p>
+    <input id="batchVocabCat" type="text" placeholder="統一分類（選填，如：醫療、人名）" style="margin-bottom:8px;" />
+    <textarea id="batchVocabText" style="min-height:140px;margin-bottom:10px;" placeholder="子癇前症=子癲前症,紙賢前症&#10;程小姐=陳小姐&#10;Typeless TW"></textarea>
+    <div class="row" style="justify-content:flex-end;margin-bottom:0;">
+      <button class="btn btn-sm btn-outline" onclick="closeBatchVocabModal()">取消</button>
+      <button class="btn btn-sm btn-primary" onclick="applyBatchVocab()">批次加入</button>
+    </div>
+  </div>
+</div>
+<div id="aiVocabModal" class="modal-backdrop" onclick="if(event.target===this)closeAiVocabModal()">
+  <div class="modal-card" style="max-width:540px;width:92%;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 style="margin:0;font-size:16.5px;">AI 智慧推薦詞彙</h3>
+      <button class="chip-x" style="width:28px;height:28px;font-size:17px;" onclick="closeAiVocabModal()" aria-label="關閉">×</button>
+    </div>
+    <div id="aiVocabStatus" class="hint" style="margin:0 0 10px;"></div>
+    <div id="aiVocabList" style="max-height:280px;overflow-y:auto;margin-bottom:10px;"></div>
+    <div class="row" style="justify-content:flex-end;margin-bottom:0;">
+      <button class="btn btn-sm btn-outline" onclick="closeAiVocabModal()">關閉</button>
+      <button class="btn btn-sm btn-primary" onclick="acceptAiVocabSelected()">加入所選</button>
+    </div>
+  </div>
+</div>
+<div id="healthModal" class="modal-backdrop" onclick="if(event.target===this)closeHealthModal()">
+  <div class="modal-card" style="max-width:500px;width:92%;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 style="margin:0;font-size:16.5px;">一鍵系統健檢</h3>
+      <button class="chip-x" style="width:28px;height:28px;font-size:17px;" onclick="closeHealthModal()" aria-label="關閉">×</button>
+    </div>
+    <div id="healthList" style="margin-bottom:10px;"></div>
+    <div class="row" style="justify-content:flex-end;margin-bottom:0;">
+      <button class="btn btn-sm btn-primary" onclick="closeHealthModal()">完成</button>
+    </div>
+  </div>
+</div>
 <script src="voice-engine.js?v=2372"></script>
 <script src="srt-engine.js?v=2372"></script>
-<script src="cloud-sync.js?v=2372"></script>
+<script src="cloud-sync.js?v=2380"></script>
 <script src="zhuyin-med-web.js?v=2372"></script>
+<script src="web-pro-modules.js?v=2380"></script>
 </body>
 </html>

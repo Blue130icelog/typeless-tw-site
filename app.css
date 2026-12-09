@@ -62,34 +62,57 @@
     }
     .header-btn:hover, .header a:hover { background: var(--btn-sec-hover); }
 
-    .wrap { max-width: 1120px; margin: 16px auto 44px; padding: 0 14px; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 16px 14px 48px; }
+    .app-shell { display: flex; flex-direction: column; gap: 14px; }
+    .main-content { flex: 1; min-width: 0; }
 
-    /* Segmented Pill Tabs */
-    .tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+    /* Segmented Pill Tabs (Mobile/Tablet Horizontal Rail, Desktop 210px Left Sidebar) */
+    .tabs {
+      display: flex; gap: 6px; margin-bottom: 0;
+      flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none; padding-bottom: 2px;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
     .tab-btn {
-      flex: 1; min-width: 102px; padding: 9px 10px;
+      flex: 0 0 auto; padding: 8px 13px; white-space: nowrap;
       border: 1px solid var(--border); background: var(--card);
       border-radius: 10px; font-weight: 600; font-size: 13px; color: var(--muted);
-      cursor: pointer; transition: background-color .14s, color .14s, border-color .14s, transform .1s;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+      transition: background-color .14s, color .14s, border-color .14s, transform .1s;
     }
-    @media (max-width: 640px) {
-      .tabs {
-        flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
-        scrollbar-width: none; padding-bottom: 2px;
-      }
-      .tabs::-webkit-scrollbar { display: none; }
-      .tab-btn { flex: 0 0 auto; min-width: auto; padding: 8px 13px; white-space: nowrap; }
-    }
+    .tab-btn svg { flex-shrink: 0; opacity: .85; }
     .tab-btn:hover { background: var(--btn-sec-hover); color: var(--text); }
     .tab-btn.active {
       background: var(--cta-bg); color: var(--cta-fg); border-color: var(--cta-bg);
       font-weight: 700;
     }
+    .tab-btn.active svg { opacity: 1; }
     .tab-btn-danger {
       background: var(--danger-soft-bg); color: var(--danger-soft-fg);
       border-color: var(--danger-soft-border);
     }
     .tab-btn-danger:hover { filter: brightness(.96); color: var(--danger-soft-fg); }
+
+    @media (min-width: 960px) {
+      .app-shell { flex-direction: row; align-items: flex-start; gap: 18px; }
+      .tabs {
+        position: sticky; top: 68px; width: 210px; flex-shrink: 0;
+        flex-direction: column; flex-wrap: nowrap; overflow: visible;
+        background: var(--card); border: 1px solid var(--border);
+        border-radius: 14px; padding: 10px; gap: 4px;
+      }
+      .tab-btn {
+        width: 100%; justify-content: flex-start; padding: 9px 12px;
+        border: 1px solid transparent; background: transparent;
+      }
+      .tab-btn:hover { background: var(--btn-sec-hover); border-color: transparent; }
+      .tab-btn.active { background: var(--cta-bg); color: var(--cta-fg); border-color: var(--cta-bg); }
+      .tab-btn-danger {
+        margin-top: 8px; border-color: var(--danger-soft-border);
+        background: var(--danger-soft-bg);
+      }
+      .main-content { max-width: 960px; }
+    }
 
     /* Cards */
     .card {
@@ -425,3 +448,72 @@
       opacity: 0; pointer-events: none; transition: opacity .18s; z-index: 1400;
     }
     .toast.show { opacity: 1; }
+
+    /* Filter Pills (Vocab Categories / History Star Filter) */
+    .filter-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 8px 0 6px; }
+    .filter-pill {
+      background: var(--sub-bg); color: var(--muted);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 4px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
+      transition: background-color .12s, color .12s, border-color .12s;
+    }
+    .filter-pill:hover { color: var(--text); border-color: var(--border-strong); }
+    .filter-pill.active { background: var(--cta-bg); color: var(--cta-fg); border-color: var(--cta-bg); }
+
+    /* Quick-bar Popover (6-Tone / 25-Lang Translate) */
+    .quick-pop-wrap { position: relative; display: inline-flex; }
+    .quick-pop-menu {
+      position: absolute; bottom: calc(100% + 6px); left: 0; z-index: 600;
+      min-width: 210px; max-height: 270px; overflow-y: auto;
+      background: var(--card); border: 1px solid var(--border-strong);
+      border-radius: 12px; padding: 6px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, .26);
+      display: none; flex-direction: column; gap: 2px;
+    }
+    .quick-pop-menu.show { display: flex; animation: ttwFadeIn .12s ease-out; }
+    .quick-pop-item {
+      background: transparent; color: var(--text); border: none; border-radius: 8px;
+      padding: 7px 10px; font-size: 12.5px; font-weight: 500; text-align: left; cursor: pointer;
+    }
+    .quick-pop-item:hover { background: var(--btn-sec-hover); }
+
+    /* Spotlight Ctrl+K Search Modal */
+    .spotlight-card { max-width: 600px; padding: 14px; }
+    .spotlight-input {
+      font-size: 15px; padding: 11px 14px; margin-bottom: 10px;
+      background: var(--sub-bg); border: 1px solid var(--border-strong);
+    }
+    .spotlight-list { max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
+    .spotlight-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--sub-bg); cursor: pointer; text-align: left;
+      transition: border-color .12s, background-color .12s;
+    }
+    .spotlight-item:hover, .spotlight-item.active { border-color: var(--primary); background: var(--btn-sec-hover); }
+    .spotlight-badge {
+      font-size: 11px; font-weight: 600; color: var(--muted);
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 999px; padding: 2px 8px; flex-shrink: 0;
+    }
+
+    /* Clipboard History & Snapshots & Health Check */
+    .clip-card, .snap-row, .health-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--sub-bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px; margin-bottom: 7px;
+    }
+    .clip-text {
+      flex: 1; min-width: 0; font-size: 13px; color: var(--text);
+      white-space: pre-wrap; word-break: break-word; max-height: 72px; overflow: hidden;
+    }
+    .var-chip {
+      background: var(--sub-bg); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    .var-chip:hover { color: var(--text); border-color: var(--primary); }
+    .hist-select-cb { width: 15px; height: 15px; cursor: pointer; margin: 0 2px 0 0; }
+    .health-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .health-ok { background: var(--ok); }
+    .health-warn { background: var(--warn); }
+    .health-err { background: var(--danger); }
