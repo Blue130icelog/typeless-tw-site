@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T16:26:00+08:00",
+  "updated_at": "2026-12-09T16:56:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.53",
@@ -10,11 +10,11 @@
     "installer_sha256": "1cac7782fa03f546e371739d40b8d0bd3382c9a23cd6cdbf96482fbe72d1d37c"
   },
   "android": {
-    "version": "1.49.79",
-    "notes": "• 鍵盤頂部頁籤新增「滑過即切換（無震動靜音流暢切換）」：手指滑過語音／ㄅㄆㄇ／嘸蝦米／ABC／123／符號／剪貼簿，底下面板立即跟著無縫切換\n• 鎖定鍵盤「語音」與「剪貼簿」面板高度與打字分頁完全等高（零像素跳動），所有分頁切換再也不會忽高忽低\n• 「測試」分頁文字結果框改依 tabContainer 實際剩餘高度精準計算，剛好填滿畫面、免上下捲動即可看到底部所有按鈕（長文可在框內獨立捲動，且支援直橫向旋轉即時自適應）",
+    "version": "1.49.81",
+    "notes": "• 底部導覽列全面升級 5 顆極細 1.5dp 純向量線條圖示（齒輪／麥克風／書本／雲朵／時鐘），呈現 iOS 原生旗艦質感\n• 深色 ↔ 淺色主題切換新增柔和淡出／淡入過渡動畫並無縫對齊系統狀態列／導覽列底色，大幅減少閃爍感\n• 紀錄分頁「語音生產力統計」重製為三欄 KPI 精品指標卡；雲端「100 組」移除括號；設定「進階引擎與安全微調」移除副標；修復鍵盤「符號」與「剪貼簿」同時亮燈問題",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.79.apk",
-    "apk_size": 28733184,
-    "apk_sha256": "a3bc1a010a25ab7d817c83dd7ae446973535fd2bbf03d3884f4633ed7fca3833"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.81.apk",
+    "apk_size": 28735864,
+    "apk_sha256": "564b1be94ef76dd1479ab5a81805652753e3851a633e3e52f921d5d8c6961657"
   }
 }
