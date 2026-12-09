@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T18:32:00+08:00",
+  "updated_at": "2026-12-09T18:42:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.53",
@@ -10,11 +10,11 @@
     "installer_sha256": "1cac7782fa03f546e371739d40b8d0bd3382c9a23cd6cdbf96482fbe72d1d37c"
   },
   "android": {
-    "version": "1.49.92",
-    "notes": "• 設定分頁所有開關文字統一放大為一致的 14.5sp（消除「雙語對照輸出」與「語音翻譯完成後自動朗讀譯文」等字級落差）\n• 鍵盤打字面板像素高度改為本機持久化＋離屏預量測，徹底根治回到鍵盤從語音分頁切換其他輸入法時的上下跳動\n• 快捷選單「面對面雙向口譯」精簡為「雙向口譯」，並全面重製雙向口譯視窗對齊最新精品極簡深淺色設計（純向量圓形 × 關閉、純色主按鈕、高對比翻譯卡片與朗讀微膠囊）",
+    "version": "1.49.93",
+    "notes": "• 修復雙向口譯視窗在深色模式下兩顆主按鈕被舊版色碼映射轉暗、文字看不清楚的問題（高對比純白底黑字）\n• 「錄音／影片檔處理（AudioImportActivity）」與「查注音結果視窗（ZhuyinLookupActivity）」全面對齊最新深淺色精品極簡風（純向量圓形 × 關閉鈕、雙層扁平純色按鈕）\n• 全 App 設定小彈窗（新增詞彙／片語／再潤飾／確認框等）統一升級為 20dp 圓角無邊框卡片、統一圓角輸入框與雙層精品按鈕\n• 「雲端」分頁收斂為極簡雲端狀態摘要卡，帳號狀態、上次同步時間與詞庫／片語筆數一目了然",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.92.apk",
-    "apk_size": 28738168,
-    "apk_sha256": "f6400a08bd93af928b5b3658741e45d045233761b0bf95a42b589c0b9549af9a"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.93.apk",
+    "apk_size": 28739276,
+    "apk_sha256": "3cf90a0325ac97592b53541bea3d6f6159daf810b39b6197d6dbf988fa59bd1d"
   }
 }
