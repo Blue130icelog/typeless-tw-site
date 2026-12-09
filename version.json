@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-09T23:54:00+08:00",
+  "updated_at": "2026-12-10T00:05:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.11",
-    "notes": "• 右鍵選單 4 大分類標題升級 Linear／Raycast 風格（品牌微色小標＋右側延伸極細水平線），視覺更鮮明且選單高度更精簡\n• 設定視窗頂部標題列移除外框與卡片底色，升級無框透明頂部標頭\n• 全介面「紀錄 → 記錄」更正完成，並將所有翻譯語系數量改為依資料來源自動動態計算",
+    "version": "2.37.12",
+    "notes": "• 全介面名詞統一正字為「紀錄」（歷史紀錄／語音紀錄／紀錄，動詞保留「記錄」），與 Android 及網頁版 100% 統一對齊台灣繁體中文標準用法",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.11/TypelessTW_Setup_v2.37.11.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.11/TypelessTW.exe",
-    "installer_sha256": "160b88974c57c65b41222801ee8ff2e755c9c72db73240c55178517165abd29d"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.12/TypelessTW_Setup_v2.37.12.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.12/TypelessTW.exe",
+    "installer_sha256": "87f36853c6357b890b74d665bf067fda163aeb2d7b8164b02b5f46e8b4cd4068"
   },
   "android": {
     "version": "1.49.101",
