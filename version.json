@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T16:56:00+08:00",
+  "updated_at": "2026-12-09T17:08:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.53",
@@ -10,11 +10,11 @@
     "installer_sha256": "1cac7782fa03f546e371739d40b8d0bd3382c9a23cd6cdbf96482fbe72d1d37c"
   },
   "android": {
-    "version": "1.49.81",
-    "notes": "• 底部導覽列全面升級 5 顆極細 1.5dp 純向量線條圖示（齒輪／麥克風／書本／雲朵／時鐘），呈現 iOS 原生旗艦質感\n• 深色 ↔ 淺色主題切換新增柔和淡出／淡入過渡動畫並無縫對齊系統狀態列／導覽列底色，大幅減少閃爍感\n• 紀錄分頁「語音生產力統計」重製為三欄 KPI 精品指標卡；雲端「100 組」移除括號；設定「進階引擎與安全微調」移除副標；修復鍵盤「符號」與「剪貼簿」同時亮燈問題",
+    "version": "1.49.84",
+    "notes": "• 修復詞庫與紀錄分頁工具列按鈕在淺色／深色背景下融為一體看不清的問題（全面改為純白／深墨底＋1dp 細緻微框，在灰白頁底與白色卡片內皆清晰立體）\n• 全面移除設定分頁所有開關與選項下方的小字說明，改為極簡俐落單行主標題\n• 還原底部 5 分頁導覽列為清爽純文字微膠囊樣式與原本即時主題切換，並完整保留三欄 KPI 統計卡片、雲端「100 組」去括號與鍵盤雙亮燈修復",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.81.apk",
-    "apk_size": 28735864,
-    "apk_sha256": "564b1be94ef76dd1479ab5a81805652753e3851a633e3e52f921d5d8c6961657"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.84.apk",
+    "apk_size": 28733948,
+    "apk_sha256": "6b56ebdb1da40d1521d75a2c194d31595e6ce177030ef1f4fb1890227a0564e5"
   }
 }
