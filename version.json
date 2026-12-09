@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-09T21:58:00+08:00",
+  "updated_at": "2026-12-09T22:07:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.5",
-    "notes": "• 系統匣與懸浮球右鍵選單 100% 對齊 Android 快捷選單邏輯與「標籤：目前值」極簡格式\n• 新增「聲音來源」與「跨裝置剪貼簿同步」外層一鍵切換，雙語對照／純離線／紀錄／詞庫全面直達\n• 精控選單高度防 1080p 筆電溢位捲動，並於錄音失敗時自動顯示「重試上次失敗的錄音」安全網",
+    "version": "2.37.6",
+    "notes": "• 歷史紀錄「再潤飾 → 翻譯成指定語言」目標語言改為標準下拉選單（點選單中間任一處即可展開，與全站其他下拉選單一致）＋ 右側獨立自由輸入任意語言框",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.5/TypelessTW_Setup_v2.37.5.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.5/TypelessTW.exe",
-    "installer_sha256": "beed65f80162330c31a4370e9bb207f7b4096222bcb0d972964d1adfea43bd15"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.6/TypelessTW_Setup_v2.37.6.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.6/TypelessTW.exe",
+    "installer_sha256": "e65a2ce2903355624309257489fc929c9635d6415d11a5d1695a1b40c95c7029"
   },
   "android": {
     "version": "1.49.98",
