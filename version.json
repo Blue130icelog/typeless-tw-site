@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T17:44:00+08:00",
+  "updated_at": "2026-12-09T18:01:00+08:00",
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
     "version": "2.36.53",
@@ -10,11 +10,11 @@
     "installer_sha256": "1cac7782fa03f546e371739d40b8d0bd3382c9a23cd6cdbf96482fbe72d1d37c"
   },
   "android": {
-    "version": "1.49.88",
-    "notes": "• 緊縮鍵盤頂部頁籤列與標點符號列之間的垂直留白（由 12dp 收斂至 4dp），整體鍵盤更緊湊順眼\n• 設定頁醫療開關精簡更名為「懸浮框顯示 ICD-10 診斷碼」、「複製 ICD-10 代碼不含小數點」、「懸浮框顯示健保代碼」；右側數量下拉選單微調寬度與內距，完整顯示「5 個／10 個」不再截斷成「5..」\n• 詞庫卡片改為超緊湊單行排版：分類微標籤緊跟詞彙後方徹底消除中間大片空白，隱藏卡片上的別名與註記（點擊詞條仍可完整編輯）",
+    "version": "1.49.90",
+    "notes": "• 詞庫清單全面升級「依分類分組 ＋ 流式膠囊標籤牆（Flow Chip Cloud）」：每分類只顯示一次極簡標題與筆數，底下詞條依字數自動伸縮自然換行、0% 浪費空白，自動適應手機與平板寬度\n• 設定分頁刪除底部兩行「小技巧：下拉手機狀態列…」提示文字，畫面更俐落\n• 測試分頁按鈕文字精簡為「開始錄音」、「中英語輸入」與「翻譯」",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.88.apk",
-    "apk_size": 28734284,
-    "apk_sha256": "34f7b32fd7bce8d508a27d0de1bc53200ba6ec7ae39002d7232dbc1549102eb2"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.36.53/TypelessTW_Android_v1.49.90.apk",
+    "apk_size": 28735308,
+    "apk_sha256": "a338fe3c319b2d032a1bd8ff03e8daf2f669313f632263a5e850bc9c9cfa9a95"
   }
 }
