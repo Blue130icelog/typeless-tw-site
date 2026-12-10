@@ -40,18 +40,27 @@ function buildCustomInst() {
   return state.customInst.trim() ? `\n使用者自訂指令：${state.customInst.trim()}` : '';
 }
 
-async function callGeminiStream(parts, systemPrompt, onDelta) {
+async function callGeminiStream(parts, systemPrompt, onDelta, disableThinking = false) {
   if (!state.apiKey) throw new Error('請先至「☁️ 紀錄／同步／設定」填入 Gemini API Key！');
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${state.model}:streamGenerateContent?alt=sse`;
-  const resp = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': state.apiKey },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: systemPrompt }] },
-      contents: [{ role: 'user', parts }],
-      generationConfig: { temperature: 0.2 }
-    })
-  });
+  const useNoThink = disableThinking && String(state.model || '').toLowerCase().includes('flash');
+  const doFetch = (noThink) => {
+    const genConfig = { temperature: 0.2 };
+    if (noThink) genConfig.thinkingConfig = { thinkingBudget: 0 };
+    return fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': state.apiKey },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        contents: [{ role: 'user', parts }],
+        generationConfig: genConfig
+      })
+    });
+  };
+  let resp = await doFetch(useNoThink);
+  if (!resp.ok && resp.status === 400 && useNoThink) {
+    resp = await doFetch(false);
+  }
   if (!resp.ok) throw new Error(`Gemini API 錯誤（HTTP ${resp.status}）：${(await resp.text()).slice(0, 140)}`);
   const reader = resp.body.getReader();
   const dec = new TextDecoder('utf-8');
@@ -551,6 +560,7 @@ async function toggleVoiceRecord() {
       st.textContent = '✨ Gemini AI 串流精修中...';
       try {
         const { lang, bi, sys, userTxt } = buildModePrompt();
+        const fastDictateNoThink = mode === 'dictate' && (document.getElementById('polishLevel')?.value || 'medium') !== 'heavy';
         let finalTxt = '';
         if (prepolishTasks.length > 0 && (mode === 'dictate' || mode === 'translate')) {
           try {
@@ -600,7 +610,8 @@ async function toggleVoiceRecord() {
                     ? joinPolishedWebSegments(previewList, mode, lang.id, bi)
                     : previewList.join('\n\n');
                   syncVoiceOutputView(out, true);
-                }
+                },
+                fastDictateNoThink
               );
               if (part && part.trim()) partTexts.push(part.trim());
             }
@@ -613,7 +624,7 @@ async function toggleVoiceRecord() {
             finalTxt = await callGeminiStream(parts, sys, partial => {
               out.value = partial;
               syncVoiceOutputView(out, true);
-            });
+            }, fastDictateNoThink);
           }
         }
         if (!finalTxt) {
