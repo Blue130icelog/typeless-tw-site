@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-11T00:25:00+08:00",
+  "updated_at": "2026-12-11T00:36:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.18",
-    "notes": "• 全新推出「AI 影片粗剪」設定左側獨立分頁＋右鍵選單「常用工具 → AI 影片粗剪」一鍵直達：支援文字改稿式粗剪、AI 自動偵測重講 NG 句與口吃、YouTube 章節與單機位跳切微縮放（100% ↔ 107%）\n• 無損匯出 DaVinci Resolve Studio 標準 FCPXML 1.10 ＋ 完全同步新版 SRT，支援 Studio API 一鍵直推，並內建長片 AI 精華短片（9:16 Shorts / Reels）挖掘",
+    "version": "2.37.19",
+    "notes": "• 將「AI 影片粗剪」左側分頁移至「歷史紀錄」上方，同步更新右鍵選單與 Google 雲端快照索引\n• 修復 9:16 精華短片 FCPXML 原片比例分離宣告（r_src vs r1 防壓扁）、手動勾選或切換節奏時 YouTube 章節即時重算，以及 AI 回傳非標準 JSON 容錯解析",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.18/TypelessTW_Setup_v2.37.18.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.18/TypelessTW.exe",
-    "installer_sha256": "880cd1009a78590ff067de5f7e6c4e7f3c9a196d75e30d96e493fcd7552cfa90"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.19/TypelessTW_Setup_v2.37.19.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.19/TypelessTW.exe",
+    "installer_sha256": "227a1b59fbd29d54b545877f27738f91cb27e9ba6b578d650070bd7f9aeaa6af"
   },
   "android": {
-    "version": "1.49.124",
-    "notes": "• 全新推出 Phase 4「AI 粗剪短片」手機端文字快剪（影音檔處理頁）：免電腦、免肥大 FFmpeg，以 Google 官方輕量 AndroidX Media3 Transformer 硬體加速拼接\n• 共用 AI 自動偵測重講 NG 句與口吃贅詞，點選句卡即可刪字剪片，一鍵輸出乾淨 MP4 存入手機相簿（Movies/TypelessTW）並同步儲存時間軸對齊的新版 SRT",
+    "version": "1.49.125",
+    "notes": "• 修復 AI 粗剪短片同步 SRT 時間軸重算於句尾邊界可能觸發 coerceIn 崩潰的潛在 Bug\n• 強化 AI 粗剪回傳 JSON 容錯解析（未包程式碼區塊亦能穩定擷取）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.18/TypelessTW_Android_v1.49.124.apk",
-    "apk_size": 31038637,
-    "apk_sha256": "d0aca23ad07e0d25f14c42e19ecd14c05ee34d3b5962c904a1663a9469429d68"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.19/TypelessTW_Android_v1.49.125.apk",
+    "apk_size": 31038441,
+    "apk_sha256": "4fdab274ab3813c38f58b4bfdc0aa77de5f8c7056e511375d930dd756b498ed4"
   }
 }
