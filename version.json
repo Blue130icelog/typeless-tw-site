@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-11T02:05:00+08:00",
+  "updated_at": "2026-12-11T02:16:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.25",
-    "notes": "• 真實詞級毫秒時間軸全鏈透傳（Deepgram／Whisper TimedWord → CutCue.words → 逐字卡拉 OK ASS {\\k}），講話忽快忽慢依然 100% 咬死每個字嘴型\n• 新增 Descript 級「句中刪字」互動膠囊視窗（雙擊任一句即可單字點刪，輸出 MP4 與 FCPXML 精準切除該 0.3 秒），並全面去括號極簡精修所有按鈕與選項",
+    "version": "2.37.26",
+    "notes": "• 完整打包 Qt6Multimedia.dll、Qt6MultimediaWidgets.dll、Qt6OpenGLWidgets.dll、QtMultimedia.pyd、QtMultimediaWidgets.pyd 與多媒體外掛（ffmpegmediaplugin／windowsmediaplugin），內建影片跳切預覽播放器於正式安裝版 100% 啟用\n• 將 AI 影片粗剪左側按鈕拆為篩選列與操作列兩列，徹底修正「句中刪字」、「全部保留」按鈕文字被截斷的問題",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.25/TypelessTW_Setup_v2.37.25.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.25/TypelessTW.exe",
-    "installer_sha256": "1723407d77f7f6ebae350c9094470e5cb5111a4bfc36a14ee3a1713690ef5610"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.26/TypelessTW_Setup_v2.37.26.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.26/TypelessTW.exe",
+    "installer_sha256": "1c2a33b244c48cd4be83c2445779d7cf39f04d4868ca938319c7193d4742b34b"
   },
   "android": {
     "version": "1.49.132",
