@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-11T02:27:00+08:00",
+  "updated_at": "2026-12-11T02:38:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.26",
-    "notes": "• 完整打包 Qt6Multimedia.dll、Qt6MultimediaWidgets.dll、Qt6OpenGLWidgets.dll、QtMultimedia.pyd、QtMultimediaWidgets.pyd 與多媒體外掛（ffmpegmediaplugin／windowsmediaplugin），內建影片跳切預覽播放器於正式安裝版 100% 啟用\n• 將 AI 影片粗剪左側按鈕拆為篩選列與操作列兩列，徹底修正「句中刪字」、「全部保留」按鈕文字被截斷的問題",
+    "version": "2.37.27",
+    "notes": "• 徹底根治 Windows 靜默自動更新因殘留行程鎖住 PySide6 DLL 導致半套覆蓋（QtMultimedia 未寫入）的問題，更新前自動清理殘留行程並加上安裝日誌\n• AI 影片粗剪左側篩選列（全部｜僅保留｜僅已刪）與操作列（句中刪字｜復原｜全部保留）整合為單一列＋細分隔線左右分組，字體完整零裁切",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.26/TypelessTW_Setup_v2.37.26.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.26/TypelessTW.exe",
-    "installer_sha256": "1c2a33b244c48cd4be83c2445779d7cf39f04d4868ca938319c7193d4742b34b"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.27/TypelessTW_Setup_v2.37.27.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.27/TypelessTW.exe",
+    "installer_sha256": "554e4874559e64212843a6949161000534a7b5ed9dda44d9dd9a5696ce49b61e"
   },
   "android": {
     "version": "1.49.133",

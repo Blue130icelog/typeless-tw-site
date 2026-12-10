@@ -146,18 +146,19 @@
     </div>
 
     <div class="card">
-      <h2>Windows 電腦版 <span id="winBadge" class="badge">v2.37.26</span><span class="badge-perm">永久直連</span></h2>
+      <h2>Windows 電腦版 <span id="winBadge" class="badge">v2.37.27</span><span class="badge-perm">永久直連</span></h2>
       <p style="margin: 0; color: var(--muted); font-size: 14px;">支援 Windows 10 / 11（64 位元）｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
       <div class="btn-row">
-        <a id="winSetupBtn" class="btn btn-primary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.26/TypelessTW_Setup_v2.37.26.exe">下載標準安裝程式（推薦）</a>
-        <a id="winPortableBtn" class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.26/TypelessTW.exe">下載免安裝可攜版</a>
+        <a id="winSetupBtn" class="btn btn-primary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.27/TypelessTW_Setup_v2.37.27.exe">下載標準安裝程式（推薦）</a>
+        <a id="winPortableBtn" class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.27/TypelessTW.exe">下載免安裝可攜版</a>
       </div>
       <ul id="winLatestList">
-        <li><strong>最新更新（v2.37.26）</strong>：完整打包 <code>Qt6Multimedia.dll</code>、<code>Qt6MultimediaWidgets.dll</code>、<code>Qt6OpenGLWidgets.dll</code>、<code>QtMultimedia.pyd</code>、<code>QtMultimediaWidgets.pyd</code> 與多媒體外掛，內建影片跳切預覽播放器於正式安裝版 100% 啟用；左側按鈕拆為篩選列與操作列，徹底修正「句中刪字」、「全部保留」按鈕截字問題！</li>
+        <li><strong>最新更新（v2.37.27）</strong>：徹底根治 Windows 靜默自動更新因殘留行程鎖住 <code>PySide6</code> DLL 導致半套覆蓋（<code>QtMultimedia</code> 未寫入）的問題；AI 影片粗剪左側篩選列（全部｜僅保留｜僅已刪）與操作列（句中刪字｜復原｜全部保留）整合回單一列並加上極細分隔線左右分組，按鈕文字完整零裁切！</li>
       </ul>
       <details class="changelog-fold">
         <summary>展開過往版本更新紀錄</summary>
         <ul>
+        <li><strong>完整打包 QtMultimedia 多媒體外掛（v2.37.26）</strong>：完整打包 <code>Qt6Multimedia.dll</code>、<code>Qt6MultimediaWidgets.dll</code>、<code>Qt6OpenGLWidgets.dll</code>、<code>QtMultimedia.pyd</code>、<code>QtMultimediaWidgets.pyd</code> 與多媒體外掛。</li>
         <li><strong>真實詞級時間軸透傳＋句中刪字＋全介面極簡精修（v2.37.25）</strong>：Deepgram／Whisper 真實詞級毫秒時間戳全鏈透傳至逐字卡拉 OK；新增 Descript 級「句中刪字」互動膠囊視窗，並全面去括號極簡精修所有按鈕與選項。</li>
         <li><strong>逐字卡拉 OK＋AI 片頭鉤子＋BGM 自動閃避＋DeepSeek 置底（v2.37.24）</strong>：完整保留逐字時間軸，直出 MP4 支援逐字卡拉 OK 動態高亮、配樂 BGM 講話自動閃避與 AI 片頭鉤子，並將全軟體 AI 供應商排序統一把 DeepSeek 置於最後一位。</li>
         <li><strong>Whisper 429 全鏈自動備援＆環境健檢自動安裝教學（v2.37.23）</strong>：修復 OpenAI Whisper 沒餘額（HTTP 429）中斷轉字幕 Bug（Deepgram → 免費 Groq → OpenAI → 本機 Whisper 自動備援）；精簡更名「雙機位」、修復語音測試台「送至 AI 影片粗剪」跳錯分頁，並升級「環境健檢」自動安裝＋完整教學視窗。</li>
@@ -237,7 +238,7 @@
         </ul>
       </details>
       <div class="meta">
-        Setup SHA-256：<code id="winShaCode">1c2a33b244c48cd4be83c2445779d7cf39f04d4868ca938319c7193d4742b34b</code>
+        Setup SHA-256：<code id="winShaCode">554e4874559e64212843a6949161000534a7b5ed9dda44d9dd9a5696ce49b61e</code>
       </div>
     </div>
 
