@@ -11,11 +11,11 @@
     "installer_sha256": "d960e5fee1128bf4e2f3e796bcacf4c958faa5847fa2256b531eaa500b6a9b57"
   },
   "android": {
-    "version": "1.49.120",
-    "notes": "• 修復 Android 軟體鍵盤即時字幕時有時無的問題：調降輕聲人聲偵測門檻、僅在成功回傳預覽文字時推進音訊游標避免漏字、修復字幕展開時 ScrollView 與父層未重新排版以及 refreshUi 覆寫字色等 3 大根因",
+    "version": "1.49.121",
+    "notes": "• 依需求關閉 Android 語音鍵盤錄音期間的即時字幕（維持乾淨介面、波形與呼吸按鈕，講完一次送出完整文字，並保留 160 字分段貼上＋剪貼簿保底；懸浮球即時字幕不受影響）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.16/TypelessTW_Android_v1.49.120.apk",
-    "apk_size": 28764232,
-    "apk_sha256": "d02dcafe02dcad29f0e572c3c52b054fc05612300859555158709a86632fa33d"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.16/TypelessTW_Android_v1.49.121.apk",
+    "apk_size": 28763216,
+    "apk_sha256": "62bb2737900699aaed9bdd597ef81d31b898343835d6b9e662852531456a2fd2"
   }
 }
