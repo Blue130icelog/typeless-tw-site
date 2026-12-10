@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T11:18:00+08:00",
+  "updated_at": "2026-12-10T11:31:30+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,11 +11,11 @@
     "installer_sha256": "d960e5fee1128bf4e2f3e796bcacf4c958faa5847fa2256b531eaa500b6a9b57"
   },
   "android": {
-    "version": "1.49.107",
-    "notes": "• 升級「Gemini Flash 智慧思考分流加速」：一般口述（逐字稿／輕度／中度）與即時預覽自動關閉深度思考大幅提速秒回，重度重寫、語音改寫、翻譯與摘要保留深度思考\n• 鍵盤「重新送出」按鈕升級極簡霧灰配色，深／淺色皆與「點擊開始說話」清楚區隔；設定頁「儲存並套用全部設定」精簡為「儲存並套用」",
+    "version": "1.49.108",
+    "notes": "• Android 鍵盤語音分頁全面重構為「極簡黑白＋品牌靛藍」4 階段按鈕配色（待機黑／白高對比主鈕 → 錄音中品牌靛藍＋中性描邊取消 → 處理中柔霧靛藍＋淡珊瑚紅中斷 → 6 秒反悔期主次反轉亮起品牌靛藍「重新送出」），深／淺色主題完全對稱耐看",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.16/TypelessTW_Android_v1.49.107.apk",
-    "apk_size": 28759060,
-    "apk_sha256": "c477aacbf027eb09a3496823884489b4845847bfb6fe6b4fd8ef6f6bdf926f90"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.16/TypelessTW_Android_v1.49.108.apk",
+    "apk_size": 28759208,
+    "apk_sha256": "f1850c7f36616c1a5d68be190d0a5910127a013a5adcefff109313baeaf0591f"
   }
 }
