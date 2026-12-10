@@ -146,18 +146,19 @@
     </div>
 
     <div class="card">
-      <h2>Windows 電腦版 <span id="winBadge" class="badge">v2.37.27</span><span class="badge-perm">永久直連</span></h2>
+      <h2>Windows 電腦版 <span id="winBadge" class="badge">v2.37.28</span><span class="badge-perm">永久直連</span></h2>
       <p style="margin: 0; color: var(--muted); font-size: 14px;">支援 Windows 10 / 11（64 位元）｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
       <div class="btn-row">
-        <a id="winSetupBtn" class="btn btn-primary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.27/TypelessTW_Setup_v2.37.27.exe">下載標準安裝程式（推薦）</a>
-        <a id="winPortableBtn" class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.27/TypelessTW.exe">下載免安裝可攜版</a>
+        <a id="winSetupBtn" class="btn btn-primary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.28/TypelessTW_Setup_v2.37.28.exe">下載標準安裝程式（推薦）</a>
+        <a id="winPortableBtn" class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.28/TypelessTW.exe">下載免安裝可攜版</a>
       </div>
       <ul id="winLatestList">
-        <li><strong>最新更新（v2.37.27）</strong>：徹底根治 Windows 靜默自動更新因殘留行程鎖住 <code>PySide6</code> DLL 導致半套覆蓋（<code>QtMultimedia</code> 未寫入）的問題；AI 影片粗剪左側篩選列（全部｜僅保留｜僅已刪）與操作列（句中刪字｜復原｜全部保留）整合回單一列並加上極細分隔線左右分組，按鈕文字完整零裁切！</li>
+        <li><strong>最新更新（v2.37.28）</strong>：影片預覽播放器升級為 <code>QVideoSink</code> 防黑畫面畫布（徹底解決 Win11 Mica 透霧視窗內預覽全黑問題）並即時疊加目前播放到的字幕；新增「改錯字」按鈕與統一編輯字幕視窗（直接修正字幕錯字並同步更新詞級時間軸，支援 <code>Ctrl+Z</code> 復原）！</li>
       </ul>
       <details class="changelog-fold">
         <summary>展開過往版本更新紀錄</summary>
         <ul>
+        <li><strong>防半套更新鎖檔＋左側單列分組工具列（v2.37.27）</strong>：徹底根治靜默自動更新因殘留行程鎖住 <code>PySide6</code> DLL 導致半套覆蓋的問題；左側篩選列與操作列整合為單一列＋細分隔線左右分組。</li>
         <li><strong>完整打包 QtMultimedia 多媒體外掛（v2.37.26）</strong>：完整打包 <code>Qt6Multimedia.dll</code>、<code>Qt6MultimediaWidgets.dll</code>、<code>Qt6OpenGLWidgets.dll</code>、<code>QtMultimedia.pyd</code>、<code>QtMultimediaWidgets.pyd</code> 與多媒體外掛。</li>
         <li><strong>真實詞級時間軸透傳＋句中刪字＋全介面極簡精修（v2.37.25）</strong>：Deepgram／Whisper 真實詞級毫秒時間戳全鏈透傳至逐字卡拉 OK；新增 Descript 級「句中刪字」互動膠囊視窗，並全面去括號極簡精修所有按鈕與選項。</li>
         <li><strong>逐字卡拉 OK＋AI 片頭鉤子＋BGM 自動閃避＋DeepSeek 置底（v2.37.24）</strong>：完整保留逐字時間軸，直出 MP4 支援逐字卡拉 OK 動態高亮、配樂 BGM 講話自動閃避與 AI 片頭鉤子，並將全軟體 AI 供應商排序統一把 DeepSeek 置於最後一位。</li>
@@ -238,22 +239,23 @@
         </ul>
       </details>
       <div class="meta">
-        Setup SHA-256：<code id="winShaCode">554e4874559e64212843a6949161000534a7b5ed9dda44d9dd9a5696ce49b61e</code>
+        Setup SHA-256：<code id="winShaCode">a44be8d38bacee3ead9639d449392f815f47dc671d23c4bac3ccd5f25b17a618</code>
       </div>
     </div>
 
     <div class="card">
-      <h2>Android 手機／平板通用版 <span id="andBadge" class="badge">v1.49.133</span><span class="badge-perm">永久直連</span></h2>
-      <p id="andMetaLine" style="margin: 0; color: var(--muted); font-size: 14px;">檔案大小：29.6 MB（31,054,845 bytes）｜ 支援 Android 8 以上 ｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
+      <h2>Android 手機／平板通用版 <span id="andBadge" class="badge">v1.49.134</span><span class="badge-perm">永久直連</span></h2>
+      <p id="andMetaLine" style="margin: 0; color: var(--muted); font-size: 14px;">檔案大小：29.6 MB（31,054,665 bytes）｜ 支援 Android 8 以上 ｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
       <div class="btn-row">
-        <a id="andApkBtn" class="btn btn-teal" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.26/TypelessTW_Android_v1.49.133.apk">下載 Android 手機／平板通用 APK（GitHub 永久直連）</a>
+        <a id="andApkBtn" class="btn btn-teal" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.28/TypelessTW_Android_v1.49.134.apk">下載 Android 手機／平板通用 APK（GitHub 永久直連）</a>
       </div>
       <ul id="andLatestList">
-        <li><strong>最新更新（v1.49.133）</strong>：徹底根治 Android AI 影片粗剪時間軸偏移四大根因——新增 20ms 聲學能量波形對齊將句首尾鎖死在真實發聲點、補上 <code>SrtCue.words</code> 詞級透傳與 Whisper 巢狀 <code>segments.words</code> 解析，並修正句卡 <code>▶</code> 試看等待 <code>SEEK_CLOSEST</code> 完成才開始播放！</li>
+        <li><strong>最新更新（v1.49.134）</strong>：徹底根治 Android 影片抽音解碼 16kHz WAV 漏接 <code>MediaCodec.INFO_OUTPUT_FORMAT_CHANGED</code> 導致音軌變速失真（字幕聽錯＋時間軸整軌跑掉）的重大 Bug；升級抗混疊區間平均降採樣，並於 Whisper／Groq 與 Deepgram 鎖定台灣繁體中文與專有名詞詞庫提示！</li>
       </ul>
       <details class="changelog-fold">
         <summary>展開過往版本更新紀錄</summary>
         <ul>
+        <li><strong>20ms 聲學能量波形對齊＆詞級透傳＆精準試看（v1.49.133）</strong>：新增 20ms 聲學能量波形對齊、補上 <code>SrtCue.words</code> 詞級透傳與 Whisper 巢狀 <code>segments.words</code> 解析，並修正句卡試看等待 <code>SEEK_CLOSEST</code> 完成才開始播放。</li>
         <li><strong>真實詞級時間戳對齊＆介面去括號精簡（v1.49.132）</strong>：Android SRT 與 Media3 逐字高亮字幕升級支援真實詞級毫秒時間戳（<code>SrtCue.words</code>）精準對齊，並同步去括號精簡介面文案。</li>
         <li><strong>Media3 逐字卡拉 OK 動態高亮字幕（v1.49.131）</strong>：Android Media3 硬體燒錄字幕新增「逐字高亮（卡拉 OK Submagic 風）」樣式，講到哪個字瞬間變亮黃色高亮。</li>
         <li><strong>Whisper 429 自動備援＆長片 2 分鐘歸零對齊（v1.49.130）</strong>：修復 OpenAI 沒餘額卡死問題（Deepgram → 免費 Groq → OpenAI 自動備援）；長片自動解碼 16kHz WAV 啟用與 Windows 一致的 2 分鐘歸零 DP 詞級對齊，並補齊「環境健檢」逐步 Key 取得教學。</li>
@@ -377,7 +379,7 @@
         </ul>
       </details>
       <div class="meta">
-        Android APK SHA-256：<code id="andShaCode">15b968ea90f882eeb4db3f3aef4c0a0d897cfb9f266790a97865787e5076283a</code>
+        Android APK SHA-256：<code id="andShaCode">9d129f9460eb9aa6999eff9298eb16adb25161b4da342140d91038ccc0ec0cda</code>
       </div>
     </div>
 
