@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T11:31:30+08:00",
+  "updated_at": "2026-12-10T11:43:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,11 +11,11 @@
     "installer_sha256": "d960e5fee1128bf4e2f3e796bcacf4c958faa5847fa2256b531eaa500b6a9b57"
   },
   "android": {
-    "version": "1.49.108",
-    "notes": "• Android 鍵盤語音分頁全面重構為「極簡黑白＋品牌靛藍」4 階段按鈕配色（待機黑／白高對比主鈕 → 錄音中品牌靛藍＋中性描邊取消 → 處理中柔霧靛藍＋淡珊瑚紅中斷 → 6 秒反悔期主次反轉亮起品牌靛藍「重新送出」），深／淺色主題完全對稱耐看",
+    "version": "1.49.109",
+    "notes": "• Android 鍵盤語音分頁按鈕統一升級純實心雙主色系統：左側全流程（點擊開始說話／完成並送出／AI 整理中…）一律為品牌湛藍實心白字（移除多餘圓點），右側（取消／中斷／重新送出／重試）一律為柔和珊瑚紅實心白字，零描邊零淡底更俐落一致",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.16/TypelessTW_Android_v1.49.108.apk",
-    "apk_size": 28759208,
-    "apk_sha256": "f1850c7f36616c1a5d68be190d0a5910127a013a5adcefff109313baeaf0591f"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.16/TypelessTW_Android_v1.49.109.apk",
+    "apk_size": 28758920,
+    "apk_sha256": "a810e5feb1aeac52a34ab0e4450c7e087e375e5e9a267782d891d4988237ec8a"
   }
 }
