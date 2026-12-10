@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T00:36:00+08:00",
+  "updated_at": "2026-12-11T00:46:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,11 +11,11 @@
     "installer_sha256": "227a1b59fbd29d54b545877f27738f91cb27e9ba6b578d650070bd7f9aeaa6af"
   },
   "android": {
-    "version": "1.49.125",
-    "notes": "• 修復 AI 粗剪短片同步 SRT 時間軸重算於句尾邊界可能觸發 coerceIn 崩潰的潛在 Bug\n• 強化 AI 粗剪回傳 JSON 容錯解析（未包程式碼區塊亦能穩定擷取）",
+    "version": "1.49.126",
+    "notes": "• 徹底解決長影片字幕滑太久問題：原始 SRT 文字框鎖定最大高度並於粗剪時自動折疊（可一鍵展開）、句卡改為 300dp 獨立捲動區並新增「全部／僅保留／僅已刪除」3 顆篩選膠囊\n• 主按鈕更名「輸出 MP4 ＋ SRT」並置頂免滑到底，按下立即於按鈕上顯示即時進度百分比與 Toast；底層改先複製本機快取再交由 Media3 多段硬體拼接，根治小米／Android content:// 切割卡死無反應問題",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.19/TypelessTW_Android_v1.49.125.apk",
-    "apk_size": 31038441,
-    "apk_sha256": "4fdab274ab3813c38f58b4bfdc0aa77de5f8c7056e511375d930dd756b498ed4"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.19/TypelessTW_Android_v1.49.126.apk",
+    "apk_size": 31041893,
+    "apk_sha256": "01e0e0da013cbff72b07fb6b19628a7b2205ae4519fed717a0c2a6f81485a0b8"
   }
 }
