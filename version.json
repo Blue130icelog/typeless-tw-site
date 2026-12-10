@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T22:00:00+08:00",
+  "updated_at": "2026-12-11T00:25:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,11 +11,11 @@
     "installer_sha256": "880cd1009a78590ff067de5f7e6c4e7f3c9a196d75e30d96e493fcd7552cfa90"
   },
   "android": {
-    "version": "1.49.123",
-    "notes": "• 30–60 分鐘長錄音全方位強化：(1) 鍵盤與懸浮球錄音及 AI 整理期間自動維持螢幕常亮不休眠；(2) 50–65 秒換氣停頓點智慧切段減少斷句；(3) 單段網路閃斷自動重試最多 2 次；(4) 超過 1,000 字長文自動雙重備份系統剪貼簿",
+    "version": "1.49.124",
+    "notes": "• 全新推出 Phase 4「AI 粗剪短片」手機端文字快剪（影音檔處理頁）：免電腦、免肥大 FFmpeg，以 Google 官方輕量 AndroidX Media3 Transformer 硬體加速拼接\n• 共用 AI 自動偵測重講 NG 句與口吃贅詞，點選句卡即可刪字剪片，一鍵輸出乾淨 MP4 存入手機相簿（Movies/TypelessTW）並同步儲存時間軸對齊的新版 SRT",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.16/TypelessTW_Android_v1.49.123.apk",
-    "apk_size": 28765140,
-    "apk_sha256": "f4b4717a89c36bd5a76d46adf1a02440c98db8cecbf52fb6f686ba1d30f6d8f3"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.18/TypelessTW_Android_v1.49.124.apk",
+    "apk_size": 31038637,
+    "apk_sha256": "d0aca23ad07e0d25f14c42e19ecd14c05ee34d3b5962c904a1663a9469429d68"
   }
 }
