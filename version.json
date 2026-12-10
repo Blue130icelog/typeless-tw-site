@@ -3,12 +3,12 @@
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.16",
-    "notes": "• 升級「Gemini Flash 智慧思考分流加速」：一般口述（逐字稿／輕度／中度）與即時預覽自動關閉非必要深度思考（thinkingBudget=0）大幅提速秒回；重度重寫、語音改寫、翻譯與摘要保留深度思考維持最高品質",
+    "version": "2.37.18",
+    "notes": "• 全新推出「AI 影片粗剪」設定左側獨立分頁＋右鍵選單「常用工具 → AI 影片粗剪」一鍵直達：支援文字改稿式粗剪、AI 自動偵測重講 NG 句與口吃、YouTube 章節與單機位跳切微縮放（100% ↔ 107%）\n• 無損匯出 DaVinci Resolve Studio 標準 FCPXML 1.10 ＋ 完全同步新版 SRT，支援 Studio API 一鍵直推，並內建長片 AI 精華短片（9:16 Shorts / Reels）挖掘",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.16/TypelessTW_Setup_v2.37.16.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.16/TypelessTW.exe",
-    "installer_sha256": "d960e5fee1128bf4e2f3e796bcacf4c958faa5847fa2256b531eaa500b6a9b57"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.18/TypelessTW_Setup_v2.37.18.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.18/TypelessTW.exe",
+    "installer_sha256": "880cd1009a78590ff067de5f7e6c4e7f3c9a196d75e30d96e493fcd7552cfa90"
   },
   "android": {
     "version": "1.49.123",
