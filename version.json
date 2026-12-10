@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T10:34:00+08:00",
+  "updated_at": "2026-12-10T10:47:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,11 +11,11 @@
     "installer_sha256": "46596d8b5aab049f1ebe514a02e2d9fd834e84bcea8d4726a5858c41e90ec365"
   },
   "android": {
-    "version": "1.49.105",
-    "notes": "• 新增「AI 思考中強制中斷＋6 秒重新送出補救鍵」：處理中點懸浮球或紅色取消鈕立刻主動斷線回待機，錄音與思考中隱藏誤關浮條的 ✕ 按鈕\n• 新增「無有效人聲攔截」與「詞庫回音幻覺過濾」，杜絕誤觸時吐出自訂詞庫清單\n• 修復鍵盤「剪貼簿歷史／常用片語」卡片無法顯示的問題；AI 引擎排序統一為 Gemini → OpenAI → Claude → DeepSeek",
+    "version": "1.49.106",
+    "notes": "• 鍵盤「語音」分頁同步補齊「AI 處理中強制中斷＋6 秒反悔重新送出補救鍵」與無有效人聲攔截，送出後點取消或主按鈕即可主動斷線並可 6 秒內一鍵重送\n• 同步包含懸浮球強制中斷、詞庫回音幻覺過濾、剪貼簿／常用片語卡片修復與 AI 引擎排序統一",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.15/TypelessTW_Android_v1.49.105.apk",
-    "apk_size": 28755692,
-    "apk_sha256": "868afb38894e925070d36b6760dabd5d48b500f6a2b319832fc95a8b45408aaa"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.15/TypelessTW_Android_v1.49.106.apk",
+    "apk_size": 28757876,
+    "apk_sha256": "e1ed4ddc8a5702d83f8814b8bb386e4eb38d4f0fabcb66d05ea9730aee3f5792"
   }
 }
