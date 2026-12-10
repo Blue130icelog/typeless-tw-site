@@ -295,10 +295,10 @@
       </div>
 
       <div class="card">
-        <h2>全域自訂 AI 指令</h2>
+        <h2>自訂 AI 指令</h2>
         <textarea id="customInstInput" style="min-height:72px;" placeholder="例如：所有醫學專有名詞保留英文括號對照；一律使用敬語..."></textarea>
         <div class="row" style="margin-top:8px;margin-bottom:0;">
-          <button class="btn btn-primary btn-sm" onclick="saveSettings()">儲存自訂指令</button>
+          <button class="btn btn-primary btn-sm" onclick="saveSettings()">儲存</button>
         </div>
       </div>
     </div>
@@ -332,10 +332,10 @@
     <!-- 4.5. 醫療編碼（即時 AI 預測＋常用收藏＋50 診雲端歷史） -->
     <div id="tab-med" class="section">
       <div class="card">
-        <h2>即時 AI 預測 ICD-10 診斷碼與健保碼</h2>
+        <h2>讀取 ICD-10 診斷碼與健保碼</h2>
         <textarea id="medPredictInput" style="min-height:84px;margin-bottom:8px;" placeholder="輸入或貼上病歷摘要、主訴或處置內容（如：妊娠 32 週合併妊娠高血壓、產檢超音波）..."></textarea>
         <div class="row" style="margin-bottom:6px;">
-          <button class="btn btn-primary" onclick="runWebMedPredict()">立即預測編碼</button>
+          <button class="btn btn-primary" onclick="runWebMedPredict()">分析</button>
           <button class="btn btn-outline" onclick="document.getElementById('medPredictInput').value='';document.getElementById('medPredictResult').innerHTML='';">清空</button>
           <label class="check-lbl"><input type="checkbox" id="chkWebIcdNoDot" onchange="toggleWebIcdNoDot(this.checked); if(typeof renderMedFavorites==='function') renderMedFavorites();"> 複製 ICD-10 不含小數點</label>
         </div>
@@ -344,12 +344,12 @@
       </div>
 
       <div class="card">
-        <h2>常用診斷碼／健保碼收藏夾</h2>
+        <h2>常用診斷碼／健保碼</h2>
         <div id="medFavList" class="med-pill-row"></div>
       </div>
 
       <div class="card">
-        <h2>50 診醫療編碼歷史（ICD-10／健保碼） <span id="medHistCount" class="ver-pill">0 診</span></h2>
+        <h2>ICD-10 診斷碼與健保碼歷史 <span id="medHistCount" class="ver-pill">0 診</span></h2>
         <div class="row">
           <input type="text" id="medSearchInput" placeholder="搜尋 ICD-10 代碼、健保碼或病歷關鍵字..." style="flex:1;min-width:180px;" oninput="renderWebMedHistory()" />
           <button class="btn btn-sm btn-primary" onclick="if(typeof syncGoogleDriveNow==='function') syncGoogleDriveNow();">同步雲端最新 50 診</button>
@@ -432,7 +432,7 @@
       <div class="card">
         <h2>本機快照／系統健檢</h2>
         <div class="row">
-          <button class="btn btn-sm btn-primary" onclick="createLocalSnapshot('手動建立');showToast('已建立本機快照')">立即建立本機快照</button>
+          <button class="btn btn-sm btn-primary" onclick="createLocalSnapshot('手動建立');showToast('已建立本機快照')">建立本機快照</button>
           <button class="btn btn-sm btn-outline" onclick="runWebHealthCheck()">一鍵系統健檢</button>
         </div>
         <div id="localSnapList"></div>
