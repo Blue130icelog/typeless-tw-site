@@ -200,7 +200,7 @@
     <!-- 3. 錄音檔摘要 -->
     <div id="tab-file" class="section">
       <div class="card">
-        <h2>錄音檔／影片檔轉逐字稿與重點摘要</h2>
+        <h2>錄音檔／影片檔</h2>
         <div class="row">
           <input type="file" id="audioFileInput" accept="audio/*,video/*,.mp4,.mov,.webm,.mkv,.m4v,.avi,.m4a,.mp3,.wav,.ogg,.aac" style="flex:1;" onchange="onWebAudioFileChanged()" />
         </div>
@@ -257,7 +257,7 @@
     <!-- 4. 詞庫與片語 -->
     <div id="tab-vocab" class="section">
       <div class="card">
-        <h2>自訂專有名詞詞庫</h2>
+        <h2>詞庫</h2>
         <div class="row">
           <input type="text" id="vTerm" placeholder="正確專有名詞（如：子癇前症、程小姐）" style="flex:1.2;min-width:160px;" />
           <input type="text" id="vAliases" placeholder="常見誤認別名（選填，以逗號分隔）" style="flex:1.2;min-width:160px;" />
@@ -277,7 +277,7 @@
       </div>
 
       <div class="card">
-        <h2>常用語音片語</h2>
+        <h2>片語</h2>
         <div class="row">
           <input type="text" id="snTrigger" placeholder="觸發詞（如：診所地址、簽名檔）" style="flex:0.8;min-width:130px;" />
           <input type="text" id="snContent" placeholder="展開內容（點擊片語或口述觸發詞即自動帶出）" style="flex:1.8;min-width:200px;" />
@@ -306,7 +306,7 @@
     <!-- 2.5. 96,840 字離線查注音 -->
     <div id="tab-zhuyin" class="section">
       <div class="card">
-        <h2>96,840 字查注音／生僻字（CNS11643 台灣標準字庫）</h2>
+        <h2>查注音</h2>
         <div class="row">
           <label class="btn btn-primary btn-sm" style="cursor:pointer;">
             上傳圖片／拍照辨識
@@ -362,7 +362,7 @@
     <!-- 5. 紀錄／同步／設定 -->
     <div id="tab-sync" class="section">
       <div class="card">
-        <h2>Google Drive 跨裝置同步與雲端接力</h2>
+        <h2>Google 帳號同步</h2>
         <div class="cloud-summary-card">
           <div id="googleStatus" class="status" style="margin:0;flex:1;min-width:220px;">尚未登入 Google 帳號。登入後可與電腦版／手機版雙向同步詞庫、片語、設定與歷史紀錄。</div>
           <span id="cloudSummaryCounts" class="cloud-summary-counts">詞庫 0 筆 · 片語 0 筆 · 紀錄 0 筆</span>
@@ -430,7 +430,7 @@
       </div>
 
       <div class="card">
-        <h2>零遺失保險：本機滾動設定快照與系統健檢</h2>
+        <h2>本機快照／系統健檢</h2>
         <div class="row">
           <button class="btn btn-sm btn-primary" onclick="createLocalSnapshot('手動建立');showToast('已建立本機快照')">立即建立本機快照</button>
           <button class="btn btn-sm btn-outline" onclick="runWebHealthCheck()">一鍵系統健檢</button>
@@ -439,7 +439,7 @@
       </div>
 
       <div class="card">
-        <h2>語音輸入歷史紀錄與統計</h2>
+        <h2>語音輸入統計</h2>
         <div class="stat-grid">
           <div class="stat-box"><div id="statCount" class="stat-num">0</div><div class="stat-lbl">累計口述次數</div></div>
           <div class="stat-box"><div id="statChars" class="stat-num">0</div><div class="stat-lbl">累計產出字數</div></div>
