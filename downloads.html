@@ -146,18 +146,19 @@
     </div>
 
     <div class="card">
-      <h2>Windows 電腦版 <span id="winBadge" class="badge">v2.37.23</span><span class="badge-perm">永久直連</span></h2>
+      <h2>Windows 電腦版 <span id="winBadge" class="badge">v2.37.24</span><span class="badge-perm">永久直連</span></h2>
       <p style="margin: 0; color: var(--muted); font-size: 14px;">支援 Windows 10 / 11（64 位元）｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
       <div class="btn-row">
-        <a id="winSetupBtn" class="btn btn-primary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.23/TypelessTW_Setup_v2.37.23.exe">下載標準安裝程式（推薦）</a>
-        <a id="winPortableBtn" class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.23/TypelessTW.exe">下載免安裝可攜版</a>
+        <a id="winSetupBtn" class="btn btn-primary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.24/TypelessTW_Setup_v2.37.24.exe">下載標準安裝程式（推薦）</a>
+        <a id="winPortableBtn" class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.24/TypelessTW.exe">下載免安裝可攜版</a>
       </div>
       <ul id="winLatestList">
-        <li><strong>最新更新（v2.37.23）</strong>：修復 OpenAI Whisper 沒餘額（HTTP 429）時中斷轉字幕的重大 Bug，改為 Deepgram → 免費 Groq → OpenAI → 本機離線 Whisper 全鏈自動備援退回；精簡更名「雙機位」、修復語音測試台「送至 AI 影片粗剪」跳錯分頁問題，並將「環境健檢」升級為一鍵自動安裝＋完整設定教學視窗！</li>
+        <li><strong>最新更新（v2.37.24）</strong>：達成 100 分終極天花板配置——完整保留逐字時間軸（<code>WordStamp</code>），直出 MP4 正式支援「逐字卡拉 OK 動態高亮（ASS <code>{\k}</code> Submagic 風）」、「配樂 BGM 講話自動閃避（<code>sidechaincompress</code> Auto-Ducking）」與「AI 片頭鉤子（Cold Open 金句置頂 00:00）」；全介面 AI 模型排序統一將 DeepSeek 置於最後一位！</li>
       </ul>
       <details class="changelog-fold">
         <summary>展開過往版本更新紀錄</summary>
         <ul>
+        <li><strong>Whisper 429 全鏈自動備援＆環境健檢自動安裝教學（v2.37.23）</strong>：修復 OpenAI Whisper 沒餘額（HTTP 429）中斷轉字幕 Bug（Deepgram → 免費 Groq → OpenAI → 本機 Whisper 自動備援）；精簡更名「雙機位」、修復語音測試台「送至 AI 影片粗剪」跳錯分頁，並升級「環境健檢」自動安裝＋完整教學視窗。</li>
         <li><strong>麥克風錄音預設自動靜音＆統一 Material3 開關＆環境健檢（v2.37.22）</strong>：麥克風收音時預設自動靜音電腦背景音訊（如 YouTube），講完自動精準恢復；AI 影片粗剪全部開關統一升級為 <code>Material3ToggleSwitch</code>；抽音實測零偏移（<code>+0.1ms</code>）。</li>
         <li><strong>免達文西直接輸出天花板級 MP4＋迷你時間軸色帶＋AI B-Roll（v2.37.21）</strong>：自動偵測 GPU 硬體加速（NVENC／QSV／AMF → libx264）、支援繁中 ASS 網紅動態字幕燒錄、YouTube <code>-14 LUFS</code> 響度正規化、人聲降噪、9:16 短片直出 MP4、迷你時間軸色帶與 60 分鐘長片分段防遺漏！</li>
         <li><strong>AI 影片粗剪天花板全套工作室（v2.37.20）</strong>：「AI 影片粗剪」移至「Google 帳號同步」上方，右側內嵌原生影片即時跳切預覽播放器、FFmpeg VAD 20ms 靜音谷底對齊、專案自動存檔＋<code>Ctrl+Z/Y</code>、AI YouTube 上片包，以及多機位（口播＋螢幕錄影）FFT 音軌自動同步與雙軌 FCPXML 1.10 匯出！</li>
@@ -234,22 +235,23 @@
         </ul>
       </details>
       <div class="meta">
-        Setup SHA-256：<code id="winShaCode">1a5f8466139c92719d47660fbcb6c8bbd871b5895662a99c54f7bc5f21a4cf5f</code>
+        Setup SHA-256：<code id="winShaCode">80bcdee5a0bb83b78cad9c5a4d206bc0a54e58161a7d08b30ed5432113387d32</code>
       </div>
     </div>
 
     <div class="card">
-      <h2>Android 手機／平板通用版 <span id="andBadge" class="badge">v1.49.130</span><span class="badge-perm">永久直連</span></h2>
-      <p id="andMetaLine" style="margin: 0; color: var(--muted); font-size: 14px;">檔案大小：29.6 MB（31,052,885 bytes）｜ 支援 Android 8 以上 ｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
+      <h2>Android 手機／平板通用版 <span id="andBadge" class="badge">v1.49.131</span><span class="badge-perm">永久直連</span></h2>
+      <p id="andMetaLine" style="margin: 0; color: var(--muted); font-size: 14px;">檔案大小：29.6 MB（31,053,721 bytes）｜ 支援 Android 8 以上 ｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
       <div class="btn-row">
-        <a id="andApkBtn" class="btn btn-teal" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.23/TypelessTW_Android_v1.49.130.apk">下載 Android 手機／平板通用 APK（GitHub 永久直連）</a>
+        <a id="andApkBtn" class="btn btn-teal" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.24/TypelessTW_Android_v1.49.131.apk">下載 Android 手機／平板通用 APK（GitHub 永久直連）</a>
       </div>
       <ul id="andLatestList">
-        <li><strong>最新更新（v1.49.130）</strong>：修復 OpenAI Whisper 沒餘額（HTTP 429）卡死問題，改為 Deepgram → 免費 Groq → OpenAI 全鏈自動備援；長片（> 2 分鐘）自動解碼 16kHz WAV 啟用與 Windows 100% 一致的 2 分鐘歸零 DP 詞級對齊管線，並補齊「環境健檢」逐步 Key 取得教學！</li>
+        <li><strong>最新更新（v1.49.131）</strong>：Android Media3 硬體燒錄字幕正式新增「逐字高亮（卡拉 OK Submagic 風）」樣式——講到哪個字瞬間變亮黃色高亮，免開剪映手機直出爆款風格短影音！</li>
       </ul>
       <details class="changelog-fold">
         <summary>展開過往版本更新紀錄</summary>
         <ul>
+        <li><strong>Whisper 429 自動備援＆長片 2 分鐘歸零對齊（v1.49.130）</strong>：修復 OpenAI 沒餘額卡死問題（Deepgram → 免費 Groq → OpenAI 自動備援）；長片自動解碼 16kHz WAV 啟用與 Windows 一致的 2 分鐘歸零 DP 詞級對齊，並補齊「環境健檢」逐步 Key 取得教學。</li>
         <li><strong>AI 影片粗剪時間軸偏移根治＆環境健檢（v1.49.129）</strong>：自動回補手機影片首幀 PTS 偏移、<code>±0.1s/±0.5s</code> 微調鈕即時同步粗剪句卡，並新增頂部「環境健檢」按鈕。</li>
         <li><strong>字幕安全區自適應與幀精準試看（v1.49.128）</strong>：修復 Media3 硬體燒錄字幕於 720p 直式影片可能左右裁切問題（自動鎖定輸出寬度 88% 安全區動態縮放），並升級句卡 <code>▶</code> 試看為 Android API 26+ 幀精準定位（<code>SEEK_CLOSEST</code>）。</li>
         <li><strong>句卡試看＋Media3 動態燒錄字幕＋人臉置中 9:16 裁切（v1.49.127）</strong>：每張句卡右側新增 <code>▶</code> 試看按鈕；新增 Media3 OpenGL 硬體燒錄動態字幕（無字幕／白字黑邊／黃字高亮）與橫片自動轉 9:16 豎屏（原生人臉置中裁切）。</li>
@@ -370,7 +372,7 @@
         </ul>
       </details>
       <div class="meta">
-        Android APK SHA-256：<code id="andShaCode">42bd04564d6d0b63b4ca3c65485402b658d1b36913d5c5d217cb0d911fd0650c</code>
+        Android APK SHA-256：<code id="andShaCode">16b3aaa13d5b7eb7903589ce1a8357b2de54994920869f8624e72f9f75f4b323</code>
       </div>
     </div>
 
