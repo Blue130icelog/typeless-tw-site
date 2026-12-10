@@ -11,11 +11,11 @@
     "installer_sha256": "d960e5fee1128bf4e2f3e796bcacf4c958faa5847fa2256b531eaa500b6a9b57"
   },
   "android": {
-    "version": "1.49.122",
-    "notes": "• 補齊 Android 語音鍵盤支援系統內部收音／雙軌收音（audioSource），並在系統收音模式下不暫停背景播放媒體；保留無即時字幕的乾淨介面與 160 字分段貼上保底",
+    "version": "1.49.123",
+    "notes": "• 30–60 分鐘長錄音全方位強化：(1) 鍵盤與懸浮球錄音及 AI 整理期間自動維持螢幕常亮不休眠；(2) 50–65 秒換氣停頓點智慧切段減少斷句；(3) 單段網路閃斷自動重試最多 2 次；(4) 超過 1,000 字長文自動雙重備份系統剪貼簿",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.16/TypelessTW_Android_v1.49.122.apk",
-    "apk_size": 28763428,
-    "apk_sha256": "250aed593766a8bbf7e6d26229e28c9a11a10b254a8de45b33510c884fa76b1c"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.16/TypelessTW_Android_v1.49.123.apk",
+    "apk_size": 28765140,
+    "apk_sha256": "f4b4717a89c36bd5a76d46adf1a02440c98db8cecbf52fb6f686ba1d30f6d8f3"
   }
 }
