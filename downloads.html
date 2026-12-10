@@ -146,18 +146,19 @@
     </div>
 
     <div class="card">
-      <h2>Windows 電腦版 <span id="winBadge" class="badge">v2.37.29</span><span class="badge-perm">永久直連</span></h2>
+      <h2>Windows 電腦版 <span id="winBadge" class="badge">v2.37.30</span><span class="badge-perm">永久直連</span></h2>
       <p style="margin: 0; color: var(--muted); font-size: 14px;">支援 Windows 10 / 11（64 位元）｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
       <div class="btn-row">
-        <a id="winSetupBtn" class="btn btn-primary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.29/TypelessTW_Setup_v2.37.29.exe">下載標準安裝程式（推薦）</a>
-        <a id="winPortableBtn" class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.29/TypelessTW.exe">下載免安裝可攜版</a>
+        <a id="winSetupBtn" class="btn btn-primary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.30/TypelessTW_Setup_v2.37.30.exe">下載標準安裝程式（推薦）</a>
+        <a id="winPortableBtn" class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.30/TypelessTW.exe">下載免安裝可攜版</a>
       </div>
       <ul id="winLatestList">
-        <li><strong>最新更新（v2.37.29）</strong>：本機離線 Whisper 升級啟用 <code>-ojf</code> 真實字級毫秒時間戳並改為 <code>-l auto</code> 自動偵測原語言，同時全鏈啟用 20ms 聲學波形起點吸附徹底消除對嘴偏移；設定頁 Deepgram Key 右側新增免費「測試 Key」按鈕並同步顯示於環境健檢！</li>
+        <li><strong>最新更新（v2.37.30）</strong>：徹底修復直出 MP4 時 FFmpeg <code>filter_complex</code> 報 <code>-22 Invalid argument</code> 問題——自動處理手機直式影片旋轉寬高、強制所有段落輸出統一解析度與 <code>yuv420p</code> 格式，並過濾無效短段（實測短片與 35 段長片分批 NVENC＋ASS 字幕全數通過）！</li>
       </ul>
       <details class="changelog-fold">
         <summary>展開過往版本更新紀錄</summary>
         <ul>
+        <li><strong>本機 Whisper 字級時間戳＋20ms 聲學波形吸附＋Deepgram 測試 Key（v2.37.29）</strong>：本機離線 Whisper 啟用 <code>-ojf</code> 真實字級時間戳與 <code>-l auto</code>、全鏈啟用 20ms 聲學波形吸附；設定頁 Deepgram Key 新增「測試 Key」按鈕並於環境健檢顯示。</li>
         <li><strong>QVideoSink 防黑畫面預覽＋改錯字功能（v2.37.28）</strong>：影片預覽播放器升級為 <code>QVideoSink</code> 防黑畫面畫布並即時疊加字幕；新增「改錯字」按鈕與統一編輯字幕視窗（支援 <code>Ctrl+Z</code> 復原）。</li>
         <li><strong>防半套更新鎖檔＋左側單列分組工具列（v2.37.27）</strong>：徹底根治靜默自動更新因殘留行程鎖住 <code>PySide6</code> DLL 導致半套覆蓋的問題；左側篩選列與操作列整合為單一列＋細分隔線左右分組。</li>
         <li><strong>完整打包 QtMultimedia 多媒體外掛（v2.37.26）</strong>：完整打包 <code>Qt6Multimedia.dll</code>、<code>Qt6MultimediaWidgets.dll</code>、<code>Qt6OpenGLWidgets.dll</code>、<code>QtMultimedia.pyd</code>、<code>QtMultimediaWidgets.pyd</code> 與多媒體外掛。</li>
@@ -240,22 +241,23 @@
         </ul>
       </details>
       <div class="meta">
-        Setup SHA-256：<code id="winShaCode">25c27a9bfdff9dfd135e5b5d556abc4a002863735c1aca8864c0acb9a837144f</code>
+        Setup SHA-256：<code id="winShaCode">518e7815caf897168d6dca0c24e7fe1239c677ad4fefdf7c1b4ae2403952ba75</code>
       </div>
     </div>
 
     <div class="card">
-      <h2>Android 手機／平板通用版 <span id="andBadge" class="badge">v1.49.135</span><span class="badge-perm">永久直連</span></h2>
-      <p id="andMetaLine" style="margin: 0; color: var(--muted); font-size: 14px;">檔案大小：29.6 MB（31,054,801 bytes）｜ 支援 Android 8 以上 ｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
+      <h2>Android 手機／平板通用版 <span id="andBadge" class="badge">v1.49.136</span><span class="badge-perm">永久直連</span></h2>
+      <p id="andMetaLine" style="margin: 0; color: var(--muted); font-size: 14px;">檔案大小：29.6 MB（31,055,317 bytes）｜ 支援 Android 8 以上 ｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
       <div class="btn-row">
-        <a id="andApkBtn" class="btn btn-teal" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.29/TypelessTW_Android_v1.49.135.apk">下載 Android 手機／平板通用 APK（GitHub 永久直連）</a>
+        <a id="andApkBtn" class="btn btn-teal" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.30/TypelessTW_Android_v1.49.136.apk">下載 Android 手機／平板通用 APK（GitHub 永久直連）</a>
       </div>
       <ul id="andLatestList">
-        <li><strong>最新更新（v1.49.135）</strong>：修正英文影片被強制轉錄成中文的問題——Whisper／Groq 與 Deepgram 全面改為自動偵測影片原語言（英文出英文、中文出台灣繁中），並完整保留抗混疊解碼與 20ms 聲學波形對齊！</li>
+        <li><strong>最新更新（v1.49.136）</strong>：AI 影片粗剪改啟用 <code>preserveStrictTiming=true</code> 嚴格 1:1 鎖死 Deepgram／Whisper 原詞級時間軸（根治聲音對齊但字幕文字沒對齊）；Media3 燒錄字幕淘汰寫死 12 字強拆，改為依畫布像素寬度與英文單字空白邊界自然換行！</li>
       </ul>
       <details class="changelog-fold">
         <summary>展開過往版本更新紀錄</summary>
         <ul>
+        <li><strong>自動偵測影片原語言（v1.49.135）</strong>：Whisper／Groq 與 Deepgram 改為自動偵測影片原語言（英文出英文、中文出台灣繁中），修正英文影片被強制轉錄成中文的問題。</li>
         <li><strong>修復影片音軌解碼變速失真＆抗混疊降採樣（v1.49.134）</strong>：修復 <code>MediaCodec.INFO_OUTPUT_FORMAT_CHANGED</code> 漏接導致音軌變速失真的重大 Bug，升級抗混疊區間平均降採樣。</li>
         <li><strong>20ms 聲學能量波形對齊＆詞級透傳＆精準試看（v1.49.133）</strong>：新增 20ms 聲學能量波形對齊、補上 <code>SrtCue.words</code> 詞級透傳與 Whisper 巢狀 <code>segments.words</code> 解析，並修正句卡試看等待 <code>SEEK_CLOSEST</code> 完成才開始播放。</li>
         <li><strong>真實詞級時間戳對齊＆介面去括號精簡（v1.49.132）</strong>：Android SRT 與 Media3 逐字高亮字幕升級支援真實詞級毫秒時間戳（<code>SrtCue.words</code>）精準對齊，並同步去括號精簡介面文案。</li>
@@ -381,7 +383,7 @@
         </ul>
       </details>
       <div class="meta">
-        Android APK SHA-256：<code id="andShaCode">2b7abbaf0332544de9c06ed842b1e85698492ce2ee045b125c7d806edc91deb1</code>
+        Android APK SHA-256：<code id="andShaCode">95dd0caab756a517a9cc167e65401a58d63927a26686852dab9f2144c8344577</code>
       </div>
     </div>
 
