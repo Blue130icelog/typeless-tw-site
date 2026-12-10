@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-10T02:13:00+08:00",
+  "updated_at": "2026-12-10T08:04:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.13",
-    "notes": "• 一般中英文輸入與翻譯輸入新增「長錄音自動分段」功能，單次說話超過 90 秒自動每 60 秒分段處理並銜接上下文，不再因長篇口述逾時\n• 長錄音分段期間於懸浮狀態列即時顯示目前段落進度，API 逾時放寬至 75 秒並修復靜態型別檢查項目",
+    "version": "2.37.14",
+    "notes": "• 移除即時字幕懸浮窗 550 字顯示上限，改採自動折行並永遠顯示最新說出的文字，支援滑鼠滾輪回看前文（連續口述 30～60 分鐘也能隨時看到最新進度）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.13/TypelessTW_Setup_v2.37.13.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.13/TypelessTW.exe",
-    "installer_sha256": "f5a5a0db6e347db3091e27a7a10d9e39561a7449b64c3789eacfcf602adfcf61"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.14/TypelessTW_Setup_v2.37.14.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.14/TypelessTW.exe",
+    "installer_sha256": "14496b1be6722759e58676518a0c15e31f9df458931354731b9b6679f335d2df"
   },
   "android": {
-    "version": "1.49.103",
-    "notes": "• 一般中英文輸入與翻譯輸入新增「長錄音自動分段」功能，單次說話超過 90 秒自動每 60 秒分段處理並銜接上下文，避免長篇口述或翻譯逾時\n• 長錄音分段處理期間於懸浮球即時顯示分段進度，並同步更新語系單元測試",
+    "version": "1.49.104",
+    "notes": "• 全面移除動態島、長按電源鍵語音助手與鍵盤即時字幕的字數上限，改為自動捲動至底部追蹤最新文字\n• 鍵盤「剪貼簿歷史」右側新增「常用片語」互斥切換，一鍵輸入常用片語\n• 鍵盤語音分頁「AI 模型／改寫／語氣」升級可展開下拉選單（不改變鍵盤高度）\n• 平板分離／合併鍵盤按鈕移至頂部最右側，並修復平板橫放時長按快捷選單未正中置中的問題",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.13/TypelessTW_Android_v1.49.103.apk",
-    "apk_size": 28748616,
-    "apk_sha256": "2bfe8a0766209fc24a522b7cbbf8f535e57d1df18d46ec79f0dd6ee749e2d8f8"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.14/TypelessTW_Android_v1.49.104.apk",
+    "apk_size": 28754364,
+    "apk_sha256": "71ebfbc7273d01e78817cc423f811b0cf700cc7f5e2f96e540670047ed36599e"
   }
 }
