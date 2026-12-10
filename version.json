@@ -11,11 +11,11 @@
     "installer_sha256": "d960e5fee1128bf4e2f3e796bcacf4c958faa5847fa2256b531eaa500b6a9b57"
   },
   "android": {
-    "version": "1.49.113",
+    "version": "1.49.114",
     "notes": "• Android 鍵盤語音分頁按鈕統一升級純實心雙主色系統：左側全流程（點擊開始說話／完成並送出／AI 整理中…）一律為品牌湛藍實心白字（移除多餘圓點），右側（取消／中斷／重新送出／重試）一律為柔和珊瑚紅實心白字，零描邊零淡底更俐落一致",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.16/TypelessTW_Android_v1.49.113.apk",
-    "apk_size": 28763692,
-    "apk_sha256": "a73a4653900799d8d0585cd70f464a5376cd8e6eb88f709efbf1e1bba6ddc505"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.16/TypelessTW_Android_v1.49.114.apk",
+    "apk_size": 28765372,
+    "apk_sha256": "3557de6087a370d477a2156e0fd795988fc1d8017804ec283f06a88608b9d5bf"
   }
 }
