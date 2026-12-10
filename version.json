@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T02:16:00+08:00",
+  "updated_at": "2026-12-11T02:27:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,11 +11,11 @@
     "installer_sha256": "1c2a33b244c48cd4be83c2445779d7cf39f04d4868ca938319c7193d4742b34b"
   },
   "android": {
-    "version": "1.49.132",
-    "notes": "• Android SRT 與 Media3 逐字高亮字幕升級支援真實詞級毫秒時間戳（SrtCue.words）精準對齊，並同步去括號精簡介面文案",
+    "version": "1.49.133",
+    "notes": "• 徹底根治 Android AI 影片粗剪時間軸偏移四大根因：新增 20ms 聲學能量波形對齊將句首尾鎖死在真實發聲點、補上 SrtCue.words 詞級透傳與 Whisper 巢狀 segments.words 解析，並修正句卡試看等待 SEEK_CLOSEST 完成才開始播放",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.25/TypelessTW_Android_v1.49.132.apk",
-    "apk_size": 31054365,
-    "apk_sha256": "d98f6155608ac56e981d1d48a1eb95df0c181bad170712eb40bd57f50e748737"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.26/TypelessTW_Android_v1.49.133.apk",
+    "apk_size": 31054845,
+    "apk_sha256": "15b968ea90f882eeb4db3f3aef4c0a0d897cfb9f266790a97865787e5076283a"
   }
 }
