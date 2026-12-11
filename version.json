@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-11T17:13:00+08:00",
+  "updated_at": "2026-12-11T18:24:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.54",
-    "notes": "• AI 剪片新增離線「重新斷句」一鍵重排（支援 Ctrl+Z 復原）\n• 字幕樣式升級：1:1 即時影片畫框預覽、字體大小（50%～200%）與位置（5%～95%）連續拖曳滑桿、12 色常用色票與自選色，並重新校準廣電舒適字級\n• 修復 FFmpeg 長片／VFR 渲染報 -22 錯誤並新增 GPU→CPU 自動無縫備援\n• 強制懸浮球永遠維持在所有視窗與彈窗最上層，不再被蓋住難按",
+    "version": "2.37.55",
+    "notes": "• 輸出規格新增「碼率／壓縮」4 段控制（預設自動貼齊原片碼率）與即時預估大小（MB），徹底解決輸出變大問題\n• 字幕樣式新增「儲存／讀取」多組預設並自動跨裝置同步至 Google 帳號\n• AI 剪片精簡介面：「偵測 NG 句」、「不上字幕／燒字幕」、刪停頓（不剪／緊湊／自然／寬鬆）\n• 接入 OpenAI gpt-transcribe、DeepSeek 原生語音 ASR 與 Deepgram Nova-3（皆雙軌備援），並新增舊模型停用美化警告卡",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.54/TypelessTW_Setup_v2.37.54.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.54/TypelessTW.exe",
-    "installer_sha256": "d5ebc345415cfb10d4b83e211375ab89c491f0515aa3305c07e7b669240c97b4"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.55/TypelessTW_Setup_v2.37.55.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.55/TypelessTW.exe",
+    "installer_sha256": "eb9098c28456a98f2c3c4bbd04a017483c070de421a537ec5c20ff226364f598"
   },
   "android": {
-    "version": "1.49.154",
-    "notes": "• AI 剪片新增離線「重斷句」一鍵重排\n• 字幕樣式升級：1:1 即時畫面預覽、字體大小（50%～200%）與位置（5%～95%）連續拖曳滑桿、12 色色票＋彩虹色相滑桿＋自訂色碼，徹底修正字幕過大問題\n• 無論是否燒錄字幕，成片 MP4 與完全同名 SRT 一律同步存入「下載/TypelessTW」同一資料夾\n• 強制懸浮球永遠維持在狀態／結果浮窗最上層，隨時一按就到",
+    "version": "1.49.155",
+    "notes": "• 輸出規格新增「碼率／壓縮」4 段控制（預設自動貼齊原片碼率）與即時預估大小（MB），徹底解決輸出變大問題\n• 字幕樣式新增「儲存／讀取」多組預設並自動跨裝置同步至 Google 帳號\n• AI 剪片精簡介面：「偵測 NG 句」、「不上字幕／燒字幕」、刪停頓（不剪／緊湊／自然／寬鬆）\n• 接入 OpenAI gpt-transcribe、DeepSeek 原生語音 ASR 與 Deepgram Nova-3（皆雙軌備援），並新增舊模型停用美化警告卡",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.54/TypelessTW_Android_v1.49.154.apk",
-    "apk_size": 31106521,
-    "apk_sha256": "afce447d55a856e26a8db1417722b0e4e6dc44f24bafef959768dfa72918be43"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.55/TypelessTW_Android_v1.49.155.apk",
+    "apk_size": 31118577,
+    "apk_sha256": "f7cc044aeb669b4e3064bb9a97ffe6dba78e94efd7452a90da6cf7bfb9091893"
   }
 }
