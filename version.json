@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T01:30:00+08:00",
+  "updated_at": "2026-12-12T01:51:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,11 +11,11 @@
     "installer_sha256": "486f8c26cd3d8991f1bc542af30c37c3bd7026c65a6dca3ef2c57a82f21b5f87"
   },
   "android": {
-    "version": "1.49.164",
-    "notes": "• 雙語副字幕獨立樣式控制：勾選「雙語對照燒錄」即展開副字幕微調區，支援副字幕大小（50%～120%，預設 90% 讓中英視覺寬度自然相當）、獨立色票、字體（同主字體／黑體／宋體）與「主上副下 ↔ 副上主下」切換，完整支援預覽、燒錄與雲端同步\n• 逐字稿自動補標點＋自然分段排版：無論直接轉逐字稿或從 AI 剪片承接，皆自動合併短行並補齊道地標點符號與自然分段",
+    "version": "1.49.165",
+    "notes": "• 修復 MP4 硬體剪輯輸出「Asset loader error」：輸出前自動偵測實體片長、安全收斂尾段時間戳並濾除無影格極短碎片，同步強化暫存檔檢查與底層錯誤診斷訊息\n• 內含雙語副字幕獨立樣式控制（預設 90% 寬度均衡、獨立字體／色票／上下順序）與逐字稿自動補標點＋自然分段排版",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.62/TypelessTW_Android_v1.49.164.apk",
-    "apk_size": 31194277,
-    "apk_sha256": "f89ebddb4a36b674a287e675563766576d14c4b2a60aa1720a0d173abac76a4e"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.62/TypelessTW_Android_v1.49.165.apk",
+    "apk_size": 31195205,
+    "apk_sha256": "21c0bb87b3403757bf56d40341365b3b04b816a2f4e0fee59c13bf6f5b17fd2d"
   }
 }
