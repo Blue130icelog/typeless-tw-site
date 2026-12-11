@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-12T00:37:00+08:00",
+  "updated_at": "2026-12-12T00:55:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.60",
-    "notes": "• 精品字幕樣式彈窗全面升級為現代卡片介面，將「每行字數上限（自動／10／12／15／18／20）」與「去除逗號句號」收斂整合進字幕樣式並支援雲端同步\n• 根治 AI 雙語翻譯長片卡死問題：升級 3 路並行分批翻譯（每批 45 句）、即時進度顯示、Gemini Flash 關閉思考模式加速 5 倍，並加入斷尾 JSON 搶救與防鎖死保護\n• Google Drive 雲端同步正式納入鍵盤常用字詞頻率（CRDT 合併）與完整精品字幕樣式，全平台無損同步",
+    "version": "2.37.61",
+    "notes": "• 深度程式碼健檢全面修復：修正雲端同步資料目錄引用與字幕樣式本機存取／雲端同步異常，確保字幕預設與鍵盤詞頻跨平台 100% 同步\n• 修復 Gemini 批次雙語精修、預設模型 gemini-flash-latest 關閉思考加速、新舊軌 A/B 實測異常與重新斷句後 Ctrl+Z 復原失效\n• 修復片頭鉤子時間碼對映、句中刪字後半句字幕、專案自動存檔詞級時間戳、9:16 短片「不燒字幕」及 SRT 匯出保留雙語副字幕與自訂行寬",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.60/TypelessTW_Setup_v2.37.60.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.60/TypelessTW.exe",
-    "installer_sha256": "88181cbd6b0e4a7faa7a04bc2709a903524d09794b6b1f3068a47dbc52d0fc81"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.61/TypelessTW_Setup_v2.37.61.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.61/TypelessTW.exe",
+    "installer_sha256": "1de03c6d02e421b5c7164ecfe083512dad4e039febd31410a32a243312d14d63"
   },
   "android": {
-    "version": "1.49.161",
-    "notes": "• 修復懸浮預覽窗「改寫／語氣／翻譯／復原」無法原地替換原始輸入文字的異常：優先直連鍵盤 InputConnection 原地替換，並強化無障礙 ACTION_SET_TEXT 驗證與選取貼上備援\n• 修復鍵盤長按候選詞強化記憶無視覺回饋問題：改為直接在候選列原地彈出高對比膠囊提示「★ 已強化記憶『…』並優先置頂」（同步支援外接實體鍵盤與中英混打詞）\n• 將「逐字稿／重點摘要」移出創作者工具，整合至頂部主入口（已剪片時 0 秒免重傳承接保留句）與「輸出規格設定」格式清單，讓創作者工具回歸純粹 4 項上片工具",
+    "version": "1.49.162",
+    "notes": "• 徹底修復鍵盤長按候選詞「★ 已強化記憶」提示被游標更新瞬間洗掉的問題，並讓ㄅㄆㄇ單字長按與跨裝置詞頻同步永久生效\n• 字幕樣式命名預設與雲端同步補齊全部 10 項設定欄位；雲端備份還原保留鍵盤詞頻、歷史紀錄與 Windows App 語氣規則\n• 修復平行雙語翻譯錯誤隔離（supervisorScope）、0 秒承接逐字稿後切回 AI 剪片免重跑、僅存 SRT 支援片頭鉤子與無障礙選取驗證",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.60/TypelessTW_Android_v1.49.161.apk",
-    "apk_size": 31179381,
-    "apk_sha256": "e880aba4e18062e29470f7dfd1ca886e88e0ccf8cc3593aafc1483edd7b40246"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.61/TypelessTW_Android_v1.49.162.apk",
+    "apk_size": 31183765,
+    "apk_sha256": "a64075ed2d63e1d6bbf55dfb217449c81f6658674dd55cb1cd497eb1e5825dd3"
   }
 }
