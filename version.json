@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-11T09:24:00+08:00",
+  "updated_at": "2026-12-11T09:35:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.36",
-    "notes": "• 徹底修復懸浮球中文貼到舊版軟體／看診系統變一排「??????」：寫入剪貼簿時同步補齊 CF_LOCALE（0x0404 台灣繁體中文）與 CF_TEXT（CP950/Big5），即使鍵盤停在英文模式也能正確貼上中文\n• 全面升級「一鍵自動安裝 FFmpeg」：改為免 winget、免管理員權限、新舊 Windows 10／11 皆通用的官方 Gyan.dev／GitHub 直連背景安裝（同步解壓 ffmpeg.exe 與 ffprobe.exe 並立即生效免重開），啟動時亦自動掃描補登 ~/.local/bin 等常見 FFmpeg 路徑",
+    "version": "2.37.37",
+    "notes": "• 徹底根治右鍵選單與所有次選單「圓角外圍殘留直角尖角」問題（全面套用透明圓角畫布與無方形陰影）\n• 精簡右鍵選單：移除「快速搜尋」、「貼上常用片語」更名為「常用片語」，並將「雙語對照」開關收納至「翻譯語言」次選單內\n• 全面靜態健檢修復 4 處隱藏 Bug：修復新手精靈按完成／略過時呼叫不存在的 save() 崩潰問題、雙向口譯覆寫原生 QWidget.scroll() 方法問題，以及醫療浮窗與設定關閉計時器空值防護",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.36/TypelessTW_Setup_v2.37.36.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.36/TypelessTW.exe",
-    "installer_sha256": "1a48253fc00511d0fbc24eb3efac60f7ff14e5777fc7249b4e06e57642137f09"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.37/TypelessTW_Setup_v2.37.37.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.37/TypelessTW.exe",
+    "installer_sha256": "baddf61b6839fb4042c36ed9d3538fb15745f817fadfe2a0a3d8a22ff8255ccb"
   },
   "android": {
     "version": "1.49.141",
