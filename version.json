@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-11T22:00:00+08:00",
+  "updated_at": "2026-12-11T23:00:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.57",
-    "notes": "• 精品電影質感 4 套動態字幕模板（電影極簡／精品膠囊／絲滑逐字浮現／雜誌標題條）＋ 紀錄片雙語對照燒錄與一鍵 AI 產生英文副字幕\n• 字幕細節全面升級：思源黑體切換、白袍亮背景底部極柔暗幕、120ms 6px 緩出微上浮進場、直式社群安全區參考線\n• 電影級視聽後製：18ms 切點零爆音微淡入淡出、0.35s 頭尾柔順淡入淡出、片頭鉤子 -16 dB 空氣轉場音與一鍵攝影棚微調色\n• DaVinci 級波形視覺化切點拖曳微調（±0.1s 微調與即時試聽）＋ AI 剪片按鈕自適應折行免截字",
+    "version": "2.37.58",
+    "notes": "• 雙端 AI 剪片命名全面對齊：統一為「不燒字幕／燒字幕」「絲滑逐字」「章節分段」「爆款標題／簡介／標籤」「短影音」「片頭鉤子」\n• AI 剪片按鈕固定分成「篩選列」與「編輯列」兩組，徹底消除單顆按鈕孤單折行，並補齊「重做」按鈕與主面板「9:16 豎屏」人臉居中裁切開關",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.57/TypelessTW_Setup_v2.37.57.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.57/TypelessTW.exe",
-    "installer_sha256": "5d2cb40309eba73b864c42307e74a25bbcd8ecbc08b0aac773c2777cfa9ae03b"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.58/TypelessTW_Setup_v2.37.58.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.58/TypelessTW.exe",
+    "installer_sha256": "9503b7275c54188c3fa872729fe3fa7d7fb981d968aab689d675314f19ccf80b"
   },
   "android": {
-    "version": "1.49.157",
-    "notes": "• 精品電影質感 4 套動態字幕模板（電影極簡／精品膠囊／絲滑逐字浮現／雜誌標題條）＋ 紀錄片雙語對照燒錄與一鍵 AI 產生英文副字幕\n• 字幕細節全面升級：黑體／典雅明體切換、底部極柔暗幕防吃字、120ms 緩出微上浮進場、直式社群安全區參考線\n• 電影級視聽後製：18ms 切點零爆音微淡入淡出、0.35s 頭尾淡入淡出、片頭鉤子 -16 dB 空氣轉場音與一鍵攝影棚微調色\n• 觸控波形視覺化切點拖曳微調（±0.1s 微調與即時試聽，完整支援復原／重做與自動暫存）",
+    "version": "1.49.158",
+    "notes": "• 錄音／影片檔處理按鈕重排與更名：「重點摘要 → 逐字稿 → 字幕 SRT → AI 剪片」，字幕開關改為「不燒字幕／燒字幕」\n• 「創作者工具」彈窗全面重新設計為與現有風格一致的圓角卡片選單（章節分段／爆款標題／簡介／標籤／短影音／片頭鉤子）\n• 語音鍵盤分頁底部 4 鍵（切換鍵盤／重貼上次／刪除／換行）上移 12dp 避開系統導覽列，鍵盤總高度不變\n• 雙端按鈕命名對齊：「僅已刪」「重新斷句」「絲滑逐字」",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.57/TypelessTW_Android_v1.49.157.apk",
-    "apk_size": 31163513,
-    "apk_sha256": "8d2c164e155fd1791c57eba86cb93fc6042e5d896b58e96f672f961eb34aa5f5"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.58/TypelessTW_Android_v1.49.158.apk",
+    "apk_size": 31165193,
+    "apk_sha256": "446858fcb4528b16ad248159b8bf744699384934cfc7bfc546d84cc561179e3e"
   }
 }
