@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-11T09:10:00+08:00",
+  "updated_at": "2026-12-11T09:24:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.35",
-    "notes": "• AI 剪片新增完整「字幕樣式」自訂（大小：小／中／大／超大，位置：底部／偏下／置中／頂部，6 色＋自訂色盤），依影片高度等比縮放根治燒錄字幕過小問題\n• 新增內建離線 RNNoise 神經網路「AI 去迴音降噪」（免下載模型、離線即用）與 Pexels 免費正版 1080p「自動配 B-Roll 空鏡素材」\n• 強化 Whisper HTTP 429 自動無縫備援本機離線 Whisper，並補強 FFmpeg 片段邊界防呆與 48kHz 音軌標準化防渲染錯誤",
+    "version": "2.37.36",
+    "notes": "• 徹底修復懸浮球中文貼到舊版軟體／看診系統變一排「??????」：寫入剪貼簿時同步補齊 CF_LOCALE（0x0404 台灣繁體中文）與 CF_TEXT（CP950/Big5），即使鍵盤停在英文模式也能正確貼上中文\n• 全面升級「一鍵自動安裝 FFmpeg」：改為免 winget、免管理員權限、新舊 Windows 10／11 皆通用的官方 Gyan.dev／GitHub 直連背景安裝（同步解壓 ffmpeg.exe 與 ffprobe.exe 並立即生效免重開），啟動時亦自動掃描補登 ~/.local/bin 等常見 FFmpeg 路徑",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.35/TypelessTW_Setup_v2.37.35.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.35/TypelessTW.exe",
-    "installer_sha256": "7783ac48aff935838e8f61218e4a5979ef905667235b1e7cb55ff2d128c77af8"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.36/TypelessTW_Setup_v2.37.36.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.36/TypelessTW.exe",
+    "installer_sha256": "1a48253fc00511d0fbc24eb3efac60f7ff14e5777fc7249b4e06e57642137f09"
   },
   "android": {
     "version": "1.49.141",
