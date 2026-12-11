@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T00:09:00+08:00",
+  "updated_at": "2026-12-12T00:37:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,11 +11,11 @@
     "installer_sha256": "88181cbd6b0e4a7faa7a04bc2709a903524d09794b6b1f3068a47dbc52d0fc81"
   },
   "android": {
-    "version": "1.49.160",
-    "notes": "• 鍵盤常用字詞自學習＋長按候選詞強化記憶置頂＋全平台雲端同步：ㄅㄆㄇ、嘸蝦米與 ABC 常打中英文詞彙自動排前，長按任一候選詞立即大幅強化記憶置頂，並同步保留個人詞庫專有名詞優先置頂\n• 匯入音檔／影片收斂為極簡二入口（逐字稿｜AI 剪片），逐字稿一鍵轉重點摘要免重複上傳；懸浮快捷選單「即時工具」新增 AI 剪片直達鈕（設定頁可開關）\n• 精品字幕樣式升級卡片介面並整合每行字數上限；AI 雙語翻譯升級 3 路並行分批加速並即時顯示進度",
+    "version": "1.49.161",
+    "notes": "• 修復懸浮預覽窗「改寫／語氣／翻譯／復原」無法原地替換原始輸入文字的異常：優先直連鍵盤 InputConnection 原地替換，並強化無障礙 ACTION_SET_TEXT 驗證與選取貼上備援\n• 修復鍵盤長按候選詞強化記憶無視覺回饋問題：改為直接在候選列原地彈出高對比膠囊提示「★ 已強化記憶『…』並優先置頂」（同步支援外接實體鍵盤與中英混打詞）\n• 將「逐字稿／重點摘要」移出創作者工具，整合至頂部主入口（已剪片時 0 秒免重傳承接保留句）與「輸出規格設定」格式清單，讓創作者工具回歸純粹 4 項上片工具",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.60/TypelessTW_Android_v1.49.160.apk",
-    "apk_size": 31176953,
-    "apk_sha256": "ee2c5cacd42ef425efa9ee335f4db07f9ccd7dfd57265c6f8fb87ce704c788eb"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.60/TypelessTW_Android_v1.49.161.apk",
+    "apk_size": 31179381,
+    "apk_sha256": "e880aba4e18062e29470f7dfd1ca886e88e0ccf8cc3593aafc1483edd7b40246"
   }
 }
