@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-11T08:08:00+08:00",
+  "updated_at": "2026-12-11T08:41:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.32",
-    "notes": "• 移除底部獨立「僅存 SRT」按鈕維持版面精簡，並將「僅存 SRT 純字幕檔」整合進「輸出成片 → 輸出規格設定」格式選單中（一次提供 MP4／MOV／MKV／MP3／WAV／純 SRT、解析度、H.264／H.265、畫質與幀率選擇）",
+    "version": "2.37.33",
+    "notes": "• 全介面統一更名為「AI 剪片」（取代原本「AI 影片粗剪」）\n• 深度程式碼靜態健檢修復 4 處 Bug：補齊 CutCue.effective_text() 修復預覽即時字幕與跳切預覽中斷、補強達文西直推與短片卡片空值防護，並同步升級保守精準 NG 偵測杜絕誤刪正常句子",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.32/TypelessTW_Setup_v2.37.32.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.32/TypelessTW.exe",
-    "installer_sha256": "8f7c17e3f8ccc3e1869d4d9570ac317e3d976ba6df8692f85997380d04c97c7c"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.33/TypelessTW_Setup_v2.37.33.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.33/TypelessTW.exe",
+    "installer_sha256": "6b94c1f00d74bf7a35c8b947813f1160a9f0ff49eed7f56f024d69da56845b52"
   },
   "android": {
-    "version": "1.49.139",
-    "notes": "• 移除頂部獨立「僅存 SRT」按鈕恢復滿寬主按鈕，並將「僅存 SRT」選項整合收納至「輸出規格設定」彈窗內（可選 H.264／H.265、原片／1080p／720p 或僅存 SRT）",
+    "version": "1.49.140",
+    "notes": "• 全介面統一更名為「AI 剪片」（取代原本「AI 粗剪短片」與「AI 影片粗剪」），與 Windows 版 100% 命名一致",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.32/TypelessTW_Android_v1.49.139.apk",
-    "apk_size": 31065149,
-    "apk_sha256": "744aab50165884eed6790d803b13ddd48183cdeaccac4619ab81f7154101e011"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.33/TypelessTW_Android_v1.49.140.apk",
+    "apk_size": 31065165,
+    "apk_sha256": "061bcedf5af69e3de60fa73da02ecf870b70d9dea4bafa5ecb6309d5fd83897b"
   }
 }
