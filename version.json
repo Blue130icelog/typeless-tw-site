@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-11T10:42:00+08:00",
+  "updated_at": "2026-12-11T11:04:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.38",
-    "notes": "• 右鍵選單「更多系統功能」簡化更名為「更多」\n• 公用電腦密碼鎖升級為「僅鎖定金鑰設定頁」：從右鍵選單開啟 AI 剪片、雙向口譯、詞庫、紀錄、語音測試台全部免輸入密碼，只有進入存放 API 金鑰的「一般設定」才需驗證密碼，關閉視窗自動重新上鎖",
+    "version": "2.37.39",
+    "notes": "• 5 大工具（AI 剪片、雙向口譯、歷史紀錄、詞庫、音檔／影片轉錄與測試台）全面支援獨立視窗彈出：右上角具備完整最小化／最大化／關閉按鍵、內建「置頂」開關、自動記憶位置與大小，並與設定視窗即時同步深色／淺色模式\n• 採用單一實例動態拆裝架構：設定頁左側仍保留 5 個分頁（可一鍵 ↗ 獨立視窗開啟或收回設定頁），零資料衝突、免輸入密碼，且開啟獨立視窗時不暫停全域語音熱鍵",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.38/TypelessTW_Setup_v2.37.38.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.38/TypelessTW.exe",
-    "installer_sha256": "ed33eb03ae48443304643f5aa35fbdd87ed07ff95379b8e5dfe1e94c74251677"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.39/TypelessTW_Setup_v2.37.39.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.39/TypelessTW.exe",
+    "installer_sha256": "29a373098318ca9fea8e71ce59b4801b4ed3182ecde340e36e3148faf6abdb2e"
   },
   "android": {
     "version": "1.49.141",
