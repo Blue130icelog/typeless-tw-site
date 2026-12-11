@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-11T07:30:00+08:00",
+  "updated_at": "2026-12-11T07:39:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.30",
-    "notes": "• 徹底修復直出 MP4 時 FFmpeg filter_complex 報 -22 Invalid argument 問題：自動處理手機直式影片旋轉寬高、強制非縮放與縮放段落輸出完全一致解析度與 yuv420p 格式，並過濾無效短段（實測短片與 35 段長片分批 NVENC＋ASS 字幕 100% 通過）",
+    "version": "2.37.31",
+    "notes": "• 新增「僅存 SRT」獨立按鈕（免渲染影片 1 秒輸出粗剪同步字幕檔）\n• 「輸出成片」升級完整「輸出規格設定」視窗：可自由選擇 MP4／MOV／MKV／MP3／WAV、原片／4K／1080p／720p、H.264／H.265 HEVC、三段畫質檔位與幀率，並即時顯示完整輸出規格摘要",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.30/TypelessTW_Setup_v2.37.30.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.30/TypelessTW.exe",
-    "installer_sha256": "518e7815caf897168d6dca0c24e7fe1239c677ad4fefdf7c1b4ae2403952ba75"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.31/TypelessTW_Setup_v2.37.31.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.31/TypelessTW.exe",
+    "installer_sha256": "c9da2592c165681f5b147debc208fded6fc96b2352526a740542da54110c7f78"
   },
   "android": {
-    "version": "1.49.137",
-    "notes": "• Android 同步升級 Descript 級「句中刪字 ＋ 改錯字」彈窗（每張句卡新增「刪字」鈕，點任意單字膠囊即可單獨切除該字對應的毫秒影片畫面與字幕）\n• 重寫 AI NG 句偵測規則改為極度保守精準模式（僅刪明確卡詞重講或純試音口頭禪，寧可回傳 0 刪除也絕不誤殺正常句子）\n• 徹底解決字幕句卡區難上下滑動的問題（覆寫內部 ScrollView onInterceptTouchEvent 鎖定觸控並加高至 420dp 顯示常駐捲軸）",
+    "version": "1.49.138",
+    "notes": "• 頂部輸出列新增「僅存 SRT」獨立按鈕（免渲染影片直接儲存粗剪同步 .srt 字幕檔）\n• 「輸出 MP4 ＋ SRT」升級「輸出規格設定」彈窗：可選 H.264／H.265 HEVC 與原片／1080p／720p 解析度，並即時顯示輸出規格摘要",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.30/TypelessTW_Android_v1.49.137.apk",
-    "apk_size": 31061773,
-    "apk_sha256": "70db4c7bf61dba396dd22839953034b4cbfae7bad87b70d94039f1063a8dc0bd"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.31/TypelessTW_Android_v1.49.138.apk",
+    "apk_size": 31065413,
+    "apk_sha256": "a3bbffd275e09cda911416ca988acd3622b6018adf7097704f5d31b5278e364f"
   }
 }

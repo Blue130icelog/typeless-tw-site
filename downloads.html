@@ -146,18 +146,19 @@
     </div>
 
     <div class="card">
-      <h2>Windows 電腦版 <span id="winBadge" class="badge">v2.37.30</span><span class="badge-perm">永久直連</span></h2>
+      <h2>Windows 電腦版 <span id="winBadge" class="badge">v2.37.31</span><span class="badge-perm">永久直連</span></h2>
       <p style="margin: 0; color: var(--muted); font-size: 14px;">支援 Windows 10 / 11（64 位元）｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
       <div class="btn-row">
-        <a id="winSetupBtn" class="btn btn-primary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.30/TypelessTW_Setup_v2.37.30.exe">下載標準安裝程式（推薦）</a>
-        <a id="winPortableBtn" class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.30/TypelessTW.exe">下載免安裝可攜版</a>
+        <a id="winSetupBtn" class="btn btn-primary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.31/TypelessTW_Setup_v2.37.31.exe">下載標準安裝程式（推薦）</a>
+        <a id="winPortableBtn" class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.31/TypelessTW.exe">下載免安裝可攜版</a>
       </div>
       <ul id="winLatestList">
-        <li><strong>最新更新（v2.37.30）</strong>：徹底修復直出 MP4 時 FFmpeg <code>filter_complex</code> 報 <code>-22 Invalid argument</code> 問題——自動處理手機直式影片旋轉寬高、強制所有段落輸出統一解析度與 <code>yuv420p</code> 格式，並過濾無效短段（實測短片與 35 段長片分批 NVENC＋ASS 字幕全數通過）！</li>
+        <li><strong>最新更新（v2.37.31）</strong>：新增「僅存 SRT」獨立按鈕（免渲染影片 1 秒輸出粗剪同步字幕）；「輸出成片」升級完整「輸出規格設定」視窗，支援 MP4／MOV／MKV／MP3／WAV、原片／4K／1080p／720p、H.264／H.265 HEVC、三段畫質與幀率選擇並即時顯示規格摘要！</li>
       </ul>
       <details class="changelog-fold">
         <summary>展開過往版本更新紀錄</summary>
         <ul>
+        <li><strong>修復直出 MP4 FFmpeg -22 Invalid argument（v2.37.30）</strong>：自動處理手機直式影片旋轉寬高、強制非縮放與縮放段落輸出完全一致解析度與 <code>yuv420p</code>，實測長短片全數通過。</li>
         <li><strong>本機 Whisper 字級時間戳＋20ms 聲學波形吸附＋Deepgram 測試 Key（v2.37.29）</strong>：本機離線 Whisper 啟用 <code>-ojf</code> 真實字級時間戳與 <code>-l auto</code>、全鏈啟用 20ms 聲學波形吸附；設定頁 Deepgram Key 新增「測試 Key」按鈕並於環境健檢顯示。</li>
         <li><strong>QVideoSink 防黑畫面預覽＋改錯字功能（v2.37.28）</strong>：影片預覽播放器升級為 <code>QVideoSink</code> 防黑畫面畫布並即時疊加字幕；新增「改錯字」按鈕與統一編輯字幕視窗（支援 <code>Ctrl+Z</code> 復原）。</li>
         <li><strong>防半套更新鎖檔＋左側單列分組工具列（v2.37.27）</strong>：徹底根治靜默自動更新因殘留行程鎖住 <code>PySide6</code> DLL 導致半套覆蓋的問題；左側篩選列與操作列整合為單一列＋細分隔線左右分組。</li>
@@ -241,22 +242,23 @@
         </ul>
       </details>
       <div class="meta">
-        Setup SHA-256：<code id="winShaCode">518e7815caf897168d6dca0c24e7fe1239c677ad4fefdf7c1b4ae2403952ba75</code>
+        Setup SHA-256：<code id="winShaCode">c9da2592c165681f5b147debc208fded6fc96b2352526a740542da54110c7f78</code>
       </div>
     </div>
 
     <div class="card">
-      <h2>Android 手機／平板通用版 <span id="andBadge" class="badge">v1.49.137</span><span class="badge-perm">永久直連</span></h2>
-      <p id="andMetaLine" style="margin: 0; color: var(--muted); font-size: 14px;">檔案大小：29.6 MB（31,061,773 bytes）｜ 支援 Android 8 以上 ｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
+      <h2>Android 手機／平板通用版 <span id="andBadge" class="badge">v1.49.138</span><span class="badge-perm">永久直連</span></h2>
+      <p id="andMetaLine" style="margin: 0; color: var(--muted); font-size: 14px;">檔案大小：29.6 MB（31,065,413 bytes）｜ 支援 Android 8 以上 ｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
       <div class="btn-row">
-        <a id="andApkBtn" class="btn btn-teal" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.30/TypelessTW_Android_v1.49.137.apk">下載 Android 手機／平板通用 APK（GitHub 永久直連）</a>
+        <a id="andApkBtn" class="btn btn-teal" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.31/TypelessTW_Android_v1.49.138.apk">下載 Android 手機／平板通用 APK（GitHub 永久直連）</a>
       </div>
       <ul id="andLatestList">
-        <li><strong>最新更新（v1.49.137）</strong>：Android 同步升級 Descript 級「句中刪字 ＋ 改錯字」彈窗（每張句卡點「刪字」即可單獨切除任一單字的毫秒影片畫面）；AI NG 句偵測改為極度保守精準模式杜絕誤殺正常句子；覆寫內部 <code>ScrollView</code> 觸控攔截並加高至 420dp，徹底解決字幕上下滑動卡頓問題！</li>
+        <li><strong>最新更新（v1.49.138）</strong>：頂部輸出列新增「僅存 SRT」獨立按鈕（免渲染影片直接儲存粗剪同步 <code>.srt</code> 字幕檔）；點「輸出 MP4 ＋ SRT」升級「輸出規格設定」彈窗，支援 H.264／H.265 HEVC、原片／1080p／720p 解析度與即時規格摘要！</li>
       </ul>
       <details class="changelog-fold">
         <summary>展開過往版本更新紀錄</summary>
         <ul>
+        <li><strong>Descript 級句中刪字＋保守 NG 偵測＋順暢捲動（v1.49.137）</strong>：每張句卡新增「刪字」鈕支援單字級切除與改錯字；重寫 AI NG 偵測杜絕誤殺正常句子；覆寫內部 <code>ScrollView</code> 觸控攔截徹底解決滑動卡頓。</li>
         <li><strong>嚴格鎖死詞級時間軸＆英文依單字邊界自然換行（v1.49.136）</strong>：AI 影片粗剪改啟用 <code>preserveStrictTiming=true</code> 嚴格鎖死原詞級時間軸；Media3 燒錄字幕改為依畫布像素寬度與英文單字空白邊界自然換行。</li>
         <li><strong>自動偵測影片原語言（v1.49.135）</strong>：Whisper／Groq 與 Deepgram 改為自動偵測影片原語言（英文出英文、中文出台灣繁中），修正英文影片被強制轉錄成中文的問題。</li>
         <li><strong>修復影片音軌解碼變速失真＆抗混疊降採樣（v1.49.134）</strong>：修復 <code>MediaCodec.INFO_OUTPUT_FORMAT_CHANGED</code> 漏接導致音軌變速失真的重大 Bug，升級抗混疊區間平均降採樣。</li>
@@ -384,7 +386,7 @@
         </ul>
       </details>
       <div class="meta">
-        Android APK SHA-256：<code id="andShaCode">70db4c7bf61dba396dd22839953034b4cbfae7bad87b70d94039f1063a8dc0bd</code>
+        Android APK SHA-256：<code id="andShaCode">a3bbffd275e09cda911416ca988acd3622b6018adf7097704f5d31b5278e364f</code>
       </div>
     </div>
 
