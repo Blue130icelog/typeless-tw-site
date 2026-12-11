@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T00:55:00+08:00",
+  "updated_at": "2026-12-12T01:05:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,11 +11,11 @@
     "installer_sha256": "1de03c6d02e421b5c7164ecfe083512dad4e039febd31410a32a243312d14d63"
   },
   "android": {
-    "version": "1.49.162",
-    "notes": "• 徹底修復鍵盤長按候選詞「★ 已強化記憶」提示被游標更新瞬間洗掉的問題，並讓ㄅㄆㄇ單字長按與跨裝置詞頻同步永久生效\n• 字幕樣式命名預設與雲端同步補齊全部 10 項設定欄位；雲端備份還原保留鍵盤詞頻、歷史紀錄與 Windows App 語氣規則\n• 修復平行雙語翻譯錯誤隔離（supervisorScope）、0 秒承接逐字稿後切回 AI 剪片免重跑、僅存 SRT 支援片頭鉤子與無障礙選取驗證",
+    "version": "1.49.163",
+    "notes": "• 鍵盤長按強化記憶新增雙重反悔機制：當下長按出現 2.6 秒「復原」膠囊鈕一鍵救回，日後對已置頂字詞再長按一次即可直接歸零取消強化記憶（同步支援實體鍵盤列）\n• 懸浮快捷選單「AI 剪片」按鈕改為預設關閉（可於設定頁開啟），開啟後尺寸縮小為原本一半（50% 半寬）與上方工具鈕等寬對齊",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.61/TypelessTW_Android_v1.49.162.apk",
-    "apk_size": 31183765,
-    "apk_sha256": "a64075ed2d63e1d6bbf55dfb217449c81f6658674dd55cb1cd497eb1e5825dd3"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.61/TypelessTW_Android_v1.49.163.apk",
+    "apk_size": 31186325,
+    "apk_sha256": "a179ec2d52587acf0f0569d27924710dbc8f7911c497ad30281964622d860f6b"
   }
 }
