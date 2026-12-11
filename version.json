@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-11T11:04:00+08:00",
+  "updated_at": "2026-12-11T11:12:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.39",
-    "notes": "• 5 大工具（AI 剪片、雙向口譯、歷史紀錄、詞庫、音檔／影片轉錄與測試台）全面支援獨立視窗彈出：右上角具備完整最小化／最大化／關閉按鍵、內建「置頂」開關、自動記憶位置與大小，並與設定視窗即時同步深色／淺色模式\n• 採用單一實例動態拆裝架構：設定頁左側仍保留 5 個分頁（可一鍵 ↗ 獨立視窗開啟或收回設定頁），零資料衝突、免輸入密碼，且開啟獨立視窗時不暫停全域語音熱鍵",
+    "version": "2.37.40",
+    "notes": "• 徹底修復切換輸出模式（中英文／翻譯／改寫）時，懸浮球底部模式文字未同步更新的 Bug（根除殘留選單屬性例外中斷介面刷新與自動同步），並將文字統一為「中英文／譯英文／改寫」\n• 包含 5 大工具（AI 剪片、雙向口譯、歷史紀錄、詞庫、音檔／影片轉錄與測試台）獨立視窗彈出（附最小化／最大化／關閉／置頂／記憶視窗位置與深淺色即時同步）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.39/TypelessTW_Setup_v2.37.39.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.39/TypelessTW.exe",
-    "installer_sha256": "29a373098318ca9fea8e71ce59b4801b4ed3182ecde340e36e3148faf6abdb2e"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.40/TypelessTW_Setup_v2.37.40.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.40/TypelessTW.exe",
+    "installer_sha256": "c2680a0cdf44b9e0d223b74268fae45109ea53d2f3f4d33a8c42c30d8b2e6ebe"
   },
   "android": {
     "version": "1.49.141",
