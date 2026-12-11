@@ -146,18 +146,19 @@
     </div>
 
     <div class="card">
-      <h2>Windows 電腦版 <span id="winBadge" class="badge">v2.37.42</span><span class="badge-perm">永久直連</span></h2>
+      <h2>Windows 電腦版 <span id="winBadge" class="badge">v2.37.43</span><span class="badge-perm">永久直連</span></h2>
       <p style="margin: 0; color: var(--muted); font-size: 14px;">支援 Windows 10 / 11（64 位元）｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
       <div class="btn-row">
-        <a id="winSetupBtn" class="btn btn-primary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.42/TypelessTW_Setup_v2.37.42.exe">下載標準安裝程式（推薦）</a>
-        <a id="winPortableBtn" class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.42/TypelessTW.exe">下載免安裝可攜版</a>
+        <a id="winSetupBtn" class="btn btn-primary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.43/TypelessTW_Setup_v2.37.43.exe">下載標準安裝程式（推薦）</a>
+        <a id="winPortableBtn" class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.43/TypelessTW.exe">下載免安裝可攜版</a>
       </div>
       <ul id="winLatestList">
-        <li><strong>最新更新（v2.37.42）</strong>：純文字逐字稿、長音檔重點摘要／會議紀錄（自動區分最多 8 位講者）、AI 剪片與 SRT 字幕全線升級「雙軌並行」優先接入 <code>Gemini Transcribe 1</code>；邊講邊出字即時串流雙軌接入 <code>Gemini Transcribe Live 1</code>（附自動熔斷零延遲），遇異常 100% 無縫退回舊系統！</li>
+        <li><strong>最新更新（v2.37.43）</strong>：新增「45 秒長口述智慧雙軌分流」——短句口述（≤45 秒）維持單次多模態極速出字；超過 45 秒的長口述與長語音翻譯自動先以 <code>Gemini Transcribe 1</code> 完整聽寫防漏句再潤飾／翻譯，遇異常 100% 自動無縫退回舊軌！</li>
       </ul>
       <details class="changelog-fold">
         <summary>展開過往版本更新紀錄</summary>
         <ul>
+        <li><strong>逐字稿／長音檔摘要講者分離＋Live 1 即時雙軌（v2.37.42）</strong>：純文字逐字稿、長音檔重點摘要／會議紀錄（自動區分最多 8 位講者）、AI 剪片與 SRT 字幕全線升級「雙軌並行」優先接入 <code>Gemini Transcribe 1</code>；邊講邊出字即時串流雙軌接入 <code>Gemini Transcribe Live 1</code>（附自動熔斷零延遲），遇異常 100% 無縫退回舊系統！</li>
         <li><strong>AI 剪片與 SRT 雙軌接入 Gemini Transcribe 1（v2.37.41）</strong>：AI 剪片與影片轉 SRT 全面升級「雙軌並行」引擎——優先使用 Google <code>Gemini Transcribe 1</code>（原生詞級毫秒時間戳＋8 小時長音檔＋個人詞庫），遇 404/429 自動無縫退回完整舊系統（Deepgram → Groq → OpenAI → 本機 Whisper）！</li>
         <li><strong>懸浮球模式同步修復（v2.37.40）</strong>：徹底修復切換輸出模式（中英文／翻譯／改寫）時懸浮球底部模式文字未同步更新的 Bug（根除舊選單屬性例外中斷刷新與雲端同步），並統一顯示「中英文／譯英文／改寫」；同步包含 5 大工具獨立視窗彈出與深淺色即時同步！</li>
         <li><strong>5 大工具獨立視窗彈出＋深淺色即時同步（v2.37.39）</strong>：5 大工具（AI 剪片、雙向口譯、歷史紀錄、詞庫、音檔／影片轉錄與測試台）全面升級獨立視窗彈出（附最小化／最大化／關閉／置頂／記憶視窗位置與深淺色即時同步），免密碼秒開且不暫停全域語音熱鍵，並保留設定頁左側分頁支援動態拆裝收回！</li>
@@ -252,22 +253,23 @@
         </ul>
       </details>
       <div class="meta">
-        Setup SHA-256：<code id="winShaCode">a1750da49560ff1e5464eccc61c2bc6247c385d9665ffe7b2cd268681846ab59</code>
+        Setup SHA-256：<code id="winShaCode">d0ddf0467c5a6607dabd6a9577b08b17da4b1c01c000a8fa64586e937636a4f8</code>
       </div>
     </div>
 
     <div class="card">
-      <h2>Android 手機／平板通用版 <span id="andBadge" class="badge">v1.49.143</span><span class="badge-perm">永久直連</span></h2>
-      <p id="andMetaLine" style="margin: 0; color: var(--muted); font-size: 14px;">檔案大小：29.6 MB（31,074,337 bytes）｜ 支援 Android 8 以上 ｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
+      <h2>Android 手機／平板通用版 <span id="andBadge" class="badge">v1.49.144</span><span class="badge-perm">永久直連</span></h2>
+      <p id="andMetaLine" style="margin: 0; color: var(--muted); font-size: 14px;">檔案大小：29.6 MB（31,076,181 bytes）｜ 支援 Android 8 以上 ｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
       <div class="btn-row">
-        <a id="andApkBtn" class="btn btn-teal" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.42/TypelessTW_Android_v1.49.143.apk">下載 Android 手機／平板通用 APK（GitHub 永久直連）</a>
+        <a id="andApkBtn" class="btn btn-teal" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.43/TypelessTW_Android_v1.49.144.apk">下載 Android 手機／平板通用 APK（GitHub 永久直連）</a>
       </div>
       <ul id="andLatestList">
-        <li><strong>最新更新（v1.49.143）</strong>：純文字逐字稿、長音檔重點摘要／會議紀錄（自動區分講者）、AI 剪片與 SRT 字幕全線升級「雙軌並行」優先接入 <code>Gemini Transcribe 1</code>；即時預覽雙軌接入 <code>Gemini Transcribe Live 1</code>（附自動熔斷），遇異常 100% 無縫退回舊系統！</li>
+        <li><strong>最新更新（v1.49.144）</strong>：新增「45 秒長口述智慧雙軌分流」——短句口述（≤45 秒）維持單次多模態極速出字；超過 45 秒的長口述與長語音翻譯自動先以 <code>Gemini Transcribe 1</code> 完整聽寫防漏句再潤飾／翻譯，遇異常 100% 自動無縫退回舊軌！</li>
       </ul>
       <details class="changelog-fold">
         <summary>展開過往版本更新紀錄</summary>
         <ul>
+        <li><strong>逐字稿／長音檔摘要講者分離＋Live 1 即時雙軌（v1.49.143）</strong>：純文字逐字稿、長音檔重點摘要／會議紀錄（自動區分講者）、AI 剪片與 SRT 字幕全線升級「雙軌並行」優先接入 <code>Gemini Transcribe 1</code>；即時預覽雙軌接入 <code>Gemini Transcribe Live 1</code>（附自動熔斷），遇異常 100% 無縫退回舊系統！</li>
         <li><strong>AI 剪片與 SRT 雙軌接入 Gemini Transcribe 1（v1.49.142）</strong>：AI 剪片與影片轉 SRT 全面升級「雙軌並行」引擎——優先使用 Google <code>Gemini Transcribe 1</code>（原生詞級毫秒時間戳＋大檔 Files API 上傳＋個人詞庫），遇 404/429 自動無縫退回完整舊系統（Deepgram → Groq → OpenAI Whisper）！</li>
         <li><strong>完整字幕樣式自訂（v1.49.141）</strong>：AI 剪片新增完整「字幕樣式」自訂（大小／位置／6 種預設顏色），解除 1280px 畫布限制並依高度動態撐開，根治燒錄字幕過小與裁切！</li>
         <li><strong>統一更名為 AI 剪片（v1.49.140）</strong>：全介面統一更名為「AI 剪片」（取代原本「AI 粗剪短片」與「AI 影片粗剪」），與 Windows 版 100% 命名一致！</li>
@@ -401,7 +403,7 @@
         </ul>
       </details>
       <div class="meta">
-        Android APK SHA-256：<code id="andShaCode">4cc51a649d61058d11a8989de4915715623cd096fbb8399523cf891a85c68359</code>
+        Android APK SHA-256：<code id="andShaCode">8ba9bc0fa4117455396c251475bb857c34b51245da336cbbba3b18af22060170</code>
       </div>
     </div>
 

@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-11T11:40:00+08:00",
+  "updated_at": "2026-12-11T11:52:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.42",
-    "notes": "• 純文字逐字稿、長音檔重點摘要／會議紀錄（支援自動區分最多 8 位講者）、AI 剪片與 SRT 字幕全線升級「雙軌並行」：優先使用 Google Gemini Transcribe 1，遇 404/429 自動無縫退回完整舊系統\n• 邊講邊出字即時串流接入 Gemini Transcribe Live 1 雙軌優先（附自動熔斷，不支援時零額外延遲秒退回舊即時引擎）",
+    "version": "2.37.43",
+    "notes": "• 新增「45 秒長口述智慧雙軌分流」：平常短句口述（≤45 秒）維持單次多模態極速出字；超過 45 秒的長口述與長語音翻譯自動先以 Gemini Transcribe 1 完整聽寫防漏句再潤飾／翻譯，遇異常 100% 自動無縫退回舊軌",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.42/TypelessTW_Setup_v2.37.42.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.42/TypelessTW.exe",
-    "installer_sha256": "a1750da49560ff1e5464eccc61c2bc6247c385d9665ffe7b2cd268681846ab59"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.43/TypelessTW_Setup_v2.37.43.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.43/TypelessTW.exe",
+    "installer_sha256": "d0ddf0467c5a6607dabd6a9577b08b17da4b1c01c000a8fa64586e937636a4f8"
   },
   "android": {
-    "version": "1.49.143",
-    "notes": "• 純文字逐字稿、長音檔重點摘要／會議紀錄（支援自動區分講者）、AI 剪片與 SRT 字幕全線升級「雙軌並行」：優先使用 Google Gemini Transcribe 1，即時預覽接入 Gemini Transcribe Live 1（附自動熔斷），遇任何異常 100% 自動無縫退回完整舊系統",
+    "version": "1.49.144",
+    "notes": "• 新增「45 秒長口述智慧雙軌分流」：短句口述（≤45 秒）維持單次多模態極速出字；超過 45 秒的長口述與長語音翻譯自動先以 Gemini Transcribe 1 完整聽寫防漏句再潤飾／翻譯，遇異常 100% 自動無縫退回舊軌",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.42/TypelessTW_Android_v1.49.143.apk",
-    "apk_size": 31074337,
-    "apk_sha256": "4cc51a649d61058d11a8989de4915715623cd096fbb8399523cf891a85c68359"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.43/TypelessTW_Android_v1.49.144.apk",
+    "apk_size": 31076181,
+    "apk_sha256": "8ba9bc0fa4117455396c251475bb857c34b51245da336cbbba3b18af22060170"
   }
 }
