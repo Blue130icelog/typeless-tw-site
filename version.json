@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-11T09:35:00+08:00",
+  "updated_at": "2026-12-11T10:42:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.37",
-    "notes": "• 徹底根治右鍵選單與所有次選單「圓角外圍殘留直角尖角」問題（全面套用透明圓角畫布與無方形陰影）\n• 精簡右鍵選單：移除「快速搜尋」、「貼上常用片語」更名為「常用片語」，並將「雙語對照」開關收納至「翻譯語言」次選單內\n• 全面靜態健檢修復 4 處隱藏 Bug：修復新手精靈按完成／略過時呼叫不存在的 save() 崩潰問題、雙向口譯覆寫原生 QWidget.scroll() 方法問題，以及醫療浮窗與設定關閉計時器空值防護",
+    "version": "2.37.38",
+    "notes": "• 右鍵選單「更多系統功能」簡化更名為「更多」\n• 公用電腦密碼鎖升級為「僅鎖定金鑰設定頁」：從右鍵選單開啟 AI 剪片、雙向口譯、詞庫、紀錄、語音測試台全部免輸入密碼，只有進入存放 API 金鑰的「一般設定」才需驗證密碼，關閉視窗自動重新上鎖",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.37/TypelessTW_Setup_v2.37.37.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.37/TypelessTW.exe",
-    "installer_sha256": "baddf61b6839fb4042c36ed9d3538fb15745f817fadfe2a0a3d8a22ff8255ccb"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.38/TypelessTW_Setup_v2.37.38.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.38/TypelessTW.exe",
+    "installer_sha256": "ed33eb03ae48443304643f5aa35fbdd87ed07ff95379b8e5dfe1e94c74251677"
   },
   "android": {
     "version": "1.49.141",
