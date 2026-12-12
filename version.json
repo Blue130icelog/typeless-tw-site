@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T18:50:00+08:00",
+  "updated_at": "2026-12-12T19:22:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,11 +11,11 @@
     "installer_sha256": "b95c0e548a887b95dc8a599c516fcae33c755f671d92afd6170649f57ef54311"
   },
   "android": {
-    "version": "1.49.181",
-    "notes": "• 懸浮提詞窗升級智慧雙向手勢分流：文字區上下滑動流暢捲動講稿內容、橫向拖曳／邊緣拖曳或按住底部整排控制列自由移動懸浮窗，並修正每次開啟一律從第 1 句開始\n• 新增「3-2-1 倒數開拍」提示（可於講稿管理視窗開啟，並與電腦版 Google 雲端雙向同步）\n• 完整包含快捷選單重力感測自動旋轉、閱讀列緊貼頂端前鏡頭與預設關閉的快捷選單顯示開關",
+    "version": "1.49.182",
+    "notes": "• 新增第二階段「App 內建 CameraX 提詞錄影鏡頭」：於懸浮提詞展開設定列點「錄影」或講稿管理點「提詞錄影」即可開啟，同行程同步錄製 1080p/720p 影片＋AI 語音跟讀提詞（前後鏡頭翻轉、3-2-1 倒數開拍、自動存入相簿 Movies/TypelessTW），拍完一鍵「送至 AI 剪片」上雙語字幕與套用 LUT\n• 完整包含懸浮提詞智慧雙向手勢分流（上下捲動講稿＋橫向／底部移動視窗）、快捷選單重力自動旋轉與 Google 雲端跨裝置講稿同步",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.73/TypelessTW_Android_v1.49.181.apk",
-    "apk_size": 31395001,
-    "apk_sha256": "53cf5c858fba2a41c7d39fb11deaf6623786b36270c53db41dc1ebfd6873b5fd"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.73/TypelessTW_Android_v1.49.182.apk",
+    "apk_size": 32039935,
+    "apk_sha256": "4cc0b088d7affc8a4b4f5d59c0bda42cff06261a3d8271d79eefcf6ba7eb2b71"
   }
 }
