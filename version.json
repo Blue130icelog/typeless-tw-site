@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T12:24:00+08:00",
+  "updated_at": "2026-12-12T12:35:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,11 +11,11 @@
     "installer_sha256": "bf9d92e3789acab93b77d0aa49a2759ade3bc48771b7aa8f1e2d30343255101d"
   },
   "android": {
-    "version": "1.49.173",
-    "notes": "• 緊急修復：AI 剪片讀取逐字稿時因 WAV 記憶體峰值導致的 OOM 閃退（解碼改串流暫存檔降峰值 75%、開啟 largeHeap、15 分鐘以上長片改走無損 .m4a、Base64 上限降至 4MB、全面攔截 Throwable 防閃退）\n• 四層防線根治影片片頭幻覺字幕、60fps GPU 即時套用 LUT＋調光＋電影雙語字幕預覽播放器、長片列表虛擬化 RecyclerView 與統一 1.5dp 單色向量圖示",
+    "version": "1.49.174",
+    "notes": "• 徹底修復：AI 剪片載入逐字稿列表顯示瞬間因動態 RecyclerView 捲軸未初始化（ScrollBarDrawable NullPointerException）導致的閃退與無障礙自動貼上被系統停用問題\n• 同步包含串流寫 WAV 降記憶體峰值 75%、四層防線根治影片片頭幻覺字幕、60fps GPU 即時 LUT＋調光＋電影雙語字幕預覽與長片虛擬化列表",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.69/TypelessTW_Android_v1.49.173.apk",
-    "apk_size": 31325349,
-    "apk_sha256": "b5fb6055bcc95298727f29d9dfabf45a6c9c0edbabaeb43110cfd5f1296b7a71"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.69/TypelessTW_Android_v1.49.174.apk",
+    "apk_size": 31325573,
+    "apk_sha256": "fd4116393df0b34697ee8c6a881cc62f7ae28cad5de0a2cc615770ab0355d581"
   }
 }
