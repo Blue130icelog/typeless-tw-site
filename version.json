@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-12T11:02:00+08:00",
+  "updated_at": "2026-12-12T11:48:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.68",
-    "notes": "• 單句字幕編輯新增「副字幕文字」直接編修，並升級多語雙語快取分槽與一鍵載入快取\n• LUT 色彩還原視窗整合基礎三項調光（曝光／對比／色溫），即時分屏預覽並烘焙至匯出 MP4\n• 字幕匯出統一與影片同目錄、同名，衝突時自動依序加 _1、_2、_3 區別\n• 修復 11 項稽核錯誤（背景同步、彈窗執行緒安全、跨影片狀態重置、調光自動存檔、快取防污染等）並新增完整回歸單元測試",
+    "version": "2.37.69",
+    "notes": "• 主播放器升級即時套用預覽：播放時即時呈現 .cube 3D LUT、曝光／對比／色溫與 4 套電影樣式雙語字幕，支援一鍵原片對比\n• 全面升級統一 1.5px 極細單色向量圖示系統與深淺主題呼吸層次工具列，視覺一致高質感\n• 同步強化 Whisper 片頭靜音幻覺防護（移除詞庫 Prompt 污染、分段品質過濾並保留創作者真實片尾）\n• 修復 15 項逐行稽核錯誤（深色按鈕圖示對比、9:16 豎屏字幕排版對齊、重轉字幕保留調光與雙機位、LUT 快取上限等）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.68/TypelessTW_Setup_v2.37.68.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.68/TypelessTW.exe",
-    "installer_sha256": "0ef90967ab8570c49d3205c118b281e5cd0f1b840d6c409f8311f401e7a2537c"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.69/TypelessTW_Setup_v2.37.69.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.69/TypelessTW.exe",
+    "installer_sha256": "bf9d92e3789acab93b77d0aa49a2759ade3bc48771b7aa8f1e2d30343255101d"
   },
   "android": {
-    "version": "1.49.171",
-    "notes": "• 單句字幕編輯新增「副字幕文字」直接編修，並升級多語雙語快取分槽與一鍵載入快取\n• LUT 色彩還原視窗整合基礎三項調光（曝光／對比／色溫），即時分屏預覽並套用至匯出 MP4\n• AI 剪片「轉重點摘要」按鈕收斂移至「展開原始字幕文字」右側並移除符號，視覺更清爽\n• 字幕匯出統一與影片同目錄、同名（衝突自動加 _1、_2、_3）\n• 修復 7 項稽核錯誤（HDR 調光防發灰、翻譯併發防護、鍵盤捲動、滑桿防抖取消等）並新增自動化單元測試",
+    "version": "1.49.172",
+    "notes": "• 徹底根治影片片頭快速閃過不相干／錯誤字幕（四層防線：移除 Prompt 詞庫污染、Whisper 品質閘門、全引擎開頭清洗與 WAV 聲學純靜音幽靈句剔除）\n• 新增 60fps OpenGL ES 2.0 即時套用預覽播放器（GPU 即時 3D LUT＋基礎調光＋電影雙語字幕，自動校正 90°/270° 直拍比例，支援單句試看與粗剪跳切連播）\n• 長片字幕列表重構為虛擬化 RecyclerView，60 分鐘千句長片捲動 60fps 零卡頓\n• 升級統一 1.5dp 單色向量圖示、極簡細軌道滑桿與按壓回彈／彈窗進場動效，並修復 13 項逐行稽核錯誤",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.68/TypelessTW_Android_v1.49.171.apk",
-    "apk_size": 31303789,
-    "apk_sha256": "c3df2fa6c3cf40da33719984c55f8c900b71fce05510214df15610c28f351fd1"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.69/TypelessTW_Android_v1.49.172.apk",
+    "apk_size": 31324193,
+    "apk_sha256": "f39faa2cbf55d3995745854f99f06c7ad143d5f08e8804ff657771fe386b4df8"
   }
 }
