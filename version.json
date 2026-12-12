@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T20:18:45+08:00",
+  "updated_at": "2026-12-12T20:43:20+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,11 +11,11 @@
     "installer_sha256": "48e5501089d6c0e5a0ccff7cc23c7ea7478b5a086f6261c43b1a7ee98890e0f0"
   },
   "android": {
-    "version": "1.49.184",
-    "notes": "• 懸浮提詞器極簡再進化：底部工具列精簡為 3 顆核心按鈕（開始、設定展開、關閉），徹底移除「待機」狀態字樣與「重頭」按鈕，展開選單內加寬加高獨立「透明度」滑桿並整齊收納旋轉與語音／定速切換\n• 同步新增「講稿預估朗讀時長」、「AI 一鍵轉口語稿」、Word 螢光筆式「標記重點」一鍵上色與編輯區暖金預覽，以及懸浮提詞／內建錄影畫布頂緣極簡進度條與重點色高亮",
+    "version": "1.49.185",
+    "notes": "• 懸浮提詞視窗 100% 對齊 Android 語音鍵盤美學重構：深曜石黑／陶瓷白 22dp 大圓角外框、底部 3 顆主按鈕置中聚合浮動控制膠囊（靛紫漸層「開始」＋設定展開＋關閉）、展開選單 14dp 全圓角柔光膠囊、「編輯」移至講稿選單右側、旋轉鍵預設顯示角度「0°」\n• 完整包含大範圍透明度滑桿、講稿預估朗讀時長、AI 一鍵轉口語稿、Word 螢光筆式「標記重點」與三段智慧遠距收音增益",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.75/TypelessTW_Android_v1.49.184.apk",
-    "apk_size": 32047939,
-    "apk_sha256": "b7268a9a4b0985d2d3fdb20b7d8e59b958f81f19e706ff0c755b8e6042fc551d"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.75/TypelessTW_Android_v1.49.185.apk",
+    "apk_size": 32048163,
+    "apk_sha256": "2b6b719d63ca5fc0cd94a0f9bb990e87ff52a5220c7acda9cfadb5453cf7e017"
   }
 }
