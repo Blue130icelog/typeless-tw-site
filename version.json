@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-12T08:28:30+08:00",
+  "updated_at": "2026-12-12T09:38:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.65",
-    "notes": "• 內建 5 套台灣免費可商用開源字型（思源黑體／思源宋體／粉圓體／芫荽體／辰宇落雁體，按需下載）＋自訂付費字型（.ttf/.otf/.ttc）匯入管理\n• 獨立「雙語字幕」按鈕（不燒錄字幕也能翻譯與匯出雙語／純副語 SRT，支援 YouTube 多語系字幕軌）\n• 新增「LUT 色彩還原（Log → Rec.709）」：支援 Sony / DJI / Insta360 / 小米 .cube 3D LUT、即時 Before/After 預覽與強度微調\n• 完成全專案 5 輪深度健檢，修復 OpenAI gpt-4o-transcribe 模型 ID、FFmpeg LUT 混合方向、多螢幕動態島、QThread 生命週期與多項底層穩定性問題",
+    "version": "2.37.66",
+    "notes": "• 全面統一 AI 剪片所有彈出視窗為深／淺色圓角卡片極簡設計（零多餘圖示、精簡標題）\n• 新增 LUT 支援設備標籤輸入與管理、支援全品牌任意標準 .cube 3D LUT\n• 升級 4 選項雙語 SRT 匯出（雙語合併／主副語言分開／僅主字幕／僅副字幕）＋雙語翻譯逐批自動儲存與重開自動還原\n• 新增「LUT 與字型管理」＋ Google 帳號全平台雙向雲端同步（含刪除紀錄與防覆蓋保護）\n• 修復辰宇落雁體與自訂字型於主播放器與樣式設定預覽渲染，並完成 17 項深度健檢修復",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.65/TypelessTW_Setup_v2.37.65.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.65/TypelessTW.exe",
-    "installer_sha256": "18493116401a5fecb6b008e1de6b2e6dec2174cb2fd611b7789b386f3e286b15"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.66/TypelessTW_Setup_v2.37.66.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.66/TypelessTW.exe",
+    "installer_sha256": "5eecaf3fec80141778a9c86d186629c1e2dc2e0b0bd91ed03e031e81682559a1"
   },
   "android": {
-    "version": "1.49.168",
-    "notes": "• 內建 5 套台灣免費可商用開源字型（按需下載，零膨脹 APK）＋自訂付費字型（.ttf/.otf/.ttc）本機匯入與即時預覽\n• 獨立「雙語字幕」按鈕：不燒錄字幕也可翻譯並匯出雙語合併／獨立純副語 SRT\n• 新增「LUT 色彩還原（Log → Rec.709）」：Media3 GPU 硬體加速 .cube 3D LUT（支援 10-bit Log）、即時 Before/After 分屏預覽與強度微調\n• 完成全專案 5 輪深度健檢，修復片頭鉤子字幕重映射、詞頻載入防覆蓋、Keystore 金鑰保護、OpenAI gpt-4o-transcribe、4K 降轉碼率與多項穩定性問題",
+    "version": "1.49.169",
+    "notes": "• 全面統一 AI 剪片所有彈出視窗為圓角懸浮卡片極簡風格（移除所有舊版系統白框與多餘圖示）\n• 新增 LUT 支援設備標籤輸入與管理、支援全品牌任意標準 .cube 3D LUT\n• 升級 4 選項雙語 SRT 匯出（雙語合併／主副語言分開／僅主字幕／僅副字幕）＋雙語翻譯自動快取與還原\n• 新增「LUT 與字型管理」＋ Google 帳號全平台雙向雲端同步（含刪除紀錄與防覆蓋保護）\n• 修復辰宇落雁體與自訂字型預覽行高清晰度，並完成 17 項深度健檢修復",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.65/TypelessTW_Android_v1.49.168.apk",
-    "apk_size": 31240777,
-    "apk_sha256": "884ad7d1958f510b38a6c79fc84bc0232628f044970334b1f4e1496d88e81acd"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.66/TypelessTW_Android_v1.49.169.apk",
+    "apk_size": 31272993,
+    "apk_sha256": "9728bf47a7861d206e1d36054c9c90bd48320f4a9c34407752880a13f2b21175"
   }
 }
