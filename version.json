@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-12T18:05:00+08:00",
+  "updated_at": "2026-12-12T18:32:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.71",
-    "notes": "• 全新全域 AI 語音跟讀懸浮提詞器：右鍵選單「常用工具 → 懸浮提詞」與設定左側「懸浮提詞」分頁一鍵開啟，支援台灣注音音節骨架與口音模糊容錯、脫稿自動等待不亂跳、60fps 阻尼平滑捲動、水平鏡像、直播／視訊會議螢幕分享隱形與真 Win32 滑鼠穿透鎖定\n• 提詞講稿與偏好設定全面接入 Google Drive 雙向無損雲端同步（CRDT LWW＋90 天刪除墓碑），電腦寫稿手機立即跟讀\n• 視覺 100% 沿用既有動態島毛玻璃與 1.5px 單色向量圖示設計語言",
+    "version": "2.37.72",
+    "notes": "• Windows 懸浮提詞窗 Apple／Linear 級極簡美學重製：去框減噪底部控制列＋狀態呼吸燈＋漸進式沉降設定抽屜（大尺寸清晰 A−/A+、重頭、隱形、鏡像、講稿），徹底解決講稿選單重疊與字級按鈕截斷問題\n• 紫色閱讀焦點帶上移至最頂端第 1 行並將控制列置於底部，緊貼筆電前鏡頭直視最自然，畫布底緣新增柔和漸層淡出遮罩\n• 設定視窗左側導覽欄「懸浮提詞」移至「語音測試台」下方、「AI 剪片」上方",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.71/TypelessTW_Setup_v2.37.71.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.71/TypelessTW.exe",
-    "installer_sha256": "0afed1ed647f8e082782b4db0e8ec6437cdbf445d770f8217d665a60e6517392"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.72/TypelessTW_Setup_v2.37.72.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.72/TypelessTW.exe",
+    "installer_sha256": "98e359c42aa3e895fceb6b722582b06fc4e743af8b984322bfdf22e30713ab8b"
   },
   "android": {
-    "version": "1.49.179",
-    "notes": "• 懸浮提詞窗升級重力感測自動旋轉（OrientationEventListener＋RotatedOverlayContainer）：即使在鎖定直向的相機 App 內或關閉系統自動旋轉，橫握手機即自動流暢旋轉 90°／270° 並精準對應點擊與拖曳\n• 頂部圓形箭頭正式改為真實旋轉切換鈕（一鍵循環切換橫向／反向橫向／自動旋轉），並將「重頭」移至展開設定列\n• 完整包含自由拖曳握把、AI 語音跟讀與 Google Drive 跨裝置講稿無損雲端同步",
+    "version": "1.49.180",
+    "notes": "• 懸浮提詞窗全面支援單指按住任意位置（含文字區）自由拖曳移動；紫色閱讀高亮列上移至最頂端第 1 行、控制列移至底部，緊貼前鏡頭視線最自然\n• Android 懸浮球快捷選單新增重力感測自動旋轉，橫握手機或於相機 App 內開啟也能自動旋轉置中\n• 設定頁移除「開啟懸浮提詞」「管理提詞講稿」按鈕，改於「AI 剪片」開關下方新增預設關閉的「懸浮提詞」快捷選單顯示開關",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.71/TypelessTW_Android_v1.49.179.apk",
-    "apk_size": 31393053,
-    "apk_sha256": "9ef7c4fe86878d14241eed46b52641815009f04a531c599a8c5b56a5909e2cdf"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.72/TypelessTW_Android_v1.49.180.apk",
+    "apk_size": 31394613,
+    "apk_sha256": "0290367efca38cf6d2cf6a2b4f623c6568b1763e203b91e0b3c61e64eb08184a"
   }
 }
