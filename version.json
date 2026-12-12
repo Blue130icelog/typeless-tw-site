@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T15:30:00+08:00",
+  "updated_at": "2026-12-12T16:28:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,11 +11,11 @@
     "installer_sha256": "0afed1ed647f8e082782b4db0e8ec6437cdbf445d770f8217d665a60e6517392"
   },
   "android": {
-    "version": "1.49.177",
-    "notes": "• 全新全域 AI 語音跟讀懸浮提詞器：懸浮球長按快捷選單「即時工具 → 懸浮提詞」與設定首頁一鍵開啟，支援本機 Sherpa 離線串流優先＋雲端雙軌跟讀、台灣注音音節骨架容錯、60fps 阻尼捲動、水平鏡像，以及外部相機錄影搶佔麥克風時自動無縫切換智慧語速巡航\n• 提詞講稿全面接入 Google Drive 跨裝置雲端同步，與電腦版雙向無損合併\n• 介面 100% 對齊既有快捷選單毛玻璃與設定頁極簡卡片美學",
+    "version": "1.49.178",
+    "notes": "• 修復懸浮提詞窗拖曳手勢被頂部按鈕吃掉導致無法移動的問題：新增頂部極簡圓角拖曳握把條，且整個頂部工具列支援滑動攔截自由拖曳，輕點不影響按鈕操作\n• 新增橫屏／豎屏自動旋轉自適應（雙重監聽螢幕方向與即時視窗邊界），旋轉時自動調整提詞窗尺寸、重排文字並分別記憶直向與橫向偏好位置\n• 完整包含全域 AI 語音跟讀懸浮提詞器與 Google Drive 跨裝置講稿無損雲端同步",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.71/TypelessTW_Android_v1.49.177.apk",
-    "apk_size": 31388677,
-    "apk_sha256": "434d034f074ee66abae8ddc18f7eb1c4e26fd53ba498f8778b9c910f92cff4d6"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.71/TypelessTW_Android_v1.49.178.apk",
+    "apk_size": 31391237,
+    "apk_sha256": "64d9a702d401ab24524ac0c5273bc2ed56966e24bc9703d9d919f3d0cf1538f0"
   }
 }
