@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T22:23:45+08:00",
+  "updated_at": "2026-12-12T22:45:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,11 +11,11 @@
     "installer_sha256": "52ef06662c6931ffee7e0ef4bb571b648f939ca52e005ecdd06878f2648eb744"
   },
   "android": {
-    "version": "1.49.187",
-    "notes": "• 懸浮提詞展開選單精簡為超俐落 2 列（移除透明度拉桿、重做纖細講稿下拉框並將箭頭對齊最右側），且編輯彈窗關閉後保持獨立運作不再跳回設定主畫面\n• 編輯視窗移除冗餘副標題與貼上鈕、按鈕等寬 2×2 整齊排列、補上「稿件滾動方式」標題、「範例講稿」預設自帶重點標記，並升級「標記重點」游標點入即一鍵取消",
+    "version": "1.49.188",
+    "notes": "• Android 鍵盤（注音／嘸蝦米／英文 ABC）新增「連打即時造詞」：連續輸入詞庫外的新詞時，候選列最左側自動浮現「+ 新詞」柔光膠囊，長按即一鍵加入自訂詞庫（4–6 字自動原地尾段切詞、防短按誤觸、附一鍵復原並自動 Google 雲端同步）\n• 懸浮提詞編輯窗與懸浮窗嚴格互斥（開啟其中一個自動關閉另一個）、修復捲動時四角被切直角、底部精簡為「關閉｜提詞錄影｜懸浮提詞」、補上「字體大小與定速語速」即時動態預覽畫布",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.77/TypelessTW_Android_v1.49.187.apk",
-    "apk_size": 32048775,
-    "apk_sha256": "178a0afc1e58419169205bbe1dc007cd0da723b57bfa7c14b71e0d6a9f3d46d1"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.77/TypelessTW_Android_v1.49.188.apk",
+    "apk_size": 32053667,
+    "apk_sha256": "f48879c803bda22effee0363e76c4d7f0469b9ba84e7796ec8a0361b3116f959"
   }
 }
