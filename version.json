@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T11:48:00+08:00",
+  "updated_at": "2026-12-12T12:24:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,11 +11,11 @@
     "installer_sha256": "bf9d92e3789acab93b77d0aa49a2759ade3bc48771b7aa8f1e2d30343255101d"
   },
   "android": {
-    "version": "1.49.172",
-    "notes": "• 徹底根治影片片頭快速閃過不相干／錯誤字幕（四層防線：移除 Prompt 詞庫污染、Whisper 品質閘門、全引擎開頭清洗與 WAV 聲學純靜音幽靈句剔除）\n• 新增 60fps OpenGL ES 2.0 即時套用預覽播放器（GPU 即時 3D LUT＋基礎調光＋電影雙語字幕，自動校正 90°/270° 直拍比例，支援單句試看與粗剪跳切連播）\n• 長片字幕列表重構為虛擬化 RecyclerView，60 分鐘千句長片捲動 60fps 零卡頓\n• 升級統一 1.5dp 單色向量圖示、極簡細軌道滑桿與按壓回彈／彈窗進場動效，並修復 13 項逐行稽核錯誤",
+    "version": "1.49.173",
+    "notes": "• 緊急修復：AI 剪片讀取逐字稿時因 WAV 記憶體峰值導致的 OOM 閃退（解碼改串流暫存檔降峰值 75%、開啟 largeHeap、15 分鐘以上長片改走無損 .m4a、Base64 上限降至 4MB、全面攔截 Throwable 防閃退）\n• 四層防線根治影片片頭幻覺字幕、60fps GPU 即時套用 LUT＋調光＋電影雙語字幕預覽播放器、長片列表虛擬化 RecyclerView 與統一 1.5dp 單色向量圖示",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.69/TypelessTW_Android_v1.49.172.apk",
-    "apk_size": 31324193,
-    "apk_sha256": "f39faa2cbf55d3995745854f99f06c7ad143d5f08e8804ff657771fe386b4df8"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.69/TypelessTW_Android_v1.49.173.apk",
+    "apk_size": 31325349,
+    "apk_sha256": "b5fb6055bcc95298727f29d9dfabf45a6c9c0edbabaeb43110cfd5f1296b7a71"
   }
 }
