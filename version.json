@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T20:24:00+08:00",
+  "updated_at": "2026-12-13T20:54:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,11 +11,11 @@
     "installer_sha256": "11426b8ca0026c267838aa8d714a71e9870a97a15890b0db7adde3233d1e3d6a"
   },
   "android": {
-    "version": "1.49.214",
-    "notes": "• 根治「鎖屏跟讀」在 Android 14/15 閃退並連帶關閉自動貼上的權限問題（補齊 FOREGROUND_SERVICE_MEDIA_PLAYBACK 與完整例外防護）\n• 修正句尾多講一兩個字的溢播現象（20ms 高頻偵測＋提前 40ms 緩衝煞車＋嚴格擋在下一句起點前）\n• 全面升級旗艦級「影片跟讀庫」管理視窗（支援開啟／重連檔案／刪除）、每句最右側新增極簡書籤向量標記鈕、移除多餘按鈕與「已停止」列，並將「難句」更名為「收藏」",
+    "version": "1.49.215",
+    "notes": "• 鎖屏跟讀真正支援關螢幕發音：鎖屏時自動將影片音軌無縫交棒給背景純音訊 MediaPlayer＋PARTIAL_WAKE_LOCK，亮屏後自動接回畫面\n• 雙重精準煞車根治句尾多唸 1~2 個字（硬體解碼位置＋1ms 牆上時鐘雙重比對＋120ms 音訊緩衝補償）\n• 離開頁面未開鎖屏跟讀時主動停止，修正回到影片跟讀自動續播同一句的問題\n• 切短句時自動背景補齊每小段獨立中文翻譯對照；移除「提示音」與「留白 1 倍」按鈕讓介面更精簡",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.99/TypelessTW_Android_v1.49.214.apk",
-    "apk_size": 32286903,
-    "apk_sha256": "fd9efd4942cb1160fe0a92d28140c42cc6b24aeb4bf4c158bc561cf76f00238a"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.99/TypelessTW_Android_v1.49.215.apk",
+    "apk_size": 32288231,
+    "apk_sha256": "48515041d19e47f5d40a635ff5d337524e8fe90a8b9a88e36e20fd8ff70e8cae"
   }
 }
