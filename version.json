@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T06:51:00+08:00",
+  "updated_at": "2026-12-14T07:16:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,11 +11,11 @@
     "installer_sha256": "01e804a0a9a959cb12d0f77df614334e67c413684c955ec1fc9835ae0d35e81f"
   },
   "android": {
-    "version": "1.49.235",
-    "notes": "• 對標 Trancy 終極抗 429 雙機制：\n  1. 匯入媒體與 429 彈窗內新增「登入 YouTube（解鎖防限流）」內嵌視窗，登入一次即可自動共享真實 YouTube Session Cookie 大幅提升配額\n  2. 內嵌 ytWebView 新增 timedtext 字幕即時攔截，播放器載入字幕時直接寫入 24 小時本機快取（0 次額外請求）",
+    "version": "1.49.236",
+    "notes": "• 修復內嵌登入 YouTube 帳號輸入密碼時越打越慢並崩潰的問題：改採全螢幕獨立 Dialog（MATCH_PARENT ＋ SOFT_INPUT_ADJUST_RESIZE）並於登入時暫停底層播放器 WebView，輸入流暢如原生瀏覽器\n• 完整保留對標 Trancy 抗 429 雙機制（登入共享真實 YouTube Cookie ＋ 播放器 timedtext 字幕即時攔截寫入 24 小時快取）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.116/TypelessTW_Android_v1.49.235.apk",
-    "apk_size": 32400707,
-    "apk_sha256": "0a056ae14f96e27a4a8d063989c602daff8190b6f8b9f227782d212511edb50d"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.116/TypelessTW_Android_v1.49.236.apk",
+    "apk_size": 32401059,
+    "apk_sha256": "aea86e21ea90c557f1001a0c19bd066ab0c6ea589546fd36c8753a90a837084c"
   }
 }
