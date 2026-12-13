@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T19:05:00+08:00",
+  "updated_at": "2026-12-13T19:13:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,11 +11,11 @@
     "installer_sha256": "acc07eee2408e6fa4871fa1d3ada446ec9d29dc39d17fe4afe44c5ddf986d5bc"
   },
   "android": {
-    "version": "1.49.209",
-    "notes": "• 全新獨立「影片跟讀」外語學習專區（設定可開關是否顯示於快捷選單）：4 大模式（單句 / 循環不留白 / 跟讀 1 次 / 跟讀循環）、留白倍率、Echo 回音跟讀、VAD 智慧留白、漸進盲聽、點字即查、難句過濾、鎖屏背景通勤跟讀與雲端同步\n• 修復字幕字體選擇清單框框忽大忽小與部分字型顯示空白問題（統一 46dp 高度＋實際墨水邊界垂直置中）",
+    "version": "1.49.210",
+    "notes": "• 「影片跟讀」改版為圓角浮動獨立視窗（深淺色完全跟隨系統設定），全面升級為旗艦級卡片、分段控制列與膠囊按鈕視覺設計\n• 修復頂部狀態列遮擋導致點擊「匯入影片」無反應的問題（加入安全邊距與檔案選擇器雙軌容錯）\n• 新增完整支援匯入純音訊檔（MP3/M4A/WAV/AAC/OGG/FLAC），附專屬音訊跟讀視覺卡片與變速播放",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.96/TypelessTW_Android_v1.49.209.apk",
-    "apk_size": 32274375,
-    "apk_sha256": "11c5b142ef0554ee9e669b568661342dea0c3b3f39f7cc266bd7c6732a0841dc"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.96/TypelessTW_Android_v1.49.210.apk",
+    "apk_size": 32279503,
+    "apk_sha256": "cd5bfc112501444831be400a5c45f785d4038da8745204c51af40d877da04f23"
   }
 }
