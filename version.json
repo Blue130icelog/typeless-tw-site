@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-14T03:31:00+08:00",
+  "updated_at": "2026-12-14T03:53:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.107",
-    "notes": "• YouTube 原生影片播放與全片 0-Token 雙語對齊：Windows 影片跟讀現在完整顯示並播放 YouTube 影像，切換雙語／中文時免費對齊全片每一張字幕卡片，不消耗任何 token\n• 商業級全站視覺與互動升級：頂部整合「＋ 匯入媒體」與「影片庫」（移除置頂與常駐 A/B 區塊，評分後改以漸層圓環進度錶彈窗顯示 A/B 比對）、卡片 Hover 高亮與點英文單字直接查字典、單組「主字幕／字幕卡片」字級步進器、鍵盤快捷鍵一覽（?），並預設單句模式且僅連續播放時置頂卡片",
+    "version": "2.37.108",
+    "notes": "• 修正 Windows YouTube 影片載入失敗（Requested format is not available）：改採 android/ios player_client 多層備援取得漸進式 MP4 串流並支援本機快取合併，穩定呈現完整影片畫面\n• 自動更新後必定自動重啟：清除舊版殘留環境變數並以乾淨使用者權限（runasoriginaluser＋explorer 備援）自動拉起新版軟體\n• 依媒體類型智慧預設字幕與版面尺寸優化：YouTube 預設雙語、Podcast 與本機影片／音檔預設英文；加寬字級步進器與「主字幕／字幕卡片」選單並於右上角明確標示「快捷鍵」按鈕",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.107/TypelessTW_Setup_v2.37.107.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.107/TypelessTW.exe",
-    "installer_sha256": "371ad5346e29661f56abacfa3ec213d2fc13d418921cd4ddce5b404e4aaffc23"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.108/TypelessTW_Setup_v2.37.108.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.108/TypelessTW.exe",
+    "installer_sha256": "01e400ee6c8c2ccecb9ea208088ece488b2a2b658e75678d7fc5ca8da09054b"
   },
   "android": {
-    "version": "1.49.225",
-    "notes": "• 全片 0-Token 雙語補齊與點卡片查字典：切換雙語／中文優先免費對齊全片所有英文字幕卡片；點擊任一張字幕卡片的英文單字皆可直接查字典發音，並修正關閉查字典跳回舊單字的疊窗問題\n• 沉浸式滑動收合與商業級視覺動效：字幕往上滑自動收合功能列最大化閱讀面積、往下滑自動展開；升級全 App 物理微彈觸覺回饋、漸層圓環評分錶、底部拖曳條彈窗與空狀態向量插畫，預設單句模式且僅連續播放時卡片置頂",
+    "version": "1.49.226",
+    "notes": "• 1:1 跟手純 GPU 收合控制列與連續播放自動隱藏：重構為零斷層 120fps 跟手滑動動畫，連續播放啟動時自動收起三排控制列最大化閱讀空間\n• 長按單字才查字典（短按絕不誤觸）：影片下方主字幕與每張字幕卡片皆統一為長按英文單字 0.38s 觸發查字典＋震動回饋，短按卡片流暢播放該句\n• Podcast 全球熱門 Top 15 改為 5×3 網格一眼看全，並同步依媒體類型預設字幕（YouTube 預設雙語、Podcast 與本機媒體預設英文）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.107/TypelessTW_Android_v1.49.225.apk",
-    "apk_size": 32368975,
-    "apk_sha256": "c73c5cdcb9c3ff0e0d12ee7eba9f1c527c8dc5cd179124872f2d50ff8dfe1157"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.108/TypelessTW_Android_v1.49.226.apk",
+    "apk_size": 32372439,
+    "apk_sha256": "49bdc4c0bee3a7c396d88e52b3d76c0db1bf9a16defd08e17efe1541fa0c7ba0"
   }
 }
