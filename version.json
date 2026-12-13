@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-13T23:45:00+08:00",
+  "updated_at": "2026-12-14T00:22:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.101",
-    "notes": "• 影片跟讀全新左右雙欄響應式工作台：左側大尺寸自適應影片＋零跳動狀態光邊字幕，右側整合跟讀控制台、進度條與滿高逐句清單，放大縮小自動重排不壓扁\n• 支援無字幕 YouTube（如 CNN）自動抓純音軌 AI 聽寫並同步回手機；新增「搜尋 Podcast」（Apple 與全球開放目錄／任意 RSS）\n• 全面對齊 Android：移除智慧留白／提示音／剪片專案開關，整合「跟讀單句 ▾」評分下拉與字幕精簡（雙語／英文／中文）",
+    "version": "2.37.102",
+    "notes": "• 徹底修復 YouTube 字幕抓取（帶入即時 INNERTUBE_API_KEY 與 fmt=json3／format 3 解析，有字幕影片秒速匯入）\n• 連續播放作用中句子固定對齊列表頂端、影片庫針對 YouTube／Podcast 隱藏重連檔案鈕、移除字幕卡變色邊框維持極簡沉穩視覺",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.101/TypelessTW_Setup_v2.37.101.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.101/TypelessTW.exe",
-    "installer_sha256": "2c2f673ffbd29d176b51059b3129e59a6916bd304bd43544ddb07d74e1593574"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.102/TypelessTW_Setup_v2.37.102.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.102/TypelessTW.exe",
+    "installer_sha256": "7e49171c98a868d8080b2f85d08c4fd6c48810b59079fbe6bdd474aee9a13136"
   },
   "android": {
-    "version": "1.49.219",
-    "notes": "• 影片跟讀新增「搜尋 Podcast」（同時搜尋 Apple Podcasts 與全球開放目錄，支援貼上任意 RSS／Apple 連結，純音訊 100% 支援鎖屏跟讀與跨裝置雲端同步）\n• 強化 YouTube 多介面字幕備援（ANDROID／IOS／WEB／網頁），並支援同步電腦端 AI 聽寫產出的無字幕新聞頻道（如 CNN）\n• 全面旗艦級 UI 美化：頂部 3 鈕 1:1:1 等寬齊平、語速／句長／字幕（雙語／英文／中文）／連續滿寬 4 等分網格、零跳動狀態光邊、右側完成度進度條\n• 「評分」整合進「跟讀單句 ▾」下拉選單（不再與跟讀循環混淆），全新評分報告卡新增準確／流暢／語調三維進度條與底部「聽原音｜聽我的｜再唸一次」A/B 對照列",
+    "version": "1.49.220",
+    "notes": "• 徹底修復 YouTube 官方字幕抓取（即時 INNERTUBE_API_KEY ＋ fmt=json3／format 3 解析）；遇無字幕影片（如 CNN）自動傳送網址至電腦剪貼簿並留存歷史紀錄\n• 徹底解決 Podcast 時間軸偏移：自動解碼為線性 16kHz PCM WAV 並套用 20ms 聲學起音吸附，播放與字幕毫秒精準對齊\n• 連續播放作用中卡片永遠固定於「全部｜收藏」與「已練 %」正下方（含底部 240dp 緩衝），再也不用盯手機最底部\n• 句子卡片分數升級為右側 44dp 大觸控熱區膠囊（「已唸幾次」收進時間副標），並全面統一「匯入媒體／影片跟讀庫／發音評分報告」三大彈窗為 Apple／Linear 旗艦風格且移除字幕變色框",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.101/TypelessTW_Android_v1.49.219.apk",
-    "apk_size": 32327903,
-    "apk_sha256": "db8d124927d3b667e00b53ff3ab57624c6d01cbfc2eaac1c809de9b25bd08d1a"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.102/TypelessTW_Android_v1.49.220.apk",
+    "apk_size": 32332163,
+    "apk_sha256": "20b660e71533acfa1ae05c1866a6ed3707ec575db3eee149b297c392241a41f8"
   }
 }
