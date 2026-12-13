@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-14T01:06:00+08:00",
+  "updated_at": "2026-12-14T01:46:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.103",
-    "notes": "• 影片跟讀正式嵌入設定左側分頁（AI 剪片下方，支援拆出獨立視窗與深淺色同步），升級 Android 同款抗鋸齒圓角句子卡片＋每張卡片右側獨立向量書籤鈕（移除「收藏此句」鈕）\n• 播放模式與過濾鈕高對比亮起一眼辨識；Podcast／純音訊自動隱藏空影片框改為全滿版大字歌詞字幕舞台；修復講完後列表跳回頂部的問題\n• YouTube 優先 0-Token 抓取官方／免費繁中雙語字幕，預設關閉 AI 整片翻譯（省 token，切雙語時按需單句補翻），影片庫新增原地「重抓字幕」鈕",
+    "version": "2.37.104",
+    "notes": "• 影片跟讀「影片庫」全面升級對齊 Android 旗艦卡片設計：極簡單色 SF-Symbols 向量圖示、點擊整張卡片直接開啟、進度條與原地「重抓字幕／重連／刪除」快捷鈕\n• Podcast／純音訊左欄升級為「上下文大字歌詞舞台（上一句→當前句→下一句）＋ 常駐練習進度與聽原音／聽我的／再唸一次 A/B 比對面板」，徹底消除純音訊留白\n• 修復點字即查字典 HTTP 404 錯誤（自動切換最新 Gemini Flash 模型）、補回查字卡關閉鈕「✕」，並將按鈕更名為直覺的「收藏此句」",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.103/TypelessTW_Setup_v2.37.103.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.103/TypelessTW.exe",
-    "installer_sha256": "82c356de8d10043f3ea573d88cf7f7ab550f0fe1b7c1258e9db52649a2b85c95"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.104/TypelessTW_Setup_v2.37.104.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.104/TypelessTW.exe",
+    "installer_sha256": "30dcd21e2d289704380a9306f248ef835a1c16702b10df8b2daa0b3f7f38aba0"
   },
   "android": {
-    "version": "1.49.221",
-    "notes": "• 新增「YouTube／Podcast 一鍵系統分享直開影片跟讀」：在 YouTube App 點「分享 → Typeless TW 影片跟讀」，免複製貼上直接跳轉匯入開播！\n• YouTube 優先 0-Token 抓取官方繁體中文 CC 軌／免費翻譯對齊；匯入彈窗新增「無官方中文字幕時使用 AI 翻譯」開關（預設關閉省 token，切雙語時自動按需單句補翻）\n• 影片跟讀庫每張卡片新增原地「重抓字幕」向量按鈕，免刪免重找網址即可套用最新演算法重新對齊時間軸",
+    "version": "1.49.222",
+    "notes": "• 修復分享 YouTube 影片至影片跟讀出現錯誤代碼 152-4 的內嵌播放問題，並優化 Podcast／音訊嚴格毫秒級時間軸對齊（跳過會飄移的 2 分鐘重對齊，英文斷句更自然且省 token）\n• 全面重繪「匯入媒體」與「影片庫」向量圖示（對齊語音鍵盤 SF-Symbols 極簡單色線條風格，移除五顏六色底盒），並將 AI 翻譯設定移至匯入彈窗最底部改為 Material 3 滑動開關\n• 修復點字即查字典 HTTP 404 錯誤，並將點字即查彈窗全面重製為與整體一致的深淺色圓角卡片設計（「收藏此句」跨裝置同步）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.103/TypelessTW_Android_v1.49.221.apk",
-    "apk_size": 32339603,
-    "apk_sha256": "410cb1569e22e8c6b66bb3748d30150b5541b03ba766c693de2aa0857cfa03da"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.104/TypelessTW_Android_v1.49.222.apk",
+    "apk_size": 32344151,
+    "apk_sha256": "304beb25336ee8901f610d37431e5f490bd30e16dc9358982ceb52450275d59d"
   }
 }
