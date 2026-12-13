@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T05:20:00+08:00",
+  "updated_at": "2026-12-14T05:30:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,11 +11,11 @@
     "installer_sha256": "fe22bd7e9c6195a7a991b5855ee089fd962e28741abadb7e972c5213d7bbd977"
   },
   "android": {
-    "version": "1.49.230",
-    "notes": "• 新增「每日 5 分鐘 SRS 遺忘曲線閃卡複習」直達入口：彙整到期收藏單字與唸錯（< 80 分）／標記難句，支援 TTS 發音、聽原片原音片段與 Anki SM-2 四檔排程，卡片外觀 100% 對齊現有彈窗規範\n• 新增 Windows ↔ Android Google Drive 跨裝置自動雙向同步（逐句智慧合併進度、開啟自動拉取、離開／複習自動推送＋頂部一鍵同步膠囊）\n• 優化手機橫向模式滑動字幕自動收合控制列：修正橫向高度量測並導入方向感知吸附與 Apple 緩出貝茲 GPU 動畫，上滑收合極致滑順\n• 升級 YouTube ASR 語音字幕逐字毫秒對齊（解析 tOffsetMs 並裁切重疊視窗）",
+    "version": "1.49.231",
+    "notes": "• 重構影片跟讀滑動自動收合選單為 Android 原生 GPU RenderThread 單段絲滑動畫（PathInterpolator 緩出曲線），直向與橫向往上輕滑字幕卡片皆如原生系統般順暢收合、往下輕滑即平滑展開\n• 新增「每日 5 分鐘 SRS 遺忘曲線閃卡複習」直達入口（收藏單字＋唸錯難句＋TTS＋原片原音片段）\n• 新增 Windows ↔ Android Google Drive 跨裝置自動雙向同步（逐句智慧合併進度、開啟自動拉取、離開／複習自動推送）\n• 升級 YouTube ASR 語音字幕逐字毫秒對齊（tOffsetMs）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.112/TypelessTW_Android_v1.49.230.apk",
-    "apk_size": 32391975,
-    "apk_sha256": "58f76ce9f2ebe5da6446429c91dc530c3f8f3f80f770378ac0021238ffec0c55"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.112/TypelessTW_Android_v1.49.231.apk",
+    "apk_size": 32390791,
+    "apk_sha256": "52b319e45a89643e41beff880b94927da6747d753ee1db5d5c9cfdd58138be28"
   }
 }
