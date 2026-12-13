@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-13T10:00:00+08:00",
+  "updated_at": "2026-12-13T10:40:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.87",
-    "notes": "• 新增 AI 剪片「影片封面製作與嵌入系統」：時間軸取幀／AI 推薦 3 幀／自訂圖片、6 套高點擊範本、自由拖曳定位、IG 3:4 網格與 Reels 安全區、AI 推薦標題、品牌預設風格、雙比例匯出與 MP4 內嵌／0.10s 首幀植入\n• 「查注音」全面升級 99 分頂標：台灣直式注音排版、三層上下文破音＋台灣姓氏規則、同音常見字提示、本機離線極速 OCR＋一鍵 AI 精辨、台灣神經語音朗讀、點字放大、剪貼簿／輸入直查與歷史紀錄\n• 字型與 .cube LUT 雙雙支援批次匯入、專屬管理改名視窗與多裝置雲端同步\n• 點選懸浮提詞改為先開啟專屬設定視窗；右鍵選單「更多」首項改為「檢查更新」",
+    "version": "2.37.88",
+    "notes": "• 語音結束後懸浮視窗最左側新增「重貼」按鈕：若初次未貼到游標位置，點選目標輸入框後按一下即可重貼，並完整保留翻譯模式按鈕列、防連點剪貼簿保護與無外部視窗自動改複製保底\n• 全面修復近期新功能細節：AI 剪片封面改為背景執行緒嵌入不卡頓、無音軌／來源 FPS／SRT 時間軸自動平移、查注音切換選項保留手動破音改選與同音字修正、懸浮提詞語音串流資源釋放與本機辨識多執行緒暫存檔隔離",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.87/TypelessTW_Setup_v2.37.87.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.87/TypelessTW.exe",
-    "installer_sha256": "48d1322ab02bbea3b4dbb7dfb1d0a728200d3110711040c82b9b69b3bde9c3a3"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.88/TypelessTW_Setup_v2.37.88.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.88/TypelessTW.exe",
+    "installer_sha256": "697f332926c93248d4dbb53280398aebe0fa2ecc5acd3441f30f345f6ee50c12"
   },
   "android": {
-    "version": "1.49.198",
-    "notes": "• 新增 AI 剪片「影片封面製作」：時間軸取幀／AI 推薦 3 幀／相簿圖片、6 套範本、手指拖曳定位、IG 3:4 安全區、AI 標題、品牌預設風格與雙比例相簿存圖\n• 「查注音」全面升級直式注音、上下文破音＋台灣姓氏規則、同音常見字、台灣國語 TTS 朗讀、點字放大、輸入／剪貼簿查字與歷史紀錄\n• 字型與 .cube LUT 皆支援批次匯入、專屬管理改名與多裝置雲端同步\n• 快捷選單點選懸浮提詞改為先開啟獨立設定視窗",
+    "version": "1.49.199",
+    "notes": "• 語音結束後懸浮視窗最左側新增「重貼」按鈕：優先透過鍵盤直輸或背景無障礙服務重新貼上上一筆辨識（含快修改寫版），無法直輸時自動複製至剪貼簿並提示\n• 全面修復近期新功能細節：AI 剪片匯出串接封面設定、圖片記憶體回收與安全拖曳座標、查注音截圖相容與手動輸入歷史紀錄、字型同步執行緒鎖與 Google 雲端時間戳比對修正、懸浮提詞空白講稿保護",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.87/TypelessTW_Android_v1.49.198.apk",
-    "apk_size": 32168463,
-    "apk_sha256": "36dd6a0b35233f3fa012b4d927173fe44fc2e257e0f1724f2d34e474168b4e0a"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.88/TypelessTW_Android_v1.49.199.apk",
+    "apk_size": 32172287,
+    "apk_sha256": "a8903bb1c43004e4023476a14b3e71e632c60abccbe7f652efde05ead89e8d74"
   }
 }
