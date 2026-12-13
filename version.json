@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-14T00:22:00+08:00",
+  "updated_at": "2026-12-14T01:06:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.102",
-    "notes": "• 徹底修復 YouTube 字幕抓取（帶入即時 INNERTUBE_API_KEY 與 fmt=json3／format 3 解析，有字幕影片秒速匯入）\n• 連續播放作用中句子固定對齊列表頂端、影片庫針對 YouTube／Podcast 隱藏重連檔案鈕、移除字幕卡變色邊框維持極簡沉穩視覺",
+    "version": "2.37.103",
+    "notes": "• 影片跟讀正式嵌入設定左側分頁（AI 剪片下方，支援拆出獨立視窗與深淺色同步），升級 Android 同款抗鋸齒圓角句子卡片＋每張卡片右側獨立向量書籤鈕（移除「收藏此句」鈕）\n• 播放模式與過濾鈕高對比亮起一眼辨識；Podcast／純音訊自動隱藏空影片框改為全滿版大字歌詞字幕舞台；修復講完後列表跳回頂部的問題\n• YouTube 優先 0-Token 抓取官方／免費繁中雙語字幕，預設關閉 AI 整片翻譯（省 token，切雙語時按需單句補翻），影片庫新增原地「重抓字幕」鈕",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.102/TypelessTW_Setup_v2.37.102.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.102/TypelessTW.exe",
-    "installer_sha256": "7e49171c98a868d8080b2f85d08c4fd6c48810b59079fbe6bdd474aee9a13136"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.103/TypelessTW_Setup_v2.37.103.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.103/TypelessTW.exe",
+    "installer_sha256": "82c356de8d10043f3ea573d88cf7f7ab550f0fe1b7c1258e9db52649a2b85c95"
   },
   "android": {
-    "version": "1.49.220",
-    "notes": "• 徹底修復 YouTube 官方字幕抓取（即時 INNERTUBE_API_KEY ＋ fmt=json3／format 3 解析）；遇無字幕影片（如 CNN）自動傳送網址至電腦剪貼簿並留存歷史紀錄\n• 徹底解決 Podcast 時間軸偏移：自動解碼為線性 16kHz PCM WAV 並套用 20ms 聲學起音吸附，播放與字幕毫秒精準對齊\n• 連續播放作用中卡片永遠固定於「全部｜收藏」與「已練 %」正下方（含底部 240dp 緩衝），再也不用盯手機最底部\n• 句子卡片分數升級為右側 44dp 大觸控熱區膠囊（「已唸幾次」收進時間副標），並全面統一「匯入媒體／影片跟讀庫／發音評分報告」三大彈窗為 Apple／Linear 旗艦風格且移除字幕變色框",
+    "version": "1.49.221",
+    "notes": "• 新增「YouTube／Podcast 一鍵系統分享直開影片跟讀」：在 YouTube App 點「分享 → Typeless TW 影片跟讀」，免複製貼上直接跳轉匯入開播！\n• YouTube 優先 0-Token 抓取官方繁體中文 CC 軌／免費翻譯對齊；匯入彈窗新增「無官方中文字幕時使用 AI 翻譯」開關（預設關閉省 token，切雙語時自動按需單句補翻）\n• 影片跟讀庫每張卡片新增原地「重抓字幕」向量按鈕，免刪免重找網址即可套用最新演算法重新對齊時間軸",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.102/TypelessTW_Android_v1.49.220.apk",
-    "apk_size": 32332163,
-    "apk_sha256": "20b660e71533acfa1ae05c1866a6ed3707ec575db3eee149b297c392241a41f8"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.103/TypelessTW_Android_v1.49.221.apk",
+    "apk_size": 32339603,
+    "apk_sha256": "410cb1569e22e8c6b66bb3748d30150b5541b03ba766c693de2aa0857cfa03da"
   }
 }
