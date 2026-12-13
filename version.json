@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T07:25:00+08:00",
+  "updated_at": "2026-12-14T07:34:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,11 +11,11 @@
     "installer_sha256": "01e804a0a9a959cb12d0f77df614334e67c413684c955ec1fc9835ae0d35e81f"
   },
   "android": {
-    "version": "1.49.237",
-    "notes": "• 徹底根治開啟 YouTube／Google 登入頁極度卡頓與閃退：登入期間暫停同行程無障礙服務對 WebView DOM 樹的遞迴 IPC 掃描、加上遞迴深度／節點上限保護，並改用超輕量 ServiceLogin 直達 Cookie 寫入與 onRenderProcessGone 崩潰防護\n• 完整保留對標 Trancy 抗 429 雙機制（登入共享真實 YouTube Cookie ＋ 播放器 timedtext 字幕即時攔截寫入 24 小時快取）",
+    "version": "1.49.238",
+    "notes": "• 將 YouTube／Google 登入徹底獨立為原生 YouTubeLoginActivity（不再使用 Dialog 內嵌 WebView），並於整個登入視窗停用系統 Autofill 掃描與無障礙樹序列化，根治 Android 14/15 聚焦 Email／密碼欄瞬間卡死與閃退\n• 完整保留對標 Trancy 抗 429 雙機制（登入共享真實 YouTube Cookie ＋ 播放器 timedtext 字幕即時攔截寫入 24 小時快取）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.116/TypelessTW_Android_v1.49.237.apk",
-    "apk_size": 32401403,
-    "apk_sha256": "d8a89a53a58b8a6c3f755d6ea36edea4cced9272a1b9c10e45cae705dc43455f"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.116/TypelessTW_Android_v1.49.238.apk",
+    "apk_size": 32401627,
+    "apk_sha256": "a1fefa064333eb63544b94081d7194e51424e4179d9659955fe5686c50a225b9"
   }
 }
