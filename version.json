@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-14T04:52:00+08:00",
+  "updated_at": "2026-12-14T05:20:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.111",
-    "notes": "• 解決 CNN / Fox News 大字卡假字幕問題：自動偵測新聞標題條與異常稀疏人工軌並免費切換至真實人聲 ASR 語音字幕（0 token）\n• 影片庫新增統一風格「重抓字幕方式」選擇彈窗（100% 對齊匯入媒體風格）：一鍵選擇改抓 YouTube 語音辨識（ASR）、重新抓取官方字幕，或強制改用 AI 聽寫影片原音並同步雲端\n• 補足 Windows 單句尾音（+0.08s 呼吸尾音），避免最後半個字提早切斷",
+    "version": "2.37.112",
+    "notes": "• 新增「每日 5 分鐘 SRS 遺忘曲線閃卡複習」直達入口：彙整到期收藏單字與唸錯（< 80 分）／標記難句，支援 TTS 發音、聽原片原音片段與 Anki SM-2 四檔排程，卡片外觀 100% 對齊現有 Apple / Linear 彈窗\n• 新增 Windows ↔ Android Google Drive 跨裝置自動雙向同步（逐句智慧合併進度、開啟自動拉取、複習／關閉自動推送＋頂部一鍵同步按鈕）\n• 升級 YouTube ASR 語音字幕逐字毫秒對齊（解析 tOffsetMs 並自動裁切重疊滾動視窗）\n• 修正「＋ 匯入媒體」無反應、語速／句長／字幕下拉選單全透明與「跟讀單句 ▾」樣式一致化、以及影片懸停全黑提示框問題",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.111/TypelessTW_Setup_v2.37.111.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.111/TypelessTW.exe",
-    "installer_sha256": "1f3b1a0c462567ecad692c8679d7b8784846e9e7563c97820dcf9c641d261958"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.112/TypelessTW_Setup_v2.37.112.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.112/TypelessTW.exe",
+    "installer_sha256": "fe22bd7e9c6195a7a991b5855ee089fd962e28741abadb7e972c5213d7bbd977"
   },
   "android": {
-    "version": "1.49.229",
-    "notes": "• 修復 Android 循環／跟讀單句／跟讀循環失效問題：修正 YouTube JS 端 20ms 自動煞車誤觸暫停狀態，四大模式全面恢復正常運作且保有精準煞車與手動暫停同步\n• 解決 CNN / Fox News 大字卡假字幕問題：自動偵測並切換真實人聲 ASR 語音軌（0 token），影片庫重抓字幕同步升級為與匯入媒體 100% 同款風格的卡片選單",
+    "version": "1.49.230",
+    "notes": "• 新增「每日 5 分鐘 SRS 遺忘曲線閃卡複習」直達入口：彙整到期收藏單字與唸錯（< 80 分）／標記難句，支援 TTS 發音、聽原片原音片段與 Anki SM-2 四檔排程，卡片外觀 100% 對齊現有彈窗規範\n• 新增 Windows ↔ Android Google Drive 跨裝置自動雙向同步（逐句智慧合併進度、開啟自動拉取、離開／複習自動推送＋頂部一鍵同步膠囊）\n• 優化手機橫向模式滑動字幕自動收合控制列：修正橫向高度量測並導入方向感知吸附與 Apple 緩出貝茲 GPU 動畫，上滑收合極致滑順\n• 升級 YouTube ASR 語音字幕逐字毫秒對齊（解析 tOffsetMs 並裁切重疊視窗）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.111/TypelessTW_Android_v1.49.229.apk",
-    "apk_size": 32378439,
-    "apk_sha256": "6dca38489ddb59d6a92adafedb18b01d6b8e5f0227dcd4fdd5c40d98a403faf7"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.112/TypelessTW_Android_v1.49.230.apk",
+    "apk_size": 32391975,
+    "apk_sha256": "58f76ce9f2ebe5da6446429c91dc530c3f8f3f80f770378ac0021238ffec0c55"
   }
 }
