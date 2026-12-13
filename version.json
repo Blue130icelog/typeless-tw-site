@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T20:06:00+08:00",
+  "updated_at": "2026-12-13T20:24:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,11 +11,11 @@
     "installer_sha256": "11426b8ca0026c267838aa8d714a71e9870a97a15890b0db7adde3233d1e3d6a"
   },
   "android": {
-    "version": "1.49.213",
-    "notes": "• 影片跟讀改為全螢幕版面並加上系統狀態列安全邊距（標題絕不與時間／電池重疊），視覺 100% 對齊 AI 剪片瑞士極簡色票與 1.5dp 單色向量圖示（零系統 Emoji）\n• 按鈕更名為「跟讀單句」與句長「短／中／長」，已唸過句子卡片自動變薄荷綠＋勾選記號與總進度統計\n• 重複匯入同一部影片自動偵測已存檔字幕，一鍵直接開啟不重跑、省 API token",
+    "version": "1.49.214",
+    "notes": "• 根治「鎖屏跟讀」在 Android 14/15 閃退並連帶關閉自動貼上的權限問題（補齊 FOREGROUND_SERVICE_MEDIA_PLAYBACK 與完整例外防護）\n• 修正句尾多講一兩個字的溢播現象（20ms 高頻偵測＋提前 40ms 緩衝煞車＋嚴格擋在下一句起點前）\n• 全面升級旗艦級「影片跟讀庫」管理視窗（支援開啟／重連檔案／刪除）、每句最右側新增極簡書籤向量標記鈕、移除多餘按鈕與「已停止」列，並將「難句」更名為「收藏」",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.99/TypelessTW_Android_v1.49.213.apk",
-    "apk_size": 32284523,
-    "apk_sha256": "dcc4680d82f983f9e3a2327908e31965bb90a42c0629421b436cc5607e710ce3"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.99/TypelessTW_Android_v1.49.214.apk",
+    "apk_size": 32286903,
+    "apk_sha256": "fd9efd4942cb1160fe0a92d28140c42cc6b24aeb4bf4c158bc561cf76f00238a"
   }
 }
