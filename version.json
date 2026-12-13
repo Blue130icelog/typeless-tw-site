@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-14T04:28:00+08:00",
+  "updated_at": "2026-12-14T04:52:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.110",
-    "notes": "• 連續播放按鈕啟動後顯示「停止」，再按一次立即停止播放並解除連續狀態\n• 點擊影片畫面可切換暫停／繼續播放，並調校單句尾音保留完整不提早切字\n• 「匯入媒體」彈窗 100% 對標 Android（左側專屬單色向量圖示、右側 › 箭頭、標題副標字級與最下方「無官方中文字幕時使用 AI 翻譯」開關），並消除全部下拉選單外層直角疊框",
+    "version": "2.37.111",
+    "notes": "• 解決 CNN / Fox News 大字卡假字幕問題：自動偵測新聞標題條與異常稀疏人工軌並免費切換至真實人聲 ASR 語音字幕（0 token）\n• 影片庫新增統一風格「重抓字幕方式」選擇彈窗（100% 對齊匯入媒體風格）：一鍵選擇改抓 YouTube 語音辨識（ASR）、重新抓取官方字幕，或強制改用 AI 聽寫影片原音並同步雲端\n• 補足 Windows 單句尾音（+0.08s 呼吸尾音），避免最後半個字提早切斷",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.110/TypelessTW_Setup_v2.37.110.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.110/TypelessTW.exe",
-    "installer_sha256": "c944bf68a1997c81ae5a1e88292efe25d9e2ded238ad915806c84748b67b0087"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.111/TypelessTW_Setup_v2.37.111.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.111/TypelessTW.exe",
+    "installer_sha256": "1f3b1a0c462567ecad692c8679d7b8784846e9e7563c97820dcf9c641d261958"
   },
   "android": {
-    "version": "1.49.228",
-    "notes": "• 連續播放按鈕啟動播放後自動變為「停止」，再按一下立即停止並解除連續狀態\n• 新增更新安裝完成自動重啟 App（監聽 ACTION_MY_PACKAGE_REPLACED，已授懸浮球權限可直接自動彈開主畫面，未授權則發送一鍵開啟通知）",
+    "version": "1.49.229",
+    "notes": "• 修復 Android 循環／跟讀單句／跟讀循環失效問題：修正 YouTube JS 端 20ms 自動煞車誤觸暫停狀態，四大模式全面恢復正常運作且保有精準煞車與手動暫停同步\n• 解決 CNN / Fox News 大字卡假字幕問題：自動偵測並切換真實人聲 ASR 語音軌（0 token），影片庫重抓字幕同步升級為與匯入媒體 100% 同款風格的卡片選單",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.110/TypelessTW_Android_v1.49.228.apk",
-    "apk_size": 32374379,
-    "apk_sha256": "c79e0fe82a880c3451d828237e69a0b867868886aac0cc21318a0496cd6a4962"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.111/TypelessTW_Android_v1.49.229.apk",
+    "apk_size": 32378439,
+    "apk_sha256": "6dca38489ddb59d6a92adafedb18b01d6b8e5f0227dcd4fdd5c40d98a403faf7"
   }
 }
