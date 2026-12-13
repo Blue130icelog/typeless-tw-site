@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-14T06:04:00+08:00",
+  "updated_at": "2026-12-14T06:18:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.114",
-    "notes": "• 影片跟讀「語速、句長、字幕、主字幕／字幕卡片」全面改採與下方「跟讀單句 ▾」100% 同款的 QPushButton + QMenu 下拉選單，徹底消滅 Qt6 QComboBox 彈窗跑版\n• 按鈕與展開選單自動依最長選項文字量測撐開寬度（附內距與勾選符號餘裕），確保所有選項文字 100% 完整呈現不截字",
+    "version": "2.37.115",
+    "notes": "• 新增對抗 YouTube HTTP 429 限流雙核心：持久化瀏覽器 Session Cookie（自動延續 watch?v= 訪客 Cookie 與 Referer/Origin 標頭）＋ 本機 24 小時字幕磁碟快取（切換官方／ASR／雙語零額外請求）\n• 保留 v2.37.114 影片跟讀同款圓角寬度自適應 QMenu 下拉選單、AI 發音評分與長文防截斷等全數修正",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.114/TypelessTW_Setup_v2.37.114.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.114/TypelessTW.exe",
-    "installer_sha256": "82c2145a2c32452c94c8eb874cb840a024ab95b41a9894c759f114747a7795ae"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.115/TypelessTW_Setup_v2.37.115.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.115/TypelessTW.exe",
+    "installer_sha256": "533f5df6ad8d0902f3f1ed4324c7b816c198139a70825ab242b4544592a0ea73"
   },
   "android": {
-    "version": "1.49.233",
-    "notes": "• 徹底解決手機橫向模式往上滑動字幕卡片無法收合右上角「單句循環／語速／句長／收藏」按鈕的問題：改在右側容器層直接偵測自然上下滑動手勢（不論起點在卡片或按鈕區、列表多寡皆 100% 觸發），搭配 120fps GPU RenderThread 絲滑收合並自動平滑補捲消除頂部留白",
+    "version": "1.49.234",
+    "notes": "• 徹底解決橫向模式右上角按鈕無法收合問題：移除列表頂端自動反彈衝突，改採「控制列＋字幕列表」雙層鎖步 GPU RenderThread 平移（上滑立即收起按鈕且字幕卡片同步頂滿右上角，零留白、120fps）\n• 新增對抗 YouTube HTTP 429 限流雙核心：共享內嵌 WebView Cookie ＋ OkHttp CookieJar 工作階段延續 ＋ 本機 24 小時字幕磁碟／記憶體快取（切換官方／ASR／雙語零重複請求）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.114/TypelessTW_Android_v1.49.233.apk",
-    "apk_size": 32393627,
-    "apk_sha256": "b09bc9a1d4b6f917c0efaebef71dede81b893810c6b544cf43f7c83257c214ff"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.115/TypelessTW_Android_v1.49.234.apk",
+    "apk_size": 32396067,
+    "apk_sha256": "64bb0446907967d3cd622980a3ac6d197491632b8eed259c9a9739fcb0aed43f"
   }
 }
