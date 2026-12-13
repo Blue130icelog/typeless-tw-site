@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-13T14:48:00+08:00",
+  "updated_at": "2026-12-13T15:25:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.92",
-    "notes": "• 跟讀練習 9 大旗艦升級：逐字點擊慢速發音＋IPA 音標、母語連音（◡）與語調（↗ ↘）引導、一鍵 A/B 連續對照、歷次進步軌跡＋「只練弱點字」特訓、長段自動逐句切分＋盲聽模式、雙語自動拆離、即時收音音量條、難句收藏本（SRS 智慧複習排序＋Google 雲端跨裝置同步）與「換句」自由語系切換\n• 修正 Edge Neural TTS 0.75x 慢速語速套用與雲端 pull_cloud 同步完整性",
+    "version": "2.37.93",
+    "notes": "• 徹底修正 Windows AI 剪片片頭快速閃過不相干字幕問題（移植 Android 0.00s 幽靈詞／塌縮句剔除、全引擎片頭幻覺清道夫、Whisper temperature=0、防開頭假錨點與連閃雪崩鎖，以及 last_srt_cues 統一正規化）\n• 修正跟讀練習 A/B 對比與「聽我的」無法播放自己錄音的問題\n• 修正懸浮提詞窗最右側文字被裁切問題（對稱邊距＋浮點字距＋超長英文自動折行）\n• 全面精簡設定視窗各分頁與按鈕文字，介面更清爽俐落",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.92/TypelessTW_Setup_v2.37.92.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.92/TypelessTW.exe",
-    "installer_sha256": "7a910811c2bf631a3303beb8f411a5c19833e06ddb5571e5167312a9b44f3931"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.93/TypelessTW_Setup_v2.37.93.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.93/TypelessTW.exe",
+    "installer_sha256": "de86d34b899ba6e52d1a2216e7c0bc335d68aad0445fa857d3e4ba149ae446da"
   },
   "android": {
-    "version": "1.49.203",
-    "notes": "• 跟讀練習 9 大旗艦升級：逐字點擊慢速發音＋IPA 音標、母語連音（◡）與語調（↗ ↘）引導、一鍵 A/B 連續對照、歷次進步軌跡＋「只練弱點字」特訓、長段自動逐句切分＋盲聽模式、雙語自動拆離、即時錄音波形條、難句收藏本（SRS 智慧複習排序＋Google 雲端跨裝置同步）與「換句」自由語系切換\n• 「影音」分頁升級為一站式創作工作室：整合講稿快速切換、15 分鐘內新拍／匯入影片自動偵測（相容相機記憶卡、DJI／Sony／Insta360、聊天軟體存檔）並一鍵帶入講稿進入 AI 剪片",
+    "version": "1.49.204",
+    "notes": "• 修正「錄音中邊講邊直接輸出到輸入框」選項在懸浮球與 Android 語音鍵盤無效的問題（線上與離線模式皆可邊講邊即時上字，說完自動覆蓋為精修版）\n• 修正跟讀練習 A/B 對比第 2 段播放協程防自我取消",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.92/TypelessTW_Android_v1.49.203.apk",
-    "apk_size": 32219563,
-    "apk_sha256": "3dffba97f9f2a5a6afb4c091640051d6fd9ed9f6fc4dc6459a3e45df63ca1838"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.93/TypelessTW_Android_v1.49.204.apk",
+    "apk_size": 32220947,
+    "apk_sha256": "6c0b4cbed49a8154ddd8763b616056ab59c5fe79b1d6006c0ecaf00b8ab6f9d9"
   }
 }
