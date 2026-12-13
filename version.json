@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-14T02:09:00+08:00",
+  "updated_at": "2026-12-14T02:51:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.105",
-    "notes": "• 查字典全面升級：點字幕單字即自動真人發音，單字右側附自繪極簡向量小喇叭重播鈕＋小巧書籤收藏單字（移除底部大按鈕），中間「收藏 ▾」選單可自由切換「收藏字幕」或「收藏單字」清單\n• 連續播放無縫銜接：單句＋連續模式不再於句間暫停與重新 seek，播放流暢一氣呵成\n• 跟讀錄音防中斷調校：放寬句中換氣停頓容忍至 1.45 秒、加入動態最短發話時長保護、提高輕聲收音靈敏度並將講話延長上限提升至 +10 秒",
+    "version": "2.37.106",
+    "notes": "• 單字記憶與跨裝置同步：新增 Anki SM-2 遺忘曲線複習卡與收藏單字 Google Drive 雲端同步，並加入即時語音波形視覺化動效\n• 介面與操作全面進化：精簡控制列（連續鍵移至上一句／下一句右側並加紫色選取態）、移除舊版 A/B 按鈕改為評分小視窗內建原音／我的錄音 A/B 對照、新增字幕 A-/A+ 縮放與 7 段 YouTube 語速（0.75x～2.0x），並修正影片庫長標題溢位與 Podcast Top 15 精選捷徑\n• 穩定度與智慧雙語補齊：修正 Podcast／YouTube 匯入與點字查字典閃退問題，切換雙語／中文時優先免費抓取 YouTube 官方中文字幕，無官方軌才由 AI 補翻",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.105/TypelessTW_Setup_v2.37.105.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.105/TypelessTW.exe",
-    "installer_sha256": "8eda24921505d4e507b9356c7464f788fff5891c8fe35ff7071603b847025f6c"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.106/TypelessTW_Setup_v2.37.106.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.106/TypelessTW.exe",
+    "installer_sha256": "f1f34e46973498136c39e997db7a4b88614bc9a699bc23fd81166a54216bf0b2"
   },
   "android": {
-    "version": "1.49.223",
-    "notes": "• 查字典全面升級：點字幕單字彈窗時自動發音，單字右側附自繪極簡向量小喇叭重播鈕＋小巧書籤收藏單字（移除底部關閉／收藏大按鈕），中間「收藏 ▾」選單自由切換「收藏字幕」或「收藏單字」\n• YouTube／媒體連續播放無縫銜接：單句＋連續模式徹底消除句間暫停與重新緩衝中斷，播放一氣呵成\n• 跟讀錄音防中斷調校（1.45s 換氣容忍＋動態最短發話＋+10s 延長上限）與頂部「匯入媒體／影片庫／鎖屏跟讀」三鈕圖示置中對齊優化",
+    "version": "1.49.224",
+    "notes": "• 單字記憶與視覺動效：新增 Anki SM-2 遺忘曲線複習卡、收藏單字 Google Drive 跨裝置同步，以及即時收音／播放波形視覺化動效\n• 影片跟讀體驗全面升級：支援直橫向無縫分割旋轉不中斷播放、全模式支援連續播放、YouTube 7 段語速下拉選單（0.75x～2.0x）、YouTube 暫停雙向同步、Podcast 熱門 Top 15 精選，以及切換雙語優先免費抓取 YouTube 官方中文字幕\n• 懸浮球長錄音完整貼上：修正語音輸入講述數分鐘後自動貼上被截斷的問題，完整內容直接貼上並保留剪貼簿備份",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.105/TypelessTW_Android_v1.49.223.apk",
-    "apk_size": 32351031,
-    "apk_sha256": "7f6e3c63e65b70add8e1036fbefd69ea050d607b08641d86fd8ea538a9da5df1"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.106/TypelessTW_Android_v1.49.224.apk",
+    "apk_size": 32360811,
+    "apk_sha256": "af6f41ef29fe0d08025fdb361a2d3a8ae9251efa051483a4ea245822a471fbcb"
   }
 }
