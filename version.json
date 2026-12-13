@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-14T05:51:00+08:00",
+  "updated_at": "2026-12-14T06:04:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.113",
-    "notes": "• 修復 Windows 影片跟讀選取 YouTube ASR 字幕閃退問題（修正 ShadowCue 參數）\n• 修復 Windows 跟讀 AI 發音評分卡住不出分數問題（修正 lang_id 參數、JSON 解析與 404 模型備援），低分句自動進入每日 5 分鐘 SRS 複習\n• 全面統一影片跟讀所有下拉式選單與「跟讀單句 ▾／收藏 ▾」選單外觀與設定頁 100% 一致（同步 QPalette ＋ Win11 原生圓角 Show 事件）\n• 修復 Windows 長篇語音輸入貼上截斷問題（動態拉長剪貼簿還原等待與就緒緩衝）\n• 強化 YouTube ASR 跨介面抓取與防 HTTP 429 限流（遇限流改以精品彈窗明確提示），重抓字幕順序調整為 1. 官方字幕 2. ASR 語音字幕",
+    "version": "2.37.114",
+    "notes": "• 影片跟讀「語速、句長、字幕、主字幕／字幕卡片」全面改採與下方「跟讀單句 ▾」100% 同款的 QPushButton + QMenu 下拉選單，徹底消滅 Qt6 QComboBox 彈窗跑版\n• 按鈕與展開選單自動依最長選項文字量測撐開寬度（附內距與勾選符號餘裕），確保所有選項文字 100% 完整呈現不截字",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.113/TypelessTW_Setup_v2.37.113.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.113/TypelessTW.exe",
-    "installer_sha256": "d30a46584c892bb3c77a60c2abd014868c0b004c889ad37edb07c0e793d241d4"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.114/TypelessTW_Setup_v2.37.114.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.114/TypelessTW.exe",
+    "installer_sha256": "82c2145a2c32452c94c8eb874cb840a024ab95b41a9894c759f114747a7795ae"
   },
   "android": {
-    "version": "1.49.232",
-    "notes": "• 徹底修復懸浮球長篇語音輸入送出截斷問題：移除 IME 160 字分塊、中長文交由無障礙原子剪貼簿貼上並嚴格驗證尾段完整落地，超過 120 字同步保留全文於剪貼簿\n• 強化 YouTube ASR 字幕跨介面合併抓取與防 HTTP 429 限流（減少 70% 多餘請求），遇到 429 限流改以 Apple / Linear 同款精品彈窗清楚提示\n• 移除「重抓字幕方式」頂部多餘小橫線，並調整選單順序為 1. 重新抓取 YouTube 官方字幕 2. 抓取 YouTube 語音辨識字幕（ASR）",
+    "version": "1.49.233",
+    "notes": "• 徹底解決手機橫向模式往上滑動字幕卡片無法收合右上角「單句循環／語速／句長／收藏」按鈕的問題：改在右側容器層直接偵測自然上下滑動手勢（不論起點在卡片或按鈕區、列表多寡皆 100% 觸發），搭配 120fps GPU RenderThread 絲滑收合並自動平滑補捲消除頂部留白",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.113/TypelessTW_Android_v1.49.232.apk",
-    "apk_size": 32393263,
-    "apk_sha256": "7aa82d317a2a080d149901c1ee10c65b5adb773c6c60b1d684faccf8dce6469a"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.114/TypelessTW_Android_v1.49.233.apk",
+    "apk_size": 32393627,
+    "apk_sha256": "b09bc9a1d4b6f917c0efaebef71dede81b893810c6b544cf43f7c83257c214ff"
   }
 }
