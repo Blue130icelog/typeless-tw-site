@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-13T09:00:00+08:00",
+  "updated_at": "2026-12-13T09:20:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.85",
-    "notes": "• 徹底解決懸浮提詞離線 AI 語音跟讀無反應問題：即時跟讀改為優先使用本機極速輕量 Whisper（base 59MB → small 190MB），避免誤載入 2.89 GB Cohere 大模型造成逾時卡死，並加入存檔防鎖檔重試與暫存檔自動清理\n• 強化公用電腦隱私保護：啟用設定頁密碼鎖時，所有獨立工具視窗（懸浮提詞編輯窗、AI 剪片、雙向口譯、詞庫、紀錄等）自動隱藏「收回設定頁」按鈕",
+    "version": "2.37.86",
+    "notes": "• 懸浮提詞 AI 語音跟讀預設切換為低延遲線上模型（自動遷移舊設定，提供即時零卡頓跟讀體驗）\n• 同步大幅加速 Windows 本機離線 Whisper 跟讀引擎（啟用極速解碼參數與縮短輪詢間隔，實測約 0.24 秒完成辨識）並加快畫布捲動追趕手感",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.85/TypelessTW_Setup_v2.37.85.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.85/TypelessTW.exe",
-    "installer_sha256": "fe3108068f0b4164f128124c0100fec4c8013c1cb417d0439ce9881a86dca762"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.86/TypelessTW_Setup_v2.37.86.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.86/TypelessTW.exe",
+    "installer_sha256": "b01e4d3c0f775a1be10c9a0203af9fc1c248afdbf06ff0dd98b0a3a00e5daf74"
   },
   "android": {
-    "version": "1.49.196",
-    "notes": "• 優化懸浮提詞與設定視窗互斥流程：按下「開啟懸浮提詞」時自動收起設定視窗，不再殘留設定畫面在背後",
+    "version": "1.49.197",
+    "notes": "• 懸浮提詞 AI 語音跟讀預設切換為低延遲線上模型（自動遷移舊設定，提供即時零卡頓跟讀體驗）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.84/TypelessTW_Android_v1.49.196.apk",
-    "apk_size": 32096327,
-    "apk_sha256": "5d5ba39e20ff127cb1101be1fc7dfc1cca847280afec8575ff5b3fc6929b6ae1"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.86/TypelessTW_Android_v1.49.197.apk",
+    "apk_size": 32096495,
+    "apk_sha256": "06a578876e02a6c13a09160cb00e9ad40ac335cc546bbc16d815f87dbc3dec50"
   }
 }
