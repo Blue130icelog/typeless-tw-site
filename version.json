@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-14T03:53:00+08:00",
+  "updated_at": "2026-12-14T04:09:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.108",
-    "notes": "• 修正 Windows YouTube 影片載入失敗（Requested format is not available）：改採 android/ios player_client 多層備援取得漸進式 MP4 串流並支援本機快取合併，穩定呈現完整影片畫面\n• 自動更新後必定自動重啟：清除舊版殘留環境變數並以乾淨使用者權限（runasoriginaluser＋explorer 備援）自動拉起新版軟體\n• 依媒體類型智慧預設字幕與版面尺寸優化：YouTube 預設雙語、Podcast 與本機影片／音檔預設英文；加寬字級步進器與「主字幕／字幕卡片」選單並於右上角明確標示「快捷鍵」按鈕",
+    "version": "2.37.109",
+    "notes": "• 徹底解決 YouTube 影片有聲無影（全黑畫面）：改用 QVideoSink＋自繪圓角畫布逐幀渲染，完全免疫 Mica／分頁／圓角黑屏問題，流暢呈現完整影像\n• YouTube／Podcast 精準煞車與暫停同步：將偵測精度提升至 20ms 並依語速動態提前煞車＋下一句開頭硬截斷，點擊單句絕不多唸一兩個字；暫停時字幕同步凍結\n• 介面精簡：刪除右下角常駐快捷鍵提示文字，僅於點擊右上角「快捷鍵」按鈕（或按 ?）時顯示",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.108/TypelessTW_Setup_v2.37.108.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.108/TypelessTW.exe",
-    "installer_sha256": "01e400ee6c8c2ccecb9ea208088ece488b2a2b658e75678d7fc5ca8da09054b"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.109/TypelessTW_Setup_v2.37.109.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.109/TypelessTW.exe",
+    "installer_sha256": "a8e5e0862bb1edc4c9f01f21fae7f34903a84e99a71f5ae896fe9cf2d781d684"
   },
   "android": {
-    "version": "1.49.226",
-    "notes": "• 1:1 跟手純 GPU 收合控制列與連續播放自動隱藏：重構為零斷層 120fps 跟手滑動動畫，連續播放啟動時自動收起三排控制列最大化閱讀空間\n• 長按單字才查字典（短按絕不誤觸）：影片下方主字幕與每張字幕卡片皆統一為長按英文單字 0.38s 觸發查字典＋震動回饋，短按卡片流暢播放該句\n• Podcast 全球熱門 Top 15 改為 5×3 網格一眼看全，並同步依媒體類型預設字幕（YouTube 預設雙語、Podcast 與本機媒體預設英文）",
+    "version": "1.49.227",
+    "notes": "• 全語速（含 2.0x）連續播放暫停同步修正：任何語速下按住或暫停影片，底下字幕卡片立即同步暫停絕不繼續亂跑，緩衝中亦會同步凍結計時\n• YouTube／Podcast 點擊單句精準煞車：YouTube WebView 內建 JS 端 20ms 原生即時煞車（消除跨橋接延遲）搭配依語速動態提前煞車與下一句開頭硬截斷，不再多唸一兩個字",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.108/TypelessTW_Android_v1.49.226.apk",
-    "apk_size": 32372439,
-    "apk_sha256": "49bdc4c0bee3a7c396d88e52b3d76c0db1bf9a16defd08e17efe1541fa0c7ba0"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.109/TypelessTW_Android_v1.49.227.apk",
+    "apk_size": 32373455,
+    "apk_sha256": "2a32eabeb10dbf605000f6c1be1ef1f91df3085d0c16a2e9e405f965f31d6fab"
   }
 }
