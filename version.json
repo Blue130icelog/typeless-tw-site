@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T16:18:00+08:00",
+  "updated_at": "2026-12-13T16:32:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,11 +11,11 @@
     "installer_sha256": "5465bb32b3ef8c09daa76d4ee524f6c1195aa6894d6ba88f6291818abd104144"
   },
   "android": {
-    "version": "1.49.206",
-    "notes": "• 懸浮球改為「錄音中僅於懸浮框即時顯示字幕、講完後一次精準貼上含標點最終版」，即使同時勾選邊講邊輸出也絕不往輸入框塞草稿，徹底根治寫到一半停止、游標跳頂與偶發零輸出\n• 語音鍵盤（IME）保留原生邊講邊輸出並新增組字前後長度比對，連續講相同短詞絕不誤刪前文\n• 強化懸浮球雙通道輸出驗證（主執行緒原生 IME 實測回讀＋無障礙失焦游標記憶防歸零＋語音改寫支援局部反白選字）",
+    "version": "1.49.207",
+    "notes": "• 「錄音中邊講邊直接輸出到輸入框」完全限定僅語音鍵盤（IME）使用，懸浮窗完全不受該選項影響（固定僅在懸浮框即時預覽，講完後一次精準貼上含標點最終版）\n• 語音鍵盤（IME）保留原生邊講邊輸出並新增組字前後長度比對，連續講相同短詞絕不誤刪前文\n• 強化懸浮球雙通道輸出驗證（主執行緒原生 IME 實測回讀＋無障礙失焦游標記憶防歸零＋語音改寫支援局部反白選字）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.94/TypelessTW_Android_v1.49.206.apk",
-    "apk_size": 32227039,
-    "apk_sha256": "da05a8f389ef0be8450d307467e39a0294f491fe7c6494b628dc27503f960ceb"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.94/TypelessTW_Android_v1.49.207.apk",
+    "apk_size": 32227119,
+    "apk_sha256": "74afbe5adfbfb2193157c2bd38516199bc00f404a85aab5e80d5e0688f2fa0a0"
   }
 }
