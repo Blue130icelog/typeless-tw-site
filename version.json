@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-14T01:46:00+08:00",
+  "updated_at": "2026-12-14T02:09:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.104",
-    "notes": "• 影片跟讀「影片庫」全面升級對齊 Android 旗艦卡片設計：極簡單色 SF-Symbols 向量圖示、點擊整張卡片直接開啟、進度條與原地「重抓字幕／重連／刪除」快捷鈕\n• Podcast／純音訊左欄升級為「上下文大字歌詞舞台（上一句→當前句→下一句）＋ 常駐練習進度與聽原音／聽我的／再唸一次 A/B 比對面板」，徹底消除純音訊留白\n• 修復點字即查字典 HTTP 404 錯誤（自動切換最新 Gemini Flash 模型）、補回查字卡關閉鈕「✕」，並將按鈕更名為直覺的「收藏此句」",
+    "version": "2.37.105",
+    "notes": "• 查字典全面升級：點字幕單字即自動真人發音，單字右側附自繪極簡向量小喇叭重播鈕＋小巧書籤收藏單字（移除底部大按鈕），中間「收藏 ▾」選單可自由切換「收藏字幕」或「收藏單字」清單\n• 連續播放無縫銜接：單句＋連續模式不再於句間暫停與重新 seek，播放流暢一氣呵成\n• 跟讀錄音防中斷調校：放寬句中換氣停頓容忍至 1.45 秒、加入動態最短發話時長保護、提高輕聲收音靈敏度並將講話延長上限提升至 +10 秒",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.104/TypelessTW_Setup_v2.37.104.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.104/TypelessTW.exe",
-    "installer_sha256": "30dcd21e2d289704380a9306f248ef835a1c16702b10df8b2daa0b3f7f38aba0"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.105/TypelessTW_Setup_v2.37.105.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.105/TypelessTW.exe",
+    "installer_sha256": "8eda24921505d4e507b9356c7464f788fff5891c8fe35ff7071603b847025f6c"
   },
   "android": {
-    "version": "1.49.222",
-    "notes": "• 修復分享 YouTube 影片至影片跟讀出現錯誤代碼 152-4 的內嵌播放問題，並優化 Podcast／音訊嚴格毫秒級時間軸對齊（跳過會飄移的 2 分鐘重對齊，英文斷句更自然且省 token）\n• 全面重繪「匯入媒體」與「影片庫」向量圖示（對齊語音鍵盤 SF-Symbols 極簡單色線條風格，移除五顏六色底盒），並將 AI 翻譯設定移至匯入彈窗最底部改為 Material 3 滑動開關\n• 修復點字即查字典 HTTP 404 錯誤，並將點字即查彈窗全面重製為與整體一致的深淺色圓角卡片設計（「收藏此句」跨裝置同步）",
+    "version": "1.49.223",
+    "notes": "• 查字典全面升級：點字幕單字彈窗時自動發音，單字右側附自繪極簡向量小喇叭重播鈕＋小巧書籤收藏單字（移除底部關閉／收藏大按鈕），中間「收藏 ▾」選單自由切換「收藏字幕」或「收藏單字」\n• YouTube／媒體連續播放無縫銜接：單句＋連續模式徹底消除句間暫停與重新緩衝中斷，播放一氣呵成\n• 跟讀錄音防中斷調校（1.45s 換氣容忍＋動態最短發話＋+10s 延長上限）與頂部「匯入媒體／影片庫／鎖屏跟讀」三鈕圖示置中對齊優化",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.104/TypelessTW_Android_v1.49.222.apk",
-    "apk_size": 32344151,
-    "apk_sha256": "304beb25336ee8901f610d37431e5f490bd30e16dc9358982ceb52450275d59d"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.105/TypelessTW_Android_v1.49.223.apk",
+    "apk_size": 32351031,
+    "apk_sha256": "7f6e3c63e65b70add8e1036fbefd69ea050d607b08641d86fd8ea538a9da5df1"
   }
 }
