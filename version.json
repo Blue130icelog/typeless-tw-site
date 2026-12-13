@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T20:54:00+08:00",
+  "updated_at": "2026-12-13T21:13:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,11 +11,11 @@
     "installer_sha256": "11426b8ca0026c267838aa8d714a71e9870a97a15890b0db7adde3233d1e3d6a"
   },
   "android": {
-    "version": "1.49.215",
-    "notes": "• 鎖屏跟讀真正支援關螢幕發音：鎖屏時自動將影片音軌無縫交棒給背景純音訊 MediaPlayer＋PARTIAL_WAKE_LOCK，亮屏後自動接回畫面\n• 雙重精準煞車根治句尾多唸 1~2 個字（硬體解碼位置＋1ms 牆上時鐘雙重比對＋120ms 音訊緩衝補償）\n• 離開頁面未開鎖屏跟讀時主動停止，修正回到影片跟讀自動續播同一句的問題\n• 切短句時自動背景補齊每小段獨立中文翻譯對照；移除「提示音」與「留白 1 倍」按鈕讓介面更精簡",
+    "version": "1.49.216",
+    "notes": "• 徹底根治每次回到「影片跟讀」自動偷播同一句（修復 Android MediaPlayer.setPlaybackParams 在 onPrepared 自動觸發 start() 的底層陷阱）\n• 徹底根治唸一次卻重複記好多次的計數 Bug（新增 seeking 隔離狀態與單次播放防重鎖，保證每播一次精準 +1）\n• 全畫面按鈕全面升級為「凹槽軌道＋浮起膠囊（Segmented Control）」頂級設計，句子卡片升級左側狀態指示條、編號小膠囊、已唸薄荷綠徽章與優雅留白排版",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.99/TypelessTW_Android_v1.49.215.apk",
-    "apk_size": 32288231,
-    "apk_sha256": "48515041d19e47f5d40a635ff5d337524e8fe90a8b9a88e36e20fd8ff70e8cae"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.99/TypelessTW_Android_v1.49.216.apk",
+    "apk_size": 32288939,
+    "apk_sha256": "2e86259a9ad76563e3c6c48e525073433be498c8775a28050971ffd30342fb9f"
   }
 }
