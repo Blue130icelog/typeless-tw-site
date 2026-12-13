@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-13T08:45:00+08:00",
+  "updated_at": "2026-12-13T09:00:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.84",
-    "notes": "• 徹底修復 Windows 懸浮提詞 AI 語音跟隨失靈：自動相容 48k/44.1k 原生麥克風取樣率並即時重採樣回 16kHz、補上離線引擎異常備援降級、跟讀輪詢提速至 0.9 秒\n• 建立 Windows「懸浮提詞窗 ↔ 獨立提詞編輯窗 ↔ 總設定視窗」三向互斥，點「編輯」立刻收起懸浮窗，公用電腦日常完整免密碼操作",
+    "version": "2.37.85",
+    "notes": "• 徹底解決懸浮提詞離線 AI 語音跟讀無反應問題：即時跟讀改為優先使用本機極速輕量 Whisper（base 59MB → small 190MB），避免誤載入 2.89 GB Cohere 大模型造成逾時卡死，並加入存檔防鎖檔重試與暫存檔自動清理\n• 強化公用電腦隱私保護：啟用設定頁密碼鎖時，所有獨立工具視窗（懸浮提詞編輯窗、AI 剪片、雙向口譯、詞庫、紀錄等）自動隱藏「收回設定頁」按鈕",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.84/TypelessTW_Setup_v2.37.84.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.84/TypelessTW.exe",
-    "installer_sha256": "e9fb894eb8070abfd4c52f46b4fea5a3a3b78aa683c6bd2ac3d4949ea7e26416"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.85/TypelessTW_Setup_v2.37.85.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.85/TypelessTW.exe",
+    "installer_sha256": "fe3108068f0b4164f128124c0100fec4c8013c1cb417d0439ce9881a86dca762"
   },
   "android": {
     "version": "1.49.196",
