@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T21:13:00+08:00",
+  "updated_at": "2026-12-13T22:31:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,11 +11,11 @@
     "installer_sha256": "11426b8ca0026c267838aa8d714a71e9870a97a15890b0db7adde3233d1e3d6a"
   },
   "android": {
-    "version": "1.49.216",
-    "notes": "• 徹底根治每次回到「影片跟讀」自動偷播同一句（修復 Android MediaPlayer.setPlaybackParams 在 onPrepared 自動觸發 start() 的底層陷阱）\n• 徹底根治唸一次卻重複記好多次的計數 Bug（新增 seeking 隔離狀態與單次播放防重鎖，保證每播一次精準 +1）\n• 全畫面按鈕全面升級為「凹槽軌道＋浮起膠囊（Segmented Control）」頂級設計，句子卡片升級左側狀態指示條、編號小膠囊、已唸薄荷綠徽章與優雅留白排版",
+    "version": "1.49.217",
+    "notes": "• 整合「回音」與「評分」為單一「回音評分」鈕：播回自己聲音的同時並行由 Gemini 發音診斷（自動裁切開頭 0.2s 尾音、沒開口不扣 token），每張卡片固定顯示最高分色碼標籤，點擊可看詳細弱點單字與歷次進步紀錄並跨裝置同步\n• 智慧留白改為永久背景啟用並移除按鈕；完全移除「換你跟讀」倒數列消除字卡上下跳動\n• 修正點任何句子跳至最後一句的定位鎖問題，並微調句尾煞車至 50ms 消除偶發切掉半個字",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.99/TypelessTW_Android_v1.49.216.apk",
-    "apk_size": 32288939,
-    "apk_sha256": "2e86259a9ad76563e3c6c48e525073433be498c8775a28050971ffd30342fb9f"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.99/TypelessTW_Android_v1.49.217.apk",
+    "apk_size": 32293535,
+    "apk_sha256": "587da32b23ded8ba45656d724d4b560ea5f82277cd3eba89cc1f0026d8321ef8"
   }
 }
