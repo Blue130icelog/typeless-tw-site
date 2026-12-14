@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T08:30:00+08:00",
+  "updated_at": "2026-12-14T09:07:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,11 +11,11 @@
     "installer_sha256": "01e804a0a9a959cb12d0f77df614334e67c413684c955ec1fc9835ae0d35e81f"
   },
   "android": {
-    "version": "1.49.242",
-    "notes": "• 修復隱藏 WebView 播放器未掛載視窗導致未啟動 poToken 字幕攔截的問題：改為正式掛載至 Activity 視窗（alpha=0.005、360×200）並補齊 WebChromeClient，遇禁止嵌入影片自動切換 m.youtube.com/watch 攔截合法 `&pot=` 字幕與 0-token 繁中翻譯\n• 完整保留登入自動關閉懸浮球、Typeless TW 鍵盤防死鎖與 24 小時本機快取",
+    "version": "1.49.243",
+    "notes": "• 改用 m.youtube.com/watch 搭配三路零死角 poToken 捕獲（shouldInterceptRequest ＋ performance.getEntriesByType('resource') ＋ fetch/XHR Hook），徹底排除 Embed Error 153 與逾時退回備援的問題，透過官方 movie_player.loadModule('captions') 直接取得合法 `&pot=` 雙語字幕\n• 完整保留登入自動關閉懸浮球、Typeless TW 鍵盤防死鎖與 24 小時本機快取",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.116/TypelessTW_Android_v1.49.242.apk",
-    "apk_size": 32415339,
-    "apk_sha256": "f19a5d0ea17cfa7e37a7b5758d306992e0e91f3ab6dfac67e793bcd516dfa18b"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.116/TypelessTW_Android_v1.49.243.apk",
+    "apk_size": 32416135,
+    "apk_sha256": "05587b7357260eb17b0c5fd963e53e4131d20da4fa739be79f492e73df77c4a8"
   }
 }
