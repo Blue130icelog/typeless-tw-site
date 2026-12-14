@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T09:19:00+08:00",
+  "updated_at": "2026-12-14T09:37:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,11 +11,11 @@
     "installer_sha256": "01e804a0a9a959cb12d0f77df614334e67c413684c955ec1fc9835ae0d35e81f"
   },
   "android": {
-    "version": "1.49.245",
-    "notes": "• 引入官方 androidx.webkit 真 document_start 腳本注入（WebViewCompat.addDocumentStartJavaScript），在 YouTube 網頁任何 JS 執行前即完成攔截器掛載，100% 零漏接播放器第一筆原生字幕回應（0 重發、完全對標 Chrome 擴充功能 Trancy）\n• 同步加入 429 精準診斷標籤與一鍵「清除 Cookie 並重試」",
+    "version": "1.49.246",
+    "notes": "• 強化真 document_start WebView 播放器指紋一致性：移除 Android WebView 預設偷帶的 X-Requested-With 套件名標頭並保留原裝一致的 Chromium UA（與 Sec-CH-UA 100% 吻合，不觸發 BotGuard 指紋異常）\n• 完整保留 429 精準診斷代碼、一鍵清除 Cookie 並重試、登入自動關閉懸浮球與 Typeless 鍵盤防死鎖",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.116/TypelessTW_Android_v1.49.245.apk",
-    "apk_size": 32467664,
-    "apk_sha256": "a89585fd43841420a76d5d7e349217da421d0f2369041a24273a79f9144d1809"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.116/TypelessTW_Android_v1.49.246.apk",
+    "apk_size": 32467288,
+    "apk_sha256": "a482020d7c432ccd945c2e3d251082aa9f6fc2449fefba6a7f1e1d12445254a6"
   }
 }
