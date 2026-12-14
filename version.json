@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T09:07:00+08:00",
+  "updated_at": "2026-12-14T09:13:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,11 +11,11 @@
     "installer_sha256": "01e804a0a9a959cb12d0f77df614334e67c413684c955ec1fc9835ae0d35e81f"
   },
   "android": {
-    "version": "1.49.243",
-    "notes": "• 改用 m.youtube.com/watch 搭配三路零死角 poToken 捕獲（shouldInterceptRequest ＋ performance.getEntriesByType('resource') ＋ fetch/XHR Hook），徹底排除 Embed Error 153 與逾時退回備援的問題，透過官方 movie_player.loadModule('captions') 直接取得合法 `&pot=` 雙語字幕\n• 完整保留登入自動關閉懸浮球、Typeless TW 鍵盤防死鎖與 24 小時本機快取",
+    "version": "1.49.244",
+    "notes": "• 消除 WebView 播放器重複發送 timedtext 請求撞同組 poToken 的競態（優先由播放器自身 Hook 0 額外請求接收完整字幕）\n• 新增一鍵「清除舊 Cookie 並重試」：當舊登入 Cookie 本身處於冷卻期、即使切 4G/5G 也秒跳 429 時，可立即清除並以乾淨狀態重試或重新登入",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.116/TypelessTW_Android_v1.49.243.apk",
-    "apk_size": 32416135,
-    "apk_sha256": "05587b7357260eb17b0c5fd963e53e4131d20da4fa739be79f492e73df77c4a8"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.116/TypelessTW_Android_v1.49.244.apk",
+    "apk_size": 32416775,
+    "apk_sha256": "e8c8d3918470a8675cc700a233c333059bf306247bd5132fbed2d3dc9d02174b"
   }
 }
