@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-14T19:44:00+08:00",
+  "updated_at": "2026-12-17T13:07:32+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.120",
-    "notes": "• LUT 與字型管理新增「即時字型預覽框＋自訂測試文字」並自動解析字型檔內嵌繁體中文原名，清單框框高度 100% 統一整齊\n• 修正 YouTube json3 字幕首字時間軸延遲 Bug，並新增「AI 直接聽寫影片原音」與自動 AI 校對補標點／自然繁中翻譯\n• 雙向口譯自動記憶上次選擇的語言；右鍵選單改名「語音測試」、懸浮提詞移至 AI 剪片上方，語音測試台錄音鈕合併至頂部同一列",
+    "version": "2.37.121",
+    "notes": "• AI 剪片新增「判斷氣口」與雙模式區間／剪接點試聽預覽視窗，並強化全鏈路台灣繁體中文守門員\\n• 影片跟讀修復 YouTube 雙語時間軸跨句錯位並支援 AI 1 對 1 順譯；新增詞庫「修改分類 ▾」選單、Gemini Transcribe 1 講者分離與 Esc 同步關閉醫療／語音懸浮窗",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.120/TypelessTW_Setup_v2.37.120.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.120/TypelessTW.exe",
-    "installer_sha256": "9685b46d25672e629fcbe11d3b76d39f5eaa606f1b37cf98361a7a6984edc598"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.121/TypelessTW_Setup_v2.37.121.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.121/TypelessTW.exe",
+    "installer_sha256": "ad31819c9026691e0eaaa32f5561ff69ea96a996be1ed005da9c1e08940043c4"
   },
   "android": {
-    "version": "1.49.250",
-    "notes": "• LUT 與字型管理新增「即時字型預覽框＋自訂測試文字」並自動解析字型檔內嵌繁體中文原名（僅讀表頭 4KB 零卡頓），清單列高統一整齊\n• 修正 YouTube json3 字幕首字時間軸延遲 Bug，並新增自動 AI 補標點錯字校對與「影片跟讀庫 → 重抓字幕」一鍵 AI 校對重翻\n• 根治影片跟讀滑動字幕卡片時的震盪抖動；「匯入媒體」清楚分組為匯入來源與匯入設定；移除影片跟讀庫頂部灰色橫條；雙向口譯自動記憶雙方語言",
+    "version": "1.49.251",
+    "notes": "• AI 剪片新增「判斷氣口」與內嵌 60fps 區間／剪接點試聽預覽視窗，並強化全鏈路台灣繁體中文轉換\\n• 影片跟讀修復本機影片句尾多唸一字與 YouTube 雙語錯位問題；新增詞庫「修改分類 ▾」選單與 Gemini Transcribe 1 講者分離",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.120/TypelessTW_Android_v1.49.250.apk",
-    "apk_size": 32488544,
-    "apk_sha256": "e4b31a458c9ec9bb28f281e8dfa431fc4957bd5ea408db3c9597c1c13c9d567f"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.121/TypelessTW_Android_v1.49.251.apk",
+    "apk_size": 32512100,
+    "apk_sha256": "cb270b6ba71543cc12da4a2e2a6255074ed6b3b120211b201aac7a6c03c6ef28"
   }
 }
