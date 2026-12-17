@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-17T22:01:15+08:00",
+  "updated_at": "2026-12-17T23:40:13+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.125",
-    "notes": "• 影片跟讀全面升級 4 大商業旗艦雙語字幕：預設「僅顯示英文」且免整片翻譯大幅省 Token、新增「整句 (完整語意)」語法斷句、YouTube json3 詞級時間軸＋卡拉 OK 逐字高亮、每張卡片新增「譯」(單句按需即譯＋全片專有名詞表鎖定) 與「析」(AI 單句語法／片語精講，點擊片語可收藏進生字本)\n• 升級智慧個人詞庫自動學習引擎（雙向詞界修正、台灣注音近似音檢核、2.8 秒停手＋AI 專有名詞裁判，大幅過濾誤推薦）；輕聲細語模式新增持續爆音即時偵測與靈動島醒目提醒",
+    "version": "2.37.126",
+    "notes": "• 新增「系統健檢與安全中心」：DPAPI 硬體加密錄音零遺失保險箱（48h 自動清除／一鍵粉碎／試聽重轉）、7 日加密快照與離線黑盒子異常診斷\n• 新增 100% 客製深淺色「3 步驟開箱與場景設定精靈」（日常辦公／醫療臨床／影音創作／完整工作台）與 Ctrl+K 設定快速命令列\n• 語音連線升級 Keep-Alive 連線池與按鍵預熱，雲端斷網／逾時 2.5s/9s 無感秒切本機離線模型，並修復子字串詞庫重複替換問題\n• 同步未知欄位零遺失保留、完成 5 大核心檔案模組化重構與全視窗整合測試",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.125/TypelessTW_Setup_v2.37.125.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.125/TypelessTW.exe",
-    "installer_sha256": "2a664d9332592a6efe63cd150e1025e54ca65805f7642e1d1a37c1ab3a9bc4b2"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.126/TypelessTW_Setup_v2.37.126.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.126/TypelessTW.exe",
+    "installer_sha256": "67083c57d3cedaaec596ecb11a002d939821180e7b2bba8f11e35ef24e0e7a28"
   },
   "android": {
-    "version": "1.49.255",
-    "notes": "• 影片跟讀全面升級 4 大商業旗艦雙語字幕：預設「僅顯示英文」省 Token 並精簡匯入開關介面、新增「整句」完整語法重組、YouTube json3 詞級時間軸＋卡拉 OK 逐字高亮、每張卡片新增「譯」(單句按需即譯＋全片專有名詞表鎖定) 與「析」(AI 單句語法／片語精講彈窗)\n• 升級智慧個人詞庫自動學習引擎（過濾注音未選字與常見改寫＋AI 專有名詞裁判）；輕聲細語模式升級 tanh 柔限防方波失真，並新增持續爆音即時提醒與微震動回饋",
+    "version": "1.49.256",
+    "notes": "• 新增「系統健檢與安全中心」：Android Keystore AES-256 加密錄音零遺失保險箱（48h 自動清除／一鍵粉碎／試聽重轉）、7 日加密快照與離線黑盒子診斷\n• 新增 100% 客製深淺色「3 步驟開箱與場景設定精靈」、彈窗中心阻尼進場動畫與鍵盤／懸浮狀態列零抖動高度鎖定\n• 雲端語音升級共用 OkHttp 連線池預熱與 2.5s/9s 斷網無感秒切 Sherpa 離線模型，並新增鎖屏零喚醒節電防護\n• 補齊 pexels_api_key 硬體加密、同步未知欄位保留與 3 大核心檔案模組化重構",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.125/TypelessTW_Android_v1.49.255.apk",
-    "apk_size": 32575912,
-    "apk_sha256": "7a65bf72da5df9c5708f2622a5f16cee9dadc3b4f15e9b48e3371fc38b7e14fd"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.126/TypelessTW_Android_v1.49.256.apk",
+    "apk_size": 32618480,
+    "apk_sha256": "b15ea24d268bd4ddf696fd27c495e24ab01e37d0d7c26fd26e794e9985721e3b"
   }
 }
