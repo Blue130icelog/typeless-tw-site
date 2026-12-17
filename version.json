@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-17T23:40:13+08:00",
+  "updated_at": "2026-12-18T07:01:32+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.126",
-    "notes": "• 新增「系統健檢與安全中心」：DPAPI 硬體加密錄音零遺失保險箱（48h 自動清除／一鍵粉碎／試聽重轉）、7 日加密快照與離線黑盒子異常診斷\n• 新增 100% 客製深淺色「3 步驟開箱與場景設定精靈」（日常辦公／醫療臨床／影音創作／完整工作台）與 Ctrl+K 設定快速命令列\n• 語音連線升級 Keep-Alive 連線池與按鍵預熱，雲端斷網／逾時 2.5s/9s 無感秒切本機離線模型，並修復子字串詞庫重複替換問題\n• 同步未知欄位零遺失保留、完成 5 大核心檔案模組化重構與全視窗整合測試",
+    "version": "2.37.127",
+    "notes": "• AI 剪片多項質感與穩定性升級：修復「影片封面」按鈕點擊無反應與轉字幕黑窗閃現；修復「絲滑逐字」背景深淺直線條紋；雙語「精品膠囊／絲滑逐字」升級單一無縫合併膠囊；輸出解析度新增 2K 1440p；工具列新增「標點」三段式無損即時切換（去逗句號留？！／全去標點／保留標點，同步修復逐字詞戳標點）\n• 修復影片跟讀影片庫重抓／AI 聽寫原音偶發崩潰重啟（徹底解決 PySide6 對話框記憶體重複釋放）\n• 修復雙向口譯「自動對話（免按鍵）」1.2 秒停頓無法自動送翻（升級自適應底噪與遲滯語音偵測）\n• 設定介面精簡與美感升級：隱藏 8 個即時生效分頁底部儲存列與多餘留白，Google 同步與詞庫變更即存即生效並附客製浮層回饋；快捷鍵頁改版為 Linear 風格固定寬度連體修飾鍵排版",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.126/TypelessTW_Setup_v2.37.126.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.126/TypelessTW.exe",
-    "installer_sha256": "67083c57d3cedaaec596ecb11a002d939821180e7b2bba8f11e35ef24e0e7a28"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.127/TypelessTW_Setup_v2.37.127.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.127/TypelessTW.exe",
+    "installer_sha256": "6100f65bad774a371a6326fb892570529d2a8ecb328b02e58e5eb5c5178f8b23"
   },
   "android": {
-    "version": "1.49.256",
-    "notes": "• 新增「系統健檢與安全中心」：Android Keystore AES-256 加密錄音零遺失保險箱（48h 自動清除／一鍵粉碎／試聽重轉）、7 日加密快照與離線黑盒子診斷\n• 新增 100% 客製深淺色「3 步驟開箱與場景設定精靈」、彈窗中心阻尼進場動畫與鍵盤／懸浮狀態列零抖動高度鎖定\n• 雲端語音升級共用 OkHttp 連線池預熱與 2.5s/9s 斷網無感秒切 Sherpa 離線模型，並新增鎖屏零喚醒節電防護\n• 補齊 pexels_api_key 硬體加密、同步未知欄位保留與 3 大核心檔案模組化重構",
+    "version": "1.49.257",
+    "notes": "• AI 剪片輸出解析度新增 4K 2160p 與 2K 1440p，並優化直式與 9:16 裁切短邊尺寸及碼率換算\n• AI 剪片新增「標點」三段式無損即時切換（去逗句號留？！／全去標點／保留標點），免重跑 AI 即時同步套用於清單、預覽、燒錄成片與 SRT 匯出，並修復逐字詞戳標點殘留",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.126/TypelessTW_Android_v1.49.256.apk",
-    "apk_size": 32618480,
-    "apk_sha256": "b15ea24d268bd4ddf696fd27c495e24ab01e37d0d7c26fd26e794e9985721e3b"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.127/TypelessTW_Android_v1.49.257.apk",
+    "apk_size": 32621864,
+    "apk_sha256": "43b1715f2f07716586f4c98f669aabe94edd8a5a0cb77a286cd9948e7c676757"
   }
 }
