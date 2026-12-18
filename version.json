@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-18T07:01:32+08:00",
+  "updated_at": "2026-12-18T08:17:17+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.127",
-    "notes": "• AI 剪片多項質感與穩定性升級：修復「影片封面」按鈕點擊無反應與轉字幕黑窗閃現；修復「絲滑逐字」背景深淺直線條紋；雙語「精品膠囊／絲滑逐字」升級單一無縫合併膠囊；輸出解析度新增 2K 1440p；工具列新增「標點」三段式無損即時切換（去逗句號留？！／全去標點／保留標點，同步修復逐字詞戳標點）\n• 修復影片跟讀影片庫重抓／AI 聽寫原音偶發崩潰重啟（徹底解決 PySide6 對話框記憶體重複釋放）\n• 修復雙向口譯「自動對話（免按鍵）」1.2 秒停頓無法自動送翻（升級自適應底噪與遲滯語音偵測）\n• 設定介面精簡與美感升級：隱藏 8 個即時生效分頁底部儲存列與多餘留白，Google 同步與詞庫變更即存即生效並附客製浮層回饋；快捷鍵頁改版為 Linear 風格固定寬度連體修飾鍵排版",
+    "version": "2.37.128",
+    "notes": "• 離線黑盒子與閃退捕捉全面升級：新增 Python faulthandler 捕捉 Qt/C++ 原生層閃退，異常重啟時於設定頁頂部提供客製深淺色「複製診斷」橫幅與系統匣提醒（自動遮罩金鑰與口述原文）\n• 錄音保險箱安全硬化：取消 DPAPI 失敗時靜默寫入明文，改為行程內記憶體搶救暫存（關閉或粉碎即原地歸零）並同步寫入黑盒子警示\n• 自動更新穩定度強化：支援 Program Files 權限自動對齊、檔案解鎖等待、安裝回滾偵測保護與暫存檔清理\n• 跨平台規格單一來源化（shared_spec）與靜態防呆升級：統一雙平台色票、幻覺過濾與懸浮球配色，Ruff 升級至 E9/F/B 規則並將 mypy 擴展至 24 個核心模組",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.127/TypelessTW_Setup_v2.37.127.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.127/TypelessTW.exe",
-    "installer_sha256": "6100f65bad774a371a6326fb892570529d2a8ecb328b02e58e5eb5c5178f8b23"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.128/TypelessTW_Setup_v2.37.128.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.128/TypelessTW.exe",
+    "installer_sha256": "011cf8160f4077689cb00d26b20a8d3f61905065437dc2e22bad4e5b4f6ca5af"
   },
   "android": {
-    "version": "1.49.257",
-    "notes": "• AI 剪片輸出解析度新增 4K 2160p 與 2K 1440p，並優化直式與 9:16 裁切短邊尺寸及碼率換算\n• AI 剪片新增「標點」三段式無損即時切換（去逗句號留？！／全去標點／保留標點），免重跑 AI 即時同步套用於清單、預覽、燒錄成片與 SRT 匯出，並修復逐字詞戳標點殘留",
+    "version": "1.49.258",
+    "notes": "• 離線黑盒子與閃退捕捉全面升級：整合 Android 11+ ActivityManager 異常退出診斷（Native C++/JNI、ANR、OOM 記憶體快照）與語音鍵盤崩潰掛鉤，異常重啟於主頁頂部提供客製深淺色「分享診斷／複製診斷」橫幅\n• 正式發行簽章與安全硬化：正式切換 Release Keystore 簽章（缺金鑰自動阻斷）、關閉系統明文備份與外網明文 HTTP（精準放行 Google 登入本機迴路），VoiceVault 加密異常改為零明文落盤記憶體搶救（註：從舊 debug 簽章升級本版需先雲端同步備份後移除舊版再安裝，此後永久直接覆蓋更新）\n• 跨平台 shared_spec 規格對齊與生命線測試擴充：統一色票、懸浮球邊框與 SRT 幻覺清道夫清單，並新增 5 支核心單元測試套件（共 94 項全過）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.127/TypelessTW_Android_v1.49.257.apk",
-    "apk_size": 32621864,
-    "apk_sha256": "43b1715f2f07716586f4c98f669aabe94edd8a5a0cb77a286cd9948e7c676757"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.128/TypelessTW_Android_v1.49.258.apk",
+    "apk_size": 32638784,
+    "apk_sha256": "b8c16de7f0278f53cafe5f89704040dfb1bd5bdd8432dfb320988b9890ae745b"
   }
 }
