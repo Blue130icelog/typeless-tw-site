@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-19T02:58:14+08:00",
+  "updated_at": "2026-12-19T03:28:39+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.139",
-    "notes": "1. 優化自訂嘸蝦米字表管理視窗操作介面：補上「匯入方式（二選一）」標題，將匯入模式改為靠左單選選項卡（◉ 保留原有字表，補入新字／罕用字 vs ○ 完整取代目前字表），底部執行鈕統一改為「確認套用並同步雲端」，徹底消除混淆。",
+    "version": "2.37.140",
+    "notes": "• 商業合規開源授權與版權聲明頁（OSS Licenses）：安全與系統健檢中心新增 100% 客製深淺色開源授權彈窗，完整收錄 OpenCC (Apache-2.0)、PySide6 (LGPL-3.0)、Sherpa-ONNX、FFmpeg、CNS11643 等 7 項開源授權條款，置頂 100% BYOT 第三方字表零內建合規聲明，支援展開檢視與一鍵複製全文。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.139/TypelessTW_Setup_v2.37.139.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.139/TypelessTW.exe",
-    "installer_sha256": "8a13387071431d3d52094f434d392324673dd66088871ee23bc41769f66f0388"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.140/TypelessTW_Setup_v2.37.140.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.140/TypelessTW.exe",
+    "installer_sha256": "f12e23b1704d15199a6ba3938556ec3d8a466a68b07b4a85d08f669c8e440767"
   },
   "android": {
-    "version": "1.49.270",
-    "notes": "• 注音 20 字以上冷門長句大升級：零額外體積挖掘 11.9 萬字對雙元 PMI＋7.1 萬三元語料庫，支援自適應 8～10 Beam、二階段跨界平滑重排、遠距關聯連詞呼應與台灣量詞↔名詞雙向消歧\n• 英文輸入法升級：新增句首自動大寫（自動避開密碼／網址／Email）、480ms 雙擊空白自動句號（. ）、55+ 無歧義縮寫撇號（im→I'm、dont→don't）與可選空白自動糾錯（附 ⌫ 與候選膠囊一鍵反悔）\n• 123 數字鍵盤升級：補齊上滑常用數字符號（= * : ~ % ( ) # @），並內建 0-Token 純本機 BigDecimal 行內算式即時試算（支援四則／括號／百分比與點選「= 結果」或「取代」）",
+    "version": "1.49.271",
+    "notes": "• 跨廠牌 ROM 相容診斷與全進程匿名崩潰監控：支援偵測 Samsung One UI、Xiaomi HyperOS／MIUI、OPPO／OnePlus／realme ColorOS、Vivo OriginOS／FuntouchOS 等原廠系統，一鍵直達各廠省電防殺設定；新增 TypelessApplication 全進程啟動掛載黑盒子、SHA-256 崩潰指紋去重統計、一鍵複製去識別化匿名崩潰 JSON 報表（零個資／零金鑰），並為鍵盤 InputConnection 操作全面加上安全防護。\n• 商業合規開源授權與版權聲明頁（OSS Licenses）：系統健檢中心新增 100% 客製深淺色開源授權彈窗，收錄 OpenCC、Sherpa-ONNX、AndroidX、OkHttp 等開源宣告與 BYOT 第三方字表零內建聲明。\n• 語音鍵盤底部 4 鍵全面向量圖示化同步：刪除鍵、紫色立體換行鍵全面同步ㄅㄆㄇ／嘸蝦米／ABC／123 鍵盤格式與向量圖示；切換鍵盤升級為向量地球圖示、重貼上次升級為剪貼簿循環向量圖示。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.49.270/TypelessTW_Android_v1.49.270.apk",
-    "apk_size": 32715361,
-    "apk_sha256": "246800a144b8fba5cfd47ac04e6e0ac36376e730f5bb4730aa6413d453d876a1"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.140/TypelessTW_Android_v1.49.271.apk",
+    "apk_size": 32733785,
+    "apk_sha256": "789a7202a451ace12547f1d646823fa42f33931b3756c1a58d7d597090e68605"
   }
 }
