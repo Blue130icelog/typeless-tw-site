@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-18T23:53:27+08:00",
+  "updated_at": "2026-12-19T00:50:37+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.137",
-    "notes": "• 新增原廠正版二進位 liu-uni.tab（含 .tab.gz）直讀解析與匯入支援：免用 uni2txt 轉檔即可無損保留官方字序、高平面與 Ext-B 擴充漢字並自動防呆舊版 liubig5.tab，匯入後可直接同步至 Android 手機／平板\n• 匯入管理視窗內建「正版 liu-uni.tab 常見資料夾位置指引卡」與選檔自動定位（C:\\Program Files\\BoshiamyTIP\\、C:\\Windows\\System32\\ 等），一鍵即可找到字表檔案",
+    "version": "2.37.138",
+    "notes": "1. 自訂嘸蝦米字表新增「疊加到目前字表」功能，支援在保留正版 liu-uni.tab 原廠字序的前提下疊加個人 Liu.box 或開源 Ext-A～I 擴充字典（.dict.yaml / .cin）並同步至手機與平板。\n2. 全面落實著作權合規零內建專有碼表架構：移除公開安裝檔內建字表，螢幕查注音＋嘸蝦米字根反查改為動態熱載入個人字表（同步支援 Ext-B～I 生僻字反查）。\n3. 雲端分頁與匯入視窗全面升級高解析度向量圖示，並修正 Google Drive 同步摘要顯示字表上傳／下載計數與即時刷新。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.137/TypelessTW_Setup_v2.37.137.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.137/TypelessTW.exe",
-    "installer_sha256": "a128029629a7dda8087aff3ac7f65b2e13f6c59e749ce1de028bf8b77d5eb4c9"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.138/TypelessTW_Setup_v2.37.138.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.138/TypelessTW.exe",
+    "installer_sha256": "cf466ae33b37b94d85514f83211d1530de0c17638f293e62274bf0ff3142d19f"
   },
   "android": {
-    "version": "1.49.266",
-    "notes": "• 新增原廠正版二進位 liu-uni.tab（含 .tab.gz）直讀解析與匯入支援：手機或平板端可直接選取從電腦帶入的原廠 liu-uni.tab，無損保留官方字序與 Ext-B 擴充漢字並防呆舊版 liubig5.tab\n• 匯入管理視窗內建「正版 liu-uni.tab 常見電腦資料夾路徑指引卡」，方便對照取得或由 Windows 端一鍵匯入同步帶入",
+    "version": "1.49.267",
+    "notes": "1. 徹底移除嘸蝦米滑行上字後選字列上的 ↺ 旋轉箭頭替換按鈕，讓滑行候選列回歸乾淨俐落。\n2. 統一將「管理嘸蝦米字表」整合至「雲端」分頁，新增「疊加到目前字表」功能（支援在正版 liu-uni.tab 基礎上補入 Liu.box 或 Ext-A～I 擴充字）與同步狀態即時回饋。\n3. 全面落實著作權合規零內建專有碼表架構：移除 APK 內建專有字表，螢幕查碼改為動態讀取個人字表，未匯入字表時於鍵盤提供一鍵前往雲端分頁同步引導。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.137/TypelessTW_Android_v1.49.266.apk",
-    "apk_size": 32784564,
-    "apk_sha256": "d75d15c63c75a0a1cfda62dc331ba67cbc6d80e1575ca15e872d5e289d19f63e"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.138/TypelessTW_Android_v1.49.267.apk",
+    "apk_size": 32669853,
+    "apk_sha256": "64678e0980b1c82d6750baa91cf8e77d529737b049e06194f7b1b6bc10ccba3a"
   }
 }
