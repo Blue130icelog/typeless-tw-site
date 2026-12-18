@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-18T13:13:56+08:00",
+  "updated_at": "2026-12-18T14:03:52+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.132",
-    "notes": "影片跟讀新增 0 Token 免費即時雙語字幕（仿沉浸式翻譯滑動視窗架構）：預設開啟雙語對照，採用 Microsoft Edge 原生 JSON 陣列主引擎與 Google gtx 二分重切備援（45 秒冷卻防封鎖），0 錯行且自動轉換為台灣繁體中文用語；支援依播放進度動態優先預載前方 15 句、30 天去抖動磁碟快取（重開或切換句長 0ms 秒出）、4 層譯文來源優先權保護（不覆蓋官方人工中文字幕與 Gemini AI 譯文），並在卡片點擊「譯」可按需單句升級為「AI」精譯。",
+    "version": "2.37.133",
+    "notes": "影片跟讀 0 Token 免費雙語引擎與對齊體驗升級：主引擎改為實測穩定的 Google Chrome 原生 JSON 陣列批次端點（搭配 Google gtx 二分備援，0% 串行錯位且大幅提速）；影片庫內舊版 YouTube 錯位存檔開啟時自動以 0 Token 1 對 1 翻譯升級覆蓋（免重抓影片），跨裝置雲端同步保留高品質譯文標籤；貼上 YouTube 網址預設為絕對 0 Token（不再抓取錯位 tlang 降低 429 風險，並預設關閉 ASR 自動 AI 補標點）；新增滑動字幕清單即時優先翻譯可視區域。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.132/TypelessTW_Setup_v2.37.132.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.132/TypelessTW.exe",
-    "installer_sha256": "c5666bfb6ad1c7b863b8b1fcb61c6e92dfe8c06cc9af4f0e8b6664850b63a655"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.133/TypelessTW_Setup_v2.37.133.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.133/TypelessTW.exe",
+    "installer_sha256": "aeb154edf6572ecb564f8fbdb1e3b9bd025286c026209aafeb7b85bf95adc818"
   },
   "android": {
-    "version": "1.49.260",
-    "notes": "影片跟讀新增 0 Token 免費即時雙語字幕（與 Windows 版架構同步）：預設開啟雙語對照，採用 Microsoft Edge 原生 JSON 陣列主引擎與 Google gtx 二分重切備援（45 秒冷卻自動容錯），自動轉為台灣繁體中文慣用語；支援依播放進度動態優先翻譯前方 15 句、30 天去抖動磁碟快取、4 層譯文優先權保護，並支援點擊卡片「譯」按需單句升級為 Gemini「AI」精譯。",
+    "version": "1.49.261",
+    "notes": "影片跟讀 0 Token 免費雙語引擎與對齊體驗升級（與 Windows 版同步）：主引擎改為實測穩定的 Google Chrome 原生 JSON 陣列批次端點（搭配 Google gtx 二分備援，0% 串行錯位且反應更快）；舊版 YouTube 錯位存檔開啟時自動 0 Token 1 對 1 升級覆蓋（免重新匯入），雲端同步保留高品質譯文標籤；貼上 YouTube 網址預設為絕對 0 Token（不再抓取錯位 tlang 降低 429 風險，並預設關閉 ASR 自動 AI 補標點）；支援手指滑動字幕清單停手後立即優先翻譯螢幕可視區域。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.132/TypelessTW_Android_v1.49.260.apk",
-    "apk_size": 32662324,
-    "apk_sha256": "a924aedbc6c4b34b02e496d3274e0679a03788e64f5463d4fc0cf29d02a0415b"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.133/TypelessTW_Android_v1.49.261.apk",
+    "apk_size": 32662792,
+    "apk_sha256": "e13acbf31fc9ba0d2cf1ef13a8c3f980e71b2ddf46545a49289810f8a7c81f01"
   }
 }
