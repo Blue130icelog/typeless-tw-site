@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-18T21:06:26+08:00",
+  "updated_at": "2026-12-18T23:11:30+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.135",
-    "notes": "全面升級個人隱私鎖（預設保護詞庫／片語／提詞稿／AI 偏好與剪貼簿中繼、本機 DPAPI 加密與台灣住址／市話去識別化），並完成核心設定與跟讀模組瘦身拆分",
+    "version": "2.37.136",
+    "notes": "• 新增「自訂嘸蝦米字表匯入與管理」（支援 Big5 .cin、無 BOM UTF-16LE uni2txt .txt、Rime .dict.yaml、.tsv、.json、.gz 與 Ext-B～I 擴充漢字集，提供取代原廠順序／合併補強模式與 .tab/.db 安全攔截），並支援 Google 雲端私有區跨裝置同步與刪除同步\n• 全面升級個人隱私鎖向量圖示：將所有上鎖／解鎖狀態徽章、按鈕、工具列選單與遮罩替換為統一 1.75px HiDPI 2x 線性向量圖示",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.135/TypelessTW_Setup_v2.37.135.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.135/TypelessTW.exe",
-    "installer_sha256": "4436422ef5b6e349475909cc2db23477fbdfc890fd289424c36d2f1b868a6ee5"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.136/TypelessTW_Setup_v2.37.136.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.136/TypelessTW.exe",
+    "installer_sha256": "d6e2fc8575cb95defe2c787163d4bfcef00b713d390e1217e95dc45b13299c7e"
   },
   "android": {
-    "version": "1.49.264",
-    "notes": "• 嘸蝦米全面進化：新增 29 鍵字根 2D 滑行輸入（支援 , / . / ' 標點字根、迴力鏢折返碼、雙層無衝突虛擬 +V 次選、尾鍵停留疊碼、跨空白連滑多字詞與 ↺ 回溯救字），並補齊 V/R/S/F 選字、滿四碼自動頂字與 ?/* 萬用字元查字\n• 注音輸入法旗艦升級：強化 15～40+ 字超長句不選字盲打語境轉移、新增台灣國語模糊音獨立選用開關、注音點擊按歪鄰鍵糾錯，以及雙次沙盒自動學新詞與簡拼／滑行手感 Google 雲端同步",
+    "version": "1.49.265",
+    "notes": "• 新增「自訂嘸蝦米字表匯入與管理」（支援 .cin／Rime .dict.yaml／uni2txt .txt／Ext-B～I 擴充漢字集與取代／合併雙模式，連動 Google 雲端私有區跨平台同步），並移除 ↺ 替換自我學習手感機制、強化極生僻字碼點刪字安全\n• 注音與實體鍵盤體驗升級：收起鍵盤／切換剪貼簿自動安全送出已組字漢字（防跨欄位外洩）、新增外接鍵盤 ←／→ 句中游標原地改字與區間鎖定，並強化長句防「的話／是在／我是／這是」黏著詞搶詞與跨「的」字詞彙搭配精準度",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.49.264/TypelessTW_Android_v1.49.264.apk",
-    "apk_size": 32762180,
-    "apk_sha256": "4d562e789da1b9cc26757fde519439699cea3cf7baddcc65aee17430b52a13be"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.136/TypelessTW_Android_v1.49.265.apk",
+    "apk_size": 32782560,
+    "apk_sha256": "0c9c865d8cae7c235eb97d1215c1a483ae38711d5edf778f0b92b588a725c484"
   }
 }
