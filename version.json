@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-18T23:11:30+08:00",
+  "updated_at": "2026-12-18T23:53:27+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.136",
-    "notes": "• 新增「自訂嘸蝦米字表匯入與管理」（支援 Big5 .cin、無 BOM UTF-16LE uni2txt .txt、Rime .dict.yaml、.tsv、.json、.gz 與 Ext-B～I 擴充漢字集，提供取代原廠順序／合併補強模式與 .tab/.db 安全攔截），並支援 Google 雲端私有區跨裝置同步與刪除同步\n• 全面升級個人隱私鎖向量圖示：將所有上鎖／解鎖狀態徽章、按鈕、工具列選單與遮罩替換為統一 1.75px HiDPI 2x 線性向量圖示",
+    "version": "2.37.137",
+    "notes": "• 新增原廠正版二進位 liu-uni.tab（含 .tab.gz）直讀解析與匯入支援：免用 uni2txt 轉檔即可無損保留官方字序、高平面與 Ext-B 擴充漢字並自動防呆舊版 liubig5.tab，匯入後可直接同步至 Android 手機／平板\n• 匯入管理視窗內建「正版 liu-uni.tab 常見資料夾位置指引卡」與選檔自動定位（C:\\Program Files\\BoshiamyTIP\\、C:\\Windows\\System32\\ 等），一鍵即可找到字表檔案",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.136/TypelessTW_Setup_v2.37.136.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.136/TypelessTW.exe",
-    "installer_sha256": "d6e2fc8575cb95defe2c787163d4bfcef00b713d390e1217e95dc45b13299c7e"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.137/TypelessTW_Setup_v2.37.137.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.137/TypelessTW.exe",
+    "installer_sha256": "a128029629a7dda8087aff3ac7f65b2e13f6c59e749ce1de028bf8b77d5eb4c9"
   },
   "android": {
-    "version": "1.49.265",
-    "notes": "• 新增「自訂嘸蝦米字表匯入與管理」（支援 .cin／Rime .dict.yaml／uni2txt .txt／Ext-B～I 擴充漢字集與取代／合併雙模式，連動 Google 雲端私有區跨平台同步），並移除 ↺ 替換自我學習手感機制、強化極生僻字碼點刪字安全\n• 注音與實體鍵盤體驗升級：收起鍵盤／切換剪貼簿自動安全送出已組字漢字（防跨欄位外洩）、新增外接鍵盤 ←／→ 句中游標原地改字與區間鎖定，並強化長句防「的話／是在／我是／這是」黏著詞搶詞與跨「的」字詞彙搭配精準度",
+    "version": "1.49.266",
+    "notes": "• 新增原廠正版二進位 liu-uni.tab（含 .tab.gz）直讀解析與匯入支援：手機或平板端可直接選取從電腦帶入的原廠 liu-uni.tab，無損保留官方字序與 Ext-B 擴充漢字並防呆舊版 liubig5.tab\n• 匯入管理視窗內建「正版 liu-uni.tab 常見電腦資料夾路徑指引卡」，方便對照取得或由 Windows 端一鍵匯入同步帶入",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.136/TypelessTW_Android_v1.49.265.apk",
-    "apk_size": 32782560,
-    "apk_sha256": "0c9c865d8cae7c235eb97d1215c1a483ae38711d5edf778f0b92b588a725c484"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.137/TypelessTW_Android_v1.49.266.apk",
+    "apk_size": 32784564,
+    "apk_sha256": "d75d15c63c75a0a1cfda62dc331ba67cbc6d80e1575ca15e872d5e289d19f63e"
   }
 }
