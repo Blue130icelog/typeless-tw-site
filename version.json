@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-18T10:18:16+08:00",
+  "updated_at": "2026-12-18T11:32:32+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.129",
-    "notes": "• 設定頁升級左側 3 組可摺疊分組導覽列（語音輸入／影音與學習／資料與同步），保留 100% 內容區空間並於本機記憶收合狀態；儲存設定改為安全增量組裝，杜絕隱藏與本機欄位遺失\n• 醫療編碼與離線黑盒子全面加入台灣個資（PII）送雲端前自動脫敏遮罩（身分證模 10 檢核、手機／市話／Email／病歷號／姓名／生日），並於安全健檢中心新增語音回應 P50／P95 延遲統計\n• 強化長駐記憶體清理（失敗錄音 5 分鐘主動到期回收、影片跟讀錄音 LRU 空間上限、視窗關閉完整釋放媒體解碼器）；擴大雙平台共用目錄單一真相來源與 47 檔靜態型別＋200 項單元測試防護",
+    "version": "2.37.130",
+    "notes": "• 全面重做 Ctrl+K「快速跳轉與搜尋設定」：即時動態掃描全設定頁 100 項真實開關／分頁／快速動作，新增分類膠囊篩選（支援 Tab 切換）、關鍵字高亮與最近使用置頂；點選細部設定後自動展開折疊區與進階模式、平滑捲動置中並播放聚光燈脈衝高亮，同時修復輕聲模式跳錯分頁問題\n• 徹底修復淺色／深色模式下快捷鍵 Ctrl／Alt／Shift 修飾鍵帽、側邊欄選中膠囊與全站 16 處子彈窗按鈕因父容器裸樣式導致底色邊框被洗掉的問題，大幅強化鍵帽選中與未選中視覺對比度",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.129/TypelessTW_Setup_v2.37.129.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.129/TypelessTW.exe",
-    "installer_sha256": "59c19f7eb7bdc633c961cbb5e9be6ec4bc36efa7a44d40d87165effee798f1d4"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.130/TypelessTW_Setup_v2.37.130.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.130/TypelessTW.exe",
+    "installer_sha256": "a26c04b61d39fa3ab59dc2e99d94c4e1ae1ceb3680a9fd4693dfd904e990cd28"
   },
   "android": {
     "version": "1.49.259",
