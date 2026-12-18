@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T16:05:19+08:00",
+  "updated_at": "2026-12-18T21:06:26+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,11 +11,11 @@
     "installer_sha256": "4436422ef5b6e349475909cc2db23477fbdfc890fd289424c36d2f1b868a6ee5"
   },
   "android": {
-    "version": "1.49.263",
-    "notes": "內建注音鍵盤全面支援系統 11.7 萬詞庫與個人自訂詞庫（2～20 字）每字首注音快打（含零聲母合併還原、空白鍵一鍵送出與前綴精準消字），同步強化台灣住址／市話去識別化與模組化",
+    "version": "1.49.264",
+    "notes": "• 嘸蝦米全面進化：新增 29 鍵字根 2D 滑行輸入（支援 , / . / ' 標點字根、迴力鏢折返碼、雙層無衝突虛擬 +V 次選、尾鍵停留疊碼、跨空白連滑多字詞與 ↺ 回溯救字），並補齊 V/R/S/F 選字、滿四碼自動頂字與 ?/* 萬用字元查字\n• 注音輸入法旗艦升級：強化 15～40+ 字超長句不選字盲打語境轉移、新增台灣國語模糊音獨立選用開關、注音點擊按歪鄰鍵糾錯，以及雙次沙盒自動學新詞與簡拼／滑行手感 Google 雲端同步",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.135/TypelessTW_Android_v1.49.263.apk",
-    "apk_size": 32679112,
-    "apk_sha256": "849ff912ae249e1d0e0abb6272e989c1f466dd2c2a92503edde1b6ed06b883a4"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.49.264/TypelessTW_Android_v1.49.264.apk",
+    "apk_size": 32762180,
+    "apk_sha256": "4d562e789da1b9cc26757fde519439699cea3cf7baddcc65aee17430b52a13be"
   }
 }
