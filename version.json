@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-18T11:32:32+08:00",
+  "updated_at": "2026-12-18T12:40:10+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.130",
-    "notes": "• 全面重做 Ctrl+K「快速跳轉與搜尋設定」：即時動態掃描全設定頁 100 項真實開關／分頁／快速動作，新增分類膠囊篩選（支援 Tab 切換）、關鍵字高亮與最近使用置頂；點選細部設定後自動展開折疊區與進階模式、平滑捲動置中並播放聚光燈脈衝高亮，同時修復輕聲模式跳錯分頁問題\n• 徹底修復淺色／深色模式下快捷鍵 Ctrl／Alt／Shift 修飾鍵帽、側邊欄選中膠囊與全站 16 處子彈窗按鈕因父容器裸樣式導致底色邊框被洗掉的問題，大幅強化鍵帽選中與未選中視覺對比度",
+    "version": "2.37.131",
+    "notes": "1. 全新「免鎖進入＋隱私保險箱」密碼鎖架構：點工作列圖示直接進入設定頁調整日常選項，涉及隱私之 API 金鑰／代理網址、Google 帳號與同步備份、語音歷史紀錄、錄音保險箱、醫療編碼歷史、新手精靈金鑰步與快速搜尋皆採零載入抽換保護。\n2. 100% 客製深淺色密碼解鎖與範圍設定彈窗：支援 5 分鐘自動回鎖（可選關窗即鎖）與頂部一鍵立即上鎖、5 次錯碼防暴力冷卻、安全重置逃生門（重置前同步抹除本機金鑰與快照並登出 Google）、可選一併保護詞庫與常用片語及暫停背景剪貼簿接力，並將硬碟 history.json 升級為 Windows DPAPI 透明加密。\n3. 右鍵選單 100% 同步設定頁左側隱藏式導覽列：將常用工具與資料依「語音輸入／影音與學習／資料與同步」3 大分組收合（免 3 層巢狀），並即時連動設定頁左側手動摺疊與場景隱藏進「更多工具 (N)」。\n4. Ctrl+K 真定位引擎邊界穩定性強化：補上 40ms 延遲聚光燈世代編號防殘留、固定雜湊動態項目 ID 與清單不搶焦點優化。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.130/TypelessTW_Setup_v2.37.130.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.130/TypelessTW.exe",
-    "installer_sha256": "a26c04b61d39fa3ab59dc2e99d94c4e1ae1ceb3680a9fd4693dfd904e990cd28"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.131/TypelessTW_Setup_v2.37.131.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.131/TypelessTW.exe",
+    "installer_sha256": "56a4bde04a43549b7fbcc4febe44e038f517e1b197b225621fe495214f3343d9"
   },
   "android": {
     "version": "1.49.259",
