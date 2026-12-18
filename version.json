@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-18T08:17:17+08:00",
+  "updated_at": "2026-12-18T10:18:16+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.128",
-    "notes": "• 離線黑盒子與閃退捕捉全面升級：新增 Python faulthandler 捕捉 Qt/C++ 原生層閃退，異常重啟時於設定頁頂部提供客製深淺色「複製診斷」橫幅與系統匣提醒（自動遮罩金鑰與口述原文）\n• 錄音保險箱安全硬化：取消 DPAPI 失敗時靜默寫入明文，改為行程內記憶體搶救暫存（關閉或粉碎即原地歸零）並同步寫入黑盒子警示\n• 自動更新穩定度強化：支援 Program Files 權限自動對齊、檔案解鎖等待、安裝回滾偵測保護與暫存檔清理\n• 跨平台規格單一來源化（shared_spec）與靜態防呆升級：統一雙平台色票、幻覺過濾與懸浮球配色，Ruff 升級至 E9/F/B 規則並將 mypy 擴展至 24 個核心模組",
+    "version": "2.37.129",
+    "notes": "• 設定頁升級左側 3 組可摺疊分組導覽列（語音輸入／影音與學習／資料與同步），保留 100% 內容區空間並於本機記憶收合狀態；儲存設定改為安全增量組裝，杜絕隱藏與本機欄位遺失\n• 醫療編碼與離線黑盒子全面加入台灣個資（PII）送雲端前自動脫敏遮罩（身分證模 10 檢核、手機／市話／Email／病歷號／姓名／生日），並於安全健檢中心新增語音回應 P50／P95 延遲統計\n• 強化長駐記憶體清理（失敗錄音 5 分鐘主動到期回收、影片跟讀錄音 LRU 空間上限、視窗關閉完整釋放媒體解碼器）；擴大雙平台共用目錄單一真相來源與 47 檔靜態型別＋200 項單元測試防護",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.128/TypelessTW_Setup_v2.37.128.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.128/TypelessTW.exe",
-    "installer_sha256": "011cf8160f4077689cb00d26b20a8d3f61905065437dc2e22bad4e5b4f6ca5af"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.129/TypelessTW_Setup_v2.37.129.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.129/TypelessTW.exe",
+    "installer_sha256": "59c19f7eb7bdc633c961cbb5e9be6ec4bc36efa7a44d40d87165effee798f1d4"
   },
   "android": {
-    "version": "1.49.258",
-    "notes": "• 離線黑盒子與閃退捕捉全面升級：整合 Android 11+ ActivityManager 異常退出診斷（Native C++/JNI、ANR、OOM 記憶體快照）與語音鍵盤崩潰掛鉤，異常重啟於主頁頂部提供客製深淺色「分享診斷／複製診斷」橫幅\n• 正式發行簽章與安全硬化：正式切換 Release Keystore 簽章（缺金鑰自動阻斷）、關閉系統明文備份與外網明文 HTTP（精準放行 Google 登入本機迴路），VoiceVault 加密異常改為零明文落盤記憶體搶救（註：從舊 debug 簽章升級本版需先雲端同步備份後移除舊版再安裝，此後永久直接覆蓋更新）\n• 跨平台 shared_spec 規格對齊與生命線測試擴充：統一色票、懸浮球邊框與 SRT 幻覺清道夫清單，並新增 5 支核心單元測試套件（共 94 項全過）",
+    "version": "1.49.259",
+    "notes": "• 醫療編碼與離線黑盒子全面加入台灣個資（PII）送雲端前自動脫敏遮罩（身分證模 10 檢核、手機／市話／Email／病歷號／姓名／生日），並於安全健檢中心新增語音回應 P50／P95 延遲統計\n• 深度修補 WebView 防洩漏拆除、背景字幕抓取協程取消清理、LUT 預覽 Bitmap 多執行緒互斥鎖，並為懸浮球、語音鍵盤、影片跟讀與 AI 剪片補齊系統低記憶體回收（onTrimMemory）與失敗錄音主動到期釋放\n• 全面對齊雙平台共用規格（25 語系清單／TTS 代碼、4 檔潤稿、語氣與翻譯風格、重寫指令與婦產科範例詞庫）並內建 R8 保護規則",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.128/TypelessTW_Android_v1.49.258.apk",
-    "apk_size": 32638784,
-    "apk_sha256": "b8c16de7f0278f53cafe5f89704040dfb1bd5bdd8432dfb320988b9890ae745b"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.129/TypelessTW_Android_v1.49.259.apk",
+    "apk_size": 32647976,
+    "apk_sha256": "d6d1e4efdb0daca4925d3ebd7a7cde7c30198fd1b8758bbe208da8411ad64a54"
   }
 }
