@@ -19,8 +19,56 @@ SITE_DIR = Path(__file__).resolve().parent
 WIN_INIT = Path(r"C:\Users\IBOla\.gemini\antigravity\scratch\typeless-tw\src\__init__.py")
 WIN_ISS = Path(r"C:\Users\IBOla\.gemini\antigravity\scratch\typeless-tw\build\installer.iss")
 WIN_README = Path(r"C:\Users\IBOla\.gemini\antigravity\scratch\typeless-tw\README.md")
+WIN_RUNTIME_DEFAULTS = Path(
+    r"C:\Users\IBOla\.gemini\antigravity\scratch\typeless-tw\shared_spec\runtime_defaults.json"
+)
 AND_GRADLE = Path(r"C:\Users\IBOla\.gemini\antigravity\scratch\typeless-tw-android\app\build.gradle.kts")
 AND_README = Path(r"C:\Users\IBOla\.gemini\antigravity\scratch\typeless-tw-android\README.md")
+
+
+def _build_manifest_signing_payload(vj: dict) -> bytes:
+    win = vj.get("windows") if isinstance(vj.get("windows"), dict) else {}
+    and_ = vj.get("android") if isinstance(vj.get("android"), dict) else {}
+    try:
+        apk_size = int(and_.get("apk_size") or 0)
+    except (TypeError, ValueError):
+        apk_size = 0
+    lines = [
+        "typeless-tw-manifest-v1",
+        f"windows.version={str(win.get('version') or '').strip()}",
+        f"windows.download_url={str(win.get('download_url') or '').strip()}",
+        f"windows.direct_installer_url={str(win.get('direct_installer_url') or '').strip()}",
+        f"windows.portable_url={str(win.get('portable_url') or '').strip()}",
+        f"windows.installer_sha256={str(win.get('installer_sha256') or '').strip().lower()}",
+        f"android.version={str(and_.get('version') or '').strip()}",
+        f"android.download_url={str(and_.get('download_url') or '').strip()}",
+        f"android.direct_apk_url={str(and_.get('direct_apk_url') or '').strip()}",
+        f"android.apk_sha256={str(and_.get('apk_sha256') or '').strip().lower()}",
+        f"android.apk_size={apk_size}",
+    ]
+    return "\n".join(lines).encode("utf-8")
+
+
+def _verify_ed25519_manifest(vj: dict, errors: list[str]) -> None:
+    sig_hex = str(vj.get("signature_ed25519") or "").strip().lower()
+    if not re.fullmatch(r"[0-9a-f]{128}", sig_hex):
+        errors.append(f"version.json 缺少有效的 128 碼 Ed25519 數位簽章 (signature_ed25519): {sig_hex!r}")
+        return
+    if not WIN_RUNTIME_DEFAULTS.is_file():
+        errors.append(f"找不到 shared_spec runtime_defaults.json 無法讀取 Ed25519 公鑰: {WIN_RUNTIME_DEFAULTS}")
+        return
+    rd = json.loads(WIN_RUNTIME_DEFAULTS.read_text(encoding="utf-8"))
+    pub_hex = str((rd.get("updater") or {}).get("manifest_ed25519_public_key") or "").strip().lower()
+    if not re.fullmatch(r"[0-9a-f]{64}", pub_hex):
+        errors.append(f"runtime_defaults.json manifest_ed25519_public_key 無效: {pub_hex!r}")
+        return
+    try:
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+
+        pub = Ed25519PublicKey.from_public_bytes(bytes.fromhex(pub_hex))
+        pub.verify(bytes.fromhex(sig_hex), _build_manifest_signing_payload(vj))
+    except Exception as exc:
+        errors.append(f"version.json Ed25519 數位簽章驗證失敗: {exc}")
 
 
 def check_http_200(url: str) -> int:
@@ -37,11 +85,12 @@ def main() -> int:
     win_sha = str(vj["windows"].get("installer_sha256", "")).strip()
     and_sha = str(vj["android"].get("apk_sha256", "")).strip()
 
-    # 0. 強制檢查 SHA-256 必須為合法 64 碼小寫十六進位字串（配合雙端 Fail-Closed 更新器）
+    # 0. 強制檢查 SHA-256 與 Ed25519 非對稱簽章（配合雙端 Fail-Closed 更新器）
     if not re.fullmatch(r"[0-9a-f]{64}", win_sha):
         errors.append(f"version.json windows.installer_sha256 格式無效或遺漏: {win_sha!r}")
     if not re.fullmatch(r"[0-9a-f]{64}", and_sha):
         errors.append(f"version.json android.apk_sha256 格式無效或遺漏: {and_sha!r}")
+    _verify_ed25519_manifest(vj, errors)
 
     # 1. 核對原始碼版號
     if WIN_INIT.exists():
