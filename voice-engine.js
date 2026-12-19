@@ -376,9 +376,6 @@ function _buildVoiceModePrompt(mode) {
   } else if (mode === 'summary') {
     sys = `你是台灣繁體中文重點摘要專家，輸出【核心結論】【重點條列】【待辦事項】，只輸出結果。${buildVocabPrompt()}${buildCustomInst()}`;
     userTxt = '請將這段語音整理為重點摘要。';
-  } else if (mode === 'soap') {
-    sys = `你是台灣臨床醫療病歷助手，請整理為標準繁體中文 SOAP 格式。${buildVocabPrompt()}${buildCustomInst()}`;
-    userTxt = '請整理為 SOAP 病歷。';
   } else {
     sys = `你是台灣商務書信專家，請整理為完整繁體中文 Email。${buildVocabPrompt()}${buildCustomInst()}`;
     userTxt = '請整理為正式商務 Email。';

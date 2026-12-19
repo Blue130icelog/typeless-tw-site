@@ -27,12 +27,6 @@
     if (medTabBtn) medTabBtn.style.display = eff === 'advanced' ? '' : 'none';
     const medMobBtn = document.getElementById('mobToolMedBtn');
     if (medMobBtn) medMobBtn.style.display = eff === 'advanced' ? '' : 'none';
-    const voiceMode = document.getElementById('voiceMode');
-    if (voiceMode) {
-      const soapOpt = voiceMode.querySelector('option[value="soap"]');
-      if (soapOpt) soapOpt.hidden = (eff !== 'advanced');
-      if (eff !== 'advanced' && voiceMode.value === 'soap') voiceMode.value = 'dictate';
-    }
     const medSec = document.getElementById('tab-med');
     if (eff !== 'advanced' && medSec?.classList.contains('active') && typeof switchTab === 'function') switchTab('voice');
   };
