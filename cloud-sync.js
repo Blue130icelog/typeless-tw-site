@@ -1,163 +1,208 @@
-// TypelessTW Web App — Google Drive AppData Sync, AES-GCM & Cross-Device Relay
-// ---------- Google Drive AppData Sync & Cross-Device Relay ----------
-let tokenClient = null;
-function onHeaderGoogleClick() {
-  if (!state.googleToken) { googleSignIn(); }
-  else { switchTab('sync', document.getElementById('tabBtnSync')); }
-}
-function googleSignIn() {
-  const rawId = (document.getElementById('googleClientIdInput').value || '').trim();
-  state.googleClientId = (!rawId || rawId === OLD_DESKTOP_CLIENT_ID) ? DEFAULT_GOOGLE_CLIENT_ID : rawId;
-  saveState();
-  if (!window.google?.accounts?.oauth2) {
-    document.getElementById('googleStatus').className = 'status err';
-    document.getElementById('googleStatus').textContent = 'Google 登入元件尚在載入中，請稍後 2 秒再試。';
-    return;
+// Typeless TW Web v3.0.0 — Cloud Sync V2 (api_keys_updated_at, Tombstones, med_code_pinned, teleprompter_store, 401 Silent Refresh & Relay)
+(function (root, factory) {
+  const api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (typeof root !== 'undefined') Object.assign(root, api);
+})(typeof window !== 'undefined' ? window : globalThis, function () {
+  'use strict';
+
+  const TOMBSTONE_TTL_MS = 180 * 24 * 3600 * 1000;
+  const _normKey = (k) => String(k || '').trim().toLowerCase();
+
+  function _hasAnyLocalKey(st) {
+    return Boolean((st.apiKey || '').trim() || (st.groqKey || '').trim() || (st.deepgramKey || '').trim());
   }
-  try {
-    tokenClient = google.accounts.oauth2.initTokenClient({
-      client_id: state.googleClientId,
-      scope: GOOGLE_SCOPES,
-      callback: async (resp) => {
-        if (resp.error) {
-          document.getElementById('googleStatus').className = 'status err';
-          document.getElementById('googleStatus').textContent = `Google 登入失敗（${resp.error}）。若為 origin_mismatch，請展開下方設定填入「網頁應用程式」OAuth Client ID。`;
-          return;
+  function _remoteHasAnyKey(rs) {
+    if (!rs || typeof rs !== 'object') return false;
+    if (String(rs.custom_stt_api_key || '').trim() || String(rs.deepgram_api_key || '').trim()) return true;
+    const provs = rs.providers;
+    if (provs && typeof provs === 'object') {
+      return Object.values(provs).some(p => p && typeof p === 'object' && String(p.api_key || '').trim());
+    }
+    return false;
+  }
+
+  function _mergeListWithTombstones(localList, localTombs, remoteList, remoteTombs, keyField, nowMs) {
+    const cutoff = Math.max(0, nowMs - TOMBSTONE_TTL_MS);
+    const tombs = {};
+    for (const src of [localTombs, remoteTombs]) {
+      if (!src || typeof src !== 'object') continue;
+      for (const [rk, rv] of Object.entries(src)) {
+        const k = _normKey(rk), t = Number(rv || 0);
+        if (k && t > 0) tombs[k] = Math.max(tombs[k] || 0, t);
+      }
+    }
+    const map = new Map();
+    for (const item of [...(Array.isArray(remoteList) ? remoteList : []), ...(Array.isArray(localList) ? localList : [])]) {
+      if (!item || typeof item !== 'object') continue;
+      const k = _normKey(item[keyField]);
+      if (!k) continue;
+      const prev = map.get(k);
+      if (!prev || Number(item.updated_at || 0) >= Number(prev.updated_at || 0)) {
+        map.set(k, { ...item });
+      }
+    }
+    const mergedList = [], finalTombs = {};
+    for (const [k, item] of map.entries()) {
+      const tTs = tombs[k] || 0;
+      const uTs = Number(item.updated_at || 0);
+      if (tTs > 0 && tTs > uTs) finalTombs[k] = tTs;
+      else mergedList.push(item);
+    }
+    for (const [k, t] of Object.entries(tombs)) {
+      if (!map.has(k) && t >= cutoff && !finalTombs[k]) finalTombs[k] = t;
+    }
+    return { items: mergedList, tombstones: finalTombs };
+  }
+
+  function _mergeCatTombstones(localT, remoteT) {
+    const out = {};
+    for (const src of [localT, remoteT]) {
+      if (!src || typeof src !== 'object') continue;
+      for (const [k, rv] of Object.entries(src)) {
+        const nk = _normKey(k), v = Number(rv || 0);
+        if (!nk || !v) continue;
+        if (!(nk in out) || Math.abs(v) > Math.abs(out[nk]) || (Math.abs(v) === Math.abs(out[nk]) && v < out[nk])) {
+          out[nk] = v;
         }
-        state.googleToken = resp.access_token;
-        try {
-          const ui = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: `Bearer ${state.googleToken}` } }).then(r => r.json());
-          state.googleEmail = ui.email || '已登入 Google';
-        } catch { state.googleEmail = '已登入 Google'; }
-        updateGoogleUi();
-        showToast(`✅ 已登入 ${state.googleEmail}`);
-        syncWithGoogleDrive();
       }
-    });
-    tokenClient.requestAccessToken({ prompt: 'consent' });
-  } catch (err) {
-    document.getElementById('googleStatus').className = 'status err';
-    document.getElementById('googleStatus').textContent = '無法啟動 Google 登入：' + err.message;
+    }
+    return out;
   }
-}
-function googleSignOut() {
-  state.googleToken = ''; state.googleEmail = '';
-  updateGoogleUi(); showToast('已登出 Google 帳號');
-}
-function updateGoogleUi() {
-  const ok = !!state.googleToken;
-  document.getElementById('hdrGoogleBtn').textContent = ok ? state.googleEmail : 'Google 同步';
-  document.getElementById('btnGoogleLogin').style.display = ok ? 'none' : 'inline-flex';
-  document.getElementById('btnGoogleSync').style.display = ok ? 'inline-flex' : 'none';
-  document.getElementById('btnPollRelay').style.display = ok ? 'inline-flex' : 'none';
-  document.getElementById('btnGoogleLogout').style.display = ok ? 'inline-flex' : 'none';
-  if (ok) {
-    document.getElementById('googleStatus').className = 'status ok';
-    document.getElementById('googleStatus').textContent = `已連線 Google 帳號：${state.googleEmail}（雲端同步已就緒）`;
+
+  function _normalizePinnedItem(raw, type) {
+    if (!raw) return null;
+    if (typeof raw === 'string') return { code: raw.trim(), name: '', type };
+    const code = String(raw.code || '').trim();
+    return code ? { code, name: String(raw.name || raw.zh_name || '').trim(), type: raw.type || type, updated_at: Number(raw.updated_at || 0) } : null;
   }
-  if (typeof updateCloudSummaryCounts === 'function') updateCloudSummaryCounts();
-}
 
-async function driveFindFile(filename) {
-  const q = encodeURIComponent(`name='${filename}' and 'appDataFolder' in parents and trashed=false`);
-  const res = await fetch(`${DRIVE_FILES_URL}?spaces=appDataFolder&q=${q}&fields=files(id,name,modifiedTime)`, {
-    headers: { Authorization: `Bearer ${state.googleToken}` }
-  });
-  if (!res.ok) throw new Error(`Drive 查詢失敗 HTTP ${res.status}`);
-  const data = await res.json();
-  return data.files?.[0]?.id || null;
-}
-async function driveReadJson(fileId) {
-  const res = await fetch(`${DRIVE_FILES_URL}/${fileId}?alt=media`, {
-    headers: { Authorization: `Bearer ${state.googleToken}` }
-  });
-  if (!res.ok) throw new Error(`Drive 讀取失敗 HTTP ${res.status}`);
-  return await res.json();
-}
-async function driveUploadJson(filename, obj, fileId = null) {
-  const boundary = '-------typeless_tw_' + Date.now();
-  const meta = fileId ? { name: filename } : { name: filename, parents: ['appDataFolder'] };
-  const body = `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(obj)}\r\n--${boundary}--`;
-  const url = fileId ? `${DRIVE_UPLOAD_URL}/${fileId}?uploadType=multipart` : `${DRIVE_UPLOAD_URL}?uploadType=multipart`;
-  const res = await fetch(url, {
-    method: fileId ? 'PATCH' : 'POST',
-    headers: { Authorization: `Bearer ${state.googleToken}`, 'Content-Type': `multipart/related; boundary=${boundary}` },
-    body
-  });
-  if (!res.ok) throw new Error(`Drive 上傳失敗 HTTP ${res.status}`);
-}
-
-async function syncWithGoogleDrive() {
-  if (!state.googleToken) return showToast('請先登入 Google 帳號');
-  const st = document.getElementById('googleStatus');
-  st.className = 'status'; st.textContent = '🔄 正在與 Google Drive 雙向合併詞庫、片語與設定...';
-  try {
-    const fid = await driveFindFile(SYNC_MAIN_FILENAME);
-    let remote = fid ? await driveReadJson(fid) : {};
-    // Merge vocab safely (union by lowercase term)
-    const vMap = new Map();
-    for (const v of [...(remote.vocab || []), ...state.vocab]) {
-      const k = (v.term || '').trim().toLowerCase();
-      if (!k) continue;
-      if (!vMap.has(k) || (v.updated_at || 0) >= (vMap.get(k).updated_at || 0)) vMap.set(k, v);
-    }
-    state.vocab = Array.from(vMap.values());
-    // Merge snippets safely
-    const sMap = new Map();
-    for (const s of [...(remote.snippets || []), ...state.snippets]) {
-      const k = (s.trigger || '').trim().toLowerCase();
-      if (!k) continue;
-      if (!sMap.has(k) || (s.updated_at || 0) >= (sMap.get(k).updated_at || 0)) sMap.set(k, s);
-    }
-    state.snippets = Array.from(sMap.values());
-    // Adopt API keys from cloud if local is empty
-    const rKey = remote.shared_settings?.providers?.gemini?.api_key || '';
-    if (!state.apiKey && rKey) state.apiKey = rKey;
-    const localTs = Number(state.settingsUpdatedAt || 0);
-    const remoteTs = Number(remote.settings_updated_at || remote.updated_at || 0);
-    const localIsNewer = localTs > remoteTs && localTs > 0;
-    const remoteHasKeys = Boolean(remote.shared_settings?.sync_api_keys_enabled);
-    const remoteIsNewer = !localIsNewer && remoteTs > localTs && remoteTs > 0;
-
-    const rGem = remote.shared_settings?.providers?.gemini?.api_key || '';
-    const rGroq = remote.shared_settings?.custom_stt_api_key || '';
-    const rDg = remote.shared_settings?.deepgram_api_key || '';
-    if (!localIsNewer) {
-      if (remoteIsNewer && remoteHasKeys) {
-        state.apiKey = rGem;
-        state.groqKey = rGroq;
-        state.deepgramKey = rDg;
-      } else {
-        if (!state.apiKey && rGem) state.apiKey = rGem;
-        if (!state.groqKey && rGroq) state.groqKey = rGroq;
-        if (!state.deepgramKey && rDg) state.deepgramKey = rDg;
-      }
-    }
-    if (!state.customInst && remote.shared_settings?.custom_instruction) state.customInst = remote.shared_settings.custom_instruction;
-
-    const mergedShared = { ...(remote.shared_settings || {}), sync_api_keys_enabled: true };
-    mergedShared.custom_stt_api_key = localIsNewer ? (state.groqKey || '') : (state.groqKey || rGroq || '');
-    mergedShared.deepgram_api_key = localIsNewer ? (state.deepgramKey || '') : (state.deepgramKey || rDg || '');
-    mergedShared.providers = {
-      ...(mergedShared.providers || {}),
-      gemini: {
-        ...(mergedShared.providers?.gemini || {}),
-        api_key: localIsNewer ? (state.apiKey || '') : (state.apiKey || rGem || ''),
-        model: state.model
-      }
+  function _mergeMedCodePinned(localFavs, remotePayload) {
+    const rp = (remotePayload && typeof remotePayload.med_code_pinned === 'object' && remotePayload.med_code_pinned) ? remotePayload.med_code_pinned : {};
+    const legacy = Array.isArray(remotePayload?.medical_favorites) ? remotePayload.medical_favorites : [];
+    const tombs = { ...(rp.tombstones && typeof rp.tombstones === 'object' ? rp.tombstones : {}) };
+    const icdMap = new Map(), nhiMap = new Map();
+    const put = (item, fallbackType) => {
+      const n = _normalizePinnedItem(item, fallbackType);
+      if (!n) return;
+      const t = n.type === 'nhi' ? 'nhi' : 'icd';
+      const tk = `${t === 'nhi' ? 'nhi' : 'icd10'}:${n.code.toUpperCase()}`;
+      if (Number(tombs[tk] || 0) > Number(n.updated_at || 0)) return;
+      const target = t === 'nhi' ? nhiMap : icdMap;
+      if (!target.has(n.code) || (n.name && !target.get(n.code).name)) target.set(n.code, n);
     };
+    (Array.isArray(rp.icd10) ? rp.icd10 : []).forEach(x => put(x, 'icd'));
+    (Array.isArray(rp.nhi) ? rp.nhi : []).forEach(x => put(x, 'nhi'));
+    legacy.forEach(x => put(x, x?.type === 'nhi' ? 'nhi' : 'icd'));
+    (Array.isArray(localFavs) ? localFavs : []).forEach(x => put(x, x?.type === 'nhi' ? 'nhi' : 'icd'));
+    const icd10 = Array.from(icdMap.values());
+    const nhi = Array.from(nhiMap.values());
+    return {
+      pinnedPayload: { icd10, nhi, tombstones: tombs },
+      flatList: [...icd10, ...nhi],
+    };
+  }
 
-    // Merge history safely with source-level deduplication by normalized output_text
+  function _mergeTeleprompterStores(localTp, remoteTp) {
+    const loc = (localTp && typeof localTp === 'object') ? localTp : {};
+    const rem = (remoteTp && typeof remoteTp === 'object') ? remoteTp : {};
+    const deleted = {};
+    for (const src of [loc.deleted, rem.deleted]) {
+      if (!src || typeof src !== 'object') continue;
+      for (const [k, v] of Object.entries(src)) {
+        const ts = Number(v || 0);
+        if (k && ts > 0) deleted[k] = Math.max(deleted[k] || 0, ts);
+      }
+    }
+    const map = new Map();
+    for (const sc of [...(Array.isArray(rem.scripts) ? rem.scripts : []), ...(Array.isArray(loc.scripts) ? loc.scripts : [])]) {
+      if (!sc || !sc.id) continue;
+      const prev = map.get(sc.id);
+      if (!prev || Number(sc.updated_at || 0) >= Number(prev.updated_at || 0)) map.set(sc.id, { ...sc });
+    }
+    const scripts = [];
+    for (const sc of map.values()) {
+      if (Number(deleted[sc.id] || 0) >= Math.max(1, Number(sc.updated_at || 0))) continue;
+      scripts.push(sc);
+    }
+    scripts.sort((a, b) => Number(b.updated_at || 0) - Number(a.updated_at || 0));
+    const active = loc.active_script_id || rem.active_script_id || (scripts[0]?.id || '');
+    return {
+      active_script_id: scripts.some(s => s.id === active) ? active : (scripts[0]?.id || ''),
+      settings: { ...(rem.settings || {}), ...(loc.settings || {}) },
+      scripts: scripts.slice(0, 200),
+      deleted,
+    };
+  }
+
+  /**
+   * 純邏輯三路安全合併（可供 Node.js 單元測試直接驗證，100% 對齊桌面版 sync_merge_settings.py / sync_merge_vocab.py）
+   */
+  function mergeCloudSyncPayloads(localState, remotePayload, opts = {}) {
+    const nowMs = Number(opts.nowMs || Date.now());
+    const syncKeysEnabled = opts.syncApiKeysEnabled !== false && !opts.isPublicPcMode;
+    const syncHistLimitRaw = opts.syncHistoryLimit !== undefined ? Number(opts.syncHistoryLimit) : 100;
+    const syncHistLimit = syncHistLimitRaw === 0 ? 500 : Math.max(20, Math.min(500, syncHistLimitRaw || 100));
+    const remote = (remotePayload && typeof remotePayload === 'object') ? remotePayload : {};
+    const rs = (remote.shared_settings && typeof remote.shared_settings === 'object') ? remote.shared_settings : {};
+
+    const vMerged = _mergeListWithTombstones(localState.vocab, localState.vocabTombstones, remote.vocab, remote.vocab_tombstones, 'term', nowMs);
+    const sMerged = _mergeListWithTombstones(localState.snippets, localState.snippetTombstones, remote.snippets, remote.snippet_tombstones, 'trigger', nowMs);
+    const catTombs = _mergeCatTombstones(localState.vocabCategoryTombstones, remote.vocab_category_tombstones);
+
+    // 獨立 api_keys_updated_at 與空白新機防洗空保護
+    const rGem = String(rs.providers?.gemini?.api_key || '').trim();
+    const rGroq = String(rs.custom_stt_api_key || '').trim();
+    const rDg = String(rs.deepgram_api_key || '').trim();
+    const remHasKey = _remoteHasAnyKey(rs);
+    const locHasKey = _hasAnyLocalKey(localState);
+    const remKeyTs = Number(rs.api_keys_updated_at || remote.settings_updated_at || 0);
+    const locKeyTs = Number(localState.apiKeysUpdatedAt || 0);
+    const blankLocalAdopt = !locHasKey && !localState.apiKeysExplicitlyCleared && remHasKey;
+    const remoteKeysWin = blankLocalAdopt || (remHasKey && remKeyTs > locKeyTs);
+
+    let nextApiKey = String(localState.apiKey || '').trim();
+    let nextGroqKey = String(localState.groqKey || '').trim();
+    let nextDgKey = String(localState.deepgramKey || '').trim();
+    let nextKeyTs = locKeyTs;
+    let nextCleared = Boolean(localState.apiKeysExplicitlyCleared);
+
+    if (blankLocalAdopt || (opts.isPublicPcMode && !locHasKey && remHasKey) || (syncKeysEnabled && remoteKeysWin)) {
+      if (rGem || (!localState.apiKeysExplicitlyCleared && remoteKeysWin)) nextApiKey = rGem || nextApiKey;
+      if (rGroq || (!localState.apiKeysExplicitlyCleared && remoteKeysWin)) nextGroqKey = rGroq || nextGroqKey;
+      if (rDg || (!localState.apiKeysExplicitlyCleared && remoteKeysWin)) nextDgKey = rDg || nextDgKey;
+      nextKeyTs = Math.max(locKeyTs, remKeyTs);
+      if (_hasAnyLocalKey({ apiKey: nextApiKey, groqKey: nextGroqKey, deepgramKey: nextDgKey })) nextCleared = false;
+    }
+
+    // 無損保留 remote 與 shared_settings / providers 下所有跨平台欄位
+    const outShared = { ...rs };
+    const outProvs = { ...(rs.providers && typeof rs.providers === 'object' ? rs.providers : {}) };
+    if (syncKeysEnabled) {
+      outShared.sync_api_keys_enabled = true;
+      outShared.api_keys_updated_at = nextKeyTs || (nextApiKey || nextGroqKey || nextDgKey ? nowMs : 0);
+      outShared.custom_stt_api_key = nextGroqKey;
+      outShared.deepgram_api_key = nextDgKey;
+      outProvs.gemini = { ...(outProvs.gemini || {}), api_key: nextApiKey, model: localState.model || outProvs.gemini?.model || 'gemini-flash-latest' };
+    } else {
+      // 公用電腦／關閉金鑰同步：原封不動保留雲端既有金鑰與時間戳
+      outShared.sync_api_keys_enabled = rs.sync_api_keys_enabled !== undefined ? Boolean(rs.sync_api_keys_enabled) : true;
+      outShared.api_keys_updated_at = Number(rs.api_keys_updated_at || 0);
+      outProvs.gemini = { ...(outProvs.gemini || {}), model: localState.model || outProvs.gemini?.model || 'gemini-flash-latest' };
+    }
+    outShared.providers = outProvs;
+    outShared.sync_history_limit = syncHistLimitRaw;
+    if (!localState.customInst && rs.custom_instruction) outShared.custom_instruction = rs.custom_instruction;
+
+    // 歷史紀錄去重合併（以標準 ISO timestamp 降冪排序，保留 starred）
     const histMap = new Map();
-    const combinedHist = [...(state.history || []), ...(Array.isArray(remote.history) ? remote.history : [])];
-    for (const h of combinedHist) {
-      const norm = (h && h.output_text ? String(h.output_text) : '').trim().replace(/\s+/g, ' ');
+    for (const h of [...(Array.isArray(localState.history) ? localState.history : []), ...(Array.isArray(remote.history) ? remote.history : [])]) {
+      const norm = String(h?.output_text || '').trim().replace(/\s+/g, ' ');
       if (!norm) continue;
       const prev = histMap.get(norm);
       const hTs = String(h.timestamp || h.created_at || '');
-      if (!prev) {
-        histMap.set(norm, { ...h });
-      } else {
+      if (!prev) histMap.set(norm, { ...h });
+      else {
         const prevTs = String(prev.timestamp || prev.created_at || '');
         histMap.set(norm, {
           ...prev,
@@ -165,133 +210,310 @@ async function syncWithGoogleDrive() {
           created_at: hTs > prevTs ? (h.created_at || prev.created_at) : prev.created_at,
           starred: Boolean(prev.starred || h.starred),
           model: prev.model || h.model || '',
-          duration_sec: prev.duration_sec > 0 ? prev.duration_sec : (h.duration_sec || 0)
+          duration_sec: Number(prev.duration_sec || 0) > 0 ? prev.duration_sec : (h.duration_sec || 0),
         });
       }
     }
-    state.history = Array.from(histMap.values())
+    const mergedHistory = Array.from(histMap.values())
       .sort((a, b) => String(b.timestamp || b.created_at || '').localeCompare(String(a.timestamp || a.created_at || '')))
       .slice(0, 200);
 
-    const syncLimRaw = Number(localStorage.getItem('ttw_sync_hist_limit') || '100');
-    const syncLim = syncLimRaw === 0 ? 500 : Math.max(20, Math.min(500, syncLimRaw || 100));
-    if (typeof window.createLocalSnapshot === 'function') {
-      try { window.createLocalSnapshot('雲端同步前自動備份'); } catch {}
-    }
-
-    // Merge medical favorites safely
-    const localMedFavs = typeof window.getWebMedFavorites === 'function' ? window.getWebMedFavorites() : [];
-    const remoteMedFavs = Array.isArray(remote.medical_favorites) ? remote.medical_favorites : [];
-    const favMap = new Map();
-    for (const f of [...remoteMedFavs, ...localMedFavs]) {
-      if (!f || !f.code) continue;
-      favMap.set(`${f.type || 'icd'}:${f.code}`, f);
-    }
-    const mergedMedFavs = Array.from(favMap.values());
-    if (typeof window.setWebMedFavorites === 'function') window.setWebMedFavorites(mergedMedFavs);
-
-    // Merge med_code_history safely
-    const localMedHist = (() => { try { return JSON.parse(localStorage.getItem('ttw_web_med_code_history') || '[]'); } catch { return []; } })();
-    const remoteMedHist = Array.isArray(remote.med_code_history) ? remote.med_code_history : [];
-    const medKeySet = new Set();
-    const mergedMedHist = [];
-    for (const m of [...localMedHist, ...remoteMedHist]) {
+    // 醫療常用碼（標準 med_code_pinned）＋ 50 診歷史
+    const medPin = _mergeMedCodePinned(opts.localMedFavorites, remote);
+    const medKeySet = new Set(), mergedMedHist = [];
+    for (const m of [...(Array.isArray(opts.localMedHistory) ? opts.localMedHistory : []), ...(Array.isArray(remote.med_code_history) ? remote.med_code_history : [])]) {
       const k = `${m?.timestamp || ''}|${m?.summary || ''}`;
       if (!medKeySet.has(k)) { medKeySet.add(k); mergedMedHist.push(m); }
     }
+    const mergedTp = _mergeTeleprompterStores(opts.localTeleprompter, remote.teleprompter_store);
 
-    const merged = {
+    const nextLocalState = {
+      apiKey: nextApiKey,
+      groqKey: nextGroqKey,
+      deepgramKey: nextDgKey,
+      apiKeysUpdatedAt: nextKeyTs,
+      apiKeysExplicitlyCleared: nextCleared,
+      customInst: localState.customInst || String(rs.custom_instruction || ''),
+      vocab: vMerged.items,
+      vocabTombstones: vMerged.tombstones,
+      vocabCategoryTombstones: catTombs,
+      snippets: sMerged.items,
+      snippetTombstones: sMerged.tombstones,
+      history: mergedHistory,
+    };
+
+    const uploadPayload = {
       ...remote,
       schema_version: 1,
-      settings_updated_at: Math.max(localTs, remoteTs, Date.now()),
-      updated_at: Date.now(),
-      updated_by_device: state.deviceId,
-      shared_settings: { ...mergedShared, sync_history_limit: syncLimRaw },
-      vocab: state.vocab,
-      snippets: state.snippets,
-      history: state.history.slice(0, syncLim),
-      medical_favorites: mergedMedFavs,
-      med_code_history: mergedMedHist.slice(0, 50)
+      settings_updated_at: Math.max(Number(localState.settingsUpdatedAt || 0), Number(remote.settings_updated_at || 0), nowMs),
+      updated_at: nowMs,
+      updated_by_device: localState.deviceId || 'WebApp',
+      shared_settings: outShared,
+      vocab: vMerged.items,
+      vocab_tombstones: vMerged.tombstones,
+      vocab_category_tombstones: catTombs,
+      snippets: sMerged.items,
+      snippet_tombstones: sMerged.tombstones,
+      history: mergedHistory.slice(0, syncHistLimit),
+      med_code_pinned: medPin.pinnedPayload,
+      med_code_history: mergedMedHist.slice(0, 50),
+      teleprompter_store: mergedTp,
     };
-    await driveUploadJson(SYNC_MAIN_FILENAME, merged, fid);
-    if (typeof window.setWebMedCodeHistory === 'function') {
-      window.setWebMedCodeHistory(mergedMedHist.slice(0, 50));
+
+    return {
+      nextLocalState,
+      uploadPayload,
+      medFavoritesFlat: medPin.flatList,
+      medHistory: mergedMedHist.slice(0, 50),
+      teleprompterStore: mergedTp,
+      syncHistLimit,
+    };
+  }
+
+  // ---------- Browser Google Drive OAuth & 401 Silent Refresh ----------
+  let tokenClient = null;
+  let _silentRefreshPromise = null;
+  let _lastRelayAutoCheck = 0;
+
+  function _initTokenClient(onDone) {
+    tokenClient = google.accounts.oauth2.initTokenClient({
+      client_id: state.googleClientId,
+      scope: GOOGLE_SCOPES,
+      callback: (resp) => onDone(resp),
+    });
+    return tokenClient;
+  }
+
+  function requestSilentTokenRefresh() {
+    if (!window.google?.accounts?.oauth2 || !state.googleEmail) return Promise.resolve(false);
+    if (_silentRefreshPromise) return _silentRefreshPromise;
+    _silentRefreshPromise = new Promise((resolve) => {
+      try {
+        const tc = _initTokenClient((resp) => {
+          _silentRefreshPromise = null;
+          if (resp && resp.access_token && !resp.error) {
+            state.googleToken = resp.access_token;
+            state.tokenExpiresAt = Date.now() + (Number(resp.expires_in || 3500) - 60) * 1000;
+            resolve(true);
+          } else resolve(false);
+        });
+        tc.requestAccessToken({ prompt: '', hint: state.googleEmail });
+      } catch { _silentRefreshPromise = null; resolve(false); }
+    });
+    return _silentRefreshPromise;
+  }
+
+  async function driveApiFetch(url, init = {}) {
+    if (state.tokenExpiresAt && Date.now() > state.tokenExpiresAt && state.googleEmail) {
+      await requestSilentTokenRefresh();
     }
-    saveState(); syncUiFromState(); renderVocabAndSnippets(); renderHistory();
-    const medCnt = mergedMedHist.length;
-    st.className = 'status ok';
-    st.textContent = `雲端同步完成：詞庫 ${state.vocab.length} 筆、片語 ${state.snippets.length} 筆、紀錄 ${Math.min(state.history.length, syncLim)} 筆${medCnt ? `、醫療編碼 ${medCnt} 診` : ''}已對齊。`;
-    showToast('Google Drive 雙向同步完成');
-  } catch (err) {
-    st.className = 'status err'; st.textContent = '❌ 同步失敗：' + err.message;
+    const headers = { ...(init.headers || {}), Authorization: `Bearer ${state.googleToken}` };
+    let resp = await fetch(url, { ...init, headers });
+    if (resp.status === 401 && state.googleEmail) {
+      const ok = await requestSilentTokenRefresh();
+      if (ok) {
+        resp = await fetch(url, { ...init, headers: { ...(init.headers || {}), Authorization: `Bearer ${state.googleToken}` } });
+      }
+    }
+    return resp;
   }
-}
 
-function _loadSeenRelayIds() {
-  try { return JSON.parse(localStorage.getItem('ttw_seen_relay_ids') || '[]'); } catch { return []; }
-}
-function _markRelaySeen(id, txt) {
-  if (!id) return;
-  const list = _loadSeenRelayIds().filter(x => x !== id);
-  list.unshift(id);
-  localStorage.setItem('ttw_seen_relay_ids', JSON.stringify(list.slice(0, 40)));
-  if (txt) {
-    localStorage.setItem('ttw_last_recv_relay_txt', txt);
-    localStorage.setItem('ttw_last_recv_relay_ts', String(Date.now()));
+  function onHeaderGoogleClick() {
+    if (!state.googleToken) googleSignIn();
+    else switchTab('sync', document.getElementById('tabBtnSync'));
   }
-}
-async function sendRelayFromEl(elId) {
-  const txt = (document.getElementById(elId).value || '').trim();
-  if (!txt) return showToast('目前沒有可傳送的文字');
-  if (!state.googleToken) {
-    showToast('請先至「☁️ 紀錄／同步／設定」登入 Google 帳號');
-    switchTab('sync', document.getElementById('tabBtnSync'));
-    return;
-  }
-  const now = Date.now();
-  const lastSentTxt = localStorage.getItem('ttw_last_sent_relay_txt') || '';
-  const lastSentTs = Number(localStorage.getItem('ttw_last_sent_relay_ts') || '0');
-  if (txt === lastSentTxt && (now - lastSentTs) < 10000) {
-    return showToast('📡 剛剛已傳送過相同文字，已略過重複推送');
-  }
-  try {
-    const rid = Math.random().toString(16).slice(2) + now.toString(16);
-    const fid = await driveFindFile(SYNC_RELAY_FILENAME);
-    await driveUploadJson(SYNC_RELAY_FILENAME, {
-      id: rid,
-      text: txt,
-      from_device: state.deviceId,
-      created_at: now
-    }, fid);
-    localStorage.setItem('ttw_last_sent_relay_txt', txt);
-    localStorage.setItem('ttw_last_sent_relay_ts', String(now));
-    _markRelaySeen(rid);
-    showToast('📡 已推送至電腦版！電腦將在幾秒內自動貼上');
-  } catch (err) { showToast('❌ 傳送失敗：' + err.message); }
-}
 
-async function pollRelayFromDrive() {
-  if (!state.googleToken) return showToast('請先登入 Google 帳號');
-  try {
-    const fid = await driveFindFile(SYNC_RELAY_FILENAME);
-    if (!fid) return showToast('目前沒有其他裝置傳來的文字');
-    const data = await driveReadJson(fid);
-    const rid = (data?.id || '').trim();
-    const txt = (data?.text || '').trim();
-    if (!rid || !txt) return showToast('目前沒有新文字');
-    if (data.from_device && data.from_device === state.deviceId) return showToast('目前沒有其他裝置的新文字');
-    const seen = _loadSeenRelayIds();
-    if (seen.includes(rid)) return showToast('目前沒有尚未接收的新文字');
-    const lastTxt = localStorage.getItem('ttw_last_recv_relay_txt') || '';
-    const lastTs = Number(localStorage.getItem('ttw_last_recv_relay_ts') || '0');
-    if (txt === lastTxt && (Date.now() - lastTs) < 30000) {
+  function googleSignIn() {
+    const rawId = (document.getElementById('googleClientIdInput')?.value || '').trim();
+    state.googleClientId = (!rawId || rawId === OLD_DESKTOP_CLIENT_ID) ? DEFAULT_GOOGLE_CLIENT_ID : rawId;
+    saveState();
+    const st = document.getElementById('googleStatus');
+    if (!window.google?.accounts?.oauth2) {
+      if (st) { st.className = 'status err'; st.textContent = 'Google 登入元件尚在載入中，請稍後 2 秒再試。'; }
+      return;
+    }
+    try {
+      const tc = _initTokenClient(async (resp) => {
+        if (resp.error) {
+          if (st) { st.className = 'status err'; st.textContent = `Google 登入失敗（${resp.error}）。若為 origin_mismatch，請展開設定填入網頁版 OAuth Client ID。`; }
+          return;
+        }
+        state.googleToken = resp.access_token;
+        state.tokenExpiresAt = Date.now() + (Number(resp.expires_in || 3500) - 60) * 1000;
+        try {
+          const ui = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: `Bearer ${state.googleToken}` } }).then(r => r.json());
+          state.googleEmail = ui.email || '已登入 Google';
+        } catch { state.googleEmail = '已登入 Google'; }
+        updateGoogleUi();
+        showToast(`已登入 ${state.googleEmail}`, 'success');
+        syncWithGoogleDrive();
+      });
+      tc.requestAccessToken({ prompt: 'consent' });
+    } catch (err) {
+      if (st) { st.className = 'status err'; st.textContent = '無法啟動 Google 登入：' + err.message; }
+    }
+  }
+
+  function googleSignOut() {
+    state.googleToken = ''; state.googleEmail = ''; state.tokenExpiresAt = 0;
+    updateGoogleUi(); showToast('已登出 Google 帳號');
+  }
+
+  function updateGoogleUi() {
+    const ok = !!state.googleToken;
+    const hdr = document.getElementById('hdrGoogleBtn'); if (hdr) hdr.textContent = ok ? state.googleEmail : 'Google 同步';
+    const setShow = (id, s) => { const e = document.getElementById(id); if (e) e.style.display = s ? 'inline-flex' : 'none'; };
+    setShow('btnGoogleLogin', !ok); setShow('btnGoogleSync', ok); setShow('btnPollRelay', ok); setShow('btnGoogleLogout', ok);
+    const st = document.getElementById('googleStatus');
+    if (ok && st) { st.className = 'status ok'; st.textContent = `已連線 Google 帳號：${state.googleEmail}（雲端同步 V2 已就緒）`; }
+    if (typeof updateCloudSummaryCounts === 'function') updateCloudSummaryCounts();
+  }
+
+  async function driveFindFile(filename) {
+    const q = encodeURIComponent(`name='${filename}' and 'appDataFolder' in parents and trashed=false`);
+    const res = await driveApiFetch(`${DRIVE_FILES_URL}?spaces=appDataFolder&q=${q}&fields=files(id,name,modifiedTime)`);
+    if (!res.ok) throw new Error(`Drive 查詢失敗 HTTP ${res.status}`);
+    const data = await res.json();
+    return data.files?.[0]?.id || null;
+  }
+  async function driveReadJson(fileId) {
+    const res = await driveApiFetch(`${DRIVE_FILES_URL}/${fileId}?alt=media`);
+    if (!res.ok) throw new Error(`Drive 讀取失敗 HTTP ${res.status}`);
+    return await res.json();
+  }
+  async function driveUploadJson(filename, obj, fileId = null) {
+    const boundary = '-------typeless_tw_' + Date.now();
+    const meta = fileId ? { name: filename } : { name: filename, parents: ['appDataFolder'] };
+    const body = `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(obj)}\r\n--${boundary}--`;
+    const url = fileId ? `${DRIVE_UPLOAD_URL}/${fileId}?uploadType=multipart` : `${DRIVE_UPLOAD_URL}?uploadType=multipart`;
+    const res = await driveApiFetch(url, {
+      method: fileId ? 'PATCH' : 'POST',
+      headers: { 'Content-Type': `multipart/related; boundary=${boundary}` },
+      body,
+    });
+    if (!res.ok) throw new Error(`Drive 上傳失敗 HTTP ${res.status}`);
+  }
+
+  function _readLocalMedHistMerged() {
+    const read = (k) => { try { const a = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(a) ? a : []; } catch { return []; } };
+    const primary = read('ttw_med_code_history_v1');
+    const legacy = read('ttw_web_med_code_history');
+    if (legacy.length) {
+      localStorage.removeItem('ttw_web_med_code_history');
+      return [...primary, ...legacy];
+    }
+    return primary;
+  }
+
+  async function syncWithGoogleDrive() {
+    if (!state.googleToken) { showToast('請先登入 Google 帳號', 'warn'); return; }
+    const st = document.getElementById('googleStatus');
+    if (st) { st.className = 'status'; st.textContent = '正在與 Google Drive 雙向合併（防洗空 V2 協定）...'; }
+    try {
+      const fid = await driveFindFile(SYNC_MAIN_FILENAME);
+      const remote = fid ? await driveReadJson(fid) : {};
+      if (typeof window.createLocalSnapshot === 'function') {
+        try { window.createLocalSnapshot('雲端同步前自動備份'); } catch {}
+      }
+      const res = mergeCloudSyncPayloads(state, remote, {
+        isPublicPcMode: typeof isPublicPcMode !== 'undefined' && isPublicPcMode,
+        syncHistoryLimit: Number(localStorage.getItem('ttw_sync_hist_limit') || '100'),
+        localMedFavorites: typeof window.getWebMedFavorites === 'function' ? window.getWebMedFavorites() : [],
+        localMedHistory: _readLocalMedHistMerged(),
+        localTeleprompter: typeof window.exportWebTeleprompterStore === 'function' ? window.exportWebTeleprompterStore() : null,
+      });
+      await driveUploadJson(SYNC_MAIN_FILENAME, res.uploadPayload, fid);
+      Object.assign(state, res.nextLocalState);
+      if (typeof window.setWebMedFavorites === 'function') window.setWebMedFavorites(res.medFavoritesFlat);
+      if (typeof window.setWebMedCodeHistory === 'function') window.setWebMedCodeHistory(res.medHistory);
+      if (typeof window.applyMergedTeleprompterStore === 'function') window.applyMergedTeleprompterStore(res.teleprompterStore);
+      saveState(); syncUiFromState(); renderVocabAndSnippets(); renderHistory();
+      if (st) {
+        st.className = 'status ok';
+        st.textContent = `雲端同步完成：詞庫 ${state.vocab.length} 筆、片語 ${state.snippets.length} 筆、紀錄 ${Math.min(state.history.length, res.syncHistLimit)} 筆、醫療 ${res.medHistory.length} 診、提詞機 ${res.teleprompterStore.scripts.length} 稿已對齊。`;
+      }
+      showToast('Google Drive 雲端同步 V2 完成', 'success');
+    } catch (err) {
+      if (st) { st.className = 'status err'; st.textContent = '同步失敗：' + err.message; }
+      showToast('同步失敗：' + err.message, 'error');
+    }
+  }
+
+  function _loadSeenRelayIds() { try { return JSON.parse(localStorage.getItem('ttw_seen_relay_ids') || '[]'); } catch { return []; } }
+  function _markRelaySeen(id, txt) {
+    if (!id) return;
+    const list = _loadSeenRelayIds().filter(x => x !== id);
+    list.unshift(id);
+    localStorage.setItem('ttw_seen_relay_ids', JSON.stringify(list.slice(0, 40)));
+    if (txt) {
+      localStorage.setItem('ttw_last_recv_relay_txt', txt);
+      localStorage.setItem('ttw_last_recv_relay_ts', String(Date.now()));
+    }
+  }
+  async function sendRelayFromEl(elId) {
+    const txt = (document.getElementById(elId)?.value || '').trim();
+    return sendRelayText(txt);
+  }
+  async function sendRelayText(txt) {
+    const clean = String(txt || '').trim();
+    if (!clean) return showToast('目前沒有可傳送的文字', 'warn');
+    if (!state.googleToken) {
+      showToast('請先至「同步／設定／紀錄」登入 Google 帳號', 'warn');
+      switchTab('sync', document.getElementById('tabBtnSync'));
+      return;
+    }
+    const now = Date.now();
+    if (clean === localStorage.getItem('ttw_last_sent_relay_txt') && (now - Number(localStorage.getItem('ttw_last_sent_relay_ts') || '0')) < 10000) {
+      return showToast('剛剛已傳送過相同文字，已略過重複推送');
+    }
+    try {
+      const rid = Math.random().toString(16).slice(2) + now.toString(16);
+      const fid = await driveFindFile(SYNC_RELAY_FILENAME);
+      await driveUploadJson(SYNC_RELAY_FILENAME, { id: rid, text: clean, from_device: state.deviceId, created_at: now }, fid);
+      localStorage.setItem('ttw_last_sent_relay_txt', clean);
+      localStorage.setItem('ttw_last_sent_relay_ts', String(now));
       _markRelaySeen(rid);
-      return showToast('目前沒有尚未接收的新文字');
-    }
-    _markRelaySeen(rid, txt);
-    document.getElementById('voiceOutput').value = txt;
-    switchTab('voice', document.querySelector('.tab-btn'));
-    showToast(`📥 已接收來自 ${data.from_device || '另一裝置'} 的文字`);
-  } catch (err) { showToast('❌ 接收失敗：' + err.message); }
-}
+      showToast('已推送至電腦／手機！對方幾秒內將自動接收', 'success');
+    } catch (err) { showToast('傳送失敗：' + err.message, 'error'); }
+  }
+  async function pollRelayFromDrive(silent = false) {
+    if (!state.googleToken) { if (!silent) showToast('請先登入 Google 帳號', 'warn'); return; }
+    try {
+      const fid = await driveFindFile(SYNC_RELAY_FILENAME);
+      if (!fid) { if (!silent) showToast('目前沒有其他裝置傳來的文字'); return; }
+      const data = await driveReadJson(fid);
+      const rid = String(data?.id || '').trim(), txt = String(data?.text || '').trim();
+      if (!rid || !txt || (data.from_device && data.from_device === state.deviceId) || _loadSeenRelayIds().includes(rid)) {
+        if (!silent) showToast('目前沒有尚未接收的新文字');
+        return;
+      }
+      _markRelaySeen(rid, txt);
+      const out = document.getElementById('voiceOutput');
+      if (out) out.value = txt;
+      switchTab('voice');
+      showToast(`已接收來自 ${data.from_device || '另一裝置'} 的文字`, 'success');
+    } catch (err) { if (!silent) showToast('接收失敗：' + err.message, 'error'); }
+  }
 
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && state?.googleToken && (Date.now() - _lastRelayAutoCheck) > 25000) {
+        _lastRelayAutoCheck = Date.now();
+        pollRelayFromDrive(true);
+      }
+    });
+  }
+
+  return {
+    mergeCloudSyncPayloads,
+    onHeaderGoogleClick,
+    googleSignIn,
+    googleSignOut,
+    updateGoogleUi,
+    syncWithGoogleDrive,
+    syncGoogleDriveNow: syncWithGoogleDrive,
+    sendRelayFromEl,
+    sendRelayText,
+    pollRelayFromDrive,
+  };
+});

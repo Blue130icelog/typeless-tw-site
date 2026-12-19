@@ -114,14 +114,25 @@ def main() -> int:
         if f"v{win_ver}" not in txt or f"v{and_ver}" not in txt:
             errors.append(f"Android README.md 未同步包含 v{win_ver} 與 v{and_ver}")
 
-    # 1b. 核對 language_count 與網頁版 LANGUAGES 清單一致
+    # 1b. 核對 language_count 與網頁版 LANGUAGES 清單一致（支援 Web v3.0 拆檔至 app-core.js）
     lang_cnt = vj.get("language_count")
-    app_html = (SITE_DIR / "app.html").read_text(encoding="utf-8")
-    m_langs = re.search(r"const\s+LANGUAGES\s*=\s*\[(.*?)\];", app_html, re.S)
-    if m_langs and isinstance(lang_cnt, int):
+    app_core_path = SITE_DIR / "app-core.js"
+    lang_src = app_core_path.read_text(encoding="utf-8") if app_core_path.is_file() else (SITE_DIR / "app.html").read_text(encoding="utf-8")
+    m_langs = re.search(r"const\s+LANGUAGES\s*=\s*\[(.*?)\];", lang_src, re.S)
+    if not m_langs:
+        errors.append("找不到網頁版 LANGUAGES 清單（app-core.js / app.html）")
+    elif isinstance(lang_cnt, int):
         web_cnt = len(re.findall(r"\{\s*id:\s*'", m_langs.group(1)))
         if web_cnt != lang_cnt:
-            errors.append(f"app.html LANGUAGES ({web_cnt}) != version.json language_count ({lang_cnt})")
+            errors.append(f"網頁版 LANGUAGES ({web_cnt}) != version.json language_count ({lang_cnt})")
+
+    # 1c. 執行網頁版品質守門與 Node.js 單元測試
+    web_verify_py = SITE_DIR / "verify_web_app.py"
+    if web_verify_py.is_file():
+        import subprocess
+        wv = subprocess.run([sys.executable, str(web_verify_py)], cwd=str(SITE_DIR), capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if wv.returncode != 0:
+            errors.append("verify_web_app.py 失敗:\n" + (wv.stdout or "") + (wv.stderr or ""))
 
     # 2. 核對網址檔名版號
     if f"v{win_ver}" not in vj["windows"]["direct_installer_url"]:

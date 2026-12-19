@@ -2,44 +2,45 @@
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Typeless TW Web v2.38.0 — 跨平台 AI 語音輸入、查注音、口譯與雲端接力</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://accounts.google.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; connect-src 'self' blob: data: https://generativelanguage.googleapis.com wss://generativelanguage.googleapis.com https://api.groq.com https://api.deepgram.com https://www.googleapis.com https://oauth2.googleapis.com https://accounts.google.com https://hapsing.ithuan.tw; img-src 'self' data: blob: https://*.googleusercontent.com; media-src 'self' data: blob: https://hapsing.ithuan.tw; frame-src https://accounts.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <title>Typeless TW Web v3.0.0 — 跨平台 AI 語音輸入、置頂靈動島、口譯與雲端提詞機</title>
   <link rel="manifest" href="./manifest.webmanifest" />
-  <meta id="metaThemeColor" name="theme-color" content="#ffffff" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <meta id="metaThemeColor" name="theme-color" content="#f5f7fb" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <script>(function(){try{var s=localStorage.getItem('ttw_web_theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content',d?'#141923':'#ffffff');}catch(_){}})();</script>
+  <script>(function(){try{var s=localStorage.getItem('ttw_web_theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content',d?'#0b0e14':'#f5f7fb');}catch(_){}})();</script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <link rel="stylesheet" href="app.css?v=2383">
+  <link rel="stylesheet" href="app.css?v=300">
 </head>
 <body>
-  <div class="header">
-    <h1>Typeless TW <span class="ver-pill">Web v2.38.0</span></h1>
+  <header class="header">
+    <h1>Typeless TW <span class="ver-pill">Web v3.0.0</span></h1>
     <div class="header-actions">
-      <button class="header-btn" onclick="openSpotlightSearch()" title="全站快速搜尋（Ctrl+K）">快速搜尋 <span class="kbd" style="margin-left:4px;font-size:10.5px;">Ctrl+K</span></button>
-      <button id="hdrUiModeBtn" class="header-btn" onclick="toggleWebUiMode()">進階／醫療</button>
-      <button id="hdrThemeBtn" class="header-btn" onclick="toggleWebTheme()">深色模式</button>
-      <button id="hdrGoogleBtn" class="header-btn" onclick="onHeaderGoogleClick()">Google 同步</button>
-      <a href="./downloads.html">下載 Win／Android 版</a>
+      <button type="button" class="header-btn" onclick="openSpotlightSearch()">搜尋 <span class="kbd">Ctrl+K</span></button>
+      <button type="button" class="header-btn" onclick="toggleWebPipIsland()" title="浮在 Word / HIS / LINE 最上層">置頂懸浮窗</button>
+      <button type="button" id="hdrUiModeBtn" class="header-btn" onclick="toggleWebUiMode()">進階／醫療</button>
+      <button type="button" id="hdrThemeBtn" class="header-btn" onclick="toggleWebTheme()">深色模式</button>
+      <button type="button" id="hdrGoogleBtn" class="header-btn" onclick="onHeaderGoogleClick()">Google 同步</button>
+      <button type="button" class="header-btn header-btn-danger" onclick="wipeWebKeysAndData()" title="公用電腦離開前立即抹除所有金鑰">清除金鑰</button>
+      <a href="./downloads.html">下載 App</a>
     </div>
-  </div>
+  </header>
 
-  <!-- 一鍵 2 步驟新手設定精靈 Modal -->
   <div id="onboardModal" class="modal-backdrop">
     <div class="modal-card">
       <div style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:4px;">Typeless TW 快速設定</div>
       <h3>1. 貼上免費 Google Gemini 金鑰</h3>
-      <p class="hint" style="margin-bottom:10px;">填寫 Google AI Studio 免費金鑰即可啟用中英雙語語音輸入與 <span data-lang-count>25</span> 語系即時翻譯（金鑰僅儲存在瀏覽器本機，不會傳給第三方）。</p>
+      <p class="hint" style="margin-bottom:10px;">填寫 Google AI Studio 免費金鑰即可啟用中英雙語語音輸入與 <span data-lang-count>25</span> 語系翻譯（僅存瀏覽器本機，零中繼伺服器）。</p>
       <input id="onboardKeyInput" type="password" placeholder="貼上 Gemini API Key（AIza...）" style="margin-bottom:8px;" />
-      <div class="row" style="margin-bottom:12px;">
-        <a class="btn btn-sm btn-outline" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">前往取得免費金鑰</a>
-      </div>
+      <div class="row" style="margin-bottom:12px;"><a class="btn btn-sm btn-outline" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">前往取得免費金鑰</a></div>
       <div style="background:var(--sub-bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:12.5px;margin-bottom:12px;">
-        <strong>2. 開始說話：</strong>按下「開始語音輸入」或快捷鍵 <span class="kbd">Alt</span>+<span class="kbd">Space</span>，說完按停止即可自動精修並複製；右上角可隨時切換深色／淺色模式。
+        <strong>2. 開始說話：</strong>按「開始語音輸入」或 <span class="kbd">Alt</span>+<span class="kbd">Space</span>，亦可點上方「置頂懸浮窗」在 Word／HIS 旁隨開隨講。
       </div>
       <div class="row" style="justify-content:flex-end;margin-bottom:0;">
-        <button class="btn btn-sm btn-outline" onclick="closeWebOnboarding(false)">略過</button>
-        <button class="btn btn-sm btn-primary" onclick="closeWebOnboarding(true)">儲存並開始使用</button>
+        <button type="button" class="btn btn-sm btn-outline" onclick="closeWebOnboarding(false)">略過</button>
+        <button type="button" class="btn btn-sm btn-primary" onclick="closeWebOnboarding(true)">儲存並開始使用</button>
       </div>
     </div>
   </div>
@@ -47,1567 +48,515 @@
   <div class="wrap">
     <div class="app-shell">
       <nav class="tabs" aria-label="主要導覽">
-        <button class="tab-btn active" onclick="switchTab('voice', this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>語音輸入</button>
-        <button class="tab-btn" onclick="switchTab('interp', this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>雙向口譯</button>
-        <button class="tab-btn" onclick="switchTab('zhuyin', this); onZhuyinTabOpened()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>查注音</button>
-        <button class="tab-btn" onclick="switchTab('file', this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>錄音檔／SRT</button>
-        <button class="tab-btn" onclick="switchTab('clip', this); if(typeof renderWebClipboard==='function') renderWebClipboard();"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>剪貼簿歷史</button>
-        <button id="tabBtnMed" class="tab-btn" onclick="switchTab('med', this); renderWebMedHistory(); if(typeof renderMedFavorites==='function') renderMedFavorites();"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>醫療編碼</button>
-        <button class="tab-btn" onclick="switchTab('vocab', this)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>詞庫與片語</button>
-        <button id="tabBtnSync" class="tab-btn" onclick="switchTab('sync', this); if(typeof renderLocalSnapshots==='function') renderLocalSnapshots();"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>同步／設定／紀錄</button>
-        <button class="tab-btn tab-btn-danger" onclick="wipeWebKeysAndData()" title="離開公用電腦前立即抹除所有金鑰與紀錄"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>清除金鑰</button>
+        <button type="button" class="tab-btn active" data-tab-id="voice" onclick="switchTab('voice', this)">語音輸入</button>
+        <button type="button" class="tab-btn" data-tab-id="interp" onclick="switchTab('interp', this)">雙向口譯</button>
+        <button type="button" class="tab-btn" data-tab-id="zhuyin" onclick="switchTab('zhuyin', this)">查注音（離線）</button>
+        <button type="button" class="tab-btn" data-tab-id="file" onclick="switchTab('file', this)">錄音檔／SRT</button>
+        <button type="button" class="tab-btn" data-tab-id="prompter" onclick="switchTab('prompter', this)">雲端提詞機</button>
+        <button type="button" class="tab-btn" data-tab-id="clip" onclick="switchTab('clip', this)">剪貼簿歷史</button>
+        <button type="button" id="tabBtnMed" class="tab-btn" data-tab-id="med" onclick="switchTab('med', this)">醫療編碼</button>
+        <button type="button" class="tab-btn" data-tab-id="vocab" onclick="switchTab('vocab', this)">詞庫與片語</button>
+        <button type="button" id="tabBtnSync" class="tab-btn" data-tab-id="sync" onclick="switchTab('sync', this)">同步／設定／紀錄</button>
+        <button type="button" class="tab-btn tab-btn-danger" onclick="wipeWebKeysAndData()">離開清除金鑰</button>
       </nav>
+
       <main class="main-content">
-
-    <!-- 1. 語音輸入 -->
-    <div id="tab-voice" class="section active">
-      <div class="card">
-        <div class="row">
-          <select id="voiceMode" style="flex:1.2;min-width:155px;">
-            <option value="dictate">中英雙語語音輸入</option>
-            <option value="translate" id="optVoiceModeTranslate">語音即時翻譯（25 語）</option>
-            <option value="edit">語音改寫／指令生成</option>
-            <option value="summary">重點條列摘要</option>
-          </select>
-          <select id="stylePreset" style="flex:0.95;min-width:130px;">
-            <option value="natural">語氣：自然日常</option>
-            <option value="casual_chat">語氣：輕鬆聊天</option>
-            <option value="concise_bullets">語氣：重點條列</option>
-            <option value="polite_business">語氣：禮貌商務</option>
-            <option value="warm_explain">語氣：溫暖好懂</option>
-            <option value="medical_formal">語氣：專業正式</option>
-          </select>
-          <select id="polishLevel" style="flex:0.95;min-width:130px;">
-            <option value="verbatim">潤稿：逐字稿</option>
-            <option value="light">潤稿：輕度修正</option>
-            <option value="medium" selected>潤稿：中度整理</option>
-            <option value="heavy">潤稿：重度重寫</option>
-          </select>
-          <select id="targetLang" style="flex:0.95;min-width:125px;"></select>
-          <select id="audioSourceSelect" style="flex:1;min-width:155px;" title="電腦瀏覽器支援錄製分頁或系統聲音（請勾選分享音訊）">
-            <option value="mic">僅錄麥克風</option>
-            <option value="system">僅錄分頁／系統音</option>
-            <option value="both">麥克風＋系統音混音</option>
-          </select>
-        </div>
-        <div class="row" style="margin-bottom:10px;">
-          <label class="check-lbl"><input type="checkbox" id="chkLiveWs" checked> Gemini Live 0.3s 即時串流</label>
-          <label class="check-lbl"><input type="checkbox" id="chkBilingual"> 雙語對照</label>
-          <label class="check-lbl"><input type="checkbox" id="chkAutoSpeak" onchange="localStorage.setItem('ttw_auto_speak', this.checked ? '1' : '0')"> 翻譯後自動朗讀</label>
-          <label class="check-lbl"><input type="checkbox" id="chkCtxMemory" checked> 延續前文上下文</label>
-          <label class="check-lbl"><input type="checkbox" id="chkIncognito"> 無痕模式</label>
-          <label class="check-lbl"><input type="checkbox" id="chkWhisperMode" onchange="localStorage.setItem('ttw_whisper_mode', this.checked ? '1' : '0')"> 耳語模式</label>
-        </div>
-
-        <div class="row">
-          <button id="btnVoiceRec" class="btn btn-primary btn-big" onclick="toggleVoiceRecord()">開始語音輸入</button>
-          <button id="btnVoicePause" class="btn btn-outline" style="display:none;" onclick="toggleVoicePause()">暫停</button>
-          <button id="btnVoiceCancel" class="btn btn-outline" style="display:none;" onclick="cancelVoiceRecord()">取消</button>
-        </div>
-
-        <div id="waveWrap" class="wave-wrap">
-          <span class="rec-dot"></span>
-          <span id="waveBadge" class="wave-badge">聆聽中</span>
-          <canvas id="waveCanvas" width="520" height="42"></canvas>
-          <span id="waveTimer" class="wave-timer">00:00</span>
-        </div>
-        <div id="voiceStatus" class="status">就緒 · 填入 Gemini API Key 即享 Gemini Live 0.3 秒即時串流與 AI 精修；無 Key 亦可使用瀏覽器免費辨識。</div>
-
-        <textarea id="voiceOutput" placeholder="辨識與 AI 精修結果會即時顯示在這裡；若選擇「語音改寫」，請先貼入原文再按錄音下指令（例如：幫我改得更委婉正式）..."></textarea>
-
-        <!-- 講完快修浮動工具列（與 Windows／Android 按鈕邏輯 100% 同步，已移除復原鈕） -->
-        <div class="quick-bar" id="voiceQuickBar">
-          <button id="btnQuickReplay" class="btn btn-sm btn-outline" style="display:none;" onclick="speakVoiceOutput()">重播</button>
-          <button id="btnQuickCoach" class="btn btn-sm btn-outline" style="display:none;" onclick="openShadowFromVoice()">跟讀</button>
-          <div id="wrapQuickPolish" class="quick-pop-wrap">
-            <button class="btn btn-sm btn-outline" onclick="toggleQuickPop('popQuickPolish', event)">改寫 ▾</button>
-            <div id="popQuickPolish" class="quick-pop-menu">
-              <button type="button" class="quick-pop-item" onclick="quickRewritePolish('verbatim')">逐字稿</button>
-              <button type="button" class="quick-pop-item" onclick="quickRewritePolish('light')">輕度修正</button>
-              <button type="button" class="quick-pop-item" onclick="quickRewritePolish('medium')">中度整理</button>
-              <button type="button" class="quick-pop-item" onclick="quickRewritePolish('heavy')">重度重寫</button>
+        <!-- 1. 語音輸入 -->
+        <div id="tab-voice" class="section active">
+          <div class="card">
+            <div class="row">
+              <select id="voiceMode" style="flex:1.2;min-width:155px;">
+                <option value="dictate">中英雙語語音輸入</option>
+                <option value="translate" id="optVoiceModeTranslate">語音即時翻譯（25 語）</option>
+                <option value="edit">語音改寫／指令生成</option>
+                <option value="summary">重點條列摘要</option>
+                <option value="soap">醫療 SOAP 病歷</option>
+                <option value="email">正式商務 Email</option>
+              </select>
+              <select id="stylePreset" style="flex:1;min-width:130px;">
+                <option value="natural">語氣：自然日常</option>
+                <option value="casual_chat">語氣：輕鬆聊天</option>
+                <option value="concise_bullets">語氣：重點條列</option>
+                <option value="polite_business">語氣：禮貌商務</option>
+                <option value="warm_explain">語氣：溫暖好懂</option>
+                <option value="medical_formal">語氣：專業正式</option>
+              </select>
+              <select id="polishLevel" style="flex:1;min-width:130px;">
+                <option value="verbatim">潤稿：逐字稿</option>
+                <option value="light">潤稿：輕度修正</option>
+                <option value="medium" selected>潤稿：中度整理</option>
+                <option value="heavy">潤稿：重度重寫</option>
+              </select>
+              <select id="targetLang" style="flex:1;min-width:125px;"></select>
+              <select id="audioSourceSelect" style="flex:1;min-width:150px;">
+                <option value="mic">僅錄麥克風</option>
+                <option value="system">僅錄分頁／系統音</option>
+                <option value="both">麥克風＋系統音</option>
+              </select>
+            </div>
+            <div class="row" style="margin-bottom:10px;">
+              <label class="check-lbl"><input type="checkbox" id="chkLiveWs" checked> Gemini Live 0.3s 串流</label>
+              <label class="check-lbl"><input type="checkbox" id="chkBilingual"> 雙語對照</label>
+              <label class="check-lbl"><input type="checkbox" id="chkAutoSpeak" onchange="localStorage.setItem('ttw_auto_speak', this.checked ? '1' : '0')"> 翻譯自動朗讀</label>
+              <label class="check-lbl"><input type="checkbox" id="chkCtxMemory" checked> 延續前文上下文</label>
+              <label class="check-lbl"><input type="checkbox" id="chkIncognito"> 無痕模式</label>
+              <label class="check-lbl"><input type="checkbox" id="chkWhisperMode" onchange="localStorage.setItem('ttw_whisper_mode', this.checked ? '1' : '0')"> 耳語模式</label>
+            </div>
+            <div class="row">
+              <button type="button" id="btnVoiceRec" class="btn btn-primary btn-big" onclick="toggleVoiceRecord()">開始語音輸入</button>
+              <button type="button" id="btnVoicePause" class="btn btn-outline" style="display:none;" onclick="toggleVoicePause()">暫停</button>
+              <button type="button" id="btnVoiceCancel" class="btn btn-outline" style="display:none;" onclick="cancelVoiceRecord()">取消</button>
+            </div>
+            <div id="waveWrap" class="wave-wrap">
+              <span class="rec-dot"></span>
+              <span id="waveBadge" class="wave-badge">聆聽中</span>
+              <canvas id="waveCanvas" width="520" height="42"></canvas>
+              <span id="waveTimer" class="wave-timer">00:00</span>
+            </div>
+            <div id="voiceStatus" class="status">就緒 · 內建台灣口語改口／排版口令引擎與 AudioWorklet 零掉音擷取。</div>
+            <div id="safariCopyRescueBar" class="safari-rescue-bar">
+              <span>Safari 安全政策已攔截背景自動複製，點右側按鈕立即複製結果：</span>
+              <button type="button" id="btnSafariCopyRescue" class="btn btn-sm btn-primary">點一下複製</button>
+            </div>
+            <textarea id="voiceOutput" placeholder="辨識與 AI 精修結果會即時顯示於此（支援把圖片／音檔／備份 JSON 直接拖曳至網頁任意位置）..."></textarea>
+            <div class="quick-bar" id="voiceQuickBar">
+              <button type="button" id="btnQuickReplay" class="btn btn-sm btn-outline" style="display:none;" onclick="speakVoiceOutput()">重播</button>
+              <button type="button" id="btnQuickCoach" class="btn btn-sm btn-outline" style="display:none;" onclick="openShadowFromVoice()">跟讀</button>
+              <div class="quick-pop-wrap">
+                <button type="button" class="btn btn-sm btn-outline" onclick="toggleQuickPop('popQuickPolish', event)">改寫 ▾</button>
+                <div id="popQuickPolish" class="quick-pop-menu">
+                  <button type="button" class="quick-pop-item" onclick="quickRewritePolish('verbatim')">逐字稿</button>
+                  <button type="button" class="quick-pop-item" onclick="quickRewritePolish('light')">輕度修正</button>
+                  <button type="button" class="quick-pop-item" onclick="quickRewritePolish('medium')">中度整理</button>
+                  <button type="button" class="quick-pop-item" onclick="quickRewritePolish('heavy')">重度重寫</button>
+                </div>
+              </div>
+              <div class="quick-pop-wrap">
+                <button type="button" class="btn btn-sm btn-outline" onclick="toggleQuickPop('popQuickTone', event)">語氣 ▾</button>
+                <div id="popQuickTone" class="quick-pop-menu">
+                  <button type="button" class="quick-pop-item" onclick="quickRewriteTone('natural')">自然日常</button>
+                  <button type="button" class="quick-pop-item" onclick="quickRewriteTone('casual_chat')">輕鬆聊天</button>
+                  <button type="button" class="quick-pop-item" onclick="quickRewriteTone('concise_bullets')">重點條列</button>
+                  <button type="button" class="quick-pop-item" onclick="quickRewriteTone('polite_business')">禮貌商務</button>
+                  <button type="button" class="quick-pop-item" onclick="quickRewriteTone('warm_explain')">溫暖好懂</button>
+                  <button type="button" class="quick-pop-item" onclick="quickRewriteTone('medical_formal')">專業正式</button>
+                </div>
+              </div>
+              <div class="quick-pop-wrap">
+                <button type="button" class="btn btn-sm btn-outline" onclick="toggleQuickPop('popQuickTrans', event)">翻譯 ▾</button>
+                <div id="popQuickTrans" class="quick-pop-menu"></div>
+              </div>
+              <button type="button" class="btn btn-sm btn-outline" onclick="sendRelayFromEl('voiceOutput')">傳送裝置</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="openQrShareModal(document.getElementById('voiceOutput').value, '手機掃碼帶走（離線）')">QR 帶走</button>
+              <button type="button" class="btn btn-sm btn-primary" onclick="copyEl('voiceOutput', this)">複製</button>
+            </div>
+            <div id="learnBanner" class="learn-banner">
+              <div style="font-size:13px;font-weight:700;">偵測到手動修正文字，要永久記住進詞庫嗎？</div>
+              <div id="learnDiffText" class="learn-diff"></div>
+              <div class="row" style="margin:0;">
+                <button type="button" id="btnAcceptLearn" class="btn btn-sm btn-primary" onclick="acceptLearnedVocab()">記住進詞庫</button>
+                <button type="button" class="btn btn-sm btn-outline" onclick="dismissLearnedVocab()">略過</button>
+              </div>
             </div>
           </div>
-          <div id="wrapQuickTone" class="quick-pop-wrap">
-            <button class="btn btn-sm btn-outline" onclick="toggleQuickPop('popQuickTone', event)">語氣 ▾</button>
-            <div id="popQuickTone" class="quick-pop-menu">
-              <button type="button" class="quick-pop-item" onclick="quickRewriteTone('natural')">自然日常</button>
-              <button type="button" class="quick-pop-item" onclick="quickRewriteTone('casual_chat')">輕鬆聊天</button>
-              <button type="button" class="quick-pop-item" onclick="quickRewriteTone('concise_bullets')">重點條列</button>
-              <button type="button" class="quick-pop-item" onclick="quickRewriteTone('polite_business')">禮貌商務</button>
-              <button type="button" class="quick-pop-item" onclick="quickRewriteTone('warm_explain')">溫暖好懂</button>
-              <button type="button" class="quick-pop-item" onclick="quickRewriteTone('medical_formal')">專業正式</button>
+        </div>
+
+        <!-- 2. 雙向自由選口譯 -->
+        <div id="tab-interp" class="section">
+          <div class="card">
+            <div class="row">
+              <select id="interpLangA" style="flex:1;min-width:150px;" onchange="syncInterpHeaders()"></select>
+              <button type="button" id="btnSwapInterpLang" class="btn btn-sm btn-outline" onclick="swapInterpLanguages()" title="一鍵對調雙方語言">⇄</button>
+              <select id="interpLangB" style="flex:1;min-width:150px;" onchange="syncInterpHeaders()"></select>
+              <label class="check-lbl"><input type="checkbox" id="chkInterpAutoSpeak" checked> 自動朗讀</label>
+              <button type="button" class="btn btn-sm btn-outline" onclick="exportInterpLogMd()">匯出對話</button>
+              <div class="interp-zoom-group">
+                <button type="button" class="btn btn-sm btn-outline" onclick="adjustInterpFont(-4)">A−</button>
+                <span id="interpFontLabel" class="interp-zoom-label">20px</span>
+                <button type="button" class="btn btn-sm btn-outline" onclick="adjustInterpFont(4)">A+</button>
+                <button type="button" class="btn btn-sm btn-outline" onclick="resetInterpFont()">重置</button>
+              </div>
             </div>
+            <div class="interp-grid">
+              <div class="card interp-card">
+                <h2 id="interpHdrA">A 方</h2>
+                <button type="button" id="btnInterpA" class="btn btn-primary" style="width:100%;margin-bottom:8px;" onclick="toggleInterp('A')">A 方開始說話</button>
+                <canvas id="interpWaveA" class="interp-wave" width="320" height="28"></canvas>
+                <textarea id="interpOutA" class="interp-textarea" placeholder="原文與譯文..."></textarea>
+                <div class="quick-bar">
+                  <button type="button" class="btn btn-sm btn-outline" onclick="speakInterpSide('A')">朗讀譯文</button>
+                  <button type="button" class="btn btn-sm btn-outline" onclick="copyEl('interpOutA', this)">複製</button>
+                </div>
+              </div>
+              <div class="card interp-card">
+                <h2 id="interpHdrB">B 方</h2>
+                <button type="button" id="btnInterpB" class="btn btn-primary" style="width:100%;margin-bottom:8px;" onclick="toggleInterp('B')">B 方開始說話</button>
+                <canvas id="interpWaveB" class="interp-wave" width="320" height="28"></canvas>
+                <textarea id="interpOutB" class="interp-textarea" placeholder="原文與譯文..."></textarea>
+                <div class="quick-bar">
+                  <button type="button" class="btn btn-sm btn-outline" onclick="speakInterpSide('B')">朗讀譯文</button>
+                  <button type="button" class="btn btn-sm btn-outline" onclick="copyEl('interpOutB', this)">複製</button>
+                </div>
+              </div>
+            </div>
+            <div id="interpStatus" class="status">就緒。</div>
           </div>
-          <div id="wrapQuickTrans" class="quick-pop-wrap">
-            <button class="btn btn-sm btn-outline" onclick="toggleQuickPop('popQuickTrans', event)">翻譯 ▾</button>
-            <div id="popQuickTrans" class="quick-pop-menu"></div>
-          </div>
-          <button class="btn btn-sm btn-primary" onclick="copyEl('voiceOutput')">複製</button>
         </div>
 
-        <!-- 自動學習個人詞庫（清楚顯示原辨識 ➔ 改為） -->
-        <div id="learnBanner" class="learn-banner">
-          <div style="font-size:13px;font-weight:700;color:var(--text);">偵測到手動修正文字，要永久記住進詞庫嗎？</div>
-          <div id="learnDiffText" class="learn-diff"></div>
-          <div class="row" style="margin:0;">
-            <button id="btnAcceptLearn" class="btn btn-sm btn-primary" onclick="acceptLearnedVocab()">記住進詞庫</button>
-            <button class="btn btn-sm btn-outline" onclick="dismissLearnedVocab()">略過</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 2. 雙向即時口譯 -->
-    <div id="tab-interp" class="section">
-      <div class="card">
-        <div class="row">
-          <span style="font-weight:600;font-size:13.5px;">對方語言</span>
-          <select id="interpLang" style="max-width:240px;"></select>
-          <label class="check-lbl"><input type="checkbox" id="chkInterpAutoSpeak" checked> 口譯完成自動朗讀</label>
-          <div class="interp-zoom-group" title="調整左右口譯對話框字體大小">
-            <span style="font-size:12px;color:var(--muted);padding:0 4px;">字體</span>
-            <button type="button" class="btn btn-sm btn-outline" style="padding:3px 9px;border-radius:999px;" onclick="adjustInterpFont(-4)">A−</button>
-            <span id="interpFontLabel" class="interp-zoom-label">20px</span>
-            <button type="button" class="btn btn-sm btn-outline" style="padding:3px 9px;border-radius:999px;" onclick="adjustInterpFont(4)">A+</button>
-            <button type="button" class="btn btn-sm btn-outline" style="padding:3px 8px;border-radius:999px;" onclick="resetInterpFont()">重置</button>
-          </div>
-        </div>
-        <div class="interp-grid">
-          <div class="card interp-card interp-card-a">
-            <h2>我方（台灣繁體中文）</h2>
-            <button id="btnInterpA" class="btn btn-primary" style="width:100%;margin-bottom:10px;padding:11px 16px;font-size:14.5px;" onclick="toggleInterp('A')">我方開始說話</button>
-            <textarea id="interpOutA" class="interp-textarea" placeholder="顯示原文與對方語言翻譯..."></textarea>
+        <!-- 3. 錄音檔／雙語 SRT -->
+        <div id="tab-file" class="section">
+          <div class="card">
+            <h2>錄音檔／影片檔／雙語 SRT</h2>
+            <div class="row"><input type="file" id="audioFileInput" accept="audio/*,video/*,.mp4,.mov,.webm,.mkv,.m4v,.avi,.m4a,.mp3,.wav,.ogg,.aac" style="flex:1;" onchange="onWebAudioFileChanged()" /></div>
+            <div class="row">
+              <button type="button" class="btn btn-primary" onclick="processAudioFile('transcript')">完整繁中逐字稿</button>
+              <button type="button" class="btn btn-outline" onclick="processAudioFileSrt()">產出專業 SRT 字幕</button>
+              <button type="button" class="btn btn-outline" onclick="processAudioFile('summary')">重點與待辦事項</button>
+            </div>
+            <div class="row" style="margin-bottom:8px;">
+              <select id="srtBiLangSelect" style="width:auto;min-width:130px;">
+                <option value="en">雙語目標：英文</option><option value="ja">雙語目標：日文</option><option value="ko">雙語目標：韓文</option><option value="zh_tw">雙語目標：台灣繁中</option><option value="vi">雙語目標：越南文</option><option value="id">雙語目標：印尼文</option><option value="th">雙語目標：泰文</option>
+              </select>
+              <select id="srtBiOrderSelect" style="width:auto;min-width:130px;">
+                <option value="primary_top">原文在上／譯文在下</option><option value="trans_top">譯文在上／原文在下</option>
+              </select>
+              <button type="button" class="btn btn-sm btn-outline" onclick="translateWebSrtBilingual()">1-to-1 雙語字幕翻譯</button>
+            </div>
+            <div id="fileStatus" class="status">純音檔 <= 14MB 零膨脹直傳；影片與長檔自動轉 12kHz 高速切片並支援斷點續跑。</div>
+            <div id="srtPreviewBox" class="srt-preview-box">
+              <div class="row" style="justify-content:space-between;margin-bottom:6px;">
+                <span style="font-size:13px;font-weight:700;">字幕即時預覽校對器</span>
+                <div class="row" style="margin:0;gap:4px;">
+                  <button type="button" class="btn btn-sm btn-outline" onclick="shiftWebSrtTime(-0.5)">-0.5s</button>
+                  <button type="button" class="btn btn-sm btn-outline" onclick="shiftWebSrtTime(-0.1)">-0.1s</button>
+                  <button type="button" class="btn btn-sm btn-outline" onclick="shiftWebSrtTime(0.1)">+0.1s</button>
+                  <button type="button" class="btn btn-sm btn-outline" onclick="shiftWebSrtTime(0.5)">+0.5s</button>
+                </div>
+              </div>
+              <video id="srtPreviewVideo" controls playsinline style="width:100%;max-height:260px;background:#0b0e14;border-radius:8px;display:block;"></video>
+              <div id="srtCueList" class="srt-cue-list"></div>
+            </div>
+            <textarea id="fileOutput" style="min-height:190px;" placeholder="轉錄、摘要或 SRT 字幕結果..." oninput="if(document.getElementById('srtPreviewBox').style.display!=='none'){refreshWebSrtPreviewFromText();}"></textarea>
             <div class="quick-bar">
-              <button class="btn btn-sm btn-outline" onclick="speakText(document.getElementById('interpOutA').dataset.trans || document.getElementById('interpOutA').value, document.getElementById('interpLang').value)">朗讀譯文</button>
-              <button class="btn btn-sm btn-outline" onclick="copyEl('interpOutA')">複製</button>
+              <button type="button" class="btn btn-sm btn-primary" onclick="copyEl('fileOutput', this)">複製全文</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="downloadTextFile('TypelessTW_摘要.md', document.getElementById('fileOutput').value)">匯出 .md</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="downloadWebSrtFile()">下載 .srt</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="downloadWebVttFile()">下載 .vtt</button>
             </div>
           </div>
-          <div class="card interp-card interp-card-b">
-            <h2>對方（外語 → 台灣繁中）</h2>
-            <button id="btnInterpB" class="btn btn-primary" style="width:100%;margin-bottom:10px;padding:11px 16px;font-size:14.5px;" onclick="toggleInterp('B')">對方開始說話</button>
-            <textarea id="interpOutB" class="interp-textarea" placeholder="顯示外語原文與繁體中文翻譯..."></textarea>
+        </div>
+
+        <!-- 4. 雲端提詞機 -->
+        <div id="tab-prompter" class="section">
+          <div class="card">
+            <h2>雲端提詞機（與電腦／手機 teleprompter_store 互通）</h2>
+            <div class="row">
+              <select id="prompterScriptSelect" style="flex:1;min-width:160px;" onchange="onPrompterScriptSelected(this.value)"></select>
+              <button type="button" class="btn btn-sm btn-primary" onclick="createNewPrompterScript()">新增講稿</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="importVoiceToPrompter()">從語音帶入</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="deleteCurrentPrompterScript()">刪除</button>
+            </div>
+            <div class="row">
+              <button type="button" id="btnPrompterPlay" class="btn btn-sm btn-primary" onclick="togglePrompterPlay()">開始提詞</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="resetPrompterPosition()">回到開頭</button>
+              <label class="check-lbl"><input type="checkbox" id="chkPrompterVoiceFollow" checked> 0-Token 語音跟讀</label>
+              <button type="button" class="btn btn-sm btn-outline" onclick="togglePrompterMirror()">鏡像翻轉</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="adjustPrompterFont(-3)">A−</button>
+              <span id="prompterFontLbl" class="hint" style="margin:0;">30px</span>
+              <button type="button" class="btn btn-sm btn-outline" onclick="adjustPrompterFont(3)">A+</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="togglePrompterFullscreen()">全螢幕</button>
+            </div>
+            <div class="row">
+              <span class="hint" style="margin:0;">滾速</span><input type="range" min="10" max="140" value="36" oninput="onPrompterSpeedChanged(this.value)" style="width:120px;">
+              <span class="hint" style="margin:0;">視線寬度</span><input type="range" min="55" max="100" value="82" oninput="onPrompterWidthChanged(this.value)" style="width:120px;">
+              <span id="prompterDurationLbl" class="hint" style="margin-left:auto;">預估口播時長：約 0 秒</span>
+            </div>
+            <div id="prompterStageWrap" class="tp-stage-wrap">
+              <div class="tp-eye-guide"></div>
+              <div id="prompterStage" class="tp-stage"><div id="prompterTextFlow" class="tp-flow"></div></div>
+            </div>
+            <label style="font-size:12px;font-weight:700;color:var(--muted);display:block;margin:10px 0 4px;">講稿編輯（可用 【重點】 或 **重點** 自動染色高亮）</label>
+            <textarea id="prompterEditor" style="min-height:110px;" oninput="onPrompterEditorInput(this.value)"></textarea>
+          </div>
+        </div>
+
+        <!-- 5. 剪貼簿歷史 -->
+        <div id="tab-clip" class="section">
+          <div class="card">
+            <h2>剪貼簿歷史</h2>
+            <div class="row">
+              <input type="text" id="clipSearchInput" placeholder="搜尋剪貼簿歷史..." style="flex:1;min-width:180px;" oninput="renderWebClipboard()" />
+              <button type="button" class="btn btn-sm btn-primary" onclick="captureSystemClipboard()">收錄目前剪貼簿</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="clearUnpinnedClips()">清除未釘選</button>
+            </div>
+            <div id="clipUndoBanner" class="undo-banner"><span id="clipUndoText"></span><div class="row" style="margin:0;"><button type="button" class="btn btn-sm btn-primary" onclick="undoClipAction()">復原</button><button type="button" class="chip-x" onclick="dismissClipUndo()">×</button></div></div>
+            <div id="clipHistoryList"></div>
+          </div>
+        </div>
+
+        <!-- 6. 詞庫與片語 -->
+        <div id="tab-vocab" class="section">
+          <div class="card">
+            <h2>詞庫</h2>
+            <div class="row">
+              <input type="text" id="vTerm" placeholder="正確專有名詞（如：子癇前症）" style="flex:1.2;min-width:150px;" />
+              <input type="text" id="vAliases" placeholder="常見誤認別名（逗號分隔）" style="flex:1.2;min-width:150px;" />
+              <input type="text" id="vCat" placeholder="分類" style="flex:0.6;min-width:80px;" />
+              <button type="button" class="btn btn-primary" onclick="addVocabItem()">新增</button>
+            </div>
+            <div class="row">
+              <input type="text" id="vocabSearchInput" placeholder="搜尋詞庫或別名..." style="flex:1;min-width:150px;" oninput="renderVocabAndSnippets()" />
+              <button type="button" class="btn btn-sm btn-outline" onclick="openBatchVocabModal()">批次貼上</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="openAiVocabRecommend()">AI 推薦</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="deduplicateVocab()">一鍵去重</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="renameVocabCategory()">改分類名</button>
+            </div>
+            <div id="vocabCatFilterBar" class="filter-row"></div>
+            <div id="vocabList"></div>
+          </div>
+          <div class="card">
+            <h2>片語</h2>
+            <div class="row">
+              <input type="text" id="snTrigger" placeholder="觸發詞" style="flex:0.8;min-width:120px;" />
+              <input type="text" id="snContent" placeholder="展開內容" style="flex:1.8;min-width:200px;" />
+              <button type="button" class="btn btn-primary" onclick="addSnippetItem()">新增</button>
+            </div>
+            <div class="filter-row">
+              <button type="button" class="var-chip" onclick="insertSnippetVar('{今天日期}')">{今天日期}</button>
+              <button type="button" class="var-chip" onclick="insertSnippetVar('{明天日期}')">{明天日期}</button>
+              <button type="button" class="var-chip" onclick="insertSnippetVar('{下週同日}')">{下週同日}</button>
+              <button type="button" class="var-chip" onclick="insertSnippetVar('{星期幾}')">{星期幾}</button>
+              <button type="button" class="var-chip" onclick="insertSnippetVar('{現在時間}')">{現在時間}</button>
+            </div>
+            <div id="snippetList" class="snippet-list"></div>
+          </div>
+          <div class="card">
+            <h2>自訂 AI 指令</h2>
+            <textarea id="customInstInput" style="min-height:70px;" placeholder="例如：所有醫學專有名詞保留英文括號對照..."></textarea>
+            <div class="row" style="margin:8px 0 0;"><button type="button" class="btn btn-primary btn-sm" onclick="saveSettings()">儲存</button></div>
+          </div>
+        </div>
+
+        <!-- 7. 離線查注音 -->
+        <div id="tab-zhuyin" class="section">
+          <div class="card">
+            <h2>查注音（96,840 字離線可用）</h2>
+            <div class="row">
+              <label class="btn btn-primary btn-sm" style="cursor:pointer;">上傳圖片／拍照辨識<input type="file" accept="image/*" style="display:none;" onchange="if(this.files&&this.files[0])handleZhuyinImageFile(this.files[0]);this.value='';" /></label>
+              <span class="hint" style="margin:0;">支援直接 <span class="kbd">Ctrl</span>+<span class="kbd">V</span> 貼上截圖或拖曳圖片至此</span>
+            </div>
+            <div class="row"><label class="check-lbl"><input type="checkbox" id="chkZhuyinPinyin" onchange="runWebZhuyinLookup()"> 漢語拼音</label><label class="check-lbl"><input type="checkbox" id="chkZhuyinBoshiamy" onchange="runWebZhuyinLookup()"> 嘸蝦米字根</label></div>
+            <textarea id="zhuyinInput" style="min-height:84px;" placeholder="輸入或貼上中文／罕見字／病名（純文字查詢完全離線免金鑰）..." oninput="runWebZhuyinLookup()"></textarea>
+            <div id="zhuyinStatus" class="status">首次開啟自動載入 96,840 字 CNS11643 標準注音庫並快取離線使用。</div>
+            <div id="zhuyinResultGrid" class="zy-grid"></div>
             <div class="quick-bar">
-              <button class="btn btn-sm btn-outline" onclick="speakText(document.getElementById('interpOutB').dataset.trans || document.getElementById('interpOutB').value, 'zh_tw')">朗讀繁中</button>
-              <button class="btn btn-sm btn-outline" onclick="copyEl('interpOutB')">複製</button>
+              <button type="button" class="btn btn-sm btn-primary" onclick="copyZhuyinPlain()">複製純文字</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="copyZhuyinAnnotated()">複製含注音</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="document.getElementById('zhuyinInput').value='';runWebZhuyinLookup();">清空</button>
             </div>
           </div>
         </div>
-        <div id="interpStatus" class="status">就緒。</div>
-      </div>
-    </div>
 
-    <!-- 3. 錄音檔摘要 -->
-    <div id="tab-file" class="section">
-      <div class="card">
-        <h2>錄音檔／影片檔</h2>
-        <div class="row">
-          <input type="file" id="audioFileInput" accept="audio/*,video/*,.mp4,.mov,.webm,.mkv,.m4v,.avi,.m4a,.mp3,.wav,.ogg,.aac" style="flex:1;" onchange="onWebAudioFileChanged()" />
-        </div>
-        <div class="row">
-          <button class="btn btn-primary" onclick="processAudioFile('transcript')">完整繁中逐字稿</button>
-          <button class="btn btn-outline" onclick="processAudioFileSrt()">產出專業 SRT 字幕</button>
-          <button class="btn btn-outline" onclick="processAudioFile('summary')">重點與待辦事項</button>
-        </div>
-        <div id="fileStatus" class="status">支援 .m4a / .mp3 / .wav / .ogg / .webm 與 .mp4 / .mov / .mkv 影片（瀏覽器本機自動抽離音軌、超長影片自動分段處理）。</div>
-        <div id="srtPreviewBox" class="srt-preview-box">
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
-            <span style="font-size:13px;font-weight:700;color:var(--text);">字幕即時預覽校對器（點時間跳轉播放、點文字直接修改）</span>
-            <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">
-              <span style="font-size:12px;color:var(--muted);">整軌微調：</span>
-              <button class="btn btn-sm btn-outline" type="button" onclick="shiftWebSrtTime(-0.5)">-0.5s</button>
-              <button class="btn btn-sm btn-outline" type="button" onclick="shiftWebSrtTime(-0.1)">-0.1s</button>
-              <button class="btn btn-sm btn-outline" type="button" onclick="shiftWebSrtTime(0.1)">+0.1s</button>
-              <button class="btn btn-sm btn-outline" type="button" onclick="shiftWebSrtTime(0.5)">+0.5s</button>
+        <!-- 8. 醫療編碼 -->
+        <div id="tab-med" class="section">
+          <div class="card">
+            <h2>讀取 ICD-10 診斷碼與健保碼（含離線高頻秒搜）</h2>
+            <textarea id="medPredictInput" style="min-height:80px;margin-bottom:8px;" placeholder="輸入症狀、診斷或病歷摘要（免金鑰即時匹配高頻碼，點分析執行 AI 深度推理）..."></textarea>
+            <div id="medOfflineQuickBox" style="display:none;margin-bottom:10px;"></div>
+            <div class="row">
+              <button type="button" class="btn btn-primary" onclick="runWebMedPredict()">AI 深度分析</button>
+              <button type="button" class="btn btn-outline" onclick="document.getElementById('medPredictInput').value='';document.getElementById('medPredictResult').innerHTML='';renderOfflineMedQuickHits();">清空</button>
+              <label class="check-lbl"><input type="checkbox" id="chkWebIcdNoDot" onchange="toggleWebIcdNoDot(this.checked)"> ICD-10 不含小數點</label>
             </div>
+            <div id="medPredictStatus" class="status">點擊膠囊一鍵複製、點「＋」收藏（與雙端 med_code_pinned 互通）。</div>
+            <div id="medPredictResult"></div>
           </div>
-          <video id="srtPreviewVideo" controls playsinline style="width:100%;max-height:280px;background:#0b0e14;border-radius:8px;display:block;"></video>
-          <div id="srtCueList" class="srt-cue-list"></div>
-        </div>
-        <textarea id="fileOutput" style="min-height:200px;" placeholder="轉錄與摘要結果（直接修改 SRT 文字會即時同步上方預覽字幕）..." oninput="if(document.getElementById('srtPreviewBox').style.display!=='none'){refreshWebSrtPreviewFromText();}"></textarea>
-        <div class="quick-bar">
-          <button class="btn btn-sm btn-primary" onclick="copyEl('fileOutput')">複製全文</button>
-          <button class="btn btn-sm btn-outline" onclick="downloadTextFile('TypelessTW_摘要.md', document.getElementById('fileOutput').value)">匯出 Markdown</button>
-          <button class="btn btn-sm btn-outline" onclick="downloadWebSrtFile()">下載 .srt 字幕檔</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- 3.5. 剪貼簿歷史（對齊 Android 鍵盤剪貼簿：釘選／搜尋／一鍵復原） -->
-    <div id="tab-clip" class="section">
-      <div class="card">
-        <h2>剪貼簿歷史</h2>
-        <div class="row">
-          <input type="text" id="clipSearchInput" placeholder="搜尋剪貼簿歷史..." style="flex:1;min-width:180px;" oninput="renderWebClipboard()" />
-          <button class="btn btn-sm btn-primary" onclick="captureSystemClipboard()">收錄目前剪貼簿</button>
-          <button class="btn btn-sm btn-outline" onclick="clearUnpinnedClips()">清除未釘選</button>
-        </div>
-        <div id="clipUndoBanner" class="undo-banner">
-          <span id="clipUndoText">已清除剪貼簿紀錄</span>
-          <div style="display:flex;gap:6px;align-items:center;">
-            <button class="btn btn-sm btn-primary" onclick="undoClipAction()">復原</button>
-            <button class="chip-x" onclick="dismissClipUndo()" aria-label="關閉">×</button>
-          </div>
-        </div>
-        <div id="clipHistoryList"></div>
-        <p class="hint" style="margin-top:8px;">每次在網頁版點擊「複製」皆會自動收錄；開啟「無痕模式」時自動暫停記錄。</p>
-      </div>
-    </div>
-
-    <!-- 4. 詞庫與片語 -->
-    <div id="tab-vocab" class="section">
-      <div class="card">
-        <h2>詞庫</h2>
-        <div class="row">
-          <input type="text" id="vTerm" placeholder="正確專有名詞（如：子癇前症、程小姐）" style="flex:1.2;min-width:160px;" />
-          <input type="text" id="vAliases" placeholder="常見誤認別名（選填，以逗號分隔）" style="flex:1.2;min-width:160px;" />
-          <input type="text" id="vCat" placeholder="分類（選填）" style="flex:0.6;min-width:90px;" />
-          <button class="btn btn-primary" onclick="addVocabItem()">新增</button>
-        </div>
-        <div class="row">
-          <input type="text" id="vocabSearchInput" placeholder="搜尋詞庫或別名..." style="flex:1;min-width:150px;" oninput="renderVocabAndSnippets()" />
-          <button class="btn btn-sm btn-outline" onclick="openBatchVocabModal()">批次貼上</button>
-          <button class="btn btn-sm btn-outline" onclick="openAiVocabRecommend()">AI 智慧推薦</button>
-          <button class="btn btn-sm btn-outline" onclick="deduplicateVocab()">一鍵去重</button>
-          <button class="btn btn-sm btn-outline" onclick="renameVocabCategory()">修改分類名稱</button>
-        </div>
-        <div id="vocabCatFilterBar" class="filter-row"></div>
-        <div id="vocabList"></div>
-        <p class="hint" style="margin-top:10px;">點擊任一詞彙膠囊可帶回上方編輯；詞庫自動同步至電腦／手機版並注入 AI 精修提示詞。</p>
-      </div>
-
-      <div class="card">
-        <h2>片語</h2>
-        <div class="row">
-          <input type="text" id="snTrigger" placeholder="觸發詞（如：診所地址、簽名檔）" style="flex:0.8;min-width:130px;" />
-          <input type="text" id="snContent" placeholder="展開內容（點擊片語或口述觸發詞即自動帶出）" style="flex:1.8;min-width:200px;" />
-          <button class="btn btn-primary" onclick="addSnippetItem()">新增</button>
-        </div>
-        <div class="filter-row" style="margin-top:0;margin-bottom:8px;">
-          <span class="hint" style="margin:0;">插入動態變數：</span>
-          <button type="button" class="var-chip" onclick="insertSnippetVar('{今天日期}')">{今天日期}</button>
-          <button type="button" class="var-chip" onclick="insertSnippetVar('{明天日期}')">{明天日期}</button>
-          <button type="button" class="var-chip" onclick="insertSnippetVar('{下週同日}')">{下週同日}</button>
-          <button type="button" class="var-chip" onclick="insertSnippetVar('{星期幾}')">{星期幾}</button>
-          <button type="button" class="var-chip" onclick="insertSnippetVar('{現在時間}')">{現在時間}</button>
-        </div>
-        <div id="snippetList" class="snippet-list"></div>
-      </div>
-
-      <div class="card">
-        <h2>自訂 AI 指令</h2>
-        <textarea id="customInstInput" style="min-height:72px;" placeholder="例如：所有醫學專有名詞保留英文括號對照；一律使用敬語..."></textarea>
-        <div class="row" style="margin-top:8px;margin-bottom:0;">
-          <button class="btn btn-primary btn-sm" onclick="saveSettings()">儲存</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- 2.5. 96,840 字離線查注音 -->
-    <div id="tab-zhuyin" class="section">
-      <div class="card">
-        <h2>查注音</h2>
-        <div class="row">
-          <label class="btn btn-primary btn-sm" style="cursor:pointer;">
-            上傳圖片／拍照辨識
-            <input type="file" accept="image/*" style="display:none;" onchange="if(this.files && this.files[0]) handleZhuyinImageFile(this.files[0]); this.value='';" />
-          </label>
-          <span class="hint" style="margin:0;">或直接按 <span class="kbd">Ctrl</span>+<span class="kbd">V</span>（Mac：<span class="kbd">⌘</span>+<span class="kbd">V</span>）貼上截圖</span>
-        </div>
-        <div class="row" style="margin-bottom:8px;">
-          <label class="check-lbl"><input type="checkbox" id="chkZhuyinPinyin" onchange="runWebZhuyinLookup()"> 顯示漢語拼音</label>
-          <label class="check-lbl"><input type="checkbox" id="chkZhuyinBoshiamy" onchange="runWebZhuyinLookup()"> 顯示 22,777 碼嘸蝦米字根</label>
-        </div>
-        <textarea id="zhuyinInput" style="min-height:84px;" placeholder="直接輸入或貼上任何中文／罕見字／古字／人名／病名（純文字查詢完全離線免金鑰）..." oninput="runWebZhuyinLookup()"></textarea>
-        <div id="zhuyinStatus" class="status">首次開啟將自動載入 96,840 字 CNS11643 標準注音庫。</div>
-        <div id="zhuyinResultGrid" class="zy-grid"></div>
-        <div class="quick-bar">
-          <button class="btn btn-sm btn-primary" onclick="copyZhuyinPlain()">複製純文字</button>
-          <button class="btn btn-sm btn-outline" onclick="copyZhuyinAnnotated()">複製含注音版本</button>
-          <button class="btn btn-sm btn-outline" onclick="document.getElementById('zhuyinInput').value=''; runWebZhuyinLookup();">清空</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- 4.5. 醫療編碼（即時 AI 預測＋常用收藏＋50 診雲端歷史） -->
-    <div id="tab-med" class="section">
-      <div class="card">
-        <h2>讀取 ICD-10 診斷碼與健保碼</h2>
-        <textarea id="medPredictInput" style="min-height:84px;margin-bottom:8px;" placeholder="輸入或貼上病歷摘要、主訴或處置內容（如：妊娠 32 週合併妊娠高血壓、產檢超音波）..."></textarea>
-        <div class="row" style="margin-bottom:6px;">
-          <button class="btn btn-primary" onclick="runWebMedPredict()">分析</button>
-          <button class="btn btn-outline" onclick="document.getElementById('medPredictInput').value='';document.getElementById('medPredictResult').innerHTML='';">清空</button>
-          <label class="check-lbl"><input type="checkbox" id="chkWebIcdNoDot" onchange="toggleWebIcdNoDot(this.checked); if(typeof renderMedFavorites==='function') renderMedFavorites();"> 複製 ICD-10 不含小數點</label>
-        </div>
-        <div id="medPredictStatus" class="status">預測結果自動寫入下方 50 診歷史，點擊膠囊一鍵複製、點「＋」加入常用收藏。</div>
-        <div id="medPredictResult"></div>
-      </div>
-
-      <div class="card">
-        <h2>常用診斷碼／健保碼</h2>
-        <div id="medFavList" class="med-pill-row"></div>
-      </div>
-
-      <div class="card">
-        <h2>ICD-10 診斷碼與健保碼歷史 <span id="medHistCount" class="ver-pill">0 診</span></h2>
-        <div class="row">
-          <input type="text" id="medSearchInput" placeholder="搜尋 ICD-10 代碼、健保碼或病歷關鍵字..." style="flex:1;min-width:180px;" oninput="renderWebMedHistory()" />
-          <button class="btn btn-sm btn-primary" onclick="if(typeof syncGoogleDriveNow==='function') syncGoogleDriveNow();">同步雲端最新 50 診</button>
-        </div>
-        <p class="hint" style="margin-bottom:10px;">點擊任一 ICD-10 或健保碼膠囊即可一鍵複製；與 Windows／Android 版 50 診雲端歷史即時互通。</p>
-        <div id="medHistoryList"></div>
-      </div>
-    </div>
-
-    <!-- 5. 紀錄／同步／設定 -->
-    <div id="tab-sync" class="section">
-      <div class="card">
-        <h2>Google 帳號同步</h2>
-        <div class="cloud-summary-card">
-          <div id="googleStatus" class="status" style="margin:0;flex:1;min-width:220px;">尚未登入 Google 帳號。登入後可與電腦版／手機版雙向同步詞庫、片語、設定與歷史紀錄。</div>
-          <span id="cloudSummaryCounts" class="cloud-summary-counts">詞庫 0 筆 · 片語 0 筆 · 紀錄 0 筆</span>
-        </div>
-        <div class="row" style="margin-bottom:8px;">
-          <button id="btnGoogleLogin" class="btn btn-primary" onclick="googleSignIn()">使用 Google 帳號登入</button>
-          <button id="btnGoogleSync" class="btn btn-primary" style="display:none;" onclick="syncWithGoogleDrive()">立即雙向同步</button>
-          <button id="btnPollRelay" class="btn btn-outline" style="display:none;" onclick="pollRelayFromDrive()">接收電腦傳來的文字</button>
-          <button id="btnGoogleLogout" class="btn btn-outline" style="display:none;" onclick="googleSignOut()">登出</button>
-          <div style="display:inline-flex;align-items:center;gap:6px;margin-left:auto;">
-            <span class="hint" style="margin:0;">每次同步</span>
-            <select id="syncHistoryLimitSelect" style="width:auto;min-width:96px;padding:6px 10px;" onchange="onSyncLimitChanged(this.value)">
-              <option value="50">50 組</option>
-              <option value="100" selected>100 組</option>
-              <option value="200">200 組</option>
-              <option value="0">全部</option>
-            </select>
-          </div>
-        </div>
-        <details style="margin-top:6px;">
-          <summary style="cursor:pointer;font-size:12px;color:var(--muted);">進階：自架站專用 OAuth Client ID（一般使用者免填）</summary>
-          <div style="margin-top:8px;">
-            <input type="text" id="googleClientIdInput" placeholder="已內建 Typeless TW Web 專用憑證，留空即可直接登入" />
-          </div>
-        </details>
-      </div>
-
-      <div class="card">
-        <h2>API 金鑰與 AI 模型設定</h2>
-        <div class="row">
-          <div style="flex:1.4;min-width:220px;">
-            <label style="font-size:12.5px;font-weight:600;display:block;margin-bottom:4px;">Gemini API Key</label>
-            <input type="password" id="apiKeyInput" placeholder="AIza..." oninput="validateWebApiKeys()" />
-            <label style="font-size:12.5px;font-weight:600;display:block;margin-top:10px;margin-bottom:4px;">Groq Whisper Key（SRT 時間軸用・免費）</label>
-            <input type="password" id="webGroqKeyInput" placeholder="gsk_...（console.groq.com/keys）" oninput="validateWebApiKeys()" />
-            <label style="font-size:12.5px;font-weight:600;display:block;margin-top:10px;margin-bottom:4px;">Deepgram API Key（選填・高精度毫秒時間軸）</label>
-            <input type="password" id="webDeepgramKeyInput" placeholder="Deepgram Token" oninput="validateWebApiKeys()" />
-            <div id="keyFormatWarn" class="warn-box"></div>
-            <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-              <label class="check-lbl" style="font-size:12.5px;">
-                <input type="checkbox" id="chkPublicPcMode" onchange="togglePublicPcMode()" />
-                公用電腦模式（關分頁即清除金鑰）
-              </label>
-              <button class="btn btn-sm btn-outline" type="button" onclick="encryptWebApiKeyWithPassword()">密碼加密金鑰</button>
-              <button class="btn btn-sm btn-outline" id="btnUnlockEncKey" type="button" style="display:none;" onclick="unlockEncryptedWebKey()">解鎖金鑰</button>
+          <div class="card"><h2>常用診斷碼／健保碼</h2><div id="medFavList" class="med-pill-row"></div></div>
+          <div class="card">
+            <h2>ICD-10 與健保碼歷史 <span id="medHistCount" class="ver-pill">0 診</span></h2>
+            <div class="row">
+              <input type="text" id="medSearchInput" placeholder="搜尋 ICD-10／健保碼／關鍵字..." style="flex:1;min-width:180px;" oninput="renderWebMedHistory()" />
+              <button type="button" class="btn btn-sm btn-primary" onclick="syncWithGoogleDrive()">同步雲端最新 50 診</button>
             </div>
-          </div>
-          <div style="flex:1;min-width:190px;">
-            <label style="font-size:12.5px;font-weight:600;display:block;margin-bottom:4px;">AI 精修模型</label>
-            <select id="modelSelect">
-              <option value="gemini-flash-latest">Gemini Flash Latest</option>
-              <option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
-              <option value="gemini-flash-lite-latest">Gemini Flash-Lite Latest</option>
-              <option value="gemini-pro-latest">Gemini Pro Latest</option>
-            </select>
+            <div id="medHistoryList"></div>
           </div>
         </div>
-        <div class="row" style="margin-bottom:0;">
-          <button class="btn btn-primary" onclick="saveSettings()">儲存設定</button>
-          <button class="btn btn-outline" onclick="exportBackupJson()">匯出備份 JSON</button>
-          <button class="btn btn-outline" onclick="document.getElementById('importJsonInput').click()">匯入備份 JSON</button>
-          <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;" onchange="importBackupJson(event)" />
-        </div>
-        <div id="settingsStatus" class="status"></div>
-      </div>
 
-      <div class="card">
-        <h2>本機快照／系統健檢</h2>
-        <div class="row">
-          <button class="btn btn-sm btn-primary" onclick="createLocalSnapshot('手動建立');showToast('已建立本機快照')">建立本機快照</button>
-          <button class="btn btn-sm btn-outline" onclick="runWebHealthCheck()">一鍵系統健檢</button>
-        </div>
-        <div id="localSnapList"></div>
-      </div>
+        <!-- 9. 同步／設定／紀錄 -->
+        <div id="tab-sync" class="section">
+          <div class="card">
+            <h2>Google 帳號同步 V2（防洗空＋雙墓碑＋Token 自動續期）</h2>
+            <div class="cloud-summary-card">
+              <div id="googleStatus" class="status" style="margin:0;flex:1;min-width:220px;">尚未登入 Google 帳號。</div>
+              <span id="cloudSummaryCounts" class="cloud-summary-counts">詞庫 0 筆 · 片語 0 筆 · 紀錄 0 筆</span>
+            </div>
+            <div class="row">
+              <button type="button" id="btnGoogleLogin" class="btn btn-primary" onclick="googleSignIn()">Google 帳號登入</button>
+              <button type="button" id="btnGoogleSync" class="btn btn-primary" style="display:none;" onclick="syncWithGoogleDrive()">立即雙向同步</button>
+              <button type="button" id="btnPollRelay" class="btn btn-outline" style="display:none;" onclick="pollRelayFromDrive()">接收裝置文字</button>
+              <button type="button" id="btnGoogleLogout" class="btn btn-outline" style="display:none;" onclick="googleSignOut()">登出</button>
+              <select id="syncHistoryLimitSelect" style="width:auto;min-width:96px;margin-left:auto;" onchange="onSyncLimitChanged(this.value)">
+                <option value="50">50 組</option><option value="100" selected>100 組</option><option value="200">200 組</option><option value="0">全部</option>
+              </select>
+            </div>
+            <details><summary class="hint" style="cursor:pointer;">進階：自架站 OAuth Client ID</summary><input type="text" id="googleClientIdInput" style="margin-top:8px;" placeholder="留空使用內建專用憑證" /></details>
+          </div>
 
-      <div class="card">
-        <h2>語音輸入統計</h2>
-        <div class="stat-grid">
-          <div class="stat-box"><div id="statCount" class="stat-num">0</div><div class="stat-lbl">累計口述次數</div></div>
-          <div class="stat-box"><div id="statChars" class="stat-num">0</div><div class="stat-lbl">累計產出字數</div></div>
-          <div class="stat-box"><div id="statSaved" class="stat-num">0 分</div><div class="stat-lbl">估計省下打字時間</div></div>
-        </div>
-        <div class="row">
-          <input type="text" id="histSearch" placeholder="搜尋歷史紀錄..." oninput="renderHistory()" style="flex:1;min-width:160px;" />
-          <button id="btnHistStarFilter" class="filter-pill" onclick="toggleHistStarFilter()">僅看星號</button>
-          <button id="btnHistMerge" class="btn btn-sm btn-outline" onclick="mergeSelectedHistory()">合併勾選</button>
-          <button class="btn btn-sm btn-outline" onclick="deduplicateHistory()">一鍵去重</button>
-          <button class="btn btn-sm btn-outline" onclick="exportHistoryMd()">匯出紀錄</button>
-          <button class="btn btn-sm btn-outline" onclick="clearHistory()">清空</button>
-        </div>
-        <div id="histUndoBanner" class="undo-banner">
-          <span id="histUndoText">已刪除紀錄</span>
-          <div style="display:flex;gap:6px;align-items:center;">
-            <button class="btn btn-sm btn-primary" onclick="undoHistoryDelete()">復原</button>
-            <button class="chip-x" onclick="dismissHistoryUndo()" aria-label="關閉">×</button>
+          <div class="card">
+            <h2>API 金鑰、雙引擎與安全設定</h2>
+            <div class="row">
+              <div style="flex:1.4;min-width:220px;">
+                <label class="hint" style="font-weight:700;display:block;margin-bottom:4px;">Gemini API Key</label>
+                <input type="password" id="apiKeyInput" placeholder="AIza..." oninput="validateWebApiKeys()" />
+                <label class="hint" style="font-weight:700;display:block;margin:8px 0 4px;">Groq Key（429 自動備援＋極速 Whisper SRT）</label>
+                <input type="password" id="webGroqKeyInput" placeholder="gsk_..." oninput="validateWebApiKeys()" />
+                <label class="hint" style="font-weight:700;display:block;margin:8px 0 4px;">Deepgram Key（選填）</label>
+                <input type="password" id="webDeepgramKeyInput" placeholder="Deepgram Token" oninput="validateWebApiKeys()" />
+                <div id="keyFormatWarn" class="warn-box"></div>
+              </div>
+              <div style="flex:1;min-width:190px;">
+                <label class="hint" style="font-weight:700;display:block;margin-bottom:4px;">主力語音精修引擎</label>
+                <select id="aiEngineSelect"><option value="gemini">Google Gemini（預設）</option><option value="groq">Groq 極速免費引擎</option></select>
+                <label class="hint" style="font-weight:700;display:block;margin:8px 0 4px;">Gemini 模型</label>
+                <select id="modelSelect">
+                  <option value="gemini-flash-latest">Gemini Flash Latest</option><option value="gemini-3.8-flash">Gemini 3.8 Flash</option><option value="gemini-flash-lite-latest">Gemini Flash-Lite Latest</option><option value="gemini-pro-latest">Gemini Pro Latest</option>
+                </select>
+                <label class="check-lbl" style="margin-top:8px;"><input type="checkbox" id="chkAutoFallbackGroq" checked> Gemini 429 自動切換 Groq</label>
+                <label class="hint" style="font-weight:700;display:block;margin:8px 0 4px;">閒置自動上鎖加密金鑰</label>
+                <select id="autoLockSelect" onchange="onAutoLockMinutesChanged(this.value)"><option value="0">關閉</option><option value="15">15 分鐘</option><option value="30">30 分鐘</option></select>
+              </div>
+            </div>
+            <div class="row">
+              <label class="check-lbl"><input type="checkbox" id="chkPublicPcMode" onchange="togglePublicPcMode()"> 公用電腦模式（關分頁銷毀金鑰）</label>
+              <button type="button" class="btn btn-sm btn-outline" onclick="encryptWebApiKeyWithPassword()">密碼加密金鑰</button>
+              <button type="button" id="btnUnlockEncKey" class="btn btn-sm btn-outline" style="display:none;" onclick="unlockEncryptedWebKey()">解鎖金鑰</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="openQrSessionKeyModal()">產生一次性金鑰 QR</button>
+            </div>
+            <div class="row" style="margin-bottom:0;">
+              <button type="button" class="btn btn-primary" onclick="saveSettings()">儲存設定</button>
+              <button type="button" class="btn btn-outline" onclick="exportBackupJson()">匯出備份 JSON</button>
+              <button type="button" class="btn btn-outline" onclick="document.getElementById('importJsonInput').click()">匯入備份 JSON</button>
+              <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;" onchange="importBackupJson(event)" />
+            </div>
+            <div id="settingsStatus" class="status"></div>
+          </div>
+
+          <div class="card">
+            <h2>本機快照／系統健檢</h2>
+            <div class="row">
+              <button type="button" class="btn btn-sm btn-primary" onclick="createLocalSnapshot('手動建立');showToast('已建立本機快照','success')">建立快照</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="runWebHealthCheck()">一鍵系統健檢</button>
+            </div>
+            <div id="localSnapList"></div>
+          </div>
+
+          <div class="card">
+            <h2>語音輸入統計與歷史紀錄</h2>
+            <div class="stat-grid">
+              <div class="stat-box"><div id="statCount" class="stat-num">0</div><div class="stat-lbl">累計口述次數</div></div>
+              <div class="stat-box"><div id="statChars" class="stat-num">0</div><div class="stat-lbl">累計產出字數</div></div>
+              <div class="stat-box"><div id="statSaved" class="stat-num">0 分</div><div class="stat-lbl">估計省下時間</div></div>
+            </div>
+            <div class="row">
+              <input type="text" id="histSearch" placeholder="搜尋歷史紀錄..." oninput="renderHistory()" style="flex:1;min-width:160px;" />
+              <button type="button" id="btnHistStarFilter" class="filter-pill" onclick="toggleHistStarFilter()">★ 已收藏</button>
+              <button type="button" id="btnHistMerge" class="btn btn-sm btn-outline" onclick="mergeSelectedHistory()">合併勾選</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="deduplicateHistory()">去重</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="exportHistoryMd()">匯出 .md</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="clearHistory()">清空</button>
+            </div>
+            <div id="histUndoBanner" class="undo-banner"><span id="histUndoText"></span><div class="row" style="margin:0;"><button type="button" class="btn btn-sm btn-primary" onclick="undoHistoryDelete()">復原</button><button type="button" class="chip-x" onclick="dismissHistoryUndo()">×</button></div></div>
+            <div id="historyList"></div>
           </div>
         </div>
-        <div id="historyList"></div>
-      </div>
-    </div>
       </main>
     </div>
   </div>
 
+  <!-- Mobile 56dp 5-Tab Bottom Navigation + Toolbox Sheet -->
+  <div id="mobileToolboxSheet" class="mobile-toolbox-sheet">
+    <button type="button" class="mob-tool-btn" onclick="switchTab('zhuyin')">查注音（離線）</button>
+    <button type="button" class="mob-tool-btn" onclick="switchTab('file')">錄音檔／SRT</button>
+    <button type="button" class="mob-tool-btn" onclick="switchTab('prompter')">雲端提詞機</button>
+    <button type="button" class="mob-tool-btn" onclick="switchTab('clip')">剪貼簿歷史</button>
+    <button type="button" id="mobToolMedBtn" class="mob-tool-btn" onclick="switchTab('med')">醫療編碼</button>
+    <button type="button" class="mob-tool-btn" onclick="closeMobileToolbox()">關閉</button>
+  </div>
+  <nav class="mobile-bottom-nav" aria-label="行動導覽列">
+    <button type="button" class="mbnav-btn active" data-mb-id="voice" onclick="switchTab('voice')"><span class="mbnav-pill">音</span><span>語音</span></button>
+    <button type="button" class="mbnav-btn" data-mb-id="interp" onclick="switchTab('interp')"><span class="mbnav-pill">譯</span><span>口譯</span></button>
+    <button type="button" class="mbnav-btn" data-mb-id="toolbox" onclick="toggleMobileToolbox()"><span class="mbnav-pill">工</span><span>工具箱</span></button>
+    <button type="button" class="mbnav-btn" data-mb-id="vocab" onclick="switchTab('vocab')"><span class="mbnav-pill">詞</span><span>詞庫</span></button>
+    <button type="button" class="mbnav-btn" data-mb-id="sync" onclick="switchTab('sync')"><span class="mbnav-pill">設</span><span>設定</span></button>
+  </nav>
+
   <div id="toast" class="toast"></div>
-
-<script>
-const LANGUAGES = [
-  { id: 'nan_tw', label: '🇹🇼 台灣台語 (媠聲真人發音)', bcp47: 'nan-TW', prompt: 'natural colloquial Taiwanese Hokkien (台灣台語). Output TWO lines ONLY: Line 1 is standard MOE Taiwanese Hanzi (教育部台灣台語漢字); Line 2 is the exact corresponding MOE Tâi-lô Romanization (臺羅拼音 with tone diacritics) for SuiSiann TTS.' },
-  { id: 'hak_tw', label: '🇹🇼 台灣客語 (四縣／海陸腔)', bcp47: 'zh-TW', prompt: 'authentic natural Taiwanese Hakka (台灣客家話，以四縣腔為主). Output TWO lines ONLY: Line 1 is standard MOE Taiwanese Hakka Hanzi (教育部臺灣客家語推薦用字); Line 2 is the corresponding MOE Hakka Pinyin (客語拼音).' },
-  { id: 'en', label: '英文 (English)', bcp47: 'en-US', prompt: 'natural idiomatic English' },
-  { id: 'ja', label: '日文 (日本語)', bcp47: 'ja-JP', prompt: 'natural polite Japanese' },
-  { id: 'ko', label: '韓文 (한국어)', bcp47: 'ko-KR', prompt: 'natural polite Korean' },
-  { id: 'yue', label: '🇭🇰 粵語 / 廣東話 (香港繁體)', bcp47: 'zh-HK', prompt: 'natural Hong Kong Cantonese (Traditional Chinese)' },
-  { id: 'zh_cn', label: '簡體中文 (简体中文)', bcp47: 'zh-CN', prompt: 'natural Mainland Simplified Chinese' },
-  { id: 'id', label: '印尼文 (Bahasa Indonesia)', bcp47: 'id-ID', prompt: 'natural polite Indonesian' },
-  { id: 'ms', label: '🇲🇾 馬來文 (Bahasa Melayu)', bcp47: 'ms-MY', prompt: 'natural polite Malaysian Malay' },
-  { id: 'vi', label: '越南文 (Tiếng Việt)', bcp47: 'vi-VN', prompt: 'natural polite Vietnamese' },
-  { id: 'th', label: '泰文 (ภาษาไทย)', bcp47: 'th-TH', prompt: 'natural polite Thai' },
-  { id: 'tl', label: '菲律賓文 / 他加祿語 (Filipino)', bcp47: 'fil-PH', prompt: 'natural polite Filipino (Tagalog)' },
-  { id: 'my', label: '🇲🇲 緬甸文 (မြန်မာဘာသာ)', bcp47: 'my-MM', prompt: 'natural polite Burmese (Myanmar script)' },
-  { id: 'km', label: '🇰🇭 柬埔寨文 / 高棉語 (ភាសាខ្មែរ)', bcp47: 'km-KH', prompt: 'natural polite Khmer (Cambodian script)' },
-  { id: 'hi', label: '印度文 / 印地語 (हिन्दी)', bcp47: 'hi-IN', prompt: 'natural polite Hindi (Devanagari script)' },
-  { id: 'fr', label: '法文 (Français)', bcp47: 'fr-FR', prompt: 'natural polite French' },
-  { id: 'de', label: '德文 (Deutsch)', bcp47: 'de-DE', prompt: 'natural standard German' },
-  { id: 'es', label: '西班牙文 (Español)', bcp47: 'es-ES', prompt: 'natural international Spanish' },
-  { id: 'it', label: '🇮🇹 義大利文 (Italiano)', bcp47: 'it-IT', prompt: 'natural polite Italian' },
-  { id: 'pt', label: '🇵🇹 葡萄牙文 (Português)', bcp47: 'pt-BR', prompt: 'natural polite Portuguese' },
-  { id: 'ru', label: '🇷🇺 俄文 (Русский)', bcp47: 'ru-RU', prompt: 'natural polite Russian' },
-  { id: 'nl', label: '🇳🇱 荷蘭文 (Nederlands)', bcp47: 'nl-NL', prompt: 'natural polite standard Dutch' },
-  { id: 'tr', label: '🇹🇷 土耳其文 (Türkçe)', bcp47: 'tr-TR', prompt: 'natural polite standard Turkish' },
-  { id: 'ar', label: '🇸🇦 阿拉伯文 (العربية)', bcp47: 'ar-SA', prompt: 'clear polite Modern Standard Arabic' },
-  { id: 'zh_tw', label: '台灣繁體中文', bcp47: 'zh-TW', prompt: 'natural Traditional Chinese (Taiwan zh-TW)' }
-];
-document.querySelectorAll('[data-lang-count]').forEach(el => { el.textContent = String(LANGUAGES.length); });
-const _optTrans = document.getElementById('optVoiceModeTranslate');
-if (_optTrans) _optTrans.textContent = `語音即時翻譯（${LANGUAGES.length} 語）`;
-
-const STYLE_MAP = {
-  natural: '自然日常：順暢自然、不生硬、不誇張的台灣日常繁體中文口吻。',
-  casual_chat: '輕鬆聊天：親切口語、短句好讀、溫暖有溫度，適合 LINE 訊息或社群互動，絕不官腔。',
-  concise_bullets: '重點條列：去蕪存菁，若包含多個項目、清單或步驟，自動換行整理成清楚的條列或編號清單。',
-  polite_business: '禮貌商務：委婉得體、有禮貌、結構清楚，適合 Email、公事協調與正式請託。',
-  warm_explain: '溫暖好懂：用淺顯白話把複雜事情講清楚，口吻溫和有耐心，適合衛教、教學或跟長輩說明。',
-  medical_formal: '專業正式：精準、客觀、有條理的醫療與正式書面語氣，保留正確專業術語與英文縮寫。',
-  formal: '禮貌商務：委婉得體、有禮貌、結構清楚的台灣繁體中文書面語。',
-  casual: '輕鬆聊天：親切自然、輕鬆好讀的台灣繁體中文口語風格。',
-  concise: '重點條列：極度精簡、重點明確，必要時使用短句與條列。',
-  medical: '專業正式：台灣臨床醫療專業用語風格，精準保留醫學術語與數據單位。',
-};
-
-const HALLUCINATIONS = new Set([
-  '謝謝觀看', '感謝觀看', '謝謝收看', '感謝收看', '請訂閱', '訂閱頻道',
-  '字幕由社區提供', '字幕由amaraorg社區提供', '中文字幕', 'subtitlesbytheamaraorgcommunity',
-  'thankyouforwatching', 'thanksforwatching', 'pleasesubscribe', 'you'
-]);
-
-const GEMINI_LIVE_WS_URL = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
-const GEMINI_LIVE_MODELS = ['models/gemini-3.5-transcribe-live', 'models/gemini-3.8-live'];
-const SYNC_MAIN_FILENAME = 'typeless_tw_sync_v1.json';
-const SYNC_RELAY_FILENAME = 'typeless_tw_relay_v1.json';
-const DRIVE_FILES_URL = 'https://www.googleapis.com/drive/v3/files';
-const DRIVE_UPLOAD_URL = 'https://www.googleapis.com/upload/drive/v3/files';
-const GOOGLE_SCOPES = 'https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile';
-const OLD_DESKTOP_CLIENT_ID = '879841775357-rfthgl8r8f56krr2uh68tfbid3od9tui.apps.googleusercontent.com';
-const DEFAULT_GOOGLE_CLIENT_ID = '879841775357-9ed20q5rigk525tahr0cvd07bnk9mofr.apps.googleusercontent.com';
-
-// ---------- State & Storage ----------
-function loadWebGoogleClientId() {
-  const saved = (localStorage.getItem('ttw_google_client_id') || '').trim();
-  if (!saved || saved === OLD_DESKTOP_CLIENT_ID) return DEFAULT_GOOGLE_CLIENT_ID;
-  return saved;
-}
-const VALID_WEB_MODELS = new Set(['gemini-flash-latest', 'gemini-3.8-flash', 'gemini-flash-lite-latest', 'gemini-pro-latest']);
-function normalizeWebModel(m) {
-  const clean = String(m || '').trim();
-  return VALID_WEB_MODELS.has(clean) ? clean : 'gemini-flash-latest';
-}
-let isPublicPcMode = sessionStorage.getItem('ttw_public_pc') === '1' || localStorage.getItem('ttw_public_pc') === '1';
-let state = {
-  apiKey: sessionStorage.getItem('ttw_api_key_session') || localStorage.getItem('ttw_api_key') || '',
-  groqKey: sessionStorage.getItem('ttw_groq_key_session') || localStorage.getItem('ttw_groq_key') || '',
-  deepgramKey: sessionStorage.getItem('ttw_deepgram_key_session') || localStorage.getItem('ttw_deepgram_key') || '',
-  model: normalizeWebModel(localStorage.getItem('ttw_model')),
-  style: localStorage.getItem('ttw_style') || 'natural',
-  targetLang: localStorage.getItem('ttw_lang') || 'en',
-  customInst: localStorage.getItem('ttw_custom_inst') || '',
-  googleClientId: loadWebGoogleClientId(),
-  deviceId: localStorage.getItem('ttw_device_id') || ('WebApp-' + Math.random().toString(16).slice(2, 10)),
-  vocab: loadJson('ttw_vocab_v2', migrateOldVocab()),
-  snippets: loadJson('ttw_snippets_v2', []),
-  history: loadJson('ttw_history_v2', []),
-  lastOutput: '',
-  prevOutput: '',
-  pendingLearn: null,
-  googleToken: '',
-  googleEmail: ''
-};
-localStorage.setItem('ttw_device_id', state.deviceId);
-
-function loadJson(key, fallback) {
-  try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
-}
-function saveState() {
-  if (isPublicPcMode) {
-    sessionStorage.setItem('ttw_api_key_session', state.apiKey);
-    sessionStorage.setItem('ttw_groq_key_session', state.groqKey || '');
-    sessionStorage.setItem('ttw_deepgram_key_session', state.deepgramKey || '');
-    localStorage.removeItem('ttw_api_key');
-    localStorage.removeItem('ttw_groq_key');
-    localStorage.removeItem('ttw_deepgram_key');
-  } else if (!localStorage.getItem('ttw_api_key_enc')) {
-    localStorage.setItem('ttw_api_key', state.apiKey);
-    if (state.groqKey) localStorage.setItem('ttw_groq_key', state.groqKey); else localStorage.removeItem('ttw_groq_key');
-    if (state.deepgramKey) localStorage.setItem('ttw_deepgram_key', state.deepgramKey); else localStorage.removeItem('ttw_deepgram_key');
-    sessionStorage.removeItem('ttw_api_key_session');
-    sessionStorage.removeItem('ttw_groq_key_session');
-    sessionStorage.removeItem('ttw_deepgram_key_session');
-  }
-  localStorage.setItem('ttw_model', state.model);
-  localStorage.setItem('ttw_style', state.style);
-  localStorage.setItem('ttw_lang', state.targetLang);
-  localStorage.setItem('ttw_custom_inst', state.customInst);
-  localStorage.setItem('ttw_google_client_id', state.googleClientId);
-  localStorage.setItem('ttw_vocab_v2', JSON.stringify(state.vocab));
-  localStorage.setItem('ttw_snippets_v2', JSON.stringify(state.snippets));
-  localStorage.setItem('ttw_history_v2', JSON.stringify(state.history.slice(0, 500)));
-}
-
-async function _deriveAesKey(password, saltBytes) {
-  const enc = new TextEncoder();
-  const baseKey = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
-  return crypto.subtle.deriveKey(
-    { name: 'PBKDF2', salt: saltBytes, iterations: 100000, hash: 'SHA-256' },
-    baseKey,
-    { name: 'AES-GCM', length: 256 },
-    false,
-    ['encrypt', 'decrypt']
-  );
-}
-
-function validateWebApiKeys() {
-  const warnEl = document.getElementById('keyFormatWarn');
-  const gem = (document.getElementById('apiKeyInput')?.value || '').trim();
-  const groq = (document.getElementById('webGroqKeyInput')?.value || '').trim();
-  const dg = (document.getElementById('webDeepgramKeyInput')?.value || '').trim();
-  const errs = [];
-  if (gem && (gem.startsWith('gsk_') || gem.startsWith('sk-'))) {
-    errs.push('• Gemini API Key 應為 AIza 開頭（您似乎貼成了 Groq 或 OpenAI Key）');
-  }
-  if (groq && (groq.startsWith('AIza') || groq.startsWith('sk-'))) {
-    errs.push('• Groq Whisper Key 應為 gsk_ 開頭（您似乎貼成了 Gemini 或 OpenAI Key，會導致 HTTP 401）');
-  }
-  if (dg && (dg.startsWith('AIza') || dg.startsWith('gsk_') || dg.startsWith('sk-'))) {
-    errs.push('• Deepgram API Key 不應為 AIza / gsk_ / sk- 開頭（您似乎貼成了其他服務的金鑰）');
-  }
-  if (warnEl) {
-    if (errs.length) {
-      warnEl.style.display = 'block';
-      warnEl.innerHTML = '⚠️ <b>API Key 格式提醒（防 HTTP 401）：</b><br>' + errs.join('<br>');
-    } else {
-      warnEl.style.display = 'none';
-      warnEl.innerHTML = '';
-    }
-  }
-  return errs;
-}
-
-async function encryptWebApiKeyWithPassword() {
-  const rawKey = (document.getElementById('apiKeyInput')?.value || state.apiKey || '').trim();
-  const rawGroq = (document.getElementById('webGroqKeyInput')?.value || state.groqKey || '').trim();
-  const rawDg = (document.getElementById('webDeepgramKeyInput')?.value || state.deepgramKey || '').trim();
-  if (!rawKey && !rawGroq && !rawDg) { alert('請先填入至少一組 API Key 後再設定加密密碼。'); return; }
-  const pw = prompt('請設定一組短密碼來 AES-GCM 加密儲存所有 API Key（Gemini / Groq / Deepgram，別人開 F12 也只會看到亂碼）：');
-  if (!pw || !pw.trim()) return;
-  try {
-    const salt = crypto.getRandomValues(new Uint8Array(16));
-    const iv = crypto.getRandomValues(new Uint8Array(12));
-    const aesKey = await _deriveAesKey(pw.trim(), salt);
-    const bundle = JSON.stringify({ apiKey: rawKey, groqKey: rawGroq, deepgramKey: rawDg });
-    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aesKey, new TextEncoder().encode(bundle));
-    const pack = {
-      salt: btoa(String.fromCharCode(...salt)),
-      iv: btoa(String.fromCharCode(...iv)),
-      ct: btoa(String.fromCharCode(...new Uint8Array(ct)))
-    };
-    localStorage.setItem('ttw_api_key_enc', JSON.stringify(pack));
-    localStorage.removeItem('ttw_api_key');
-    localStorage.removeItem('ttw_groq_key');
-    localStorage.removeItem('ttw_deepgram_key');
-    sessionStorage.setItem('ttw_api_key_session', rawKey);
-    sessionStorage.setItem('ttw_groq_key_session', rawGroq);
-    sessionStorage.setItem('ttw_deepgram_key_session', rawDg);
-    state.apiKey = rawKey;
-    state.groqKey = rawGroq;
-    state.deepgramKey = rawDg;
-    const btn = document.getElementById('btnUnlockEncKey');
-    if (btn) btn.style.display = 'inline-flex';
-    alert('✅ 已使用 AES-GCM 256-bit 加密儲存所有 API Key！下次開啟網頁時輸入短密碼即可解鎖（忘記密碼可點「離開清除金鑰」重設）。');
-  } catch (e) {
-    alert('加密失敗：' + e.message);
-  }
-}
-
-async function unlockEncryptedWebKey() {
-  const rawPack = localStorage.getItem('ttw_api_key_enc');
-  if (!rawPack) return;
-  const pw = prompt('🔒 請輸入密碼以解鎖加密的 API Key（若忘記密碼請按取消，再點上方「離開清除金鑰」重設）：');
-  if (!pw) return;
-  try {
-    const pack = JSON.parse(rawPack);
-    const b2u = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
-    const aesKey = await _deriveAesKey(pw.trim(), b2u(pack.salt));
-    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b2u(pack.iv) }, aesKey, b2u(pack.ct));
-    const decoded = new TextDecoder().decode(pt).trim();
-    if (decoded.startsWith('{')) {
-      const obj = JSON.parse(decoded);
-      state.apiKey = (obj.apiKey || '').trim();
-      state.groqKey = (obj.groqKey || '').trim();
-      state.deepgramKey = (obj.deepgramKey || '').trim();
-    } else {
-      state.apiKey = decoded;
-    }
-    sessionStorage.setItem('ttw_api_key_session', state.apiKey);
-    sessionStorage.setItem('ttw_groq_key_session', state.groqKey);
-    sessionStorage.setItem('ttw_deepgram_key_session', state.deepgramKey);
-    if (document.getElementById('apiKeyInput')) document.getElementById('apiKeyInput').value = state.apiKey;
-    if (document.getElementById('webGroqKeyInput')) document.getElementById('webGroqKeyInput').value = state.groqKey;
-    if (document.getElementById('webDeepgramKeyInput')) document.getElementById('webDeepgramKeyInput').value = state.deepgramKey;
-    alert('✅ 已解鎖所有 API Key，可立即開始使用！');
-  } catch {
-    alert('❌ 密碼錯誤！若忘記密碼，可點上方「🔒 離開清除金鑰」安全清除後重新填入。');
-  }
-}
-
-function togglePublicPcMode() {
-  const chk = document.getElementById('chkPublicPcMode');
-  isPublicPcMode = !!(chk && chk.checked);
-  if (isPublicPcMode) {
-    sessionStorage.setItem('ttw_public_pc', '1');
-    localStorage.removeItem('ttw_api_key');
-    localStorage.removeItem('ttw_groq_key');
-    localStorage.removeItem('ttw_deepgram_key');
-    localStorage.removeItem('ttw_api_key_enc');
-    if (state.apiKey) sessionStorage.setItem('ttw_api_key_session', state.apiKey);
-    if (state.groqKey) sessionStorage.setItem('ttw_groq_key_session', state.groqKey);
-    if (state.deepgramKey) sessionStorage.setItem('ttw_deepgram_key_session', state.deepgramKey);
-    alert('🖥️ 已開啟公用電腦模式：所有 API Key 僅暫存於目前分頁記憶體，關閉分頁或瀏覽器即自動銷毀！');
-  } else {
-    sessionStorage.removeItem('ttw_public_pc');
-    localStorage.removeItem('ttw_public_pc');
-    saveState();
-  }
-}
-
-function wipeWebKeysAndData() {
-  if (!confirm('確定要立即清除此瀏覽器中的所有 API Key、加密金鑰、登入狀態與歷史紀錄嗎？（離開公用電腦前執行最安全）')) return;
-  state.apiKey = '';
-  state.groqKey = '';
-  state.deepgramKey = '';
-  state.history = [];
-  state.googleToken = '';
-  localStorage.removeItem('ttw_api_key');
-  localStorage.removeItem('ttw_groq_key');
-  localStorage.removeItem('ttw_deepgram_key');
-  localStorage.removeItem('ttw_api_key_enc');
-  localStorage.removeItem('ttw_history_v2');
-  sessionStorage.clear();
-  if (document.getElementById('apiKeyInput')) document.getElementById('apiKeyInput').value = '';
-  if (document.getElementById('webGroqKeyInput')) document.getElementById('webGroqKeyInput').value = '';
-  if (document.getElementById('webDeepgramKeyInput')) document.getElementById('webDeepgramKeyInput').value = '';
-  if (document.getElementById('voiceOutput')) document.getElementById('voiceOutput').value = '';
-  const btn = document.getElementById('btnUnlockEncKey');
-  if (btn) btn.style.display = 'none';
-  try { renderHistory(); } catch {}
-  alert('✅ 已安全抹除本瀏覽器所有 API Key 與紀錄！');
-}
-function migrateOldVocab() {
-  const old = (localStorage.getItem('ttw_vocab') || '').trim();
-  if (!old) return [];
-  return old.split(/\r?\n/).map(s => s.trim()).filter(Boolean).map(t => ({ term: t, aliases: '', category: '', updated_at: Date.now() }));
-}
-
-// ---------- Text Utilities (Synced with Windows & Android) ----------
-function normalizeCjkSpacing(text) {
-  if (!text) return '';
-  let s = String(text).replace(/\r\n/g, '\n').replace(/\r/g, '\n');
-  // Remove abnormal spaces between CJK chars or around CJK punctuation, preserve English word spaces & newlines
-  const cjk = '[\\u4e00-\\u9fff\\u3400-\\u4dbf\\uf900-\\ufaff]';
-  const cjkPunct = '[，。？！、：；（）「」『』《》〈〉【】—…]';
-  for (let i = 0; i < 3; i++) {
-    s = s.replace(new RegExp(`(${cjk})[ \\t\\u3000]+(${cjk})`, 'g'), '$1$2');
-    s = s.replace(new RegExp(`(${cjkPunct})[ \\t\\u3000]+(${cjk}|${cjkPunct})`, 'g'), '$1$2');
-    s = s.replace(new RegExp(`(${cjk}|${cjkPunct})[ \\t\\u3000]+(${cjkPunct})`, 'g'), '$1$2');
-  }
-  return s.replace(/([^\n \t])[ \t]{2,}/g, '$1 ').trim();
-}
-
-function filterHallucination(text) {
-  const clean = normalizeCjkSpacing(text);
-  if (!clean) return '';
-  const flat = clean.toLowerCase().replace(/[\s，。？！、：；,.?!'"()（）【】\-_]/g, '');
-  if (HALLUCINATIONS.has(flat)) return '';
-  return clean;
-}
-
-function joinTranscriptSegments(parts) {
-  let out = '';
-  for (const raw of parts) {
-    const seg = (raw || '').trim();
-    if (!seg) continue;
-    if (out) {
-      const last = out[out.length - 1], first = seg[0];
-      const asciiAlnum = c => /[A-Za-z0-9]/.test(c);
-      if ((asciiAlnum(last) && asciiAlnum(first)) || ('.?!,;:'.includes(last) && first.charCodeAt(0) < 128)) out += ' ';
-    }
-    out += seg;
-  }
-  return normalizeCjkSpacing(out);
-}
-
-function extractVocabCorrections(original, edited) {
-  const a = (original || '').trim(), b = (edited || '').trim();
-  if (!a || !b || a === b) return [];
-  let p = 0;
-  while (p < a.length && p < b.length && a[p] === b[p]) p++;
-  let sA = a.length - 1, sB = b.length - 1;
-  while (sA >= p && sB >= p && a[sA] === b[sB]) { sA--; sB--; }
-  const leftCtx = a.slice(Math.max(0, p - 1), p);
-  const rightCtx = a.slice(sA + 1, Math.min(a.length, sA + 2));
-  let wrong = a.slice(p, sA + 1).trim();
-  let right = b.slice(p, sB + 1).trim();
-  if (!wrong || !right || wrong === right) return [];
-  // Expand 1-char CJK replacement to include 1 neighbor char for meaningful term (e.g. 陳->程 => 陳小姐->程小姐)
-  if (wrong.length === 1 && right.length === 1 && /[\u4e00-\u9fff]/.test(wrong)) {
-    const extR = a.slice(sA + 1, Math.min(a.length, sA + 3)).replace(/[，。？！、：；\s].*$/, '');
-    if (extR) { wrong += extR; right += extR; }
-    else if (leftCtx && /[\u4e00-\u9fff]/.test(leftCtx)) { wrong = leftCtx + wrong; right = leftCtx + right; }
-  }
-  if (wrong.length > 14 || right.length > 14) return [];
-  return [[wrong, right]];
-}
-
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
-}
-
-function switchTab(id, btn) {
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('tab-' + id).classList.add('active');
-  if (btn) btn.classList.add('active');
-  if (id === 'sync') renderHistory();
-}
-
-function copyEl(id) {
-  const val = (document.getElementById(id).value || '').trim();
-  if (!val) return showToast('目前沒有可複製的文字');
-  navigator.clipboard.writeText(val).then(() => showToast('✅ 已複製到剪貼簿'));
-}
-
-function downloadTextFile(filename, content) {
-  if (!(content || '').trim()) return showToast('目前沒有可匯出的內容');
-  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = filename; a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-}
-
-let currentSuiSiannAudio = null;
-function extractTailoForTts(text) {
-  const lines = String(text || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-  for (let i = lines.length - 1; i >= 0; i--) {
-    if (/[A-Za-z]/.test(lines[i])) return lines[i].replace(/^[0-9.\-•*)\]\s：:、，]+/, '').trim();
-  }
-  return '';
-}
-function playSuiSiannTailo(tailoText) {
-  const clean = (tailoText || '').trim();
-  if (!clean) return showToast('找不到臺羅拼音，請先選擇「🇹🇼 台灣台語」翻譯再播放');
-  if (currentSuiSiannAudio) { try { currentSuiSiannAudio.pause(); } catch {} }
-  const matched = clean.match(/[^.?!;。？！；]+[.?!;。？！；]*/g);
-  const queue = (matched ? matched.map(s => s.trim()).filter(Boolean) : []).length ? matched.map(s => s.trim()).filter(Boolean) : [clean];
-  let idx = 0;
-  showToast('🔊 正在以「媠聲」播放台語發音...');
-  const a = currentSuiSiannAudio || new Audio();
-  currentSuiSiannAudio = a;
-  const playNext = () => {
-    if (idx >= queue.length) return;
-    a.src = `https://hapsing.ithuan.tw/bangtsam?taibun=${encodeURIComponent(queue[idx++])}`;
-    a.onended = playNext;
-    a.onerror = () => showToast('❌ 媠聲語音暫時無法播放，請稍後再試');
-    a.play().catch(() => showToast('❌ 瀏覽器阻擋自動播放，請再點一次朗讀'));
-  };
-  playNext();
-}
-function speakVoiceOutput() {
-  const txt = (document.getElementById('voiceOutput').value || '').trim();
-  if (!txt) return showToast('目前沒有可朗讀的文字');
-  const mode = document.getElementById('voiceMode').value;
-  const langId = mode === 'translate' ? document.getElementById('targetLang').value : 'zh_tw';
-  if (langId === 'nan_tw' || langId === 'taiwanese') {
-    const tailo = extractTailoForTts(txt);
-    if (tailo) return playSuiSiannTailo(tailo);
-  }
-  speakText(txt, langId);
-}
-function speakText(text, langId, rate = 1.0) {
-  if (!text) return;
-  if (langId === 'nan_tw' || langId === 'taiwanese') {
-    const tailo = extractTailoForTts(text) || text.trim();
-    return playSuiSiannTailo(tailo);
-  }
-  if (!('speechSynthesis' in window)) return;
-  const info = LANGUAGES.find(l => l.id === langId) || LANGUAGES[0];
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text.trim());
-  u.lang = info.bcp47;
-  u.rate = Math.max(0.5, Math.min(1.5, Number(rate) || 1.0));
-  window.speechSynthesis.speak(u);
-}
-
-function blobToBase64(blob) {
-  return new Promise((resolve, reject) => {
-    const r = new FileReader();
-    r.onloadend = () => resolve(String(r.result).split(',')[1]);
-    r.onerror = reject;
-    r.readAsDataURL(blob);
-  });
-}
-
-// Gemini SSE, Live WS, Voice Recording & Interpreter moved to voice-engine.js
-
-// ---------- Vocab & Snippets ----------
-function upsertVocab(term, aliases = '', category = '') {
-  const clean = term.trim();
-  if (!clean) return;
-  const key = clean.toLowerCase();
-  const idx = state.vocab.findIndex(v => v.term.toLowerCase() === key);
-  if (idx >= 0) {
-    const ex = state.vocab[idx];
-    const aSet = new Set((ex.aliases || '').split(/[,，、]/).map(s => s.trim()).filter(Boolean));
-    aliases.split(/[,，、]/).map(s => s.trim()).filter(Boolean).forEach(a => aSet.add(a));
-    ex.aliases = Array.from(aSet).join('、');
-    if (category && !ex.category) ex.category = category;
-    ex.updated_at = Date.now();
-  } else {
-    state.vocab.unshift({ term: clean, aliases: aliases.trim(), category: category.trim(), updated_at: Date.now() });
-  }
-  saveState(); renderVocabAndSnippets();
-}
-function addVocabItem() {
-  const t = document.getElementById('vTerm'), a = document.getElementById('vAliases'), c = document.getElementById('vCat');
-  if (!t.value.trim()) return showToast('請輸入專有名詞');
-  upsertVocab(t.value, a.value, c.value);
-  t.value = ''; a.value = ''; c.value = '';
-  showToast('✅ 已加入個人詞庫');
-}
-function deleteVocabItem(i) { state.vocab.splice(i, 1); saveState(); renderVocabAndSnippets(); }
-
-function addSnippetItem() {
-  const tr = document.getElementById('snTrigger'), ct = document.getElementById('snContent');
-  if (!tr.value.trim() || !ct.value.trim()) return showToast('請輸入觸發詞與展開內容');
-  state.snippets.unshift({ trigger: tr.value.trim(), content: ct.value.trim(), updated_at: Date.now() });
-  tr.value = ''; ct.value = '';
-  saveState(); renderVocabAndSnippets(); showToast('✅ 已新增常用片語');
-}
-function deleteSnippetItem(i) { state.snippets.splice(i, 1); saveState(); renderVocabAndSnippets(); }
-function expandSnippetVariables(txt) {
-  const now = new Date();
-  const wk = ['日', '一', '二', '三', '四', '五', '六'];
-  const fmt = d => `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
-  const tmr = new Date(now.getTime() + 86400000);
-  const nextWk = new Date(now.getTime() + 7 * 86400000);
-  const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-  return String(txt || '')
-    .replace(/\{今天日期\}|\{date\}/g, fmt(now))
-    .replace(/\{明天日期\}/g, fmt(tmr))
-    .replace(/\{下週同日\}|\{next_week\}/g, fmt(nextWk))
-    .replace(/\{星期幾\}|\{weekday\}/g, `星期${wk[now.getDay()]}`)
-    .replace(/\{現在時間\}|\{time\}/g, hhmm);
-}
-function insertSnippet(i) {
-  const sn = state.snippets[i]; if (!sn) return;
-  const out = document.getElementById('voiceOutput');
-  state.prevOutput = out.value;
-  const expanded = expandSnippetVariables(sn.content);
-  out.value = out.value ? (out.value + '\n' + expanded) : expanded;
-  showToast(`⚡ 已插入片語「${sn.trigger}」`);
-}
-
-function editVocabItem(i) {
-  const v = state.vocab[i];
-  if (!v) return;
-  document.getElementById('vTerm').value = v.term || '';
-  document.getElementById('vAliases').value = v.aliases || '';
-  document.getElementById('vCat').value = v.category || '';
-  document.getElementById('vTerm').focus();
-  showToast(`已帶入「${v.term}」，修改後按新增即可更新`);
-}
-function copySnippetContent(i) {
-  const sn = state.snippets[i];
-  if (!sn) return;
-  const expanded = expandSnippetVariables(sn.content);
-  navigator.clipboard.writeText(expanded).then(() => showToast(`已複製片語「${sn.trigger}」`));
-}
-function updateCloudSummaryCounts() {
-  const el = document.getElementById('cloudSummaryCounts');
-  if (!el) return;
-  el.textContent = `詞庫 ${(state.vocab || []).length} 筆 · 片語 ${(state.snippets || []).length} 筆 · 紀錄 ${(state.history || []).length} 筆`;
-}
-
-function renderVocabAndSnippets() {
-  const vl = document.getElementById('vocabList');
-  if (!state.vocab.length) {
-    vl.innerHTML = '<span class="hint">尚無自訂詞庫，可於上方新增或由「自動學習」一鍵加入。</span>';
-  } else {
-    const groups = new Map();
-    state.vocab.forEach((v, i) => {
-      const cat = String(v.category || '').trim() || '未分類';
-      if (!groups.has(cat)) groups.set(cat, []);
-      groups.get(cat).push({ v, i });
-    });
-    vl.innerHTML = Array.from(groups.entries()).map(([cat, items]) =>
-      `<div class="vocab-group"><div class="vocab-group-hdr">${esc(cat)} · ${items.length}</div><div class="pill-list">${items.map(({ v, i }) =>
-        `<span class="chip clickable" onclick="editVocabItem(${i})" title="點擊帶入上方編輯">${esc(v.term)}<button class="chip-x" type="button" onclick="event.stopPropagation();deleteVocabItem(${i})" aria-label="刪除">×</button></span>`
-      ).join('')}</div></div>`
-    ).join('');
-  }
-
-  const sl = document.getElementById('snippetList');
-  sl.innerHTML = state.snippets.length ? state.snippets.map((s, i) =>
-    `<div class="snippet-card"><div class="snippet-body"><div class="snippet-trigger">${esc(s.trigger)}</div><div class="snippet-preview">${esc(s.content)}</div></div><div class="snippet-actions"><button class="btn btn-sm btn-outline" type="button" onclick="copySnippetContent(${i})">複製</button><button class="chip-x" type="button" onclick="deleteSnippetItem(${i})" aria-label="刪除">×</button></div></div>`
-  ).join('') : '<span class="hint">尚無常用片語。</span>';
-
-  const qb = document.getElementById('quickSnippetsBar');
-  if (qb) {
-    qb.innerHTML = state.snippets.slice(0, 8).map((s, i) =>
-      `<button class="btn btn-sm btn-outline" onclick="insertSnippet(${i})">${esc(s.trigger)}</button>`
-    ).join('');
-  }
-  updateCloudSummaryCounts();
-}
-
-function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
-
-// ---------- History & Backup JSON ----------
-function replayHistoryItem(idx) {
-  const h = state.history[idx];
-  if (!h || !h.output_text) return;
-  const m = String(h.mode || '');
-  const langId = m.startsWith('translate:') ? m.slice('translate:'.length) : 'zh_tw';
-  speakText(h.output_text, langId);
-}
-
-let _histUndoSnapshot = null;
-function showHistoryUndo(msg) {
-  const b = document.getElementById('histUndoBanner');
-  const t = document.getElementById('histUndoText');
-  if (t) t.textContent = msg;
-  if (b) b.classList.add('show');
-}
-function dismissHistoryUndo() {
-  _histUndoSnapshot = null;
-  document.getElementById('histUndoBanner')?.classList.remove('show');
-}
-function undoHistoryDelete() {
-  if (!_histUndoSnapshot) return;
-  state.history = _histUndoSnapshot.slice();
-  _histUndoSnapshot = null;
-  document.getElementById('histUndoBanner')?.classList.remove('show');
-  saveState(); renderHistory(); showToast('已復原歷史紀錄');
-}
-function deleteHistoryItem(idx) {
-  if (idx < 0 || idx >= state.history.length) return;
-  _histUndoSnapshot = state.history.slice();
-  state.history.splice(idx, 1);
-  saveState(); renderHistory();
-  showHistoryUndo('已刪除 1 筆歷史紀錄');
-}
-function toggleStarHistory(idx) {
-  const h = state.history[idx];
-  if (!h) return;
-  h.starred = !h.starred;
-  saveState(); renderHistory();
-}
-function addHistoryToVocab(idx) {
-  const h = state.history[idx];
-  if (!h || !h.output_text) return;
-  const txt = h.output_text.trim();
-  if (txt.length <= 24) {
-    upsertVocab(txt);
-    showToast(`已加入詞庫「${txt}」`);
-  } else {
-    document.getElementById('vTerm').value = txt.slice(0, 40);
-    const vocabBtn = document.querySelector(".tab-btn[onclick*=\"switchTab('vocab'\"]");
-    if (vocabBtn) switchTab('vocab', vocabBtn);
-    document.getElementById('vTerm').focus();
-    showToast('已帶入詞庫輸入框，可精簡後儲存');
-  }
-}
-
-const SVG_TRASH = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
-const SVG_STAR_OUTLINE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
-const SVG_STAR_FILLED = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
-
-function renderHistory() {
-  const q = (document.getElementById('histSearch').value || '').trim().toLowerCase();
-  const list = state.history.filter(h => !q || (h.output_text || '').toLowerCase().includes(q));
-  const totalChars = state.history.reduce((s, h) => s + (h.output_text || '').length, 0);
-  document.getElementById('statCount').textContent = state.history.length;
-  document.getElementById('statChars').textContent = totalChars.toLocaleString();
-  document.getElementById('statSaved').textContent = `${Math.round(totalChars / 45)} 分`;
-  updateCloudSummaryCounts();
-  const box = document.getElementById('historyList');
-  box.innerHTML = list.length ? list.slice(0, 40).map((h) => {
-    const idx = state.history.indexOf(h);
-    const starCls = h.starred ? 'icon-btn starred' : 'icon-btn';
-    const starIcon = h.starred ? SVG_STAR_FILLED : SVG_STAR_OUTLINE;
-    return `<div class="hist-item"><div class="hist-meta"><span>${esc(h.created_at)} · ${esc(h.mode)}</span><div class="hist-actions"><button class="btn btn-sm btn-outline" style="padding:3px 8px;" onclick="replayHistoryItem(${idx})">重播</button><button class="btn btn-sm btn-outline" style="padding:3px 8px;" onclick="openShadowFromHistory(${idx})">跟讀</button><button class="btn btn-sm btn-outline" style="padding:3px 8px;" onclick="openRewriteFromHistory(${idx})">再潤飾</button><button class="btn btn-sm btn-outline" style="padding:3px 8px;" onclick="addHistoryToVocab(${idx})">加詞庫</button><button class="btn btn-sm btn-outline" style="padding:3px 8px;" onclick="navigator.clipboard.writeText(state.history[${idx}].output_text).then(()=>showToast('已複製'))">複製</button><button class="icon-btn trash" onclick="deleteHistoryItem(${idx})" title="刪除此筆紀錄" aria-label="刪除">${SVG_TRASH}</button><button class="${starCls}" onclick="toggleStarHistory(${idx})" title="星號收藏（風格學習）" aria-label="星號收藏">${starIcon}</button></div></div><div style="white-space:pre-wrap;font-size:13.5px;color:var(--text);">${esc(h.output_text)}</div></div>`;
-  }).join('') : '<p class="hint">尚無歷史紀錄。</p>';
-}
-function exportHistoryMd() {
-  const txt = state.history.map(h => `### ${h.created_at} (${h.mode})\n${h.output_text}`).join('\n\n');
-  downloadTextFile('TypelessTW_歷史紀錄.md', txt);
-}
-function deduplicateHistory() {
-  if (!Array.isArray(state.history) || state.history.length <= 1) {
-    showToast('目前沒有重複紀錄');
-    return;
-  }
-  const seen = new Set();
-  const kept = [];
-  for (const h of state.history) {
-    const key = String(h && h.output_text || '').trim();
-    if (!key) { kept.push(h); continue; }
-    if (!seen.has(key)) {
-      seen.add(key);
-      kept.push(h);
-    }
-  }
-  const removed = state.history.length - kept.length;
-  if (removed > 0) {
-    state.history = kept;
-    saveState();
-    renderHistory();
-    showToast(`✅ 已清除 ${removed} 筆重複紀錄`);
-  } else {
-    showToast('目前沒有重複紀錄');
-  }
-}
-function clearHistory() {
-  if (!state.history.length) return showToast('目前沒有歷史紀錄');
-  if (!confirm(`確定要清空全部 ${state.history.length} 筆本機歷史紀錄嗎？（清空後仍可按「復原」還原）`)) return;
-  _histUndoSnapshot = state.history.slice();
-  const cnt = state.history.length;
-  state.history = []; saveState(); renderHistory();
-  showHistoryUndo(`已清空 ${cnt} 筆歷史紀錄`);
-}
-
-function exportBackupJson() {
-  const payload = {
-    schema_version: 1,
-    exported_at: Date.now(),
-    provider: 'gemini',
-    providers: { gemini: { api_key: state.apiKey, model: state.model, base_url: '' } },
-    style_preset: state.style,
-    polish_level: state.polishLevel || 'medium',
-    translate_target_lang: state.targetLang,
-    custom_instruction: state.customInst,
-    vocab: state.vocab,
-    snippets: state.snippets
-  };
-  downloadTextFile('typeless_tw_backup.json', JSON.stringify(payload, null, 2));
-}
-function importBackupJson(ev) {
-  const f = ev.target.files[0]; if (!f) return;
-  const r = new FileReader();
-  r.onload = () => {
-    try {
-      const obj = JSON.parse(r.result);
-      const ss = obj.shared_settings || obj;
-      const gKey = ss.providers?.gemini?.api_key || obj.api_key;
-      if (gKey) state.apiKey = gKey;
-      if (ss.providers?.gemini?.model) state.model = normalizeWebModel(ss.providers.gemini.model);
-      if (ss.style_preset) state.style = ss.style_preset;
-      if (ss.polish_level && ['verbatim','light','medium','heavy'].includes(ss.polish_level)) state.polishLevel = ss.polish_level;
-      if (ss.translate_target_lang) state.targetLang = ss.translate_target_lang;
-      if (typeof ss.custom_instruction === 'string') state.customInst = ss.custom_instruction;
-      if (Array.isArray(obj.vocab)) obj.vocab.forEach(v => upsertVocab(v.term || '', v.aliases || '', v.category || ''));
-      if (Array.isArray(obj.snippets)) {
-        const ex = new Set(state.snippets.map(s => s.trigger));
-        obj.snippets.forEach(s => { if (s.trigger && !ex.has(s.trigger)) state.snippets.push(s); });
-      }
-      saveState(); syncUiFromState(); renderVocabAndSnippets();
-      showToast(`✅ 匯入成功！目前詞庫共 ${state.vocab.length} 筆`);
-    } catch (e) { showToast('❌ 備份檔格式錯誤：' + e.message); }
-  };
-  r.readAsText(f);
-}
-
-// Google Drive AppData Sync & Relay moved to cloud-sync.js
-
-// ---------- Init & Settings ----------
-function saveSettings() {
-  const keyErrs = validateWebApiKeys();
-  if (keyErrs.length && !confirm('⚠️ 偵測到 API Key 格式可能貼錯欄位：\n\n' + keyErrs.join('\n') + '\n\n建議按「取消」修正，確定仍要強制儲存嗎？')) {
-    return;
-  }
-  state.apiKey = document.getElementById('apiKeyInput').value.trim();
-  state.groqKey = (document.getElementById('webGroqKeyInput')?.value || '').trim();
-  state.deepgramKey = (document.getElementById('webDeepgramKeyInput')?.value || '').trim();
-  state.model = document.getElementById('modelSelect').value;
-  state.style = document.getElementById('stylePreset').value;
-  state.polishLevel = document.getElementById('polishLevel').value || 'medium';
-  localStorage.setItem('ttw_polish_level', state.polishLevel);
-  state.targetLang = document.getElementById('targetLang').value;
-  state.customInst = document.getElementById('customInstInput').value;
-  state.googleClientId = document.getElementById('googleClientIdInput').value.trim() || DEFAULT_GOOGLE_CLIENT_ID;
-  state.settingsUpdatedAt = Date.now();
-  saveState();
-  document.getElementById('settingsStatus').className = 'status ok';
-  document.getElementById('settingsStatus').textContent = '✅ 設定已儲存！';
-  showToast('✅ 設定已儲存');
-}
-
-function syncUiFromState() {
-  document.getElementById('apiKeyInput').value = state.apiKey;
-  if (document.getElementById('webGroqKeyInput')) document.getElementById('webGroqKeyInput').value = state.groqKey || '';
-  if (document.getElementById('webDeepgramKeyInput')) document.getElementById('webDeepgramKeyInput').value = state.deepgramKey || '';
-  validateWebApiKeys();
-  if (document.getElementById('chkPublicPcMode')) document.getElementById('chkPublicPcMode').checked = isPublicPcMode;
-  if (document.getElementById('btnUnlockEncKey')) {
-    document.getElementById('btnUnlockEncKey').style.display = localStorage.getItem('ttw_api_key_enc') ? 'inline-flex' : 'none';
-  }
-  document.getElementById('modelSelect').value = normalizeWebModel(state.model);
-  document.getElementById('stylePreset').value = state.style;
-  const plEl = document.getElementById('polishLevel');
-  if (plEl) plEl.value = state.polishLevel || localStorage.getItem('ttw_polish_level') || 'medium';
-  document.getElementById('targetLang').value = state.targetLang;
-  document.getElementById('customInstInput').value = state.customInst;
-  document.getElementById('googleClientIdInput').value = state.googleClientId;
-  document.getElementById('chkAutoSpeak').checked = localStorage.getItem('ttw_auto_speak') === '1';
-  const chkW = document.getElementById('chkWhisperMode');
-  if (chkW) chkW.checked = localStorage.getItem('ttw_whisper_mode') === '1';
-}
-
-// Populate languages
-for (const selId of ['targetLang', 'interpLang']) {
-  const sel = document.getElementById(selId);
-  LANGUAGES.forEach(l => {
-    const opt = document.createElement('option');
-    opt.value = l.id; opt.textContent = l.label;
-    sel.appendChild(opt);
-  });
-}
-syncUiFromState();
-renderVocabAndSnippets();
-renderHistory();
-
-// Dark Mode & 2-Step Onboarding Wizard
-function applyWebTheme(theme) {
-  const effective = theme === 'dark' ? 'dark' : 'light';
-  document.documentElement.setAttribute('data-theme', effective);
-  const meta = document.getElementById('metaThemeColor');
-  if (meta) meta.setAttribute('content', effective === 'dark' ? '#141923' : '#ffffff');
-  const btn = document.getElementById('hdrThemeBtn');
-  if (btn) btn.textContent = effective === 'dark' ? '淺色模式' : '深色模式';
-}
-function toggleWebTheme() {
-  const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-  const next = cur === 'dark' ? 'light' : 'dark';
-  localStorage.setItem('ttw_web_theme', next);
-  applyWebTheme(next);
-}
-function openWebOnboarding() {
-  const inp = document.getElementById('onboardKeyInput');
-  if (inp) inp.value = state.apiKey || '';
-  document.getElementById('onboardModal')?.classList.add('show');
-}
-function closeWebOnboarding(saveKey) {
-  if (saveKey) {
-    const k = (document.getElementById('onboardKeyInput')?.value || '').trim();
-    if (k) {
-      state.apiKey = k;
-      saveState();
-      syncUiFromState();
-      showToast('金鑰已儲存，可以開始說話了');
-    }
-  }
-  localStorage.setItem('ttw_web_onboard_done', '1');
-  document.getElementById('onboardModal')?.classList.remove('show');
-}
-(function initThemeAndOnboard() {
-  const saved = localStorage.getItem('ttw_web_theme');
-  const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-  applyWebTheme(saved || (mq && mq.matches ? 'dark' : 'light'));
-  if (mq && mq.addEventListener) {
-    mq.addEventListener('change', (e) => {
-      if (!localStorage.getItem('ttw_web_theme')) applyWebTheme(e.matches ? 'dark' : 'light');
-    });
-  }
-  if (!state.apiKey && !localStorage.getItem('ttw_web_onboard_done')) {
-    setTimeout(openWebOnboarding, 400);
-  }
-})();
-
-// Keyboard shortcut Alt+Space
-document.addEventListener('keydown', e => {
-  if (e.altKey && e.code === 'Space') {
-    e.preventDefault();
-    if (document.getElementById('tab-voice').classList.contains('active')) toggleVoiceRecord();
-  }
-});
-
-// ---------- Shadowing / Pronunciation Coach (跟讀練習) ----------
-let _shadowTarget = '';
-let _shadowLang = 'en';
-let _shadowRec = null;
-let _shadowStream = null;
-let _shadowChunks = [];
-let _shadowAudioUrl = null;
-let _shadowAudioEl = null;
-
-function openShadowCoach(text, langId) {
-  const clean = (text || '').trim();
-  if (!clean) return showToast('目前沒有可供跟讀的文字');
-  _shadowTarget = clean;
-  _shadowLang = langId || 'en';
-  document.getElementById('shadowTargetText').textContent = clean;
-  document.getElementById('shadowStatus').textContent = '先聽一次標準發音，再點「開始跟讀錄音」照著念，完成後立即進行 AI 發音評分。';
-  document.getElementById('shadowResult').innerHTML = '完成跟讀後會顯示：<b>總分 / 準確 / 流暢 / 語調</b>、逐字紅綠燈標記（<span style="color:#16a34a;font-weight:700;">綠＝清楚</span>、<span style="color:#d97706;font-weight:700;">黃＝接近</span>、<span style="color:#dc2626;font-weight:700;">紅＝加強</span>）與繁體中文嘴型建議。';
-  const mineBtn = document.getElementById('btnShadowMine');
-  mineBtn.disabled = true;
-  mineBtn.style.opacity = '0.45';
-  const recBtn = document.getElementById('btnShadowRec');
-  recBtn.textContent = '開始跟讀錄音';
-  recBtn.className = 'btn btn-primary';
-  document.getElementById('shadowModal').classList.add('show');
-}
-function openShadowFromVoice() {
-  const txt = (document.getElementById('voiceOutput').value || '').trim();
-  const mode = document.getElementById('voiceMode').value;
-  const langId = mode === 'translate' ? document.getElementById('targetLang').value : 'zh_tw';
-  openShadowCoach(txt, langId);
-}
-function openShadowFromHistory(idx) {
-  const h = state.history[idx];
-  if (!h) return;
-  const m = String(h.mode || '');
-  const langId = m.startsWith('translate:') ? m.split(':')[1] : (m === 'translate' ? (document.getElementById('targetLang').value || 'en') : 'zh_tw');
-  openShadowCoach(h.output_text, langId);
-}
-function closeShadowCoach() {
-  try { if (_shadowRec && _shadowRec.state === 'recording') _shadowRec.stop(); } catch (_) {}
-  try { _shadowStream?.getTracks().forEach(t => t.stop()); } catch (_) {}
-  try { _shadowAudioEl?.pause(); } catch (_) {}
-  try { window.speechSynthesis?.cancel(); } catch (_) {}
-  _shadowRec = null; _shadowStream = null;
-  document.getElementById('shadowModal').classList.remove('show');
-}
-function playShadowRef(rate) {
-  try { _shadowAudioEl?.pause(); } catch (_) {}
-  speakText(_shadowTarget, _shadowLang, rate);
-  document.getElementById('shadowStatus').textContent = rate < 1 ? '正在播放 0.75x 慢速示範...' : '正在播放 1.0x 標準示範...';
-}
-function playShadowMine() {
-  if (!_shadowAudioUrl) return;
-  try { window.speechSynthesis?.cancel(); } catch (_) {}
-  try { _shadowAudioEl?.pause(); } catch (_) {}
-  _shadowAudioEl = new Audio(_shadowAudioUrl);
-  _shadowAudioEl.play().catch(() => showToast('無法播放錄音'));
-  document.getElementById('shadowStatus').textContent = '正在重播你剛剛的跟讀錄音（可與標準發音 A/B 對照）...';
-}
-async function toggleShadowRecord() {
-  const recBtn = document.getElementById('btnShadowRec');
-  const statusEl = document.getElementById('shadowStatus');
-  if (_shadowRec && _shadowRec.state === 'recording') {
-    _shadowRec.stop();
-    recBtn.textContent = '開始跟讀錄音';
-    recBtn.className = 'btn btn-primary';
-    return;
-  }
-  try { window.speechSynthesis?.cancel(); } catch (_) {}
-  try { _shadowAudioEl?.pause(); } catch (_) {}
-  try {
-    _shadowStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    const mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : (MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '');
-    _shadowRec = mime ? new MediaRecorder(_shadowStream, { mimeType: mime }) : new MediaRecorder(_shadowStream);
-    _shadowChunks = [];
-    _shadowRec.ondataavailable = e => { if (e.data && e.data.size > 0) _shadowChunks.push(e.data); };
-    _shadowRec.onstop = async () => {
-      try { _shadowStream?.getTracks().forEach(t => t.stop()); } catch (_) {}
-      _shadowStream = null;
-      const blob = new Blob(_shadowChunks, { type: _shadowRec?.mimeType || 'audio/webm' });
-      if (blob.size < 800) { statusEl.textContent = '錄音時間過短，請唸完整句後再停止。'; return; }
-      if (_shadowAudioUrl) URL.revokeObjectURL(_shadowAudioUrl);
-      _shadowAudioUrl = URL.createObjectURL(blob);
-      const mineBtn = document.getElementById('btnShadowMine');
-      mineBtn.disabled = false; mineBtn.style.opacity = '1';
-      await evaluateShadowBlob(blob);
-    };
-    _shadowRec.start();
-    recBtn.textContent = '停止錄音並進行 AI 發音評分';
-    recBtn.className = 'btn btn-danger';
-    statusEl.textContent = '正在錄音中... 請自然唸出上方句子，唸完再按一次按鈕。';
-  } catch (err) {
-    statusEl.textContent = '無法啟動麥克風：' + (err.message || err);
-  }
-}
-async function evaluateShadowBlob(blob) {
-  const statusEl = document.getElementById('shadowStatus');
-  const resEl = document.getElementById('shadowResult');
-  const recBtn = document.getElementById('btnShadowRec');
-  const apiKey = (state.apiKey || '').trim();
-  if (!apiKey) {
-    statusEl.textContent = '已錄下你的聲音（可點「聽我的錄音」對照）；填入 Gemini API Key 後即可啟用 AI 評分。';
-    return;
-  }
-  recBtn.disabled = true;
-  statusEl.textContent = 'Gemini 正在仔細聆聽你的發音、重音與語調...';
-  try {
-    const b64 = await blobToBase64(blob);
-    const mimeClean = (blob.type || 'audio/webm').split(';')[0];
-    const langObj = LANGUAGES.find(l => l.id === _shadowLang) || LANGUAGES[0];
-    const model = (state.model && state.model.includes('gemini')) ? state.model : 'gemini-flash-latest';
-    const sysPrompt = '你是一位嚴格但親切的母語級外語發音教練，擅長教導台灣學習者改善口音、連音、重音與語調。請直接聆聽附檔原始錄音並嚴格只回傳單一 JSON：{"score":0到100,"accuracy":0到100,"fluency":0到100,"intonation":0到100,"heard":"實際聽到的內容","words":[{"text":"單字","status":"good|warn|bad","note":"10字內繁中提示"}],"tips":["給台灣學習者的嘴型/重音修正建議"],"summary":"簡短繁中總評"}。';
-    const userPrompt = `目標語言：${langObj.label}\n目標句子：\n${_shadowTarget}\n\n請聆聽錄音並回傳 JSON 發音診斷。`;
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-    const resp = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: sysPrompt }] },
-        contents: [{ role: 'user', parts: [{ text: userPrompt }, { inlineData: { mimeType: mimeClean, data: b64 } }] }],
-        generationConfig: { temperature: 0.15, responseMimeType: 'application/json' },
-      }),
-    });
-    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    const data = await resp.json();
-    const raw = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
-    const sIdx = raw.indexOf('{'), eIdx = raw.lastIndexOf('}');
-    const obj = JSON.parse(sIdx >= 0 && eIdx > sIdx ? raw.slice(sIdx, eIdx + 1) : raw);
-    const score = Math.max(0, Math.min(100, Math.round(Number(obj.score || 0))));
-    const acc = Math.round(Number(obj.accuracy ?? score));
-    const flu = Math.round(Number(obj.fluency ?? score));
-    const into = Math.round(Number(obj.intonation ?? score));
-    const scColor = score >= 85 ? '#16a34a' : (score >= 65 ? '#d97706' : '#dc2626');
-    const notes = [];
-    const wordsHtml = (obj.words || []).map(w => {
-      const st = String(w.status || 'good').toLowerCase();
-      const cls = st === 'good' ? 'shadow-w-good' : (st === 'warn' ? 'shadow-w-warn' : 'shadow-w-bad');
-      if (w.note && st !== 'good') notes.push(`<li><b>${esc(w.text)}</b>：${esc(w.note)}</li>`);
-      return `<span class="shadow-word ${cls}">${esc(w.text)}</span>`;
-    }).join('');
-    const tipsHtml = (obj.tips || []).map(t => `<li>${esc(t)}</li>`).join('');
-    resEl.innerHTML =
-      `<div style="margin-bottom:8px;"><span style="font-size:26px;font-weight:800;color:${scColor};">${score}</span> <span style="opacity:.7;font-size:12.5px;">/ 100 · 準確 ${acc} · 流暢 ${flu} · 語調 ${into}</span></div>` +
-      `<div style="margin:6px 0;line-height:1.9;">${wordsHtml}</div>` +
-      (obj.heard ? `<div style="font-size:12px;opacity:.75;margin-top:6px;">AI 實際聽到：${esc(obj.heard)}</div>` : '') +
-      (obj.summary ? `<div style="margin-top:8px;font-weight:700;">${esc(obj.summary)}</div>` : '') +
-      (notes.length ? `<div style="margin-top:8px;font-weight:700;">重點單字提醒</div><ul style="margin:4px 0 0 18px;">${notes.join('')}</ul>` : '') +
-      (tipsHtml ? `<div style="margin-top:8px;font-weight:700;">發音與語調建議</div><ul style="margin:4px 0 0 18px;">${tipsHtml}</ul>` : '');
-    statusEl.textContent = `評分完成！總分 ${score} 分 — 可點「聽我的錄音」對照標準音後再挑戰。`;
-  } catch (err) {
-    statusEl.textContent = 'AI 評分失敗：' + (err.message || err);
-  } finally {
-    recBtn.disabled = false;
-  }
-}
-
-// ---------- History Rewrite & Custom Language Translation (歷史再潤飾／自訂任意語言翻譯) ----------
-function openRewriteFromHistory(idx) {
-  const h = state.history[idx];
-  if (!h || !h.output_text) return;
-  if (!state.apiKey) return showToast('請先在「同步／設定」填入 Gemini API Key');
-  document.getElementById('rwOrigText').value = h.output_text;
-  document.getElementById('rwResultText').value = '';
-  document.getElementById('rwStatus').textContent = '選擇潤飾方式或指定任意翻譯語言後，點擊「開始 AI 改寫」。';
-  const langSel = document.getElementById('rwLangSelect');
-  if (langSel && !langSel.options.length) {
-    LANGUAGES.forEach(l => {
-      const o = document.createElement('option');
-      o.value = l.id; o.textContent = l.label;
-      langSel.appendChild(o);
-    });
-  }
-  if (langSel) langSel.value = state.targetLang || 'en';
-  document.getElementById('rwCustomLangInput').value = '';
-  syncRewriteLangRow();
-  document.getElementById('rewriteModal').classList.add('show');
-}
-function closeRewriteModal() {
-  document.getElementById('rewriteModal')?.classList.remove('show');
-}
-function syncRewriteLangRow() {
-  const isTrans = document.getElementById('rwActionSelect')?.value === 'translate';
-  const row = document.getElementById('rwLangRow');
-  if (row) row.style.display = isTrans ? 'flex' : 'none';
-}
-async function runHistoryRewrite() {
-  const src = (document.getElementById('rwOrigText').value || '').trim();
-  if (!src) return;
-  const act = document.getElementById('rwActionSelect').value;
-  const runBtn = document.getElementById('btnRwRun');
-  const stEl = document.getElementById('rwStatus');
-  const outEl = document.getElementById('rwResultText');
-  runBtn.disabled = true; runBtn.textContent = '改寫中...';
-  stEl.textContent = 'AI 處理中...'; outEl.value = '';
-  try {
-    let sys = '';
-    if (act === 'translate') {
-      const customLang = (document.getElementById('rwCustomLangInput').value || '').trim();
-      if (customLang) {
-        sys = `You are a professional translator. Translate the user's text directly into ${customLang}. Keep all proper nouns, technical terms, and numbers accurate, using natural and idiomatic phrasing. Output ONLY the final translated text without explanations or Markdown fences.${buildVocabPrompt()}`;
-      } else {
-        const lid = document.getElementById('rwLangSelect').value || 'en';
-        const linfo = LANGUAGES.find(l => l.id === lid) || LANGUAGES[2];
-        sys = `You are a professional translator. Translate the user's text directly into ${linfo.prompt}. Output ONLY the final translated text without explanations or Markdown fences.${buildVocabPrompt()}`;
-      }
-    } else {
-      const instMap = {
-        formal: '改寫為禮貌得體、結構清楚的商務／正式書面台灣繁體中文。',
-        casual: '改寫為親切自然、短句好讀的台灣繁體中文日常口吻。',
-        bullets: '去蕪存菁，整理成條理分明的重點條列清單（台灣繁體中文）。',
-        concise: '大幅精簡冗言贅字，保留核心重點與所有專有名詞（台灣繁體中文）。',
-      };
-      sys = `你是一位專業的台灣繁體中文文字潤飾助手。任務要求：${instMap[act] || instMap.formal} 只輸出改寫後的最終文字本身，不要加前言或引號。${buildVocabPrompt()}`;
-    }
-    const res = await callGeminiStream([{ text: src }], sys, partial => { outEl.value = partial; });
-    outEl.value = res;
-    if (res) {
-      addHistory('rewrite', res);
-      stEl.textContent = '改寫完成並已存入歷史紀錄。';
-    }
-  } catch (err) {
-    stEl.textContent = '改寫失敗：' + (err.message || err);
-  } finally {
-    runBtn.disabled = false; runBtn.textContent = '開始 AI 改寫';
-  }
-}
-</script>
-<div id="rewriteModal" class="modal-backdrop" onclick="if(event.target===this)closeRewriteModal()">
-  <div class="modal-card" style="max-width:560px;width:92%;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <h3 style="margin:0;font-size:16.5px;">AI 再潤飾／自訂翻譯</h3>
-      <button class="chip-x" style="width:28px;height:28px;font-size:17px;" onclick="closeRewriteModal()" aria-label="關閉">×</button>
-    </div>
-    <label style="font-size:12.5px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">原始文字</label>
-    <textarea id="rwOrigText" style="min-height:76px;margin-bottom:10px;"></textarea>
-    <div class="row" style="margin-bottom:8px;">
-      <select id="rwActionSelect" style="flex:1;" onchange="syncRewriteLangRow()">
-        <option value="translate">翻譯成指定語言（25 語／自訂）</option>
-        <option value="formal">更正式禮貌</option>
-        <option value="casual">更親切自然</option>
-        <option value="bullets">整理成重點條列</option>
-        <option value="concise">精簡濃縮重點</option>
-      </select>
-      <button id="btnRwRun" class="btn btn-primary" onclick="runHistoryRewrite()">開始 AI 改寫</button>
-    </div>
-    <div id="rwLangRow" class="row" style="margin-bottom:10px;">
-      <select id="rwLangSelect" style="flex:1;min-width:160px;"></select>
-      <input type="text" id="rwCustomLangInput" style="flex:1.1;min-width:170px;" placeholder="或自由輸入任意語言（如：拉丁文、文言文）" />
-    </div>
-    <div id="rwStatus" class="hint" style="margin:0 0 8px;"></div>
-    <label style="font-size:12.5px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px;">改寫結果</label>
-    <textarea id="rwResultText" style="min-height:110px;margin-bottom:10px;" placeholder="改寫結果將顯示於此..."></textarea>
-    <div class="row" style="justify-content:flex-end;margin-bottom:0;">
-      <button class="btn btn-sm btn-outline" onclick="closeRewriteModal()">關閉</button>
-      <button class="btn btn-sm btn-primary" onclick="copyEl('rwResultText')">複製結果</button>
+  <div id="rewriteModal" class="modal-backdrop" onclick="if(event.target===this)closeRewriteModal()">
+    <div class="modal-card" style="max-width:560px;"><div class="ttw-modal-hdr"><h3>AI 再潤飾／自訂翻譯</h3><button type="button" class="chip-x" onclick="closeRewriteModal()">×</button></div>
+      <textarea id="rwOrigText" style="min-height:76px;margin-bottom:10px;"></textarea>
+      <div class="row"><select id="rwActionSelect" style="flex:1;" onchange="syncRewriteLangRow()"><option value="translate">翻譯成指定語言（25 語／自訂）</option><option value="formal">更正式禮貌</option><option value="casual">更親切自然</option><option value="bullets">重點條列</option><option value="concise">精簡濃縮</option></select><button type="button" id="btnRwRun" class="btn btn-primary" onclick="runHistoryRewrite()">開始 AI 改寫</button></div>
+      <div id="rwLangRow" class="row"><select id="rwLangSelect" style="flex:1;"></select><input type="text" id="rwCustomLangInput" style="flex:1;" placeholder="或輸入任意語言" /></div>
+      <div id="rwStatus" class="hint" style="margin-bottom:6px;"></div>
+      <textarea id="rwResultText" style="min-height:110px;margin-bottom:10px;"></textarea>
+      <div class="row" style="justify-content:flex-end;margin:0;"><button type="button" class="btn btn-sm btn-outline" onclick="closeRewriteModal()">關閉</button><button type="button" class="btn btn-sm btn-primary" onclick="copyEl('rwResultText', this)">複製結果</button></div>
     </div>
   </div>
-</div>
-<div id="shadowModal" class="modal-backdrop" onclick="if(event.target===this)closeShadowCoach()">
-  <div class="modal-card" style="max-width:540px;width:92%;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <h3 style="margin:0;font-size:16.5px;">跟讀練習</h3>
-      <button class="chip-x" style="width:28px;height:28px;font-size:17px;" onclick="closeShadowCoach()" aria-label="關閉">×</button>
-    </div>
-    <div id="shadowTargetText" style="padding:12px 14px;border-radius:12px;background:var(--sub-bg);border:1px solid var(--border);font-size:15px;font-weight:600;margin-bottom:10px;white-space:pre-wrap;"></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px;">
-      <button class="btn btn-sm btn-outline" onclick="playShadowRef(1.0)">1.0x 標準</button>
-      <button class="btn btn-sm btn-outline" onclick="playShadowRef(0.75)">0.75x 慢速</button>
-      <button id="btnShadowMine" class="btn btn-sm btn-outline" onclick="playShadowMine()" disabled>聽我的錄音</button>
-    </div>
-    <button id="btnShadowRec" class="btn btn-primary" style="width:100%;padding:11px;font-size:14.5px;margin-bottom:8px;" onclick="toggleShadowRecord()">開始跟讀錄音</button>
-    <div id="shadowStatus" class="hint" style="margin:0 0 8px;"></div>
-    <div id="shadowResult" style="max-height:240px;overflow-y:auto;padding:12px 14px;border-radius:12px;background:var(--sub-bg);border:1px solid var(--border);font-size:13.5px;line-height:1.65;"></div>
-  </div>
-</div>
-<div id="spotlightModal" class="modal-backdrop" onclick="if(event.target===this)closeSpotlightSearch()">
-  <div class="modal-card spotlight-card">
-    <input id="spotlightInput" type="text" class="spotlight-input" placeholder="搜尋歷史紀錄、常用片語或專有名詞（Enter 直接複製、Esc 關閉）..." oninput="renderSpotlightResults()" onkeydown="onSpotlightKeydown(event)" />
-    <div id="spotlightList" class="spotlight-list"></div>
-  </div>
-</div>
-<div id="batchVocabModal" class="modal-backdrop" onclick="if(event.target===this)closeBatchVocabModal()">
-  <div class="modal-card" style="max-width:520px;width:92%;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <h3 style="margin:0;font-size:16.5px;">批次貼上詞彙</h3>
-      <button class="chip-x" style="width:28px;height:28px;font-size:17px;" onclick="closeBatchVocabModal()" aria-label="關閉">×</button>
-    </div>
-    <p class="hint" style="margin:0 0 8px;">每行一筆，支援 <code>正確詞=別名1,別名2</code> 或直接輸入專有名詞。</p>
-    <input id="batchVocabCat" type="text" placeholder="統一分類（選填，如：醫療、人名）" style="margin-bottom:8px;" />
-    <textarea id="batchVocabText" style="min-height:140px;margin-bottom:10px;" placeholder="子癇前症=子癲前症,紙賢前症&#10;程小姐=陳小姐&#10;Typeless TW"></textarea>
-    <div class="row" style="justify-content:flex-end;margin-bottom:0;">
-      <button class="btn btn-sm btn-outline" onclick="closeBatchVocabModal()">取消</button>
-      <button class="btn btn-sm btn-primary" onclick="applyBatchVocab()">批次加入</button>
+  <div id="shadowModal" class="modal-backdrop" onclick="if(event.target===this)closeShadowCoach()">
+    <div class="modal-card" style="max-width:540px;"><div class="ttw-modal-hdr"><h3>跟讀練習</h3><button type="button" class="chip-x" onclick="closeShadowCoach()">×</button></div>
+      <div id="shadowTargetText" style="padding:12px;border-radius:12px;background:var(--sub-bg);border:1px solid var(--border);font-weight:600;margin-bottom:10px;"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px;">
+        <button type="button" class="btn btn-sm btn-outline" onclick="playShadowRef(1.0)">1.0x 標準</button>
+        <button type="button" class="btn btn-sm btn-outline" onclick="playShadowRef(0.75)">0.75x 慢速</button>
+        <button type="button" id="btnShadowMine" class="btn btn-sm btn-outline" onclick="playShadowMine()" disabled>我的錄音</button>
+      </div>
+      <button type="button" id="btnShadowRec" class="btn btn-primary" style="width:100%;margin-bottom:8px;" onclick="toggleShadowRecord()">開始跟讀錄音</button>
+      <div id="shadowStatus" class="hint" style="margin-bottom:6px;"></div>
+      <div id="shadowResult" style="max-height:220px;overflow-y:auto;padding:12px;border-radius:12px;background:var(--sub-bg);border:1px solid var(--border);font-size:13.5px;"></div>
     </div>
   </div>
-</div>
-<div id="aiVocabModal" class="modal-backdrop" onclick="if(event.target===this)closeAiVocabModal()">
-  <div class="modal-card" style="max-width:540px;width:92%;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <h3 style="margin:0;font-size:16.5px;">AI 智慧推薦詞彙</h3>
-      <button class="chip-x" style="width:28px;height:28px;font-size:17px;" onclick="closeAiVocabModal()" aria-label="關閉">×</button>
-    </div>
-    <div id="aiVocabStatus" class="hint" style="margin:0 0 10px;"></div>
-    <div id="aiVocabList" style="max-height:280px;overflow-y:auto;margin-bottom:10px;"></div>
-    <div class="row" style="justify-content:flex-end;margin-bottom:0;">
-      <button class="btn btn-sm btn-outline" onclick="closeAiVocabModal()">關閉</button>
-      <button class="btn btn-sm btn-primary" onclick="acceptAiVocabSelected()">加入所選</button>
+  <div id="spotlightModal" class="modal-backdrop" onclick="if(event.target===this)closeSpotlightSearch()">
+    <div class="modal-card spotlight-card">
+      <input id="spotlightInput" type="text" placeholder="搜尋歷史紀錄、常用片語或詞庫（Enter 複製、Esc 關閉）..." oninput="renderSpotlightResults()" onkeydown="onSpotlightKeydown(event)" />
+      <div id="spotlightList" class="spotlight-list"></div>
     </div>
   </div>
-</div>
-<div id="healthModal" class="modal-backdrop" onclick="if(event.target===this)closeHealthModal()">
-  <div class="modal-card" style="max-width:500px;width:92%;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <h3 style="margin:0;font-size:16.5px;">一鍵系統健檢</h3>
-      <button class="chip-x" style="width:28px;height:28px;font-size:17px;" onclick="closeHealthModal()" aria-label="關閉">×</button>
-    </div>
-    <div id="healthList" style="margin-bottom:10px;"></div>
-    <div class="row" style="justify-content:flex-end;margin-bottom:0;">
-      <button class="btn btn-sm btn-primary" onclick="closeHealthModal()">完成</button>
+  <div id="batchVocabModal" class="modal-backdrop" onclick="if(event.target===this)closeBatchVocabModal()">
+    <div class="modal-card"><div class="ttw-modal-hdr"><h3>批次貼上詞彙</h3><button type="button" class="chip-x" onclick="closeBatchVocabModal()">×</button></div>
+      <input id="batchVocabCat" type="text" placeholder="統一分類（選填）" style="margin-bottom:8px;" />
+      <textarea id="batchVocabText" style="min-height:130px;margin-bottom:10px;" placeholder="每行一筆：正確詞=別名1,別名2"></textarea>
+      <div class="row" style="justify-content:flex-end;margin:0;"><button type="button" class="btn btn-sm btn-outline" onclick="closeBatchVocabModal()">取消</button><button type="button" class="btn btn-sm btn-primary" onclick="applyBatchVocab()">批次加入</button></div>
     </div>
   </div>
-</div>
-<script src="voice-engine.js?v=2383"></script>
-<script src="srt-engine.js?v=2383"></script>
-<script src="cloud-sync.js?v=2383"></script>
-<script src="zhuyin-med-web.js?v=2383"></script>
-<script src="web-pro-modules.js?v=2383"></script>
+  <div id="aiVocabModal" class="modal-backdrop" onclick="if(event.target===this)closeAiVocabModal()">
+    <div class="modal-card"><div class="ttw-modal-hdr"><h3>AI 智慧推薦詞彙</h3><button type="button" class="chip-x" onclick="closeAiVocabModal()">×</button></div>
+      <div id="aiVocabStatus" class="hint" style="margin-bottom:8px;"></div>
+      <div id="aiVocabList" style="max-height:260px;overflow-y:auto;margin-bottom:10px;"></div>
+      <div class="row" style="justify-content:flex-end;margin:0;"><button type="button" class="btn btn-sm btn-outline" onclick="closeAiVocabModal()">關閉</button><button type="button" class="btn btn-sm btn-primary" onclick="acceptAiVocabSelected()">加入所選</button></div>
+    </div>
+  </div>
+  <div id="healthModal" class="modal-backdrop" onclick="if(event.target===this)closeHealthModal()">
+    <div class="modal-card"><div class="ttw-modal-hdr"><h3>一鍵系統健檢</h3><button type="button" class="chip-x" onclick="closeHealthModal()">×</button></div>
+      <div id="healthList" style="margin-bottom:10px;"></div>
+      <div class="row" style="justify-content:flex-end;margin:0;"><button type="button" class="btn btn-sm btn-primary" onclick="closeHealthModal()">完成</button></div>
+    </div>
+  </div>
+
+  <script src="web-modal-toast.js?v=300"></script>
+  <script src="web-qr-share.js?v=300"></script>
+  <script src="spoken-formatter.js?v=300"></script>
+  <script src="audio-compressor-web.js?v=300"></script>
+  <script src="app-vault-utils.js?v=300"></script>
+  <script src="app-core.js?v=300"></script>
+  <script src="web-coaches.js?v=300"></script>
+  <script src="web-pip-island.js?v=300"></script>
+  <script src="voice-engine.js?v=300"></script>
+  <script src="web-interpreter.js?v=300"></script>
+  <script src="srt-engine.js?v=300"></script>
+  <script src="cloud-sync.js?v=300"></script>
+  <script src="web-teleprompter.js?v=300"></script>
+  <script src="web-med-catalog.js?v=300"></script>
+  <script src="zhuyin-med-web.js?v=300"></script>
+  <script src="web-pro-modules.js?v=300"></script>
+  <script>if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}</script>
 </body>
 </html>
