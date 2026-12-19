@@ -8,24 +8,41 @@ async function _deriveAesKey(password, saltBytes) {
 }
 function validateWebApiKeys() {
   const warnEl = document.getElementById('keyFormatWarn');
-  const gem = (document.getElementById('apiKeyInput')?.value || '').trim();
-  const groq = (document.getElementById('webGroqKeyInput')?.value || '').trim();
-  const dg = (document.getElementById('webDeepgramKeyInput')?.value || '').trim();
+  const g = (id) => (document.getElementById(id)?.value || '').trim();
+  const gem = g('apiKeyInput'), groq = g('webGroqKeyInput'), dg = g('webDeepgramKeyInput');
+  const oai = g('webOpenaiKeyInput'), cl = g('webClaudeKeyInput'), or = g('webOpenrouterKeyInput'), ds = g('webDeepseekKeyInput');
   const errs = [];
   if (gem && (gem.startsWith('gsk_') || gem.startsWith('sk-'))) errs.push('• Gemini API Key 應為 AIza 開頭（似乎貼成 Groq 或 OpenAI Key）');
   if (groq && (groq.startsWith('AIza') || groq.startsWith('sk-'))) errs.push('• Groq Whisper Key 應為 gsk_ 開頭（可能導致 HTTP 401）');
   if (dg && (dg.startsWith('AIza') || dg.startsWith('gsk_') || dg.startsWith('sk-'))) errs.push('• Deepgram API Key 不應為 AIza / gsk_ / sk- 開頭');
+  if (oai && (oai.startsWith('AIza') || oai.startsWith('gsk_') || oai.startsWith('sk-ant-') || oai.startsWith('sk-or-'))) errs.push('• OpenAI API Key 似乎貼成其他供應商金鑰');
+  if (cl && !cl.startsWith('sk-ant-')) errs.push('• Claude API Key 應為 sk-ant- 開頭');
+  if (or && !or.startsWith('sk-or-')) errs.push('• OpenRouter API Key 應為 sk-or- 開頭');
+  if (ds && (ds.startsWith('AIza') || ds.startsWith('gsk_') || ds.startsWith('sk-ant-'))) errs.push('• DeepSeek API Key 似乎貼成其他供應商金鑰');
   if (warnEl) {
     warnEl.style.display = errs.length ? 'block' : 'none';
     warnEl.innerHTML = errs.length ? ('<b>API Key 格式提醒（防 HTTP 401）：</b><br>' + errs.map(esc).join('<br>')) : '';
   }
   return errs;
 }
+const _VAULT_KEY_SLOTS = [
+  ['apiKey', 'apiKeyInput', 'ttw_api_key', 'ttw_api_key_session'],
+  ['groqKey', 'webGroqKeyInput', 'ttw_groq_key', 'ttw_groq_key_session'],
+  ['deepgramKey', 'webDeepgramKeyInput', 'ttw_deepgram_key', 'ttw_deepgram_key_session'],
+  ['openaiKey', 'webOpenaiKeyInput', 'ttw_openai_key', 'ttw_openai_key_session'],
+  ['claudeKey', 'webClaudeKeyInput', 'ttw_claude_key', 'ttw_claude_key_session'],
+  ['openrouterKey', 'webOpenrouterKeyInput', 'ttw_openrouter_key', 'ttw_openrouter_key_session'],
+  ['deepseekKey', 'webDeepseekKeyInput', 'ttw_deepseek_key', 'ttw_deepseek_key_session'],
+];
 async function encryptWebApiKeyWithPassword() {
-  const rawKey = (document.getElementById('apiKeyInput')?.value || state.apiKey || '').trim();
-  const rawGroq = (document.getElementById('webGroqKeyInput')?.value || state.groqKey || '').trim();
-  const rawDg = (document.getElementById('webDeepgramKeyInput')?.value || state.deepgramKey || '').trim();
-  if (!rawKey && !rawGroq && !rawDg) return TypelessWebModal.alert('尚未填入金鑰', '請先填入至少一組 API Key 後再設定加密密碼。');
+  const bundleObj = {};
+  let hasAny = false;
+  for (const [f, inpId] of _VAULT_KEY_SLOTS) {
+    const val = (document.getElementById(inpId)?.value || state[f] || '').trim();
+    bundleObj[f] = val;
+    if (val) hasAny = true;
+  }
+  if (!hasAny) return TypelessWebModal.alert('尚未填入金鑰', '請先填入至少一組 API Key 後再設定加密密碼。');
   const pw = await TypelessWebModal.prompt(
     '密碼加密儲存 API Key',
     '請設定一組短密碼來以 AES-GCM 256-bit 加密儲存所有 API Key（輸入全程遮罩保護）：',
@@ -36,18 +53,17 @@ async function encryptWebApiKeyWithPassword() {
     const salt = crypto.getRandomValues(new Uint8Array(16));
     const iv = crypto.getRandomValues(new Uint8Array(12));
     const aesKey = await _deriveAesKey(pw.trim(), salt);
-    const bundle = JSON.stringify({ apiKey: rawKey, groqKey: rawGroq, deepgramKey: rawDg });
-    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aesKey, new TextEncoder().encode(bundle));
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aesKey, new TextEncoder().encode(JSON.stringify(bundleObj)));
     const pack = { salt: btoa(String.fromCharCode(...salt)), iv: btoa(String.fromCharCode(...iv)), ct: btoa(String.fromCharCode(...new Uint8Array(ct))) };
     localStorage.setItem('ttw_api_key_enc', JSON.stringify(pack));
-    localStorage.removeItem('ttw_api_key'); localStorage.removeItem('ttw_groq_key'); localStorage.removeItem('ttw_deepgram_key');
-    sessionStorage.setItem('ttw_api_key_session', rawKey);
-    sessionStorage.setItem('ttw_groq_key_session', rawGroq);
-    sessionStorage.setItem('ttw_deepgram_key_session', rawDg);
-    state.apiKey = rawKey; state.groqKey = rawGroq; state.deepgramKey = rawDg;
+    for (const [f, , lk, sk] of _VAULT_KEY_SLOTS) {
+      localStorage.removeItem(lk);
+      sessionStorage.setItem(sk, bundleObj[f]);
+      state[f] = bundleObj[f];
+    }
     const btn = document.getElementById('btnUnlockEncKey');
     if (btn) btn.style.display = 'inline-flex';
-    showToast('已使用 AES-GCM 256-bit 加密儲存所有 API Key', 'success');
+    showToast('已使用 AES-GCM 256-bit 加密儲存全部供應商 API Key', 'success');
   } catch (e) {
     await TypelessWebModal.alert('加密失敗', String(e.message || e));
   }
@@ -69,11 +85,8 @@ async function unlockEncryptedWebKey() {
     const decoded = new TextDecoder().decode(pt).trim();
     if (decoded.startsWith('{')) {
       const obj = JSON.parse(decoded);
-      state.apiKey = (obj.apiKey || '').trim(); state.groqKey = (obj.groqKey || '').trim(); state.deepgramKey = (obj.deepgramKey || '').trim();
-    } else { state.apiKey = decoded; }
-    sessionStorage.setItem('ttw_api_key_session', state.apiKey);
-    sessionStorage.setItem('ttw_groq_key_session', state.groqKey);
-    sessionStorage.setItem('ttw_deepgram_key_session', state.deepgramKey);
+      for (const [f, , , sk] of _VAULT_KEY_SLOTS) { state[f] = String(obj[f] || '').trim(); sessionStorage.setItem(sk, state[f]); }
+    } else { state.apiKey = decoded; sessionStorage.setItem('ttw_api_key_session', decoded); }
     syncUiFromState();
     showToast('已解鎖所有 API Key，可立即開始使用', 'success');
   } catch {
@@ -85,10 +98,8 @@ function togglePublicPcMode() {
   isPublicPcMode = !!(chk && chk.checked);
   if (isPublicPcMode) {
     sessionStorage.setItem('ttw_public_pc', '1');
-    localStorage.removeItem('ttw_api_key'); localStorage.removeItem('ttw_groq_key'); localStorage.removeItem('ttw_deepgram_key'); localStorage.removeItem('ttw_api_key_enc');
-    if (state.apiKey) sessionStorage.setItem('ttw_api_key_session', state.apiKey);
-    if (state.groqKey) sessionStorage.setItem('ttw_groq_key_session', state.groqKey);
-    if (state.deepgramKey) sessionStorage.setItem('ttw_deepgram_key_session', state.deepgramKey);
+    localStorage.removeItem('ttw_api_key_enc');
+    for (const [f, , lk, sk] of _VAULT_KEY_SLOTS) { localStorage.removeItem(lk); if (state[f]) sessionStorage.setItem(sk, state[f]); }
     showToast('已開啟公用電腦模式：關閉分頁即自動銷毀金鑰，同步亦絕不覆蓋雲端金鑰', 'warn');
   } else {
     sessionStorage.removeItem('ttw_public_pc'); localStorage.removeItem('ttw_public_pc');
@@ -103,8 +114,9 @@ async function wipeWebKeysAndData() {
     { confirmText: '立即抹除', cancelText: '取消', danger: true }
   );
   if (!ok) return;
-  state.apiKey = ''; state.groqKey = ''; state.deepgramKey = ''; state.history = []; state.googleToken = ''; state.tokenExpiresAt = 0;
-  ['ttw_api_key', 'ttw_groq_key', 'ttw_deepgram_key', 'ttw_api_key_enc', 'ttw_history_v2'].forEach(k => localStorage.removeItem(k));
+  for (const [f, , lk] of _VAULT_KEY_SLOTS) { state[f] = ''; localStorage.removeItem(lk); }
+  state.history = []; state.googleToken = ''; state.tokenExpiresAt = 0;
+  ['ttw_api_key_enc', 'ttw_history_v2'].forEach(k => localStorage.removeItem(k));
   sessionStorage.clear();
   if (typeof WebStorageVault !== 'undefined' && WebStorageVault.idbDel) WebStorageVault.idbDel('ttw_history_v2').catch(() => {});
   syncUiFromState();

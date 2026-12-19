@@ -55,13 +55,13 @@ const DRIVE_UPLOAD_URL = 'https://www.googleapis.com/upload/drive/v3/files';
 const GOOGLE_SCOPES = 'https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile';
 const OLD_DESKTOP_CLIENT_ID = '879841775357-rfthgl8r8f56krr2uh68tfbid3od9tui.apps.googleusercontent.com';
 const DEFAULT_GOOGLE_CLIENT_ID = '879841775357-9ed20q5rigk525tahr0cvd07bnk9mofr.apps.googleusercontent.com';
-const VALID_WEB_MODELS = new Set(['gemini-flash-latest', 'gemini-3.8-flash', 'gemini-flash-lite-latest', 'gemini-pro-latest']);
+const MODEL_ID_RE = /^[A-Za-z0-9._:/-]{2,120}$/;
 
 const _qrImportedOnBoot = (typeof consumeSessionHashOnBoot === 'function') ? consumeSessionHashOnBoot() : false;
 
 function normalizeWebModel(m) {
-  const clean = String(m || '').trim();
-  return VALID_WEB_MODELS.has(clean) ? clean : 'gemini-flash-latest';
+  const clean = String(m || '').trim().replace(/^models\//, '');
+  return MODEL_ID_RE.test(clean) ? clean : 'gemini-flash-latest';
 }
 function loadWebGoogleClientId() {
   const saved = (localStorage.getItem('ttw_google_client_id') || '').trim();
@@ -86,7 +86,20 @@ let state = {
   apiKey: sessionStorage.getItem('ttw_api_key_session') || localStorage.getItem('ttw_api_key') || '',
   groqKey: sessionStorage.getItem('ttw_groq_key_session') || localStorage.getItem('ttw_groq_key') || '',
   deepgramKey: sessionStorage.getItem('ttw_deepgram_key_session') || localStorage.getItem('ttw_deepgram_key') || '',
+  openaiKey: sessionStorage.getItem('ttw_openai_key_session') || localStorage.getItem('ttw_openai_key') || '',
+  claudeKey: sessionStorage.getItem('ttw_claude_key_session') || localStorage.getItem('ttw_claude_key') || '',
+  openrouterKey: sessionStorage.getItem('ttw_openrouter_key_session') || localStorage.getItem('ttw_openrouter_key') || '',
+  deepseekKey: sessionStorage.getItem('ttw_deepseek_key_session') || localStorage.getItem('ttw_deepseek_key') || '',
   model: normalizeWebModel(localStorage.getItem('ttw_model')),
+  groqModel: localStorage.getItem('ttw_groq_model') || 'llama-3.3-70b-versatile',
+  groqSttModel: localStorage.getItem('ttw_groq_stt_model') || 'whisper-large-v3-turbo',
+  sttPreference: localStorage.getItem('ttw_stt_pref') || 'auto',
+  openaiModel: localStorage.getItem('ttw_openai_model') || 'gpt-4o-mini',
+  openaiBaseUrl: localStorage.getItem('ttw_openai_base_url') || '',
+  claudeModel: localStorage.getItem('ttw_claude_model') || 'claude-sonnet-4-5',
+  openrouterModel: localStorage.getItem('ttw_openrouter_model') || 'deepseek/deepseek-chat-v3-0324:free',
+  deepseekModel: localStorage.getItem('ttw_deepseek_model') || 'deepseek-chat',
+  deepseekBaseUrl: localStorage.getItem('ttw_deepseek_base_url') || '',
   aiEngine: localStorage.getItem('ttw_ai_engine') || 'gemini',
   autoFallbackGroq: localStorage.getItem('ttw_auto_fallback_groq') !== '0',
   style: localStorage.getItem('ttw_style') || 'natural',
@@ -114,23 +127,28 @@ function _lsSet(k, v) {
   if (typeof WebStorageVault !== 'undefined' && WebStorageVault.safeSetLocalStorage) return WebStorageVault.safeSetLocalStorage(k, v);
   try { localStorage.setItem(k, v); return true; } catch { return false; }
 }
+const _WEB_KEY_SLOTS = [
+  ['apiKey', 'ttw_api_key', 'ttw_api_key_session'], ['groqKey', 'ttw_groq_key', 'ttw_groq_key_session'],
+  ['deepgramKey', 'ttw_deepgram_key', 'ttw_deepgram_key_session'], ['openaiKey', 'ttw_openai_key', 'ttw_openai_key_session'],
+  ['claudeKey', 'ttw_claude_key', 'ttw_claude_key_session'], ['openrouterKey', 'ttw_openrouter_key', 'ttw_openrouter_key_session'],
+  ['deepseekKey', 'ttw_deepseek_key', 'ttw_deepseek_key_session'],
+];
 function saveState() {
   if (isPublicPcMode) {
-    sessionStorage.setItem('ttw_api_key_session', state.apiKey || '');
-    sessionStorage.setItem('ttw_groq_key_session', state.groqKey || '');
-    sessionStorage.setItem('ttw_deepgram_key_session', state.deepgramKey || '');
-    localStorage.removeItem('ttw_api_key');
-    localStorage.removeItem('ttw_groq_key');
-    localStorage.removeItem('ttw_deepgram_key');
+    _WEB_KEY_SLOTS.forEach(([f, lk, sk]) => { sessionStorage.setItem(sk, state[f] || ''); localStorage.removeItem(lk); });
   } else if (!localStorage.getItem('ttw_api_key_enc')) {
-    localStorage.setItem('ttw_api_key', state.apiKey || '');
-    if (state.groqKey) localStorage.setItem('ttw_groq_key', state.groqKey); else localStorage.removeItem('ttw_groq_key');
-    if (state.deepgramKey) localStorage.setItem('ttw_deepgram_key', state.deepgramKey); else localStorage.removeItem('ttw_deepgram_key');
-    sessionStorage.removeItem('ttw_api_key_session');
-    sessionStorage.removeItem('ttw_groq_key_session');
-    sessionStorage.removeItem('ttw_deepgram_key_session');
+    _WEB_KEY_SLOTS.forEach(([f, lk, sk]) => { if (state[f]) localStorage.setItem(lk, state[f]); else localStorage.removeItem(lk); sessionStorage.removeItem(sk); });
   }
   localStorage.setItem('ttw_model', state.model);
+  localStorage.setItem('ttw_groq_model', state.groqModel || 'llama-3.3-70b-versatile');
+  localStorage.setItem('ttw_groq_stt_model', state.groqSttModel || 'whisper-large-v3-turbo');
+  localStorage.setItem('ttw_stt_pref', state.sttPreference || 'auto');
+  localStorage.setItem('ttw_openai_model', state.openaiModel || 'gpt-4o-mini');
+  localStorage.setItem('ttw_openai_base_url', state.openaiBaseUrl || '');
+  localStorage.setItem('ttw_claude_model', state.claudeModel || 'claude-sonnet-4-5');
+  localStorage.setItem('ttw_openrouter_model', state.openrouterModel || 'deepseek/deepseek-chat-v3-0324:free');
+  localStorage.setItem('ttw_deepseek_model', state.deepseekModel || 'deepseek-chat');
+  localStorage.setItem('ttw_deepseek_base_url', state.deepseekBaseUrl || '');
   localStorage.setItem('ttw_ai_engine', state.aiEngine || 'gemini');
   localStorage.setItem('ttw_auto_fallback_groq', state.autoFallbackGroq ? '1' : '0');
   localStorage.setItem('ttw_style', state.style);
@@ -273,7 +291,7 @@ function addHistory(mode, outputText, durSec = 0, modelOverride = '') {
     mode: String(mode || 'dictate'),
     output_text: clean,
     duration_sec: Number(durSec || 0),
-    model: modelOverride || (state.apiKey ? `${state.aiEngine || 'gemini'}:${state.model}` : 'browser:speech'),
+    model: modelOverride || (typeof getActiveProviderModelLabel === 'function' ? getActiveProviderModelLabel() : (state.apiKey ? `${state.aiEngine || 'gemini'}:${state.model}` : 'browser:speech')),
     starred: wasStarred,
   });
   state.history = state.history.slice(0, 500);
@@ -538,15 +556,17 @@ async function saveSettings() {
   const newGem = (document.getElementById('apiKeyInput')?.value || '').trim();
   const newGroq = (document.getElementById('webGroqKeyInput')?.value || '').trim();
   const newDg = (document.getElementById('webDeepgramKeyInput')?.value || '').trim();
-  const hadAnyKey = Boolean(state.apiKey || state.groqKey || state.deepgramKey);
-  const keysChanged = (newGem !== (state.apiKey || '')) || (newGroq !== (state.groqKey || '')) || (newDg !== (state.deepgramKey || ''));
+  const hadAnyKey = Boolean(typeof hasAnyConfiguredAiKey === 'function' ? hasAnyConfiguredAiKey(state) : (state.apiKey || state.groqKey || state.deepgramKey));
+  const extraChanged = (typeof readExtraProviderInputsIntoState === 'function') ? readExtraProviderInputsIntoState(state) : false;
+  const keysChanged = extraChanged || (newGem !== (state.apiKey || '')) || (newGroq !== (state.groqKey || '')) || (newDg !== (state.deepgramKey || ''));
   if (keysChanged) {
     state.apiKey = newGem; state.groqKey = newGroq; state.deepgramKey = newDg;
     state.apiKeysUpdatedAt = Date.now();
-    state.apiKeysExplicitlyCleared = hadAnyKey && !newGem && !newGroq && !newDg;
+    const hasNow = Boolean(typeof hasAnyConfiguredAiKey === 'function' ? hasAnyConfiguredAiKey(state) : (newGem || newGroq || newDg));
+    state.apiKeysExplicitlyCleared = hadAnyKey && !hasNow;
   }
-  state.model = document.getElementById('modelSelect')?.value || 'gemini-flash-latest';
-  state.aiEngine = document.getElementById('aiEngineSelect')?.value || 'gemini';
+  state.aiEngine = document.getElementById('aiEngineSelect')?.value || state.aiEngine || 'gemini';
+  if (state.aiEngine === 'gemini') state.model = normalizeWebModel(document.getElementById('modelSelect')?.value || state.model);
   state.autoFallbackGroq = document.getElementById('chkAutoFallbackGroq') ? document.getElementById('chkAutoFallbackGroq').checked : true;
   state.style = document.getElementById('stylePreset')?.value || 'natural';
   state.polishLevel = document.getElementById('polishLevel')?.value || 'medium';
@@ -569,6 +589,7 @@ function syncUiFromState() {
   const btnU = document.getElementById('btnUnlockEncKey'); if (btnU) btnU.style.display = localStorage.getItem('ttw_api_key_enc') ? 'inline-flex' : 'none';
   setVal('modelSelect', normalizeWebModel(state.model));
   setVal('aiEngineSelect', state.aiEngine || 'gemini');
+  if (typeof populateWebProviderControls === 'function') populateWebProviderControls();
   const chkFb = document.getElementById('chkAutoFallbackGroq'); if (chkFb) chkFb.checked = state.autoFallbackGroq !== false;
   setVal('stylePreset', state.style || 'natural');
   setVal('polishLevel', state.polishLevel || 'medium');

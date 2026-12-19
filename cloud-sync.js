@@ -10,7 +10,11 @@
   const _normKey = (k) => String(k || '').trim().toLowerCase();
 
   function _hasAnyLocalKey(st) {
-    return Boolean((st.apiKey || '').trim() || (st.groqKey || '').trim() || (st.deepgramKey || '').trim());
+    return Boolean(
+      (st.apiKey || '').trim() || (st.groqKey || '').trim() || (st.deepgramKey || '').trim()
+      || (st.openaiKey || '').trim() || (st.claudeKey || '').trim()
+      || (st.openrouterKey || '').trim() || (st.deepseekKey || '').trim()
+    );
   }
   function _remoteHasAnyKey(rs) {
     if (!rs || typeof rs !== 'object') return false;
@@ -161,6 +165,10 @@
     const rGem = String(rs.providers?.gemini?.api_key || '').trim();
     const rGroq = String(rs.custom_stt_api_key || '').trim();
     const rDg = String(rs.deepgram_api_key || '').trim();
+    const rOpenai = String(rs.providers?.openai?.api_key || '').trim();
+    const rClaude = String(rs.providers?.claude?.api_key || '').trim();
+    const rOpenrouter = String(rs.providers?.openrouter?.api_key || '').trim();
+    const rDeepseek = String(rs.providers?.deepseek?.api_key || '').trim();
     const remHasKey = _remoteHasAnyKey(rs);
     const locHasKey = _hasAnyLocalKey(localState);
     const hasExplicitRemKeyTs = Number(rs.api_keys_updated_at || 0) > 0;
@@ -172,39 +180,65 @@
     let nextApiKey = String(localState.apiKey || '').trim();
     let nextGroqKey = String(localState.groqKey || '').trim();
     let nextDgKey = String(localState.deepgramKey || '').trim();
+    let nextOpenaiKey = String(localState.openaiKey || '').trim();
+    let nextClaudeKey = String(localState.claudeKey || '').trim();
+    let nextOpenrouterKey = String(localState.openrouterKey || '').trim();
+    let nextDeepseekKey = String(localState.deepseekKey || '').trim();
     let nextKeyTs = locKeyTs;
     let nextCleared = Boolean(localState.apiKeysExplicitlyCleared);
 
     if (blankLocalAdopt || (opts.isPublicPcMode && !locHasKey && remHasKey) || (syncKeysEnabled && remoteKeysWin)) {
       if (hasExplicitRemKeyTs && Number(rs.api_keys_updated_at) > locKeyTs && remHasKey) {
-        nextApiKey = rGem;
-        nextGroqKey = rGroq;
-        nextDgKey = rDg;
+        nextApiKey = rGem; nextGroqKey = rGroq; nextDgKey = rDg;
+        if (rs.providers?.openai) nextOpenaiKey = rOpenai;
+        if (rs.providers?.claude) nextClaudeKey = rClaude;
+        if (rs.providers?.openrouter) nextOpenrouterKey = rOpenrouter;
+        if (rs.providers?.deepseek) nextDeepseekKey = rDeepseek;
       } else {
         if (rGem) nextApiKey = rGem;
         if (rGroq) nextGroqKey = rGroq;
         if (rDg) nextDgKey = rDg;
+        if (rOpenai) nextOpenaiKey = rOpenai;
+        if (rClaude) nextClaudeKey = rClaude;
+        if (rOpenrouter) nextOpenrouterKey = rOpenrouter;
+        if (rDeepseek) nextDeepseekKey = rDeepseek;
       }
       nextKeyTs = Math.max(locKeyTs, remKeyTs);
-      if (_hasAnyLocalKey({ apiKey: nextApiKey, groqKey: nextGroqKey, deepgramKey: nextDgKey })) nextCleared = false;
+      if (_hasAnyLocalKey({ apiKey: nextApiKey, groqKey: nextGroqKey, deepgramKey: nextDgKey, openaiKey: nextOpenaiKey, claudeKey: nextClaudeKey, openrouterKey: nextOpenrouterKey, deepseekKey: nextDeepseekKey })) nextCleared = false;
     }
 
     // 無損保留 remote 與 shared_settings / providers 下所有跨平台欄位
     const outShared = { ...rs };
     const outProvs = { ...(rs.providers && typeof rs.providers === 'object' ? rs.providers : {}) };
+    const nextOpenaiModel = localState.openaiModel || rs.providers?.openai?.model || 'gpt-4o-mini';
+    const nextClaudeModel = localState.claudeModel || rs.providers?.claude?.model || 'claude-sonnet-4-5';
+    const nextOpenrouterModel = localState.openrouterModel || rs.providers?.openrouter?.model || 'deepseek/deepseek-chat-v3-0324:free';
+    const nextDeepseekModel = localState.deepseekModel || rs.providers?.deepseek?.model || 'deepseek-chat';
+    const nextOpenaiBase = localState.openaiBaseUrl || rs.providers?.openai?.base_url || '';
+    const nextDeepseekBase = localState.deepseekBaseUrl || rs.providers?.deepseek?.base_url || '';
+    const nextGroqSttModel = localState.groqSttModel || rs.custom_stt_model || 'whisper-large-v3-turbo';
     if (syncKeysEnabled) {
       outShared.sync_api_keys_enabled = true;
-      outShared.api_keys_updated_at = nextKeyTs || (nextApiKey || nextGroqKey || nextDgKey ? nowMs : 0);
+      outShared.api_keys_updated_at = nextKeyTs || (_hasAnyLocalKey({ apiKey: nextApiKey, groqKey: nextGroqKey, deepgramKey: nextDgKey, openaiKey: nextOpenaiKey, claudeKey: nextClaudeKey, openrouterKey: nextOpenrouterKey, deepseekKey: nextDeepseekKey }) ? nowMs : 0);
       outShared.custom_stt_api_key = nextGroqKey;
+      outShared.custom_stt_model = nextGroqSttModel;
       outShared.deepgram_api_key = nextDgKey;
       outProvs.gemini = { ...(outProvs.gemini || {}), api_key: nextApiKey, model: localState.model || outProvs.gemini?.model || 'gemini-flash-latest' };
+      outProvs.openai = { ...(outProvs.openai || {}), api_key: nextOpenaiKey, model: nextOpenaiModel, base_url: nextOpenaiBase };
+      outProvs.claude = { ...(outProvs.claude || {}), api_key: nextClaudeKey, model: nextClaudeModel };
+      if (nextOpenrouterKey || outProvs.openrouter) outProvs.openrouter = { ...(outProvs.openrouter || {}), api_key: nextOpenrouterKey, model: nextOpenrouterModel };
+      outProvs.deepseek = { ...(outProvs.deepseek || {}), api_key: nextDeepseekKey, model: nextDeepseekModel, base_url: nextDeepseekBase };
     } else {
       // 公用電腦／關閉金鑰同步：原封不動保留雲端既有金鑰與時間戳
       outShared.sync_api_keys_enabled = rs.sync_api_keys_enabled !== undefined ? Boolean(rs.sync_api_keys_enabled) : true;
       outShared.api_keys_updated_at = Number(rs.api_keys_updated_at || 0);
       outProvs.gemini = { ...(outProvs.gemini || {}), model: localState.model || outProvs.gemini?.model || 'gemini-flash-latest' };
+      if (outProvs.openai) outProvs.openai = { ...outProvs.openai };
+      if (outProvs.claude) outProvs.claude = { ...outProvs.claude };
+      if (outProvs.deepseek) outProvs.deepseek = { ...outProvs.deepseek };
     }
     outShared.providers = outProvs;
+    if (localState.aiEngine) outShared.provider = localState.aiEngine;
     outShared.sync_history_limit = syncHistLimitRaw;
     if (!localState.customInst && rs.custom_instruction) outShared.custom_instruction = rs.custom_instruction;
 
@@ -245,6 +279,17 @@
       apiKey: nextApiKey,
       groqKey: nextGroqKey,
       deepgramKey: nextDgKey,
+      openaiKey: nextOpenaiKey,
+      claudeKey: nextClaudeKey,
+      openrouterKey: nextOpenrouterKey,
+      deepseekKey: nextDeepseekKey,
+      openaiModel: nextOpenaiModel,
+      claudeModel: nextClaudeModel,
+      openrouterModel: nextOpenrouterModel,
+      deepseekModel: nextDeepseekModel,
+      openaiBaseUrl: nextOpenaiBase,
+      deepseekBaseUrl: nextDeepseekBase,
+      groqSttModel: nextGroqSttModel,
       apiKeysUpdatedAt: nextKeyTs,
       apiKeysExplicitlyCleared: nextCleared,
       customInst: localState.customInst || String(rs.custom_instruction || ''),

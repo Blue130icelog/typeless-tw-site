@@ -115,7 +115,7 @@
 
   function openRewriteFromHistory(idx) {
     const h = state.history[idx]; if (!h || !h.output_text) return;
-    if (!state.apiKey && !state.groqKey) return showToast('請先至「同步／設定／紀錄」填入 API Key', 'warn');
+    if (typeof hasAnyConfiguredAiKey === 'function' ? !hasAnyConfiguredAiKey() : (!state.apiKey && !state.groqKey)) return showToast('請先至「同步／設定／紀錄」填入 API Key', 'warn');
     document.getElementById('rwOrigText').value = h.output_text;
     document.getElementById('rwResultText').value = '';
     document.getElementById('rwStatus').textContent = '選擇潤飾方式或指定任意翻譯語言後點擊「開始 AI 改寫」。';
@@ -146,9 +146,9 @@
         const map = { formal: '禮貌得體的商務正式台灣繁體中文', casual: '親切自然的日常口語', bullets: '條理分明的重點條列', concise: '大幅精簡保留核心重點' };
         sys = `你是台灣繁體中文潤飾助手，請改寫為${map[act] || map.formal}，只輸出最終文字。${buildVocabPrompt()}`;
       }
-      const res = state.apiKey
-        ? await callGeminiStream([{ text: src }], sys, p => { outEl.value = p; })
-        : await callGroqChatStream(src, sys, p => { outEl.value = p; });
+      const res = (typeof callActiveTextStream === 'function')
+        ? await callActiveTextStream(src, sys, p => { outEl.value = p; })
+        : (state.apiKey ? await callGeminiStream([{ text: src }], sys, p => { outEl.value = p; }) : await callGroqChatStream(src, sys, p => { outEl.value = p; }));
       outEl.value = res;
       if (res) { addHistory('rewrite', res); stEl.textContent = '改寫完成並已存入歷史紀錄。'; }
     } catch (err) { stEl.textContent = '改寫失敗：' + (err.message || err); }

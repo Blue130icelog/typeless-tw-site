@@ -78,38 +78,29 @@ async function callGeminiStream(parts, systemPrompt, onDelta, disableThinking = 
   return filterHallucination(full);
 }
 
-// Groq 極速雙引擎（Whisper-large-v3-turbo 轉錄 ＋ Llama-3.3-70b-versatile 精修／備援）
+// Groq 極速雙引擎（支援自訂 Whisper 模型 ＋ LLM 並自動剝離 <think> 推理標籤）
 async function callGroqChatStream(userText, systemPrompt, onDelta) {
   if (!state.groqKey) throw new Error('尚未設定 Groq API Key');
+  const mdl = state.groqModel || 'llama-3.3-70b-versatile';
+  if (typeof streamOpenAiCompatibleChat === 'function') {
+    return streamOpenAiCompatibleChat({ baseUrl: 'https://api.groq.com/openai/v1', apiKey: state.groqKey, model: mdl, systemPrompt, userText, onDelta, label: 'Groq' });
+  }
   const resp = await fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${state.groqKey}` },
-    body: JSON.stringify({
-      model: 'llama-3.3-70b-versatile',
-      stream: true,
-      temperature: 0.2,
-      messages: [
-        { role: 'system', content: systemPrompt },
-        { role: 'user', content: userText },
-      ],
-    }),
+    body: JSON.stringify({ model: mdl, stream: true, temperature: 0.2, messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: userText }] }),
   });
   if (!resp.ok) throw new Error(`Groq Chat 錯誤（HTTP ${resp.status}）：${(await resp.text()).slice(0, 120)}`);
   const reader = resp.body.getReader(), dec = new TextDecoder('utf-8');
   let buf = '', full = '';
   while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
+    const { done, value } = await reader.read(); if (done) break;
     buf += dec.decode(value, { stream: true });
     const lines = buf.split('\n'); buf = lines.pop() || '';
     for (const line of lines) {
       if (!line.startsWith('data:')) continue;
-      const raw = line.slice(5).trim();
-      if (!raw || raw === '[DONE]') continue;
-      try {
-        const delta = JSON.parse(raw).choices?.[0]?.delta?.content || '';
-        if (delta) { full += delta; if (onDelta) onDelta(normalizeCjkSpacing(full)); }
-      } catch {}
+      const raw = line.slice(5).trim(); if (!raw || raw === '[DONE]') continue;
+      try { const delta = JSON.parse(raw).choices?.[0]?.delta?.content || ''; if (delta) { full += delta; if (onDelta) onDelta(normalizeCjkSpacing(full)); } } catch {}
     }
   }
   return filterHallucination(full);
@@ -120,7 +111,7 @@ async function transcribeAndPolishViaGroq(audioBlob, mime, systemPrompt, userTxt
   const ext = (mime || '').includes('wav') ? 'wav' : ((mime || '').includes('mp4') ? 'm4a' : 'webm');
   const fd = new FormData();
   fd.append('file', audioBlob, `voice.${ext}`);
-  fd.append('model', 'whisper-large-v3-turbo');
+  fd.append('model', state.groqSttModel || 'whisper-large-v3-turbo');
   fd.append('response_format', 'json');
   const trResp = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
     method: 'POST',
@@ -135,20 +126,14 @@ async function transcribeAndPolishViaGroq(audioBlob, mime, systemPrompt, userTxt
 }
 
 async function callAudioAiWithFallback(audioBlob, mime, sysPrompt, userTxt, onDelta, disableThinking) {
-  const preferGroq = (state.aiEngine === 'groq') && Boolean(state.groqKey);
-  if (preferGroq) {
+  if (typeof callActiveAudioStream === 'function') {
+    return callActiveAudioStream(audioBlob, mime, sysPrompt, userTxt, onDelta, disableThinking);
+  }
+  if ((state.aiEngine === 'groq') && Boolean(state.groqKey)) {
     return await transcribeAndPolishViaGroq(audioBlob, mime, sysPrompt, userTxt, onDelta);
   }
-  try {
-    const b64 = await blobToBase64(audioBlob);
-    return await callGeminiStream([{ inlineData: { mimeType: mime, data: b64 } }, { text: userTxt }], sysPrompt, onDelta, disableThinking);
-  } catch (err) {
-    if (state.autoFallbackGroq !== false && state.groqKey && (err.status === 429 || err.status >= 500 || !state.apiKey)) {
-      showToast('Gemini 額度已滿，自動切換 Groq 極速備援中...', 'warn');
-      return await transcribeAndPolishViaGroq(audioBlob, mime, sysPrompt, userTxt, onDelta);
-    }
-    throw err;
-  }
+  const b64 = await blobToBase64(audioBlob);
+  return await callGeminiStream([{ inlineData: { mimeType: mime, data: b64 } }, { text: userTxt }], sysPrompt, onDelta, disableThinking);
 }
 
 // ---------- Gemini Live WebSocket ----------
@@ -485,7 +470,7 @@ async function toggleVoiceRecord() {
       const actualMime = (recInstance.mimeType || 'audio/webm').split(';')[0] || 'audio/webm';
       const blob = new Blob(chunks, { type: actualMime });
       const { lang, bi, polishId, sys, userTxt } = _buildVoiceModePrompt(mode);
-      if (!state.apiKey && !state.groqKey) {
+      if (typeof hasAnyConfiguredAiKey === 'function' ? !hasAnyConfiguredAiKey() : (!state.apiKey && !state.groqKey)) {
         if (liveTranscript) {
           const fmt = _formatDictateResult(normalizeCjkSpacing(liveTranscript), mode, polishId, true);
           applyFinalVoiceOutput(fmt, mode, durSec);
@@ -581,7 +566,7 @@ async function toggleVoiceRecord() {
         startSr();
       }
     }
-    if (state.apiKey || state.groqKey) {
+    if (typeof hasAnyConfiguredAiKey === 'function' ? hasAnyConfiguredAiKey() : (state.apiKey || state.groqKey)) {
       pcmCaptureHandle = await AudioCompressorWeb.attachPcm16Capture(audioCtx, srcNode, (pcm16) => {
         if (!isVoiceRec || isPaused) return;
         pcm16Chunks.push(pcm16); pcm16TotalSamples += pcm16.length;

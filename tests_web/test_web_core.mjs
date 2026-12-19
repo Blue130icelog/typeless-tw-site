@@ -12,6 +12,12 @@ const {
   advanceTeleprompterCursor,
 } = require('../web-teleprompter.js');
 const { WebTeleprompterAligner } = require('../web-teleprompter-aligner.js');
+const {
+  WEB_PROVIDERS,
+  PROVIDER_ORDER,
+  sanitizeModelId,
+  stripReasoningThinkTags,
+} = require('../web-ai-providers.js');
 
 // 1. spoken-formatter.js
 test('verbatim mode preserves text verbatim without modifying corrections or commands', () => {
@@ -321,4 +327,56 @@ test('WebTeleprompterAligner holds position on improvisation, resumes, and reloc
   for (let k = 0; k < 4; k++) res = aJump.feedTranscript('最後壓軸結論請大家');
   assert.equal(res.matched, true, 'Expected 4th high-confidence miss to trigger global relock');
   assert.ok(res.charIndex > farScript.indexOf('最後壓軸結論'), `Expected relocked cursor past jump target, got ${res.charIndex}`);
+});
+
+// 6. web-ai-providers.js & multi-provider cloud sync
+test('WebAiProviders defines all 6 providers, preserves custom model IDs, and strips <think> blocks', () => {
+  assert.deepEqual(PROVIDER_ORDER, ['gemini', 'groq', 'openai', 'claude', 'openrouter', 'deepseek']);
+  assert.ok(WEB_PROVIDERS.gemini.models.length >= 8);
+  assert.ok(WEB_PROVIDERS.groq.models.length >= 6);
+  assert.ok(WEB_PROVIDERS.openai.models.length >= 5);
+  assert.ok(WEB_PROVIDERS.claude.models.length >= 4);
+  assert.ok(WEB_PROVIDERS.openrouter.models.length >= 5);
+  assert.ok(WEB_PROVIDERS.deepseek.models.length >= 2);
+
+  assert.equal(sanitizeModelId('models/gemini-2.5-pro-exp'), 'gemini-2.5-pro-exp');
+  assert.equal(sanitizeModelId('deepseek/deepseek-chat-v3-0324:free'), 'deepseek/deepseek-chat-v3-0324:free');
+  assert.equal(sanitizeModelId('bad model id!'), 'gemini-flash-latest');
+
+  assert.equal(stripReasoningThinkTags('<think>internal plan\nline2</think>\n最終結果'), '最終結果');
+  assert.equal(stripReasoningThinkTags('前文<think>streaming...'), '前文');
+  assert.equal(stripReasoningThinkTags('乾淨輸出文字'), '乾淨輸出文字');
+});
+
+test('cloud-sync.js merges openai, claude, deepseek keys/models and custom_stt_model', () => {
+  const local = {
+    apiKey: '', groqKey: '', deepgramKey: '',
+    openaiKey: '', claudeKey: '', openrouterKey: '', deepseekKey: '',
+    apiKeysUpdatedAt: 0, apiKeysExplicitlyCleared: false,
+    vocab: [], vocabTombstones: {}, snippets: [], snippetTombstones: {}, history: [],
+  };
+  const remote = {
+    settings_updated_at: 1000,
+    shared_settings: {
+      api_keys_updated_at: 1000,
+      sync_api_keys_enabled: true,
+      custom_stt_model: 'whisper-large-v3',
+      providers: {
+        gemini: { api_key: 'AIzaG1', model: 'gemini-2.5-flash' },
+        openai: { api_key: 'sk-oai-1', model: 'gpt-4.1-mini', base_url: 'https://api.openai.com/v1' },
+        claude: { api_key: 'sk-ant-1', model: 'claude-sonnet-4-5' },
+        deepseek: { api_key: 'sk-ds-1', model: 'deepseek-reasoner', base_url: 'https://api.deepseek.com/v1' },
+      },
+    },
+  };
+  const res = mergeCloudSyncPayloads(local, remote, { nowMs: 2000 });
+  assert.equal(res.nextLocalState.openaiKey, 'sk-oai-1');
+  assert.equal(res.nextLocalState.claudeKey, 'sk-ant-1');
+  assert.equal(res.nextLocalState.deepseekKey, 'sk-ds-1');
+  assert.equal(res.nextLocalState.openaiModel, 'gpt-4.1-mini');
+  assert.equal(res.nextLocalState.claudeModel, 'claude-sonnet-4-5');
+  assert.equal(res.nextLocalState.deepseekModel, 'deepseek-reasoner');
+  assert.equal(res.nextLocalState.groqSttModel, 'whisper-large-v3');
+  assert.equal(res.uploadPayload.shared_settings.providers.claude.api_key, 'sk-ant-1');
+  assert.equal(res.uploadPayload.shared_settings.custom_stt_model, 'whisper-large-v3');
 });

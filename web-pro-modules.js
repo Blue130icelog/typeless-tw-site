@@ -128,8 +128,10 @@
     }
     closeBatchVocabModal(); showToast(`已批次加入 ${added} 筆詞彙`, 'success');
   };
+  const _hasAi = () => (typeof hasAnyConfiguredAiKey === 'function') ? hasAnyConfiguredAiKey() : Boolean(state.apiKey || state.groqKey);
+  const _runText = (u, s, cb, opt) => (typeof callActiveTextStream === 'function') ? callActiveTextStream(u, s, cb, opt) : (state.apiKey ? callGeminiStream([{ text: u }], s, cb) : callGroqChatStream(u, s, cb));
   window.openAiVocabRecommend = async () => {
-    if (!state.apiKey && !state.groqKey) return showToast('請先填入 API Key', 'warn');
+    if (!_hasAi()) return showToast('請先填入任一 AI API Key', 'warn');
     const modal = document.getElementById('aiVocabModal'), box = document.getElementById('aiVocabList'), st = document.getElementById('aiVocabStatus');
     modal?.classList.add('show'); box.innerHTML = ''; st.textContent = 'AI 正在分析近期歷史紀錄...';
     const sample = (state.history || []).slice(0, 30).map(h => h.output_text || '').join('\n').slice(0, 3500);
@@ -137,7 +139,7 @@
     try {
       const existing = new Set((state.vocab || []).map(v => (v.term || '').toLowerCase()));
       const sys = '你是台灣繁體中文語音辨識詞庫專家。從近期紀錄挑選 6~12 個最容易誤認的專有名詞，嚴格回傳 JSON 陣列：[{"term":"正確詞","aliases":"誤認","category":"分類"}]。';
-      const raw = state.apiKey ? await callGeminiStream([{ text: sample }], sys, () => {}) : await callGroqChatStream(sample, sys, () => {});
+      const raw = await _runText(sample, sys, () => {});
       const s = raw.indexOf('['), e = raw.lastIndexOf(']');
       const fresh = JSON.parse(s >= 0 && e > s ? raw.slice(s, e + 1) : raw).filter(x => x?.term && !existing.has(String(x.term).toLowerCase()));
       if (!fresh.length) { st.textContent = '近期紀錄中的專有名詞都已在詞庫內。'; return; }
@@ -186,7 +188,7 @@
   async function _runQuickAi(sys, txt, modeTag, stDone) {
     const out = document.getElementById('voiceOutput'), st = document.getElementById('voiceStatus');
     st.textContent = 'AI 處理中...';
-    const res = state.apiKey ? await callGeminiStream([{ text: txt }], sys, p => { out.value = p; }) : await callGroqChatStream(txt, sys, p => { out.value = p; });
+    const res = await _runText(txt, sys, p => { out.value = p; });
     out.value = res;
     if (res) addHistory(modeTag, res);
     st.textContent = stDone;
@@ -195,7 +197,7 @@
     document.querySelectorAll('.quick-pop-menu.show').forEach(el => el.classList.remove('show'));
     const txt = (document.getElementById('voiceOutput')?.value || '').trim();
     if (!txt) return showToast('目前沒有可改寫的文字', 'warn');
-    if (!state.apiKey && !state.groqKey) return showToast('請先填入 API Key', 'warn');
+    if (!_hasAi()) return showToast('請先填入 API Key', 'warn');
     try { await _runQuickAi(`你是台灣繁體中文潤飾專家：${POLISH_PROMPTS[levelId] || POLISH_PROMPTS.medium}。只輸出結果。${buildVocabPrompt()}`, txt, 'rewrite', '已完成文字改寫。'); }
     catch (e) { document.getElementById('voiceStatus').textContent = '改寫失敗：' + e.message; }
   };
@@ -203,7 +205,7 @@
     document.querySelectorAll('.quick-pop-menu.show').forEach(el => el.classList.remove('show'));
     const txt = (document.getElementById('voiceOutput')?.value || '').trim();
     if (!txt) return showToast('目前沒有可改寫的文字', 'warn');
-    if (!state.apiKey && !state.groqKey) return showToast('請先填入 API Key', 'warn');
+    if (!_hasAi()) return showToast('請先填入 API Key', 'warn');
     try { await _runQuickAi(`你是台灣繁體中文潤飾專家：${STYLE_MAP[styleId] || STYLE_MAP.natural}。只輸出結果。${buildVocabPrompt()}`, txt, 'rewrite', '已完成語氣轉換。'); }
     catch (e) { document.getElementById('voiceStatus').textContent = '改寫失敗：' + e.message; }
   };
@@ -217,7 +219,7 @@
     document.querySelectorAll('.quick-pop-menu.show').forEach(el => el.classList.remove('show'));
     const txt = (document.getElementById('voiceOutput')?.value || '').trim();
     if (!txt) return showToast('目前沒有可翻譯的文字', 'warn');
-    if (!state.apiKey && !state.groqKey) return showToast('請先填入 API Key', 'warn');
+    if (!_hasAi()) return showToast('請先填入 API Key', 'warn');
     const info = LANGUAGES.find(l => l.id === langId) || LANGUAGES[2];
     const sel = document.getElementById('targetLang'); if (sel) sel.value = langId;
     try {
@@ -331,13 +333,13 @@
     const idxs = Array.from(window._histSelected).filter(i => state.history[i]).sort((a, b) => b - a);
     if (idxs.length < 2) return showToast('請先勾選至少 2 筆紀錄再合併', 'warn');
     const joined = idxs.map(i => state.history[i].output_text).join('\n\n');
-    const useAi = (state.apiKey || state.groqKey) && await TypelessWebModal.confirm('合併歷史紀錄', `已選取 ${idxs.length} 筆紀錄。要由 AI 順暢整合成完整文章，還是純文字拼接？`, { confirmText: 'AI 潤飾整合', cancelText: '純文字拼接' });
+    const useAi = _hasAi() && await TypelessWebModal.confirm('合併歷史紀錄', `已選取 ${idxs.length} 筆紀錄。要由 AI 順暢整合成完整文章，還是純文字拼接？`, { confirmText: 'AI 潤飾整合', cancelText: '純文字拼接' });
     let finalTxt = joined;
     if (useAi) {
       showToast('AI 正在整合成完整文章...');
       try {
         const sys = '你是台灣繁體中文編輯，將多段紀錄順暢整合成結構清晰的繁體中文文章，只輸出最終文字。' + buildVocabPrompt();
-        finalTxt = state.apiKey ? await callGeminiStream([{ text: joined }], sys, () => {}) : await callGroqChatStream(joined, sys, () => {});
+        finalTxt = await _runText(joined, sys, () => {});
       } catch (e) { showToast('AI 整合失敗，改以純拼接：' + e.message, 'warn'); }
     }
     if (finalTxt) {
@@ -376,11 +378,11 @@
     const inp = (document.getElementById('medPredictInput')?.value || '').trim();
     const outBox = document.getElementById('medPredictResult'), st = document.getElementById('medPredictStatus');
     if (!inp) return showToast('請先輸入或貼上病歷摘要／主訴', 'warn');
-    if (!state.apiKey && !state.groqKey) { st.textContent = '請先填入 API Key 以啟用深度 AI 編碼預測（上方已提供免金鑰離線快速匹配）。'; return; }
+    if (!_hasAi()) { st.textContent = '請先填入 API Key 以啟用深度 AI 編碼預測（上方已提供免金鑰離線快速匹配）。'; return; }
     st.textContent = 'AI 正在依據 2023 ICD-10-CM 與台灣健保碼進行預測...'; outBox.innerHTML = '';
     try {
       const sys = '你是台灣資深臨床醫療編碼師，熟悉 2023 ICD-10-CM 與健保碼。嚴格只回傳 JSON：{"icd10":[{"code":"代碼","name":"繁中名稱"}],"nhi":[{"code":"代碼","name":"繁中項目"}]}。';
-      const raw = state.apiKey ? await callGeminiStream([{ text: inp }], sys, () => {}) : await callGroqChatStream(inp, sys, () => {});
+      const raw = await _runText(inp, sys, () => {});
       const s = raw.indexOf('{'), e = raw.lastIndexOf('}');
       const obj = JSON.parse(s >= 0 && e > s ? raw.slice(s, e + 1) : raw);
       const icds = Array.isArray(obj.icd10) ? obj.icd10 : [], nhis = Array.isArray(obj.nhi) ? obj.nhi : [];

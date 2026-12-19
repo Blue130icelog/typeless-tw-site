@@ -67,7 +67,7 @@
     const hasAnyKey = () => {
       if (typeof hooks.hasAnyAiKey === 'function') return Boolean(hooks.hasAnyAiKey());
       const k = getKeys();
-      return Boolean((k.apiKey || '').trim() || (k.groqKey || '').trim() || (k.deepgramKey || '').trim());
+      return Boolean((k.apiKey || '').trim() || (k.groqKey || '').trim() || (k.deepgramKey || '').trim() || (k.openaiKey || '').trim());
     };
     const isAlive = (sid) => sid === sessionId && (!hooks.isPlaying || hooks.isPlaying());
 
@@ -182,6 +182,16 @@
             txt = _cleanRestText(j?.results?.channels?.[0]?.alternatives?.[0]?.transcript);
             label = 'Deepgram AI';
           }
+        }
+        if (!txt && (keys.openaiKey || '').trim()) {
+          const base = (keys.openaiBaseUrl || 'https://api.openai.com/v1').replace(/\/+$/, '').replace(/\/chat\/completions$/, '');
+          const fd = new FormData();
+          fd.append('file', _buildWavFromInt16(merged, 16000), 'tp.wav');
+          fd.append('model', 'whisper-1');
+          fd.append('language', 'zh');
+          if (hint) fd.append('prompt', hint);
+          const resp = await fetch(`${base}/audio/transcriptions`, { method: 'POST', headers: { Authorization: `Bearer ${keys.openaiKey}` }, body: fd });
+          if (resp.ok) { txt = _cleanRestText((await resp.json())?.text); label = 'OpenAI Whisper'; }
         }
         if (!txt && (keys.apiKey || '').trim()) {
           txt = await _callGeminiAudioSnapshot(merged, keys, hint);

@@ -504,3 +504,122 @@ test('Doubao/third-party browser with Gemini key automatically uses AI REST slid
   ctx.pausePrompterIfPlaying();
   assert.equal(trackStopped, true, 'Expected microphone track stopped on pause');
 });
+
+test('multi-provider UI switching, custom model ID, and mocked Claude/OpenAI SSE streams work cleanly', async () => {
+  const html = fs.readFileSync(path.join(SITE_DIR, 'app.html'), 'utf8');
+  const scriptSrcs = [...html.matchAll(/<script\s+src="([^"?]+)(?:\?[^"]*)?"/g)]
+    .map(m => m[1])
+    .filter(s => !/^https?:\/\//.test(s));
+
+  const byId = new Map();
+  for (const m of html.matchAll(/<([a-zA-Z0-9-]+)\b[^>]*\bid="([^"]+)"([^>]*)>/g)) {
+    const clsM = m[0].match(/\bclass="([^"]*)"/);
+    const el = makeEl(m[1], m[2], clsM ? clsM[1] : '');
+    if (/\bchecked\b/.test(m[0])) el.checked = true;
+    const valM = m[0].match(/\bvalue="([^"]*)"/);
+    if (valM) el.value = valM[1];
+    byId.set(m[2], el);
+  }
+
+  const fetchCalls = [];
+  function makeSseResponse(chunks) {
+    let idx = 0;
+    const enc = new TextEncoder();
+    return {
+      ok: true,
+      status: 200,
+      headers: { get: () => 'text/event-stream' },
+      body: {
+        getReader: () => ({
+          async read() {
+            if (idx >= chunks.length) return { done: true, value: undefined };
+            return { done: false, value: enc.encode(chunks[idx++]) };
+          },
+        }),
+      },
+      text: async () => '',
+    };
+  }
+
+  const doc = {
+    documentElement: makeEl('html'),
+    head: makeEl('head'),
+    body: makeEl('body'),
+    activeElement: null,
+    visibilityState: 'visible',
+    fullscreenElement: null,
+    getElementById(id) { return byId.get(id) || null; },
+    querySelector() { return null; },
+    querySelectorAll() { return []; },
+    createElement(tag) { return makeEl(tag); },
+    addEventListener() {},
+    removeEventListener() {},
+    exitFullscreen() {},
+  };
+
+  const sandbox = {
+    console,
+    document: doc,
+    localStorage: makeStorage(),
+    sessionStorage: makeStorage(),
+    location: { protocol: 'https:', origin: 'https://typeless.local', href: 'https://typeless.local/app.html', hash: '', search: '' },
+    navigator: { userAgent: 'node-vm-providers', clipboard: { writeText: async () => {}, readText: async () => '' }, mediaDevices: null },
+    matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }),
+    requestAnimationFrame: () => 0, cancelAnimationFrame: () => {},
+    setTimeout: () => 0, clearTimeout: () => {}, setInterval: () => 0, clearInterval: () => {},
+    fetch: async (url, init) => {
+      const u = String(url);
+      fetchCalls.push({ url: u, headers: init?.headers || {} });
+      if (u.includes('anthropic.com/v1/messages')) {
+        return makeSseResponse([
+          'data: {"type":"content_block_delta","delta":{"text":"你好"}}\n\n',
+          'data: {"type":"content_block_delta","delta":{"text":"世界"}}\n\n',
+        ]);
+      }
+      if (u.includes('openrouter.ai/api/v1/chat/completions')) {
+        return makeSseResponse([
+          'data: {"choices":[{"delta":{"content":"<think>思考中</think>"}}]}\n\n',
+          'data: {"choices":[{"delta":{"content":"繁體結果"}}]}\n\n',
+          'data: [DONE]\n\n',
+        ]);
+      }
+      return { ok: false, status: 503, text: async () => '', json: async () => ({}) };
+    },
+    TextEncoder, TextDecoder, URL, Blob, Uint8Array, Int16Array, Int32Array, Float32Array, Float64Array, DataView, ArrayBuffer,
+    Map, Set, Array, Object, Promise, Error, RegExp, Math, Date, JSON,
+    atob: (s) => Buffer.from(s, 'base64').toString('binary'),
+    btoa: (s) => Buffer.from(s, 'binary').toString('base64'),
+    encodeURIComponent, decodeURIComponent, parseInt, parseFloat, isNaN, isFinite,
+    addEventListener() {}, removeEventListener() {}, innerWidth: 1280, innerHeight: 800,
+  };
+  sandbox.window = sandbox; sandbox.self = sandbox; sandbox.globalThis = sandbox;
+  const ctx = vm.createContext(sandbox);
+  for (const rel of scriptSrcs) {
+    vm.runInContext(fs.readFileSync(path.join(SITE_DIR, rel), 'utf8'), ctx, { filename: rel });
+  }
+
+  // Switch across all 6 providers & apply custom model ID
+  for (const pid of ['gemini', 'groq', 'openai', 'claude', 'openrouter', 'deepseek']) {
+    ctx.onWebProviderChanged(pid);
+    assert.ok(byId.get('modelSelect').innerHTML.includes('<option'), `Expected model options for ${pid}`);
+    assert.equal(ctx.state.aiEngine, pid);
+  }
+  ctx.onWebProviderChanged('gemini');
+  byId.get('customModelIdInput').value = 'gemini-2.5-pro-exp-03-25';
+  ctx.applyCustomWebModel();
+  assert.equal(ctx.state.model, 'gemini-2.5-pro-exp-03-25');
+  assert.ok(byId.get('modelSelect').innerHTML.includes('gemini-2.5-pro-exp-03-25'));
+
+  // Test Claude SSE direct browser access header & streaming
+  ctx.state.claudeKey = 'sk-ant-test';
+  ctx.state.aiEngine = 'claude';
+  const claudeOut = await ctx.callActiveTextStream('hi', 'sys', () => {}, { allowFallback: false });
+  assert.equal(claudeOut, '你好世界');
+  assert.equal(fetchCalls[0].headers['anthropic-dangerous-direct-browser-access'], 'true');
+
+  // Test OpenRouter SSE stream + <think> stripping
+  ctx.state.openrouterKey = 'sk-or-test';
+  ctx.state.aiEngine = 'openrouter';
+  const orOut = await ctx.callActiveTextStream('hi', 'sys', () => {}, { allowFallback: false });
+  assert.equal(orOut, '繁體結果');
+});

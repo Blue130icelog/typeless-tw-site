@@ -151,7 +151,7 @@ async function processAudioFile(mode) {
   const f = document.getElementById('audioFileInput')?.files?.[0];
   const st = document.getElementById('fileStatus'), out = document.getElementById('fileOutput');
   if (!f) { st.className = 'status err'; st.textContent = '請先選擇一個錄音檔或影片檔！'; return; }
-  if (!state.apiKey && !state.groqKey) { await TypelessWebModal.alert('尚未填入 API Key', '請先至「同步／設定／紀錄」填入 Gemini 或 Groq API Key。'); return; }
+  if (typeof hasAnyConfiguredAiKey === 'function' ? !hasAnyConfiguredAiKey() : (!state.apiKey && !state.groqKey)) { await TypelessWebModal.alert('尚未填入 API Key', '請先至「同步／設定／紀錄」填入任一 AI API Key。'); return; }
   const ckKey = AudioCompressorWeb.ChunkCheckpointStore.makeKey(f, `file_${mode}`);
   try {
     const extra = `${buildVocabPrompt()}${buildCustomInst()}`;
@@ -192,11 +192,13 @@ async function processAudioFile(mode) {
 async function processAudioFileSrt() {
   const f = document.getElementById('audioFileInput')?.files?.[0];
   if (!f) { await TypelessWebModal.alert('尚未選取檔案', '請先選擇音檔或影片檔！'); return; }
-  if (!state.apiKey && !state.groqKey) { await TypelessWebModal.alert('需要 API Key', '請先至「同步／設定／紀錄」填入 Gemini 或 Groq API Key！'); return; }
+  const hasAny = (typeof hasAnyConfiguredAiKey === 'function') ? hasAnyConfiguredAiKey() : Boolean(state.apiKey || state.groqKey);
+  if (!hasAny) { await TypelessWebModal.alert('需要 API Key', '請先至「同步／設定／紀錄」填入任一 AI API Key！'); return; }
   const groqKey = (document.getElementById('webGroqKeyInput')?.value || state.groqKey || '').trim();
   const dgKey = (document.getElementById('webDeepgramKeyInput')?.value || state.deepgramKey || '').trim();
-  if (!groqKey && !dgKey) {
-    await TypelessWebModal.alert('需要時間軸 API Key', '請先至「同步／設定／紀錄」填入免費 Groq Whisper Key（gsk_ 開頭）或 Deepgram API Key。');
+  const oaiKey = (document.getElementById('webOpenaiKeyInput')?.value || state.openaiKey || '').trim();
+  if (!groqKey && !dgKey && !oaiKey) {
+    await TypelessWebModal.alert('需要時間軸 API Key', '請先至「同步／設定／紀錄」填入 Groq Whisper、OpenAI 或 Deepgram API Key。');
     return;
   }
   const st = document.getElementById('fileStatus'), out = document.getElementById('fileOutput');
@@ -240,10 +242,10 @@ async function processAudioFileSrt() {
           if (wToks.length) srcLabel = 'Deepgram Nova-2';
         } catch { if (!groqKey) throw new Error('Deepgram 失敗且未設定 Groq 備援 Key'); }
       }
-      if (!wToks.length) {
+      if (!wToks.length && groqKey) {
         st.textContent = `步驟 1/2${tag}：Groq Whisper 詞級時間軸擷取中...`;
         const callG = async (wordGran) => {
-          const fd = new FormData(); fd.append('file', ck.blob, ck.name); fd.append('model', 'whisper-large-v3-turbo'); fd.append('response_format', 'verbose_json');
+          const fd = new FormData(); fd.append('file', ck.blob, ck.name); fd.append('model', state.groqSttModel || 'whisper-large-v3-turbo'); fd.append('response_format', 'verbose_json');
           if (wordGran) fd.append('timestamp_granularities[]', 'word'); fd.append('timestamp_granularities[]', 'segment');
           return fetch('https://api.groq.com/openai/v1/audio/transcriptions', { method: 'POST', headers: { Authorization: `Bearer ${groqKey}` }, body: fd });
         };
@@ -254,16 +256,30 @@ async function processAudioFileSrt() {
         for (const it of (wj.words?.length ? wj.words : (wj.segments || []))) pushTokens(it.word || it.text, Number(it.start || 0) + ck.offsetSec, Math.max(Number(it.start || 0) + 0.05, Number(it.end || 0)) + ck.offsetSec);
         if (!srcLabel) srcLabel = 'Groq Whisper';
       }
+      if (!wToks.length && oaiKey) {
+        st.textContent = `步驟 1/2${tag}：OpenAI Whisper 詞級時間軸擷取中...`;
+        const base = (state.openaiBaseUrl || 'https://api.openai.com/v1').replace(/\/+$/, '').replace(/\/chat\/completions$/, '');
+        const fd = new FormData(); fd.append('file', ck.blob, ck.name); fd.append('model', 'whisper-1'); fd.append('response_format', 'verbose_json');
+        fd.append('timestamp_granularities[]', 'word'); fd.append('timestamp_granularities[]', 'segment');
+        const or = await fetch(`${base}/audio/transcriptions`, { method: 'POST', headers: { Authorization: `Bearer ${oaiKey}` }, body: fd });
+        if (!or.ok) throw new Error(`OpenAI Whisper HTTP ${or.status}`);
+        const oj = await or.json();
+        rawTranscript = String(oj.text || '').trim();
+        for (const it of (oj.words?.length ? oj.words : (oj.segments || []))) pushTokens(it.word || it.text, Number(it.start || 0) + ck.offsetSec, Math.max(Number(it.start || 0) + 0.05, Number(it.end || 0)) + ck.offsetSec);
+        if (!srcLabel) srcLabel = 'OpenAI Whisper';
+      }
       if (!wToks.length) continue;
 
       let rawLines = '';
-      if (state.apiKey) {
+      if (state.aiEngine === 'gemini' && state.apiKey) {
         st.textContent = `步驟 2/2${tag}：Gemini 語意斷句 ＋ Banded DP 對齊...`;
         rawLines = await callGeminiStream([{ inlineData: { mimeType: ck.mime, data: await blobToBase64(ck.blob) } }, { text: '嚴格逐字轉錄並依自然語意每行一條字幕輸出。' }], sysPrompt, () => {});
       } else {
-        st.textContent = `步驟 2/2${tag}：Groq Llama 語意斷句 ＋ Banded DP 對齊...`;
+        st.textContent = `步驟 2/2${tag}：AI 語意斷句 ＋ Banded DP 對齊...`;
         const baseTxt = rawTranscript || wToks.map(w => w.tok).join(' ');
-        rawLines = await callGroqChatStream(`請依據以下逐字內容自然語意斷句，每行一條字幕輸出：\n\n${baseTxt}`, sysPrompt, () => {});
+        rawLines = (typeof callActiveTextStream === 'function')
+          ? await callActiveTextStream(`請依據以下逐字內容自然語意斷句，每行一條字幕輸出：\n\n${baseTxt}`, sysPrompt, () => {})
+          : await callGroqChatStream(`請依據以下逐字內容自然語意斷句，每行一條字幕輸出：\n\n${baseTxt}`, sysPrompt, () => {});
       }
       const lines = rawLines.split(/\r?\n/).map(s => s.trim().replace(/^\d+[.)．、]\s*/, '').trim()).filter(s => s && !s.startsWith('```'));
       if (!lines.length) continue;
@@ -333,7 +349,7 @@ async function translateWebSrtBilingual() {
   const out = document.getElementById('fileOutput'), st = document.getElementById('fileStatus');
   const cues = parseWebSrtToCues(out?.value || '');
   if (!cues.length) { showToast('請先產出或貼上 SRT 字幕內容', 'warn'); return; }
-  if (!state.apiKey && !state.groqKey) { await TypelessWebModal.alert('需要 API Key', '雙語字幕翻譯需要 Gemini 或 Groq API Key。'); return; }
+  if (typeof hasAnyConfiguredAiKey === 'function' ? !hasAnyConfiguredAiKey() : (!state.apiKey && !state.groqKey)) { await TypelessWebModal.alert('需要 API Key', '雙語字幕翻譯需要任一 AI API Key。'); return; }
   const targetLangId = document.getElementById('srtBiLangSelect')?.value || 'en';
   const order = document.getElementById('srtBiOrderSelect')?.value || 'primary_top';
   const lang = LANGUAGES.find(l => l.id === targetLangId) || LANGUAGES[2];
@@ -345,9 +361,9 @@ async function translateWebSrtBilingual() {
       st.className = 'status'; st.textContent = `雙語字幕 1-to-1 對齊翻譯中（${Math.min(cues.length, s + BATCH)} / ${cues.length} 條）...`;
       const payload = slice.map((c, idx) => ({ id: s + idx + 1, text: c.text.replace(/\n/g, ' ') }));
       const sys = `你是專業影視字幕翻譯師。將每條字幕精準翻譯為 ${lang.prompt}。嚴格保持 1-to-1 id 對應，只回傳 JSON 陣列：[{"id":編號,"tr":"譯文"}]，不可合併或漏翻任何條目。${buildVocabPrompt()}`;
-      const raw = state.apiKey
-        ? await callGeminiStream([{ text: JSON.stringify(payload) }], sys, () => {}, true)
-        : await callGroqChatStream(JSON.stringify(payload), sys, () => {});
+      const raw = (typeof callActiveTextStream === 'function')
+        ? await callActiveTextStream(JSON.stringify(payload), sys, () => {}, { disableThinking: true })
+        : (state.apiKey ? await callGeminiStream([{ text: JSON.stringify(payload) }], sys, () => {}, true) : await callGroqChatStream(JSON.stringify(payload), sys, () => {}));
       const a = raw.indexOf('['), b = raw.lastIndexOf(']');
       const arr = JSON.parse(a >= 0 && b > a ? raw.slice(a, b + 1) : raw);
       const map = new Map((Array.isArray(arr) ? arr : []).map(x => [Number(x.id), String(x.tr || '').trim()]));

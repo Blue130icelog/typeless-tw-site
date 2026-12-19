@@ -170,12 +170,14 @@
       apiKey: String(state.apiKey || '').trim(),
       groqKey: String(state.groqKey || '').trim(),
       deepgramKey: String(state.deepgramKey || '').trim(),
+      openaiKey: String(state.openaiKey || '').trim(),
+      openaiBaseUrl: String(state.openaiBaseUrl || '').trim(),
       model: String(state.model || 'gemini-flash-latest').trim(),
     };
   }
   function _hasAnyAiKey() {
     const k = _getKeys();
-    return Boolean(k.apiKey || k.groqKey || k.deepgramKey);
+    return Boolean(k.apiKey || k.groqKey || k.deepgramKey || k.openaiKey);
   }
 
   function exportWebTeleprompterStore() { return _loadStore(); }
