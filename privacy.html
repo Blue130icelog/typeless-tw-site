@@ -1,108 +1,301 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Typeless TW 隱私權政策（Privacy Policy）</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Typeless TW 隱私權政策與資安中心（Privacy Policy &amp; Trust Center）</title>
+  <meta name="description" content="Typeless TW 隱私權政策與可驗證資安架構：零第三方中繼伺服器、零背景遙測、硬體級 DPAPI / Keystore 加密保險箱、醫療送雲端前本機模 10 PII 脫敏、外部網域白名單與 Google API Limited Use 合規聲明。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="Typeless TW 隱私權政策與資安中心">
+  <meta property="og:description" content="您的聲音、API 金鑰與病歷資料只屬於您自己。公開互動式資料流向、權限透明表、CSP 白名單與現場瀏覽器零 Cookie 自檢。">
+  <meta property="og:url" content="https://blue130icelog.github.io/typeless-tw-site/privacy.html">
+  <meta property="og:image" content="https://blue130icelog.github.io/typeless-tw-site/assets/og_cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
   <meta id="metaThemeColor" name="theme-color" content="#ffffff">
-  <script>(function(){try{var s=localStorage.getItem('ttw_web_theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content',d?'#141923':'#ffffff');}catch(_){}})();</script>
-  <style>
-    :root {
-      color-scheme: light;
-      --bg: #f2f4f8; --card: #ffffff; --text: #0f172a; --muted: #64748b;
-      --primary: #4f46e5; --border: #e6eaf0; --border-strong: #d5dde8;
-      --sub-bg: #f8fafc; --btn-bg: #ffffff; --btn-hover: #f1f5f9;
-    }
-    [data-theme="dark"] {
-      color-scheme: dark;
-      --bg: #0b0e14; --card: #141923; --text: #f8fafc; --muted: #8b95a9;
-      --primary: #818cf8; --border: #1f2636; --border-strong: #2e3850;
-      --sub-bg: #0e121b; --btn-bg: #1d2434; --btn-hover: #263044;
-    }
-    * { box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei UI", sans-serif;
-      margin: 0; background: var(--bg); color: var(--text); line-height: 1.75;
-      transition: background-color .18s ease, color .18s ease;
-    }
-    .topbar {
-      position: sticky; top: 0; z-index: 100;
-      background: var(--card); border-bottom: 1px solid var(--border);
-      padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    .topbar a.brand { font-size: 15.5px; font-weight: 700; color: var(--text); text-decoration: none; }
-    .top-actions { display: flex; gap: 8px; align-items: center; }
-    .pill-btn {
-      background: var(--btn-bg); color: var(--text); border: 1px solid var(--border-strong);
-      border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 600;
-      cursor: pointer; text-decoration: none; transition: background-color .14s;
-    }
-    .pill-btn:hover { background: var(--btn-hover); }
-    .wrap { max-width: 780px; margin: 28px auto 48px; padding: 0 18px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px 28px; }
-    h1 { margin: 0 0 8px; color: var(--text); font-size: 24px; letter-spacing: -.01em; }
-    h2 { font-size: 17px; color: var(--text); margin-top: 24px; margin-bottom: 8px; }
-    p, li { color: var(--muted); font-size: 14.5px; }
-    strong { color: var(--text); }
-    code {
-      background: var(--sub-bg); border: 1px solid var(--border); color: var(--text);
-      padding: 1px 6px; border-radius: 6px; font-size: 13px;
-    }
-    a { color: var(--primary); text-decoration: none; font-weight: 600; }
-    a:hover { text-decoration: underline; }
-  </style>
+  <script>(function(){try{var s=localStorage.getItem('ttw_web_theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content',d?'#111827':'#ffffff');}catch(_){}})();</script>
+  <link rel="stylesheet" href="./subpages.css?v=400">
 </head>
 <body>
-  <div class="topbar">
-    <a class="brand" href="./index.html">Typeless TW</a>
-    <div class="top-actions">
-      <button id="themeToggleBtn" class="pill-btn" onclick="toggleSiteTheme()">深色模式</button>
-      <a class="pill-btn" href="./app.html">開啟網頁版</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/favicon.svg" alt="Typeless TW 圖示" width="28" height="28">
+        <span>Typeless TW</span>
+      </a>
+      <nav class="nav-links" aria-label="主導覽">
+        <a href="./index.html">首頁</a>
+        <a href="./downloads.html">下載中心</a>
+        <a class="active" href="./privacy.html">隱私與資安</a>
+      </nav>
+      <div class="top-actions">
+        <button id="themeToggleBtn" type="button" class="pill-btn">深色模式</button>
+        <button id="printPolicyBtn" type="button" class="pill-btn hide-sm">列印／存 PDF</button>
+        <a class="pill-btn pill-btn-primary hide-sm" href="./app.html">開啟網頁版</a>
+      </div>
     </div>
-  </div>
-  <div class="wrap">
-    <div class="card">
-      <h1>Typeless TW 隱私權政策（Privacy Policy）</h1>
-      <p>最後更新日期：2026-12-09</p>
+  </header>
 
-      <h2>1. 資料存取與儲存位置</h2>
-      <p>Typeless TW 為使用者自用之跨平台語音輸入工具。當您選擇登入 Google 帳號啟用雲端同步時，本應用程式僅要求以下最小必要權限：</p>
-      <ul>
-        <li><code>https://www.googleapis.com/auth/drive.appdata</code>：僅用於讀寫您個人 Google 雲端硬碟中專屬於本應用程式的隱藏資料夾（AppData），用於同步您的應用程式設定、自訂專有名詞詞庫與常用片語。本應用程式<strong>無法存取、檢視或修改您 Google 雲端硬碟中的其他任何檔案或資料夾</strong>。</li>
-        <li><code>userinfo.email</code> 與 <code>userinfo.profile</code>：僅用於在應用程式介面顯示您目前登入的 Google 帳號名稱與 Email。</li>
-      </ul>
+  <main class="wrap">
+    <!-- Hero Summary -->
+    <section class="page-hero">
+      <div class="page-hero-inner">
+        <div class="status-row">
+          <span class="status-pill ok"><span class="pulse-dot" aria-hidden="true"></span>最後更新日期：2026-12-20</span>
+          <span class="status-pill">適用 Windows / Android / Web v3.0.0</span>
+          <div class="chip-row no-print" style="margin:0;">
+            <button type="button" class="filter-chip active" data-lang-btn="zh">繁體中文完整版</button>
+            <button type="button" class="filter-chip" data-lang-btn="en">English (OAuth Review)</button>
+          </div>
+        </div>
+        <h1>Typeless TW 隱私權政策與資安中心</h1>
+        <p class="page-sub">
+          我們以「<strong>零中繼、可自我驗證、最小權限</strong>」為最高設計原則。以下清楚說明資料流向、加密機制、醫療脫敏保護與權限撤銷方式，並提供醫療院所／企業資訊人員即時查驗的公開白名單。
+        </p>
 
-      <h2>2. 不經過任何第三方伺服器</h2>
-      <p>您的所有設定、詞庫與同步備份僅直接傳送於您的裝置與您自己的 Google 帳號之間，開發者不架設、不持有亦不存取任何集中式使用者資料庫。語音輸入音訊僅於即時辨識時送至您自行設定之 AI 服務供應商（如 Google Gemini、OpenAI、DeepSeek 或 Anthropic），且不會永久留存於雲端。</p>
+        <div class="pledge-grid" aria-label="5 大隱私鐵律速讀">
+          <div class="pledge-card"><div class="pledge-idx">01</div><strong>零第三方中繼</strong>不架設集中式資料庫，開發者無法接觸您的語音與文字。</div>
+          <div class="pledge-card"><div class="pledge-idx">02</div><strong>零背景遙測</strong>預設關閉遠端遙測，無廣告 SDK、無跨站追蹤 Cookie。</div>
+          <div class="pledge-card"><div class="pledge-idx">03</div><strong>硬體層加密</strong>DPAPI / Keystore AES-256-GCM；異常絕不降級明文落盤。</div>
+          <div class="pledge-card"><div class="pledge-idx">04</div><strong>醫療送前脫敏</strong>本機自動遮罩台灣姓名、身分證模 10、病歷號與電話。</div>
+          <div class="pledge-card"><div class="pledge-idx">05</div><strong>隨時一鍵撤銷</strong>支援公用電腦離站抹除與 Google 帳戶一鍵解除授權。</div>
+        </div>
+      </div>
+    </section>
 
-      <h2>3. 資料刪除與權限撤銷</h2>
-      <p>您隨時可在應用程式內登出 Google 帳號，或前往 <a href="https://myaccount.google.com/permissions">Google 帳戶權限設定</a> 撤銷 Typeless TW 的存取權，並在 Google 雲端硬碟「管理應用程式」中刪除 AppData 同步資料。</p>
+    <!-- ZH Full Policy -->
+    <div id="langZhPanel" class="lang-panel active">
+      <nav class="toc-bar no-print" aria-label="快速目錄">
+        <a href="#data-flow">互動資料流向圖</a>
+        <a href="#core-principles">1–3 核心與外部連線</a>
+        <a href="#vault">4. 硬體加密保險箱</a>
+        <a href="#medical-pii">5. 醫療 PII 脫敏與三級建議</a>
+        <a href="#permissions">6. 權限透明表</a>
+        <a href="#whitelist">7. 外部連線白名單</a>
+        <a href="#live-check">現場瀏覽器自檢</a>
+        <a href="#deletion">8. 刪除與撤銷</a>
+      </nav>
 
-      <h2>4. 聯絡方式</h2>
-      <p>若對本隱私權政策有任何疑問，請聯繫：blue130@gmail.com。<br><a href="./index.html">← 返回 Typeless TW 首頁</a></p>
+      <!-- Interactive 4-Scenario SVG Data Flow Dashboard -->
+      <section id="data-flow" class="card">
+        <div class="card-head">
+          <h2>互動式 4 情境資料流向儀表板 <a class="anchor-link" href="#data-flow">#</a></h2>
+        </div>
+        <p class="meta-line">點擊不同使用情境，即時查看封包實際走過的路徑、會傳送與絕不傳送的內容：</p>
+
+        <div class="tab-bar no-print" role="tablist" aria-label="選擇資料流向情境">
+          <button type="button" class="tab-btn" data-flow-btn="offline">純離線模式（0 bytes）</button>
+          <button type="button" class="tab-btn" data-flow-btn="cloud">一般雲端語音／翻譯</button>
+          <button type="button" class="tab-btn active" data-flow-btn="medical">醫療臨床編碼（PII 脫敏）</button>
+          <button type="button" class="tab-btn" data-flow-btn="sync">個人 Google Drive 同步</button>
+        </div>
+
+        <div class="flow-wrap">
+          <svg class="flow-svg" viewBox="0 0 760 220" role="img" aria-label="Typeless TW 資料流向架構圖">
+            <!-- Paths -->
+            <path id="path-local" class="flow-path" d="M 185 110 C 235 110, 235 45, 295 45" />
+            <path id="path-pii" class="flow-path" d="M 185 110 L 295 110" />
+            <path id="path-ai" class="flow-path" d="M 465 110 L 555 110" />
+            <path id="path-gdrive" class="flow-path" d="M 185 110 C 235 110, 235 178, 555 178" />
+
+            <!-- Nodes -->
+            <g id="node-device" class="flow-node">
+              <rect x="20" y="74" width="165" height="72" rx="14" />
+              <text x="102" y="106" text-anchor="middle">您的本機裝置</text>
+              <text class="sub" x="102" y="125" text-anchor="middle">Win / Android / Web v3.0</text>
+            </g>
+
+            <g id="node-local" class="flow-node">
+              <rect x="295" y="16" width="170" height="58" rx="14" />
+              <text x="380" y="42" text-anchor="middle">純本機離線引擎</text>
+              <text class="sub" x="380" y="59" text-anchor="middle">Whisper / ONNX / Qwen / 字庫</text>
+            </g>
+
+            <g id="node-pii" class="flow-node">
+              <rect x="295" y="81" width="170" height="58" rx="14" />
+              <text x="380" y="107" text-anchor="middle">PiiRedactor 本機濾網</text>
+              <text class="sub" x="380" y="124" text-anchor="middle">遮罩姓名 / 身分證 / 病歷號</text>
+            </g>
+
+            <g id="node-ai" class="flow-node">
+              <rect x="555" y="74" width="185" height="72" rx="14" />
+              <text x="647" y="106" text-anchor="middle">自選 AI 服務供應商</text>
+              <text class="sub" x="647" y="125" text-anchor="middle">直連，不經開發者伺服器</text>
+            </g>
+
+            <g id="node-gdrive" class="flow-node">
+              <rect x="555" y="152" width="185" height="54" rx="14" />
+              <text x="647" y="177" text-anchor="middle">個人 Google Drive</text>
+              <text class="sub" x="647" y="194" text-anchor="middle">僅限 appDataFolder 隱藏區</text>
+            </g>
+          </svg>
+
+          <div class="flow-detail-grid">
+            <div class="flow-detail-box"><strong>實際傳送內容</strong><span id="flowSendText">僅傳送經本機 PiiRedactor 脫敏後的臨床摘要。</span></div>
+            <div class="flow-detail-box"><strong>絕不傳送內容</strong><span id="flowNeverText">病人姓名、台灣身分證（模 10）、病歷號與電話於送出前遮罩。</span></div>
+            <div class="flow-detail-box"><strong>對外連線端點</strong><span id="flowEndpointText">裝置 → 本機 PiiRedactor → 自選 AI 供應商</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sections 1-3 -->
+      <section id="core-principles" class="card policy-text">
+        <h2>1. 核心原則與零第三方中繼架構 <a class="anchor-link" href="#core-principles">#</a></h2>
+        <p>Typeless TW 為跨平台語音生產力工具（涵蓋 Windows 10/11、Android 8+ 與免安裝 Web v3.0.0 PWA）。<strong>開發者不架設、不持有、亦不存取任何集中式使用者資料庫</strong>；您的所有設定、詞庫、片語與歷史紀錄皆保存在您的本機裝置（或您自行授權啟用之個人 Google Drive 隱藏空間）內。</p>
+
+        <h2>2. 各模組外部連線與資料流向明細 <a class="anchor-link" href="#core-principles">#</a></h2>
+        <ul>
+          <li><strong>雲端語音辨識、潤飾與翻譯</strong>：僅在您主動觸發且填入自有 API Key 時，由您的裝置直連您選用的供應商（Google Gemini、OpenAI、Anthropic Claude、DeepSeek、Groq 或 Deepgram）。資料處理方式依各供應商與您帳戶之 API 方案條款為準。</li>
+          <li><strong>台語媠聲語音合成（選用）</strong>：僅在您點擊朗讀台語時，將待朗讀短句送至台灣本土開源語音服務 <code>hapsing.ithuan.tw</code> 產生音訊播放。</li>
+          <li><strong>雙語影片跟讀 0-Token 免費字幕翻譯（選用）</strong>：僅於使用者操作影片雙語翻譯時發送字幕句對，並將結果快取於本機 30 天減少重複連線。</li>
+          <li><strong>版本更新檢查</strong>：僅向 GitHub 官方發布倉庫讀取公開的 <code>version.json</code> 清單並以 Ed25519 數位簽章與 SHA-256 驗證更新檔完整性，<strong>絕不回傳任何裝置識別碼或使用內容</strong>。</li>
+        </ul>
+
+        <h2>3. 純離線模式與本機零網路運作 <a class="anchor-link" href="#core-principles">#</a></h2>
+        <p>Windows 版可一鍵下載 <strong>Whisper.cpp / Sherpa-ONNX</strong> 與本機 <strong>Qwen2.5 GGUF</strong> 模型；Android 版支援 <strong>Sherpa-ONNX</strong> 離線語音；Web v3.0 則內建離線快取之 <strong>96,840 字台灣繁中注音／嘸蝦米字庫</strong>、離線高頻醫療碼與純本機演算法產生的離線 QR Code。在純離線模式下無需任何網路連線即可完成辨識與操作。</p>
+      </section>
+
+      <!-- Section 4 -->
+      <section id="vault" class="card policy-text">
+        <h2>4. 硬體級金鑰加密、錄音保險箱與記憶體歸零 <a class="anchor-link" href="#vault">#</a></h2>
+        <ul>
+          <li><strong>Windows 平台</strong>：API 金鑰與 <code>VoiceVault</code> 錄音保險箱採用綁定您本機登入帳號的 <strong>Windows DPAPI</strong> 硬體層級加密，並自動滾動保存加密設定快照。</li>
+          <li><strong>Android 平台</strong>：採用 <strong>Android Keystore AES-256-GCM</strong> 加密 API 金鑰與暫存錄音。</li>
+          <li><strong>異常絕不降級明文落盤</strong>：若作業系統加密金鑰庫出現異常，程式絕不會靜默改寫明文檔案至磁碟，而會自動轉為行程內記憶體搶救暫存，並於關閉或清除時原地以 <code>0x00</code> 歸零抹除。</li>
+          <li><strong>Web v3.0 公用電腦保護</strong>：透過一次性 QR 連結開啟時自動進入 <code>sessionStorage</code> 記憶體模式並即時抹除網址列痕跡，關閉分頁即銷毀；頂部與側欄皆提供「離開一鍵清除所有金鑰」。</li>
+        </ul>
+      </section>
+
+      <!-- Section 5 -->
+      <section id="medical-pii" class="card policy-text">
+        <h2>5. 醫療臨床個資保護（PiiRedactor）與三級部署建議 <a class="anchor-link" href="#medical-pii">#</a></h2>
+        <p>使用醫療 ICD-10 / 健保代碼預測功能時，在送交任何雲端 AI 前，會先經過純本機執行的 <strong><code>PiiRedactor</code></strong> 脫敏濾網，自動遮罩<strong>病人姓名、台灣身分證字號（含官方模 10 檢核碼防止誤殺正常檢驗碼）、病歷號、生日、電話與 Email</strong>，同時完整保留劑量、血壓、孕週與診斷資訊。</p>
+        <p>提醒：自動化脫敏屬輔助防護層，處理真實受法規保護之病歷前，請務必遵循您所屬醫療機構之資安規範與相關個資法規。</p>
+
+        <div class="tier-grid">
+          <div class="tier-card l1">
+            <span class="badge badge-ok">LEVEL 1・最高機敏</span>
+            <strong>純離線零外網環境</strong>
+            啟用本機 Whisper.cpp / Sherpa-ONNX ＋ 本機 Qwen2.5 GGUF，全程 0 封包離機，適合最高機敏病歷與內網環境。
+          </div>
+          <div class="tier-card l2">
+            <span class="badge badge-accent">LEVEL 2・日常診間／辦公</span>
+            <strong>脫敏＋付費零訓練 API</strong>
+            啟用本機 <code>PiiRedactor</code> 脫敏。我們坦白提醒：<strong>免費版雲端 API 與付費／企業零資料訓練 API 的供應商隱私條款不同</strong>，處理臨床內容時建議搭配具備零訓練保障之付費層級 API 或改用 Level 1。
+          </div>
+          <div class="tier-card">
+            <span class="badge">LEVEL 3・公用／值班電腦</span>
+            <strong>記憶體模式即用即毀</strong>
+            使用 Web v3.0 一次性 QR <code>sessionStorage</code> 記憶體模式，離開前點擊「清除金鑰」確保零痕跡留存。
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6 -->
+      <section id="permissions" class="card policy-text">
+        <h2>6. 系統權限與 Google OAuth 最小權限透明表 <a class="anchor-link" href="#permissions">#</a></h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>權限／範圍</th><th>實際用途</th><th>是否傳送給開發者</th><th>如何關閉／撤銷</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>drive.appdata</code></td><td>僅讀寫您個人 Google Drive 隱藏資料夾，用於跨裝置同步詞庫、片語與設定（<strong>無法存取您雲端硬碟的其他檔案</strong>）。</td><td>否（直連 Google）</td><td>App 內登出或至 Google 帳戶權限頁撤銷</td></tr>
+              <tr><td><code>userinfo.email</code> / <code>profile</code></td><td>僅於介面顯示您目前登入的 Google 帳號名稱與 Email。</td><td>否</td><td>登出 Google 帳號即可停止</td></tr>
+              <tr><td>麥克風權限</td><td>僅於您按下快捷鍵、懸浮球或錄音鈕時收音；未啟動時絕不常駐監聽。</td><td>否</td><td>作業系統隱私設定隨時關閉</td></tr>
+              <tr><td>Android 無障礙服務<br>（<code>AccessibilityService</code>）</td><td>僅用於偵測目前輸入框並將您口述完成之文字精準貼上至目標 App，<strong>不側錄密碼欄與其他畫面個資</strong>。</td><td>否</td><td>Android 系統設定 → 無障礙隨時關閉</td></tr>
+              <tr><td>懸浮窗 / 剪貼簿</td><td>顯示靈動島即時字幕與執行語音貼上／病歷剪貼簿預測，Web 版並採本機歷史管理。</td><td>否</td><td>App 設定或系統權限隨時停用</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 7 -->
+      <section id="whitelist" class="card policy-text">
+        <h2>7. 可自我驗證的外部連線網域白名單 <a class="anchor-link" href="#whitelist">#</a></h2>
+        <p>企業或醫療機構資訊人員可透過防火牆日誌或瀏覽器 DevTools 現場查驗。<strong>Web v3.0 網頁版更於瀏覽器層以嚴格的 <code>Content-Security-Policy (connect-src)</code> 硬性鎖死連線範圍</strong>，不在白名單內的外部主機將被瀏覽器直接阻擋：</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>目標網域</th><th>對應功能與觸發時機</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>generativelanguage.googleapis.com</code><br>（HTTPS / WSS）</td><td>Google Gemini 語音辨識、潤飾、翻譯、0.3s 即時串流與影片跟讀分析（需使用者自填 Key）。</td></tr>
+              <tr><td><code>api.groq.com</code> / <code>api.deepgram.com</code></td><td>高速語音轉錄與雙引擎備援（僅在使用者啟用並填入對應金鑰時連線）。</td></tr>
+              <tr><td><code>api.openai.com</code> / <code>api.anthropic.com</code> / <code>api.deepseek.com</code></td><td>桌面與 Android 選用之其他雲端 AI 模型供應商（僅在使用者主動切換並填入自有金鑰時連線）。</td></tr>
+              <tr><td><code>www.googleapis.com</code> / <code>oauth2.googleapis.com</code> / <code>accounts.google.com</code></td><td>僅在您主動登入個人 Google 帳號同步 <code>appDataFolder</code> 時連線。</td></tr>
+              <tr><td><code>hapsing.ithuan.tw</code></td><td>僅在您點擊朗讀「台語媠聲」時播放台語合成語音。</td></tr>
+              <tr><td><code>api.github.com</code> / <code>raw.githubusercontent.com</code> / <code>github.com</code></td><td>檢查公開版本清單 <code>version.json</code> 與下載經過 Ed25519 / SHA-256 驗證之更新檔。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Live Browser Storage Self-Check -->
+      <section id="live-check" class="card policy-text">
+        <div class="card-head">
+          <h2>現場驗明正身：本瀏覽器零追蹤即時自檢 <a class="anchor-link" href="#live-check">#</a></h2>
+          <button id="refreshStorageBtn" type="button" class="pill-btn no-print">重新檢測</button>
+        </div>
+        <p class="meta-line">此面板直接讀取本網站（同源）在您目前瀏覽器內的真實狀態，且絕不顯示任何金鑰明文：</p>
+        <div class="check-grid">
+          <div class="check-stat"><div id="chkCookieCount" class="check-val">0 個</div><div class="check-lbl">追蹤 Cookie 數量</div></div>
+          <div class="check-stat"><div id="chkStorageCount" class="check-val">0 項</div><div class="check-lbl">同源本機儲存項目（含主題偏好）</div></div>
+          <div class="check-stat"><div id="chkKeyStatus" class="check-val">無金鑰殘留</div><div class="check-lbl">瀏覽器端 API 金鑰狀態</div></div>
+        </div>
+        <div class="btn-row no-print">
+          <button id="wipeStorageBtn" type="button" class="btn btn-danger">一鍵清除本網站所有瀏覽器儲存資料</button>
+        </div>
+        <div id="wipeStorageMsg" style="font-size:13px;color:var(--muted);"></div>
+      </section>
+
+      <!-- Section 8 -->
+      <section id="deletion" class="card policy-text">
+        <h2>8. 離線診斷紀錄、資料刪除、權限撤銷與聯絡方式 <a class="anchor-link" href="#deletion">#</a></h2>
+        <ul>
+          <li><strong>離線黑盒子零背景回傳</strong>：桌面與 Android 內建之崩潰／延遲黑盒子僅留存於本機，絕不自動背景上傳；僅當您主動點擊「複製診斷／分享診斷」且經過自動脫敏後才會產出文字。</li>
+          <li><strong>刪除雲端同步資料與撤銷授權</strong>：您隨時可在 App 內登出 Google 帳號，或前往 <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google 帳戶權限設定</a> 撤銷 Typeless TW 的存取權，並在 Google 雲端硬碟「設定 → 管理應用程式」中永久刪除 AppData 同步資料。</li>
+          <li><strong>刪除本機資料</strong>：移除 Windows／Android 應用程式即可刪除本機資料；免安裝可攜版直接刪除資料夾即不留痕跡；網頁版請使用上方「一鍵清除」或網頁版「離開清除金鑰」。</li>
+          <li><strong>聯絡方式</strong>：若對本隱私權政策、資安架構或醫療合規有任何疑問，請聯繫：<code>blue130@gmail.com</code>。</li>
+        </ul>
+      </section>
     </div>
-  </div>
-  <script>
-    function applySiteTheme(t){
-      var eff=t==='dark'?'dark':'light';
-      document.documentElement.setAttribute('data-theme',eff);
-      var m=document.getElementById('metaThemeColor');
-      if(m) m.setAttribute('content',eff==='dark'?'#141923':'#ffffff');
-      var b=document.getElementById('themeToggleBtn');
-      if(b) b.textContent=eff==='dark'?'淺色模式':'深色模式';
-    }
-    function toggleSiteTheme(){
-      var cur=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
-      var next=cur==='dark'?'light':'dark';
-      localStorage.setItem('ttw_web_theme',next);
-      applySiteTheme(next);
-    }
-    (function(){
-      var saved=localStorage.getItem('ttw_web_theme');
-      var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
-      applySiteTheme(saved||(mq&&mq.matches?'dark':'light'));
-      if(mq&&mq.addEventListener){mq.addEventListener('change',function(e){if(!localStorage.getItem('ttw_web_theme'))applySiteTheme(e.matches?'dark':'light');});}
-    })();
-  </script>
+
+    <!-- English Compliance Summary (Google OAuth Limited Use) -->
+    <div id="langEnPanel" class="lang-panel">
+      <section id="en-summary" class="card policy-text">
+        <h2>English Privacy Policy &amp; Google API Limited Use Disclosure <a class="anchor-link" href="#en-summary">#</a></h2>
+        <p><strong>Last Updated:</strong> 2026-12-20</p>
+        <p>Typeless TW is a cross-platform voice productivity application (Windows, Android, and Web v3.0.0 PWA) engineered with a zero-relay, user-owned-data architecture. The developer operates no centralized user database and does not collect, sell, rent, or inspect your audio, transcripts, API keys, or medical notes.</p>
+
+        <h3>1. Google API Services User Data Policy (Limited Use)</h3>
+        <p>Typeless TW's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+        <ul>
+          <li><code>https://www.googleapis.com/auth/drive.appdata</code>: Used exclusively to read and write application settings, custom vocabulary, and phrases inside the user's hidden personal Google Drive AppData folder. Typeless TW cannot view, access, or modify any other files or folders in Google Drive.</li>
+          <li><code>userinfo.email</code> and <code>userinfo.profile</code>: Used solely to display the signed-in account name and email inside the app UI.</li>
+          <li>Google user data is never used for advertising, profiling, or training general AI models, and is never transferred to any developer-controlled server.</li>
+        </ul>
+
+        <h3>2. Direct Bring-Your-Own-Key (BYOK) &amp; Offline Operation</h3>
+        <p>Audio and text submitted to cloud AI providers (Google Gemini, OpenAI, Anthropic, DeepSeek, Groq, or Deepgram) are sent directly from the user's device using the user's own API keys. Pure offline engines (Whisper.cpp / Sherpa-ONNX / Qwen2.5 GGUF) and Web offline dictionaries operate with zero outbound traffic. Optional medical coding applies local <code>PiiRedactor</code> masking (including Taiwan National ID Mod-10 checksum verification) before any cloud request.</p>
+
+        <h3>3. Local Hardware Encryption &amp; Zero-Plaintext Fallback</h3>
+        <p>Windows secures API keys and <code>VoiceVault</code> recordings via OS-bound DPAPI. Android secures them via Android Keystore AES-256-GCM. If OS encryption fails, secrets are never silently written in plaintext to disk; in-memory recovery buffers are zeroed (<code>0x00</code>) on close.</p>
+
+        <h3>4. Revocation, Data Deletion &amp; Contact</h3>
+        <p>Users can revoke Google access anytime via <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account Permissions</a> and remove stored AppData inside Google Drive settings. Local Web storage can be wiped instantly using the controls in the Chinese/main view. Contact: <code>blue130@gmail.com</code>.</p>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <a href="./index.html">回首頁</a> ｜
+      <a href="./downloads.html">官方下載中心</a> ｜
+      <a href="./app.html">開啟 Web v3.0.0 網頁版</a>
+    </footer>
+  </main>
+
+  <script src="./privacy.js?v=400" defer></script>
 </body>
 </html>

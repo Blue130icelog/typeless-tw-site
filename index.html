@@ -1,381 +1,655 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Typeless TW — 繁體中文自然語言語音輸入與 25 語系翻譯</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Typeless TW — 說出口，就是成品｜台灣繁體中文 AI 語音輸入、25 語口譯、影片跟讀與剪片工作台</title>
+  <meta name="description" content="專為台灣繁體中文與 25 語系打造的零月費跨平台 AI 語音工作台（Windows 11 / Android / Mac & iPhone Web v3.0）：自然語音潤飾、台語媠聲與雙向口譯、0-Token 雙語影片跟讀、文字改稿 AI 剪片、醫療 ICD-10 防核刪與純本機台灣個資脫敏，支援純離線模式。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="Typeless TW — 說出口，就是成品｜跨平台 AI 語音輸入、口譯、跟讀與剪片">
+  <meta property="og:description" content="零月費訂閱、零第三方中繼伺服器。整合 Windows 11、Android 原生鍵盤與 Mac/iPhone Web v3.0，一個語音核心打通打字、翻譯、影片跟讀、AI 剪片與醫療編碼。">
+  <meta property="og:url" content="https://blue130icelog.github.io/typeless-tw-site/">
+  <meta property="og:image" content="https://blue130icelog.github.io/typeless-tw-site/assets/og_cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Typeless TW — 台灣繁體中文跨平台 AI 語音生產力工作台">
+  <meta name="twitter:description" content="自然語音輸入、25 語與台語口譯、0-Token 影片跟讀、刪字剪片、醫療防核刪與純離線模式。">
+  <meta name="twitter:image" content="https://blue130icelog.github.io/typeless-tw-site/assets/og_cover.jpg">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
   <meta id="metaThemeColor" name="theme-color" content="#ffffff">
-  <script>(function(){try{var s=localStorage.getItem('ttw_web_theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content',d?'#141923':'#ffffff');}catch(_){}})();</script>
-  <style>
-    :root {
-      color-scheme: light;
-      --bg: #f2f4f8;
-      --surface: #ffffff;
-      --sub-bg: #f8fafc;
-      --border: #e6eaf0;
-      --border-strong: #d5dde8;
-      --text: #0f172a;
-      --muted: #64748b;
-      --accent: #4f46e5;
-      --cta-bg: #4f46e5;
-      --cta-hover: #4338ca;
-      --cta-fg: #ffffff;
-      --btn-sec-bg: #ffffff;
-      --btn-sec-hover: #f1f5f9;
-      --btn-sec-fg: #0f172a;
-    }
-    [data-theme="dark"] {
-      color-scheme: dark;
-      --bg: #0b0e14;
-      --surface: #141923;
-      --sub-bg: #0e121b;
-      --border: #1f2636;
-      --border-strong: #2e3850;
-      --text: #f8fafc;
-      --muted: #8b95a9;
-      --accent: #818cf8;
-      --cta-bg: #f8fafc;
-      --cta-hover: #e2e8f0;
-      --cta-fg: #0f172a;
-      --btn-sec-bg: #1d2434;
-      --btn-sec-hover: #263044;
-      --btn-sec-fg: #e2e8f0;
-    }
-    * { box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei UI", sans-serif;
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      transition: background-color .18s ease, color .18s ease;
-    }
-    .topbar {
-      position: sticky; top: 0; z-index: 100;
-      background: var(--surface); border-bottom: 1px solid var(--border);
-      padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    .topbar .brand { font-size: 16px; font-weight: 700; color: var(--text); text-decoration: none; }
-    .top-actions { display: flex; gap: 8px; align-items: center; }
-    .pill-btn {
-      background: var(--btn-sec-bg); color: var(--btn-sec-fg); border: 1px solid var(--border-strong);
-      border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 600;
-      cursor: pointer; text-decoration: none; transition: background-color .14s;
-    }
-    .pill-btn:hover { background: var(--btn-sec-hover); }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
-    .hero {
-      text-align: center;
-      padding: 40px 26px 36px;
-      border-radius: 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      margin-bottom: 32px;
-    }
-    .eyebrow {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      color: var(--muted);
-      background: var(--sub-bg);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 14px;
-      margin-bottom: 14px;
-    }
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(30px, 5vw, 44px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-    .sub {
-      max-width: 680px;
-      margin: 0 auto 26px;
-      color: var(--muted);
-      font-size: 15.5px;
-    }
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-    .btn {
-      display: inline-block;
-      padding: 11px 20px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 14px;
-      border: 1px solid transparent;
-      transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
-    }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary {
-      background: var(--cta-bg);
-      color: var(--cta-fg);
-      border-color: var(--cta-bg);
-      font-weight: 700;
-    }
-    .btn-primary:hover { background: var(--cta-hover); }
-    .btn-teal, .btn-ghost {
-      background: var(--btn-sec-bg);
-      color: var(--btn-sec-fg);
-      border: 1px solid var(--border-strong);
-    }
-    .btn-teal:hover, .btn-ghost:hover { background: var(--btn-sec-hover); }
-    .section-title {
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--text);
-      margin: 0 0 16px;
-      text-align: center;
-    }
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 18px;
-      margin-bottom: 32px;
-    }
-    .shot-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      transition: transform 0.18s ease, border-color 0.18s ease;
-      cursor: zoom-in;
-    }
-    .shot-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent);
-    }
-    .shot-card img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      background: var(--sub-bg);
-    }
-    .shot-body { padding: 16px 18px 18px; }
-    .shot-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 4px;
-    }
-    .shot-body h3 {
-      margin: 0 0 6px;
-      font-size: 16px;
-      color: var(--text);
-    }
-    .shot-body p {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-    .features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-      margin-bottom: 32px;
-    }
-    .feat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-    }
-    .feat-card h4 {
-      margin: 0 0 8px;
-      font-size: 15px;
-      color: var(--text);
-    }
-    .feat-card p {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-    .footer {
-      text-align: center;
-      padding-top: 22px;
-      border-top: 1px solid var(--border);
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-    .footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
-    .footer a:hover { text-decoration: underline; }
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(11, 14, 20, 0.84);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      z-index: 999;
-      cursor: zoom-out;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox img {
-      max-width: 96vw;
-      max-height: 90vh;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
-    }
-  </style>
+  <script>(function(){try{var s=localStorage.getItem('ttw_web_theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content',d?'#111827':'#ffffff');}catch(_){}})();</script>
+  <link rel="stylesheet" href="./landing.css?v=400">
 </head>
 <body>
-  <div class="topbar">
-    <a class="brand" href="./index.html">Typeless TW</a>
-    <div class="top-actions">
-      <button id="themeToggleBtn" class="pill-btn" onclick="toggleSiteTheme()">深色模式</button>
-      <a class="pill-btn" href="./downloads.html">下載中心</a>
-      <a class="pill-btn" href="./app.html">開啟網頁版</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/favicon.svg" alt="Typeless TW 圖示" width="28" height="28">
+        <span>Typeless TW</span>
+      </a>
+      <nav class="nav-links" aria-label="頁內導覽">
+        <a href="#sandbox">親手實測</a>
+        <a href="#taiwan">台灣工藝</a>
+        <a href="#features">核心功能</a>
+        <a href="#compare">優勢對比</a>
+        <a href="#platforms">三平台</a>
+        <a href="#security">資安隱私</a>
+      </nav>
+      <div class="top-actions">
+        <button id="themeToggleBtn" type="button" class="pill-btn">深色模式</button>
+        <a class="pill-btn hide-sm" href="./app.html">開啟網頁版</a>
+        <a class="pill-btn pill-btn-primary" href="./downloads.html">下載中心</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 1. Hero 首屏 -->
+    <section id="heroSection" class="hero" aria-label="產品主視覺">
+      <div class="hero-top">
+        <button id="liveStatusTrigger" type="button" class="live-pill" title="點擊查看最新 SHA-256 與 Ed25519 數位簽章">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="liveVersionSummary">最新發布 Win v2.37.155 ・ Android v1.49.285 ・ Web v3.0.0 ・ Ed25519 已簽章</span>
+        </button>
+
+        <h1>說出口，<span class="grad-text">就是成品。</span></h1>
+        <p class="hero-sub">
+          一個語音核心，打通<strong>日常寫作、25 語與台語口譯、0-Token 影片跟讀、文字改稿剪片與醫療編碼</strong>。
+          專為台灣繁體中文深度打磨，零月費訂閱、支援純離線模型，資料完全留在您手上。
+        </p>
+
+        <div class="cta-row">
+          <a id="idxDownloadCta" class="btn btn-primary" href="./downloads.html">前往下載中心（Win v2.37.155 / Android v1.49.285）</a>
+          <a id="idxWebCta" class="btn btn-sec" href="./app.html">免安裝開啟網頁版（Web v3.0.0）</a>
+          <button type="button" class="btn btn-ghost" data-open-qr="android">手機掃碼安裝</button>
+        </div>
+
+        <div id="osDetectHint" class="os-hint">
+          支援 Windows 10/11、Android 8+，以及 Mac / iPhone / 公用電腦免安裝 PWA 網頁版。
+        </div>
+
+        <div class="persona-bar" aria-label="依身分快速定位">
+          <button type="button" class="persona-chip active" data-persona-target="top">全覽模式</button>
+          <button type="button" class="persona-chip" data-persona-target="#sp-voice">日常辦公寫作</button>
+          <button type="button" class="persona-chip" data-persona-target="#sp-interp">跨國與台語口譯</button>
+          <button type="button" class="persona-chip" data-persona-target="#sp-media">影音剪片／外語跟讀</button>
+          <button type="button" class="persona-chip" data-persona-target="#sp-medical">醫療臨床／純離線</button>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="media-frame" role="button" tabindex="0" aria-label="放大檢視跨平台生態系主視覺">
+          <img
+            src="./assets/hero_ecosystem.webp?v=400"
+            alt="Typeless TW 跨平台生態系主視覺：Windows 11 桌面工作台、Android 旗艦手機與 3D 極光靈動島無縫串聯"
+            width="1440"
+            height="810"
+            fetchpriority="high">
+          <span class="media-badge">Windows 11 ＋ Android ＋ Web v3.0 跨裝置無縫連動（點擊放大）</span>
+        </div>
+      </div>
+
+      <div class="kpi-strip" aria-label="核心數據摘要">
+        <div class="kpi-item">
+          <div class="kpi-val"><span class="em" data-lang-count>25</span> 語系＋台語</div>
+          <div class="kpi-lbl">強制台灣繁體中文用語，內建台語媠聲真人發音與台羅／注音提示</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val"><span class="em">NT$0</span> 月費訂閱</div>
+          <div class="kpi-lbl">零廣告無綁約；自備免費 Gemini Key、0-Token 跟讀或純離線運作</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val"><span class="em">430+</span> 次實戰迭代</div>
+          <div class="kpi-lbl">雙平台持續打磨，內建 WCAG 對比守門與離線黑盒子診斷</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-val"><span class="em">0</span> 第三方中繼</div>
+          <div class="kpi-lbl">硬體層 DPAPI / Keystore 加密，直連個人 Google Drive 隱藏區</div>
+        </div>
+      </div>
+
+      <div class="release-banner" aria-label="最新版本動態">
+        <div class="release-banner-text">
+          <strong>v3.0 最新動態：</strong>
+          <span id="liveReleaseNote">靈動島流體形變與 60fps 阻尼正弦聲波、雙主題瓷白／黑曜石毛玻璃全面升級，導入自訂圓角對話框與自動化 WCAG 對比防裁切守門。</span>
+        </div>
+        <a class="pill-btn" href="./downloads.html">完整更新日誌 →</a>
+      </div>
+    </section>
+
+    <!-- 2. 真手實測 3 合 1 互動沙盒 -->
+    <section id="sandbox" class="sec">
+      <div class="sec-head">
+        <div class="sec-kicker">Interactive Live Sandbox</div>
+        <h2 class="sec-title">不必等下載，現在就在首頁親手實測</h2>
+        <p class="sec-desc">完全免 API Key、純本機即時運算——直接改字、試講、點掉口吃片段，或體驗 60fps 靈動島聲波與詞級卡拉 OK。</p>
+      </div>
+
+      <div class="sandbox-shell">
+        <div class="sandbox-tabs" role="tablist" aria-label="互動體驗切換">
+          <button type="button" class="sb-tab active" role="tab" aria-selected="true" data-sb-tab="panel-polish">① 真實口語潤飾 ＋ 台灣個資脫敏</button>
+          <button type="button" class="sb-tab" role="tab" aria-selected="false" data-sb-tab="panel-cut">② 像改 Word 一樣點字剪片</button>
+          <button type="button" class="sb-tab" role="tab" aria-selected="false" data-sb-tab="panel-island">③ 60fps 靈動島 ＋ 影片跟讀卡拉 OK</button>
+        </div>
+
+        <!-- Panel 1: Real Local Mod-10 PII + Oral Filler Cleaner -->
+        <div id="panel-polish" class="sb-panel active" role="tabpanel">
+          <div class="sb-preset-row">
+            <button type="button" class="mini-pill active" data-sb-preset="medical">醫療 SOAP＋個資脫敏</button>
+            <button type="button" class="mini-pill" data-sb-preset="office">日常辦公去贅詞</button>
+            <button type="button" class="mini-pill" data-sb-preset="email">商務 Email 潤稿</button>
+            <button type="button" class="mini-pill" data-sb-preset="taigi">台語口語對照</button>
+            <button type="button" id="sbMicTryBtn" class="mini-pill">點我試講一句（免 Key）</button>
+          </div>
+
+          <div class="sb-dual">
+            <div class="sb-box">
+              <div class="sb-box-head">
+                <span>口述原文（可自由修改文字實測）</span>
+                <button type="button" id="sbRunBtn" class="pill-btn">重新掃描潤飾</button>
+              </div>
+              <textarea id="sbRawInput" class="sb-textarea" aria-label="口述原文輸入框"></textarea>
+            </div>
+            <div class="sb-box">
+              <div class="sb-box-head">
+                <span>純本機即時處理結果（同款台灣身分證模 10 檢核演算法）</span>
+              </div>
+              <div id="sbCleanOutput" class="sb-output" aria-live="polite"></div>
+              <div id="sbScanBeam" class="scan-beam" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="sb-metrics">
+            <span class="metric-badge">已清除口語贅詞：<strong id="sbMetricFiller">0</strong> 處</span>
+            <span class="metric-badge ok">送雲端前本機遮罩個資：<strong id="sbMetricPii">0</strong> 筆</span>
+            <span id="sbModeHint" style="font-size:12.5px;color:var(--muted);"></span>
+          </div>
+        </div>
+
+        <!-- Panel 2: Interactive Rough-Cut Editor -->
+        <div id="panel-cut" class="sb-panel" role="tabpanel">
+          <div class="cut-toolbar">
+            <span id="cutDurationBadge" class="cut-duration">成片長度 00:20.1（點紅字開始剪片）</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="cutAllNgBtn" class="pill-btn pill-btn-primary">一鍵剪除全部 NG</button>
+              <button type="button" id="cutResetBtn" class="pill-btn">全部復原</button>
+            </div>
+          </div>
+          <div id="cutTranscript" class="cut-transcript" aria-label="可點擊刪字剪片逐字稿"></div>
+          <div id="cutTimeline" class="wave-timeline" aria-label="即時聯動聲波剪輯時間軸"></div>
+          <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted);">
+            實際在 Windows / Android 版內建 <strong>20ms VAD 聲學波形自動吸附</strong>、單字級時間軸重算、LUT 電影調色預覽與 9:16 社群安全區硬體加速直出 2K/4K MP4。
+          </p>
+        </div>
+
+        <!-- Panel 3: 60fps Dynamic Island + Karaoke Shadowing -->
+        <div id="panel-island" class="sb-panel" role="tabpanel">
+          <div class="island-stage">
+            <div class="dynamic-island-pill">
+              <div id="islandOrb" class="aurora-orb" aria-hidden="true"></div>
+              <canvas id="islandWaveCanvas" width="170" height="32" aria-label="60fps 阻尼正弦聲波動畫"></canvas>
+              <div id="islandTimer" class="island-timer">00:00</div>
+              <div id="islandQuickbar" class="island-quickbar">
+                <span class="island-qbtn">重播</span>
+                <span class="island-qbtn">改商務</span>
+                <span class="island-qbtn">切雙語</span>
+                <span class="island-qbtn">發音跟讀</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+              <button type="button" class="mini-pill active" data-island-mode="recording">錄音中：60fps 流體聲波</button>
+              <button type="button" class="mini-pill" data-island-mode="thinking">AI 思考：旋轉極光</button>
+              <button type="button" class="mini-pill" data-island-mode="done">完成：講完快修列</button>
+            </div>
+          </div>
+
+          <div class="karaoke-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <span style="font-size:12px;font-weight:700;color:var(--accent);">0-Token 免費雙語影片跟讀 ・ 點擊任意單字即查語法精講</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" id="karaokePlayBtn" class="pill-btn">播放詞級卡拉 OK 高亮</button>
+                <button type="button" id="karaokeSpeakBtn" class="pill-btn">試聽英語朗讀</button>
+              </div>
+            </div>
+            <div id="karaokeEnBox" class="karaoke-en"></div>
+            <div class="karaoke-zh">自然開口說話，就能把每一個轉瞬即逝的靈感化為精煉文字。</div>
+            <div id="karaokeTipBox" class="karaoke-tip">
+              點擊上方任何一個英文單字（例如 <strong>fleeting</strong> 或 <strong>polished</strong>），立即體驗按需 AI 單字／片語精講與 SRS 閃卡入庫流程。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 專為台灣實戰打磨的 6 個魔鬼細節 -->
+    <section id="taiwan" class="sec">
+      <div class="sec-head">
+        <div class="sec-kicker">Made for Taiwan</div>
+        <h2 class="sec-title">為什麼全球大廠做不到？專為台灣實戰打磨的 6 個魔鬼細節</h2>
+        <p class="sec-desc">不是拿海外英文工具硬翻介面，而是從鍵盤、醫療系統到台語發音，每處都為台灣人的真實日常而生。</p>
+      </div>
+
+      <div class="tw-grid">
+        <article class="tw-card">
+          <div class="tw-num">01 / TW MANDARIN</div>
+          <h3>強制台灣繁體中文與慣用語</h3>
+          <p>語音潤飾、摘要與 AI 剪片字幕全面鎖定台灣繁中用語，拒絕混雜簡體殘字或非台灣慣用詞彙，並支援自訂詞庫免填別名同音鎖定。</p>
+        </article>
+        <article class="tw-card">
+          <div class="tw-num">02 / TAIGI VOICE</div>
+          <h3>台語媠聲真人發音＋台羅／注音</h3>
+          <p>內建台灣本土「媠聲」台語真人語音合成，可自由選配注音或台羅拼音提示，長輩照護與門診衛教直接開口就能溝通。</p>
+        </article>
+        <article class="tw-card">
+          <div class="tw-num">03 / ZHUYIN &amp; BOSHIAMY</div>
+          <h3>注音＋嘸蝦米純向量滑行鍵盤</h3>
+          <p>Android 原生內建語音／注音／嘸蝦米／英數全功能鍵盤，頂部滑過秒切換零跳動；Windows 與 Web 更加碼螢幕框選與離線查注音。</p>
+        </article>
+        <article class="tw-card">
+          <div class="tw-num">04 / NHI &amp; ICD-10</div>
+          <h3>臨床健保支付碼與防核刪提醒</h3>
+          <p>口述或複製病歷即時預測 ICD-10-CM 與健保碼，內建妊娠週數 Z3A、Excludes1 互斥檢核與個人高頻編碼學習。</p>
+        </article>
+        <article class="tw-card">
+          <div class="tw-num">05 / LOCAL PII SHIELD</div>
+          <h3>台灣身分證模 10 檢核本機脫敏</h3>
+          <p>送交雲端 AI 前，純本機自動遮罩姓名、身分證（含官方檢核碼防誤殺）、病歷號、電話與 Email，同時完整保留血壓、劑量與孕週。</p>
+        </article>
+        <article class="tw-card">
+          <div class="tw-num">06 / UAC &amp; HIS READY</div>
+          <h3>管理員視窗（HIS / ERP）照樣精準貼上</h3>
+          <p>Windows 搭載常駐 FIFO 快捷鍵佇列與 35ms 管理員備援偵測，就算在醫院 HIS 或系統管理員權限視窗內，語音輸入一樣絲滑不漏字。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. 四大核心模組全景長展（免折疊下滑全覽） -->
+    <section id="features" class="sec">
+      <div class="sec-head">
+        <div class="sec-kicker">All-in-One Workspace</div>
+        <h2 class="sec-title">四大旗艦工作台，一套軟體全部搞定</h2>
+        <p class="sec-desc">內建「日常極簡／專業進階」一鍵切換：想單純極速打字時乾淨無干擾，需要剪片、跟讀或臨床工具時隨時展開。</p>
+      </div>
+
+      <div class="spotlight-stack">
+        <!-- Spotlight A: Voice Input & Dynamic Island -->
+        <article id="sp-voice" class="spotlight">
+          <div class="sp-media">
+            <div class="media-frame" role="button" tabindex="0" aria-label="放大檢視靈動島與滑行鍵盤視覺">
+              <img src="./assets/feat_voice_island.webp?v=400" alt="3D 極光靈動島懸浮聲波與純向量極簡滑行鍵盤特寫" width="1440" height="810" loading="lazy">
+              <span class="media-badge">v3.0 靈動島流體聲波 × 純向量滑行鍵盤</span>
+            </div>
+          </div>
+          <div class="sp-copy">
+            <span class="sp-tag">01 / 全域語音輸入與 v3.0 原生鍵盤</span>
+            <h3>按住就講、放開即成稿，連改寫都能用說的</h3>
+            <p>把打字速度解放到說話的速度。無論是在 LINE、Word、Notion、程式碼編輯器或手機任何 App，都能零延遲輸出自然流暢的成品。</p>
+            <ul class="sp-list">
+              <li><strong>雙軌精準體驗</strong>：Android 語音鍵盤「邊講邊直接出字」，懸浮球則於懸浮框即時顯示字幕、說完一次精準貼上。</li>
+              <li><strong>講完快修列</strong>：錄音結束立即浮現改寫、語氣切換（商務／輕鬆／條列）、雙語順序與發音跟讀按鈕。</li>
+              <li><strong>不同視窗專屬語氣</strong>：自動記憶每個 App 的常用風格與上下文銜接，加上自動學習進分類詞庫牆。</li>
+              <li><strong>旗艦桌面工藝</strong>：Win11 透霧 Mica 側欄、<code>Ctrl+K</code> 指令面板、三級觸覺回饋與雙主題自訂毛玻璃對話框。</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Spotlight B: 25 Languages & Face-to-Face Interpreter -->
+        <article id="sp-interp" class="spotlight rev">
+          <div class="sp-media">
+            <div class="interp-mock" aria-label="面對面雙向口譯微介面示意">
+              <div class="interp-head">
+                <span>面對面雙向口譯 ・ 60fps 阻尼聲波</span>
+                <span style="color:#34d399;font-weight:700;">● 雙語自由選</span>
+              </div>
+              <div class="interp-bubble a">
+                <div class="interp-lang">台灣繁中 → 日本語（自動朗讀）</div>
+                <div>請問這道餐點有含堅果或蝦蟹嗎？我們有一位朋友對海鮮過敏。</div>
+                <div class="interp-sub">この料理にナッツや甲殻類は含まれていますか？友人に海鮮アレルギーがあります。</div>
+              </div>
+              <div class="interp-bubble b">
+                <div class="interp-lang">日本語 → 台灣繁中</div>
+                <div>ご安心ください。こちらは完全不使用ですので大丈夫ですよ。</div>
+                <div class="interp-sub">請放心，這道餐點完全沒有使用堅果與蝦蟹，可以安心享用喔。</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#94a3b8;padding-top:4px;">
+                <span>支援 <span data-lang-count>25</span> 語系＋任意語言自由指定</span>
+                <span>雙語前後順序一鍵切換</span>
+              </div>
+            </div>
+          </div>
+          <div class="sp-copy">
+            <span class="sp-tag">02 / 25 語系即時翻譯與面對面口譯</span>
+            <h3>從海外差旅、外籍病患看診到跨國會議，開口就通</h3>
+            <p>不只支援英、日、韓、東南亞與歐美等 <span data-lang-count>25</span> 種主力語系，更能透過再潤飾自由指定任意小眾語言，搭配真人語音即時播報。</p>
+            <ul class="sp-list">
+              <li><strong>面對面雙向口譯</strong>：支援任意兩種語言自由互譯，60fps 阻尼聲波回饋，對方說話也能即刻轉為台灣繁中。</li>
+              <li><strong>台語媠聲在地加持</strong>：國語轉台語可即時播放真人台語發音，並附注音／台羅提示方便照念。</li>
+              <li><strong>雙語對照輸出</strong>：支援「中文在前／外語在前」自由排序，寄送雙語信件或回覆海外客戶一秒完成。</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Spotlight C: Video Shadowing + AI Rough-Cut Studio -->
+        <article id="sp-media" class="spotlight">
+          <div class="sp-media">
+            <div class="media-frame" role="button" tabindex="0" aria-label="放大檢視影音剪片與影片跟讀工作台視覺">
+              <img src="./assets/feat_media_studio.webp?v=400" alt="AI 影音粗剪 LUT 調色環、9:16 豎屏預覽與多軌聲學字幕時間軸" width="1440" height="810" loading="lazy">
+              <span class="media-badge">AI 文字改稿剪片 × 0-Token 雙語影片跟讀</span>
+            </div>
+          </div>
+          <div class="sp-copy">
+            <span class="sp-tag">03 / AI 影音剪片工作室 &amp; 旗艦雙語影片跟讀</span>
+            <h3>一邊把影片剪成爆款短影音，一邊靠 YouTube 練出母語級口說</h3>
+            <p>整合創作者與外語學習者最耗時的兩大影音工作流，全部在雙平台原生順跑。</p>
+            <ul class="sp-list">
+              <li><strong>像改 Word 一樣剪片</strong>：語意＋停頓自動斷句、三段式無損標點、句中刪字即自動去除 NG 口吃與 20ms 波形吸附。</li>
+              <li><strong>電影級直出 2K/4K MP4</strong>：即時 LUT 調色預覽、動態雙語字幕與 9:16 社群安全區保護，不遮擋 TikTok / Reels 介面。</li>
+              <li><strong>0-Token 免費雙語跟讀</strong>：支援 YouTube <code>json3</code> 詞級時間軸與完整語法句重組，預設雙源免費滑動視窗雙語翻譯＋30 天快取。</li>
+              <li><strong>全片詞表鎖定＋SRS 閃卡</strong>：單句按需即譯、AI 語法／片語精講、A/B 發音跟讀評分與每日 5 分鐘記憶曲線複習。</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Spotlight D: Medical Coding + Offline & Multi-Engine -->
+        <article id="sp-medical" class="spotlight rev">
+          <div class="sp-media">
+            <div class="media-frame" role="button" tabindex="0" aria-label="放大檢視醫療隱私盾牌與雲端離線雙引擎架構視覺">
+              <img src="./assets/feat_privacy_engine.webp?v=400" alt="藍寶石安全盾牌、毛玻璃個資脫敏濾鏡與本機離線／雲端多 AI 核心架構" width="1440" height="810" loading="lazy">
+              <span class="media-badge">台灣個資 PII 本機脫敏 × 多 AI 引擎與純離線運算</span>
+            </div>
+          </div>
+          <div class="sp-copy">
+            <span class="sp-tag">04 / 醫療臨床編碼 × 多引擎自由選與純離線模式</span>
+            <h3>從診間病歷到斷網高鐵，效能與隱私從不妥協</h3>
+            <p>不被任何單一 AI 廠商綁架——可自由搭配五大雲端頂級模型，或一鍵切換純本機離線引擎，就算完全斷網也能流暢工作。</p>
+            <ul class="sp-list">
+              <li><strong>臨床 ICD-10 與健保防核刪</strong>：語音／剪貼簿雙模預測診斷碼與健保支付碼，主動提醒 Z3A 妊娠週數與 Excludes1 互斥。</li>
+              <li><strong>五大雲端模型＋自動備援</strong>：支援 Google Gemini、OpenAI、Anthropic Claude、DeepSeek 與 Groq 毫秒級自動切換備援。</li>
+              <li><strong>純離線 Whisper + 本機小模型</strong>：一鍵下載 Whisper.cpp / Sherpa-ONNX 與 Qwen2.5 GGUF，敏感資料 100% 不離機。</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. 優勢對比與年度成本 -->
+    <section id="compare" class="sec">
+      <div class="sec-head">
+        <div class="sec-kicker">Why Typeless TW</div>
+        <h2 class="sec-title">一張表看懂：為什麼大家從內建語音與月費工具換過來？</h2>
+        <p class="sec-desc">把軟體訂閱費省下來，換取更懂台灣繁體中文、整合影音與醫療、且完全由您掌控隱私的旗艦工具。</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>比較項目</th>
+              <th>系統內建語音輸入</th>
+              <th>國外付費語音工具</th>
+              <th class="hl">Typeless TW（本套件）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>年度軟體訂閱成本</strong></td>
+              <td>免費</td>
+              <td>NT$3,600～$6,000／年</td>
+              <td class="hl"><span class="tag-yes">軟體 NT$0</span>（免費額度 / 0-Token / 純離線）</td>
+            </tr>
+            <tr>
+              <td><strong>台灣繁中用語＋台語媠聲</strong></td>
+              <td class="tag-no">常混簡體或無台語</td>
+              <td class="tag-no">以英文為主、常跑非台灣用語</td>
+              <td class="hl"><span class="tag-yes">✓</span> 強制台灣用語、台語真人發音、注音／嘸蝦米</td>
+            </tr>
+            <tr>
+              <td><strong>跨平台整合（Win / Android / iOS / Mac）</strong></td>
+              <td class="tag-no">各自獨立不同步</td>
+              <td>部分僅限 Mac 或單一平台</td>
+              <td class="hl"><span class="tag-yes">✓</span> Win + Android 原生 ＋ Mac/iPhone Web v3.0</td>
+            </tr>
+            <tr>
+              <td><strong>AI 刪字剪片 &amp; 0-Token 影片跟讀</strong></td>
+              <td class="tag-no">無</td>
+              <td class="tag-no">無</td>
+              <td class="hl"><span class="tag-yes">✓</span> 內建完整剪片工作台與 SRS 跟讀工作室</td>
+            </tr>
+            <tr>
+              <td><strong>醫療 ICD-10 防核刪 ＋ 台灣 PII 脫敏</strong></td>
+              <td class="tag-no">無</td>
+              <td class="tag-no">無</td>
+              <td class="hl"><span class="tag-yes">✓</span> 本機模 10 檢核脫敏 ＋ 健保碼／Z3A 提醒</td>
+            </tr>
+            <tr>
+              <td><strong>純離線模式 &amp; 零第三方中繼伺服器</strong></td>
+              <td>僅基礎離線辨識</td>
+              <td class="tag-no">需經廠商雲端帳號與中繼</td>
+              <td class="hl"><span class="tag-yes">✓</span> Whisper+Qwen 離線 ＋ 直連個人 Google Drive</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. 三平台生態系總覽 -->
+    <section id="platforms" class="sec">
+      <div class="sec-head">
+        <div class="sec-kicker">Cross-Platform Ecosystem</div>
+        <h2 class="sec-title">無論您手上是哪一台裝置，都有最佳專屬版本</h2>
+        <p class="sec-desc">透過您自己的 Google Drive 專屬隱藏空間，詞庫、片語與紀錄跨裝置無縫同步。</p>
+      </div>
+
+      <div class="plat-grid">
+        <article class="plat-card">
+          <div>
+            <span class="sp-tag">WINDOWS 10 / 11</span>
+            <h3>桌面旗艦原生版</h3>
+            <p>為重度辦公、診間 HIS 與創作者打造的全能主力。</p>
+            <ul class="sp-list">
+              <li>全域鍵盤／滑鼠側鍵與 UAC 管理員視窗直貼</li>
+              <li>Win11 透霧 Mica 側欄與 60fps 靈動島</li>
+              <li>本機 Whisper.cpp ＋ Qwen2.5 純離線模式</li>
+              <li>完整 AI 剪片、影片跟讀與螢幕框選查注音</li>
+            </ul>
+          </div>
+          <div class="plat-foot">
+            <a class="pill-btn pill-btn-primary" href="./downloads.html">下載安裝／免安裝版</a>
+          </div>
+        </article>
+
+        <article class="plat-card">
+          <div>
+            <span class="sp-tag">ANDROID 8+</span>
+            <h3>原生語音鍵盤與懸浮球</h3>
+            <p>徹底取代系統輸入法，單手就能完成口述、翻譯與跟讀。</p>
+            <ul class="sp-list">
+              <li>語音鍵盤邊講邊出字；懸浮球說完精準貼上</li>
+              <li>純向量注音／嘸蝦米滑行鍵盤零跳動切換</li>
+              <li>Sherpa-ONNX 離線辨識與 Keystore 加密保險箱</li>
+              <li>行動版 YouTube 0-Token 雙語跟讀與 AI 剪片</li>
+            </ul>
+          </div>
+          <div class="plat-foot">
+            <a class="pill-btn pill-btn-primary" href="./downloads.html">下載最新 APK</a>
+            <button type="button" class="pill-btn" data-open-qr="android">手機掃碼</button>
+          </div>
+        </article>
+
+        <article class="plat-card featured">
+          <div>
+            <span class="sp-tag">MAC / IPHONE / 公用電腦</span>
+            <h3>免安裝 Web v3.0 PWA</h3>
+            <p>打開瀏覽器即刻開工，加入主畫面宛如原生 App。</p>
+            <ul class="sp-list">
+              <li>置頂懸浮靈動島（Document PiP）浮在視窗上層</li>
+              <li>0-Token 語音跟讀雲端提詞機與 25 語口譯</li>
+              <li>離線 QR 閃傳、離線高頻醫療碼與 9.6 萬字查注音</li>
+              <li>公用電腦「離開一鍵清除所有金鑰」安心無痕</li>
+            </ul>
+          </div>
+          <div class="plat-foot">
+            <a class="pill-btn pill-btn-primary" href="./app.html">立即開啟網頁版</a>
+            <button type="button" class="pill-btn" data-open-qr="web">iPhone 掃碼</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. 軍規級安全與零遺失 Bento 盾牌 -->
+    <section id="security" class="sec">
+      <div class="sec-head">
+        <div class="sec-kicker">Zero-Trust Privacy &amp; Reliability</div>
+        <h2 class="sec-title">您的聲音、金鑰與病歷，只屬於您自己</h2>
+        <p class="sec-desc">從加密儲存、網路傳輸到自動更新驗證，每一層都以醫療級與零遺失標準設計。</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card">
+          <h3>硬體層加密錄音保險箱（VoiceVault）</h3>
+          <p>Windows 綁定本機登入帳號 DPAPI、Android 採用 Android Keystore AES-256-GCM 加密 API 金鑰與錄音。若系統金鑰庫異常，絕不靜默降級寫入明文磁碟，改以記憶體搶救暫存並在關閉時原地 <code>0x00</code> 歸零。</p>
+          <span class="trust-pill">✓ 零明文落盤保護</span>
+        </article>
+
+        <article class="bento-card">
+          <h3>直連個人 Google Drive 隱藏空間</h3>
+          <p>詞庫、片語與歷史紀錄直接同步於您自己的 Google Drive 專屬 <code>appDataFolder</code>，完全不經任何第三方中繼伺服器；支援雙向防覆蓋合併與 tombstone 刪除保護。</p>
+          <span class="trust-pill">✓ 零第三方中繼伺服器</span>
+        </article>
+
+        <article class="bento-card">
+          <h3>零遺失保險：7 日滾動加密快照</h3>
+          <p>本機自動滾動保留近期加密設定快照，搭配單筆紀錄誤刪復原、離線黑盒子崩潰診斷與一鍵系統健檢中心，換機或異常重啟都能秒速無痛還原。</p>
+          <span class="trust-pill">✓ 防誤刪與自動滾動備份</span>
+        </article>
+
+        <article class="bento-card">
+          <h3>Ed25519 數位簽章 ＋ SHA-256 強制校驗</h3>
+          <p>所有安裝檔託管於 GitHub Releases 永久直連、無廣告不過期。雙平台內建 Fail-Closed 安全更新器，下載後強制比對非對稱簽章與 SHA-256 雜湊值才允許更新。</p>
+          <span class="trust-pill">✓ 點擊首屏綠燈即可即時查驗</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 8. 3 步驟快速上手 + 精簡 FAQ + 收尾 CTA -->
+    <section id="start" class="sec">
+      <div class="sec-head">
+        <div class="sec-kicker">Get Started in 60 Seconds</div>
+        <h2 class="sec-title">3 步驟，1 分鐘開啟極速語音工作流</h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-idx">1</div>
+          <h3>選擇您的裝置入口</h3>
+          <p>下載 Windows / Android 原生版，或直接點開 Web v3.0 網頁版（Mac / iPhone 免安裝）。</p>
+        </div>
+        <div class="step-card">
+          <div class="step-idx">2</div>
+          <h3>貼上免費金鑰或啟用離線引擎</h3>
+          <p>至 Google AI Studio 免費領取 Gemini API Key 貼入，或在設定內一鍵下載純離線語音與本機小模型。</p>
+        </div>
+        <div class="step-card">
+          <div class="step-idx">3</div>
+          <h3>按下快捷鍵，自然開口說話</h3>
+          <p>按住右 Alt（或點擊靈動島／語音鍵盤），自動去贅詞、補標點、即時翻譯，講完就是成品。</p>
+        </div>
+      </div>
+
+      <div class="sec-head" style="margin-bottom:20px;">
+        <h2 class="sec-title" style="font-size:clamp(20px, 2.8vw, 26px);">下載前常見問題（FAQ）</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Typeless TW 需要付月費嗎？使用 AI 會花很多錢嗎？</summary>
+          <p>軟體本身完全免費、無訂閱月費、無廣告。您只需填入自己的 Google AI Studio 免費 Gemini API Key 即可滿足絕大多數日常語音與翻譯需求；此外，影片跟讀預設採 0-Token 免費雙源翻譯，您也可以切換為純離線 Whisper + Qwen2.5，全程零雲端費用。</p>
+        </details>
+        <details class="faq-item">
+          <summary>我是 Mac 或 iPhone 使用者，可以使用 Typeless TW 嗎？</summary>
+          <p>可以！直接開啟 <a href="./app.html" style="color:var(--accent);font-weight:700;">Web v3.0 跨平台網頁版</a> 並加入主畫面即可像原生 App 使用，完整支援 0.3 秒串流語音、置頂懸浮靈動島（Mac Chrome/Edge）、0-Token 雲端提詞機、25 語雙向口譯、離線查注音與 Google Drive 同步。</p>
+        </details>
+        <details class="faq-item">
+          <summary>下載 Windows 安裝檔或 Android APK 時，系統跳出未知發行者提示正常嗎？</summary>
+          <p>這是獨立開發者未購買高額企業憑證時的常見系統提醒。所有安裝檔皆託管於 GitHub Releases 公開透明發布，並在 <a href="./downloads.html" style="color:var(--accent);font-weight:700;">下載中心</a> 附上完整的 SHA-256 校驗碼與 Ed25519 數位簽章，下載後隨時可驗證檔案未被竄改。</p>
+        </details>
+        <details class="faq-item">
+          <summary>我只是想輕鬆語音打字，功能這麼多會不會很複雜？</summary>
+          <p>完全不會！雙平台與網頁版皆內建「日常極簡／進階醫療」介面切換與場景預設。平常打開只要按住快捷鍵講話即可，只有在需要影片跟讀、AI 剪片或醫療編碼時才點開對應分頁，日常使用非常清爽。</p>
+        </details>
+        <details class="faq-item">
+          <summary>我的語音、API 金鑰和病歷文字會被開發者看到嗎？</summary>
+          <p>絕對不會。本專案沒有任何自建中繼伺服器：您的金鑰加密儲存在本機硬體安全區（DPAPI / Keystore），語音與請求由您的裝置直連您選用的 AI 供應商或純本機離線模型；醫療編碼更會在送出前於本機自動遮罩台灣病人個資。</p>
+        </details>
+      </div>
+
+      <div class="bottom-cta">
+        <h2>準備好把打字、翻譯與剪片時間縮短一半了嗎？</h2>
+        <p>立即下載最新版本，或免安裝打開 Web v3.0 親自體驗流體靈動島與 25 語系語音工作流。</p>
+        <div class="cta-row" style="margin-bottom:0;">
+          <a id="bottomDownloadCta" class="btn btn-primary" href="./downloads.html">前往下載中心（Win v2.37.155 / Android v1.49.285）</a>
+          <a class="btn btn-sec" href="./app.html">開啟跨平台網頁版（Web v3.0.0）</a>
+          <a class="btn btn-ghost" href="./privacy.html">隱私權與資安白皮書</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <a href="./app.html">跨平台網頁版（Web v3.0.0）</a> ｜
+      <a id="idxFooterDl" href="./downloads.html">最新版本下載中心（Win v2.37.155 / Android v1.49.285）</a> ｜
+      <a href="./privacy.html">隱私權政策</a>
+    </footer>
+  </main>
+
+  <!-- Mobile Floating Thumb Bar (fades in after scrolling past Hero) -->
+  <div id="mobileStickyCta" class="mobile-sticky-cta" aria-label="快速行動列">
+    <div class="mobile-sticky-info">
+      <div id="mobileStickyTitle">Typeless TW</div>
+      <span id="mobileStickySub">零月費・跨平台 AI 語音工作台</span>
+    </div>
+    <a id="mobileStickyBtn" class="pill-btn pill-btn-primary" href="./downloads.html">前往下載</a>
+  </div>
+
+  <!-- Custom Glass Lightbox Modal -->
+  <div id="lightboxModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="圖片放大預覽">
+    <img id="lightboxImg" class="lightbox-img" src="" alt="放大預覽" data-close-modal>
+  </div>
+
+  <!-- Custom Glass Offline QR Code Modal -->
+  <div id="qrModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-box">
+      <h3 id="qrModalTitle">手機掃碼直達（純離線生成）</h3>
+      <p id="qrTargetDesc">Android 手機掃碼前往官方下載中心安裝最新 APK</p>
+      <div style="display:flex;gap:8px;justify-content:center;margin-bottom:8px;">
+        <button type="button" class="mini-pill active" data-qr-tab="android">Android APK 下載</button>
+        <button type="button" class="mini-pill" data-qr-tab="web">iPhone Web v3.0</button>
+      </div>
+      <div class="qr-canvas-wrap">
+        <canvas id="landingQrCanvas" width="220" height="220" aria-label="行動裝置掃描 QR Code"></canvas>
+      </div>
+      <div>
+        <button type="button" class="pill-btn" data-close-modal>關閉視窗</button>
+      </div>
     </div>
   </div>
-  <div class="wrap">
-    <section class="hero">
-      <div class="eyebrow">Windows 11 ・ Android 手機／平板 ・ Mac / iPhone PWA Web v3.0.0</div>
-      <h1>Typeless TW</h1>
-      <p class="sub">
-        專為台灣繁體中文與 <span data-lang-count>25</span> 語系打造的旗艦級跨平台 AI 語音輸入、即時串流翻譯、面對面雙向口譯、離線語音引擎與純向量注音／嘸蝦米鍵盤套件。
-      </p>
-      <div class="cta-row">
-        <a id="idxDownloadCta" class="btn btn-primary" href="./downloads.html">前往下載中心（Win v2.37.155 / Android v1.49.285）</a>
-        <a class="btn btn-teal" href="./app.html">開啟跨平台網頁版（Web v3.0.0）</a>
-        <a class="btn btn-ghost" href="./privacy.html">隱私權與資安說明</a>
-      </div>
-    </section>
 
-    <h2 class="section-title">旗艦級雙平台原生視覺工藝</h2>
-    <section class="gallery">
-      <article class="shot-card" onclick="openLightbox(this.querySelector('img').src)">
-        <img src="./assets/showcase_win11_settings.jpg?v=2" alt="Windows 11 淺色模式透霧 Mica 左側導覽欄設定介面" loading="lazy">
-        <div class="shot-body">
-          <div class="shot-tag">WINDOWS 11 NATIVE MICA</div>
-          <h3>Win11 透霧 Mica 側欄與無框標頭</h3>
-          <p>184px 左側導覽欄透出系統桌布柔霧色調，搭配無框透明頂部標頭、無切線內嵌標題卡片、3x 向量下拉與膠囊步進器，以及 4 大邏輯分區右鍵選單。</p>
-        </div>
-      </article>
-
-      <article class="shot-card" onclick="openLightbox(this.querySelector('img').src)">
-        <img src="./assets/showcase_dynamic_island.jpg?v=2" alt="珍珠霧白毛玻璃動態島錄音懸浮框" loading="lazy">
-        <div class="shot-body">
-          <div class="shot-tag">DYNAMIC ISLAND MOTION</div>
-          <h3>動態島懸浮窗與講完快修列</h3>
-          <p>雙平台統一 3D 極光球、高斯柔焦陰影與流體聲波；講完話即刻浮現快修按鈕，支援一鍵重播、AI 發音跟讀、雙語前後順序切換、改寫與語氣微調。</p>
-        </div>
-      </article>
-
-      <article class="shot-card" onclick="openLightbox(this.querySelector('img').src)">
-        <img src="./assets/showcase_android_keyboard.jpg?v=2" alt="Android 淺色模式純向量 SVG 鍵盤與滿版 3D 極光 App 圖示" loading="lazy">
-        <div class="shot-body">
-          <div class="shot-tag">ANDROID VECTOR IME</div>
-          <h3>純向量滑動鍵盤與零跳動切換</h3>
-          <p>無框明度分層鍵帽與純向量功能圖示，頂部頁籤手指滑過即可秒切語音／注音／嘸蝦米／英數／符號與剪貼簿歷史，全分頁鎖定等高零跳動。</p>
-        </div>
-      </article>
-    </section>
-
-    <h2 class="section-title">四大專屬工作流場景（App 內建一鍵切換）</h2>
-    <section class="features">
-      <div class="feat-card">
-        <h4>日常辦公與極速寫作</h4>
-        <p>按住右 Alt（或點懸浮球）自然口述自動去贅詞、補標點，支援不同視窗專屬語氣與連續上下文銜接。</p>
+  <!-- Custom Glass Ed25519 / SHA-256 Verify Modal -->
+  <div id="verifyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="verifyModalTitle">
+    <div class="modal-box">
+      <h3 id="verifyModalTitle">官方發布安全校驗資訊</h3>
+      <p>即時讀取自 <code>version.json</code>，與雙平台 Fail-Closed 更新器核對來源一致。</p>
+      <div id="verifyShaContent" class="sha-box">載入中…</div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <a class="pill-btn pill-btn-primary" href="./downloads.html">前往下載中心核對</a>
+        <button type="button" class="pill-btn" data-close-modal>關閉</button>
       </div>
-      <div class="feat-card">
-        <h4>醫療臨床與健保防核刪</h4>
-        <p>語音與病歷剪貼簿雙模即時預測 ICD-10-CM 與健保支付代碼，內建妊娠週數 Z3A、Excludes1 與互斥防核刪提醒。</p>
-      </div>
-      <div class="feat-card">
-        <h4>影音創作者 AI 剪片工作室</h4>
-        <p>文字改稿式粗剪、20ms 聲學波形吸附、句中刪字、動態字幕與 9:16 社群安全區硬體加速直出 MP4。</p>
-      </div>
-      <div class="feat-card">
-        <h4><span data-lang-count>25</span> 語系影片跟讀與雙向口譯</h4>
-        <p>YouTube／本機影音 0 Token 免費雙語字幕、詞級卡拉 OK 高亮、A/B 發音評分、生字本 SRS 閃卡與雙語自由選口譯。</p>
-      </div>
-    </section>
-
-    <section class="features">
-      <div class="feat-card">
-        <h4>自然語音潤飾與 <span data-lang-count>25</span> 語系＋任意語言翻譯</h4>
-        <p>自動去贅詞、補標點並對齊個人詞庫；支援雙語順序（中文／外語在前）、台語媠聲真人發音、面對面雙向口譯、AI 發音跟讀評分與再潤飾自由指定任意語言。</p>
-      </div>
-      <div class="feat-card">
-        <h4>純離線 Whisper + 本機 AI 小模型</h4>
-        <p>內建一鍵下載離線語音辨識（Whisper.cpp / Sherpa-ONNX）與本機 Qwen2.5 GGUF 潤飾，無網路環境也能順暢辨識與整理文字。</p>
-      </div>
-      <div class="feat-card">
-        <h4>醫療專業編碼、分類詞庫牆與 SRT 字幕</h4>
-        <p>支援即時 AI 預測 ICD-10-CM 診斷碼與健保代碼、分類流式膠囊詞庫牆，以及長篇錄音／影片檔轉繁中摘要與雙語 SRT 字幕。</p>
-      </div>
-      <div class="feat-card">
-        <h4>跨平台旗艦網頁版 Web v3.0（Mac / iPhone / 公用電腦免安裝）</h4>
-        <p>支援置頂懸浮靈動島（Document PiP）、0-Token 語音跟讀雲端提詞機、雙向 25 語自由選口譯、離線 QR 閃傳、離線高頻醫療碼、雙語 SRT、Gemini+Groq 雙引擎備援與離線 PWA 查注音。</p>
-      </div>
-      <div class="feat-card">
-        <h4>零遺失保險：本機滾動加密快照</h4>
-        <p>硬體級 DPAPI / Android Keystore 自動滾動保留最近 5 份加密設定快照，搭配一鍵系統健檢與單筆紀錄誤刪復原，安心不漏資料。</p>
-      </div>
-      <div class="feat-card">
-        <h4>個人 Google Drive 隱藏空間同步</h4>
-        <p>詞庫、片語與歷史紀錄直連個人 Google Drive 專屬隱藏空間，完全不經第三方中繼伺服器，換機或跨裝置即刻無縫接軌。</p>
-      </div>
-    </section>
-
-    <div class="footer">
-      <a href="./app.html">跨平台網頁版（Web v3.0.0）</a> ｜ <a id="idxFooterDl" href="./downloads.html">最新版本下載中心（Win v2.37.155 / Android v1.49.285）</a> ｜ <a href="./privacy.html">隱私權政策</a>
     </div>
   </div>
 
-  <div id="lightbox" class="lightbox" onclick="this.classList.remove('open')">
-    <img id="lightboxImg" src="" alt="放大預覽">
-  </div>
-  <script>
-    function openLightbox(src) {
-      document.getElementById('lightboxImg').src = src;
-      document.getElementById('lightbox').classList.add('open');
-    }
-    function applySiteTheme(t){
-      var eff=t==='dark'?'dark':'light';
-      document.documentElement.setAttribute('data-theme',eff);
-      var m=document.getElementById('metaThemeColor');
-      if(m) m.setAttribute('content',eff==='dark'?'#141923':'#ffffff');
-      var b=document.getElementById('themeToggleBtn');
-      if(b) b.textContent=eff==='dark'?'淺色模式':'深色模式';
-    }
-    function toggleSiteTheme(){
-      var cur=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
-      var next=cur==='dark'?'light':'dark';
-      localStorage.setItem('ttw_web_theme',next);
-      applySiteTheme(next);
-    }
-    (function(){
-      var saved=localStorage.getItem('ttw_web_theme');
-      var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
-      applySiteTheme(saved||(mq&&mq.matches?'dark':'light'));
-      if(mq&&mq.addEventListener){mq.addEventListener('change',function(e){if(!localStorage.getItem('ttw_web_theme'))applySiteTheme(e.matches?'dark':'light');});}
-    })();
-    (function(){
-      fetch('./version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
-        if(!d) return;
-        if(d.language_count){
-          document.querySelectorAll('[data-lang-count]').forEach(function(el){el.textContent=String(d.language_count);});
-        }
-        if(!d.windows||!d.android) return;
-        var tag='（Win v'+d.windows.version+' / Android v'+d.android.version+'）';
-        var cta=document.getElementById('idxDownloadCta'); if(cta) cta.textContent='前往下載中心'+tag;
-        var ft=document.getElementById('idxFooterDl'); if(ft) ft.textContent='最新版本下載中心'+tag;
-      }).catch(function(){});
-    })();
-  </script>
+  <script src="./web-qr-share.js?v=300" defer></script>
+  <script src="./landing.js?v=400" defer></script>
 </body>
 </html>
