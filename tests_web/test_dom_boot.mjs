@@ -213,6 +213,35 @@ test('app.html sequential VM boot loads all local scripts with zero errors and e
   ctx.switchTab('prompter');
   ctx.onPrompterTabOpened();
   ctx.onPrompterVoiceModeChanged();
+
+  // Teleprompter layout controls: vertical eye-line & horizontal text offset
+  ctx.onPrompterEyeYChanged(16);
+  assert.equal(byId.get('prompterEyeGuide').style.top, '16%');
+  assert.equal(byId.get('prompterEyeYLbl').textContent, '16%');
+
+  ctx.onPrompterWidthChanged(50);
+  ctx.onPrompterOffsetXChanged(-20);
+  assert.equal(byId.get('prompterOffsetXLbl').textContent, '左 20%');
+  const flowEl = byId.get('prompterTextFlow');
+  const leftVal = parseFloat(flowEl.style.marginLeft);
+  const wVal = parseFloat(flowEl.style.width);
+  assert.equal(wVal, 50);
+  assert.equal(leftVal, 5);
+
+  ctx.onPrompterOffsetXChanged(20);
+  assert.equal(byId.get('prompterOffsetXLbl').textContent, '右 20%');
+  const rightLeft = parseFloat(flowEl.style.marginLeft);
+  assert.equal(rightLeft, 45);
+  assert.ok(rightLeft + parseFloat(flowEl.style.width) <= 100);
+
+  ctx.resetPrompterLayout();
+  assert.equal(byId.get('prompterEyeGuide').style.top, '28%');
+  assert.equal(byId.get('prompterEyeYLbl').textContent, '28%');
+  assert.equal(byId.get('prompterOffsetXLbl').textContent, '置中');
+  assert.equal(byId.get('prompterWidthLbl').textContent, '82%');
+  assert.equal(parseFloat(flowEl.style.width), 82);
+  assert.equal(parseFloat(flowEl.style.marginLeft), 9);
+
   ctx.switchTab('voice');
   ctx.toggleWebTheme();
 });

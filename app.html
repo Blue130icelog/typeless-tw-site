@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://accounts.google.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; connect-src 'self' blob: data: https://generativelanguage.googleapis.com wss://generativelanguage.googleapis.com https://api.groq.com https://api.deepgram.com wss://api.deepgram.com https://www.googleapis.com https://oauth2.googleapis.com https://accounts.google.com https://hapsing.ithuan.tw; img-src 'self' data: blob: https://*.googleusercontent.com; media-src 'self' data: blob: https://hapsing.ithuan.tw; frame-src https://accounts.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self';" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
-  <title>Typeless TW Web v3.0.2 — 跨平台 AI 語音輸入、置頂靈動島、口譯與雲端提詞機</title>
+  <title>Typeless TW Web v3.0.3 — 跨平台 AI 語音輸入、置頂靈動島、口譯與雲端提詞機</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="apple-touch-icon" href="./assets/icon-192.png" />
@@ -12,11 +12,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <script>(function(){try{var s=localStorage.getItem('ttw_web_theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content',d?'#0b0e14':'#f5f7fb');}catch(_){}})();</script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <link rel="stylesheet" href="app.css?v=302">
+  <link rel="stylesheet" href="app.css?v=303">
 </head>
 <body>
   <header class="header">
-    <h1>Typeless TW <span class="ver-pill">Web v3.0.2</span></h1>
+    <h1>Typeless TW <span class="ver-pill">Web v3.0.3</span></h1>
     <div class="header-actions">
       <button type="button" class="header-btn" onclick="openSpotlightSearch()">搜尋 <span class="kbd">Ctrl+K</span></button>
       <button type="button" class="header-btn" onclick="toggleWebPipIsland()" title="浮在 Word / HIS / LINE 最上層">置頂懸浮窗</button>
@@ -271,14 +271,17 @@
               <button type="button" class="btn btn-sm btn-outline" onclick="adjustPrompterFont(3)">A+</button>
               <button type="button" class="btn btn-sm btn-outline" onclick="togglePrompterFullscreen()">全螢幕</button>
             </div>
-            <div class="row">
-              <span class="hint" style="margin:0;">滾速</span><input type="range" min="10" max="140" value="36" oninput="onPrompterSpeedChanged(this.value)" style="width:120px;">
-              <span class="hint" style="margin:0;">視線寬度</span><input type="range" min="55" max="100" value="82" oninput="onPrompterWidthChanged(this.value)" style="width:120px;">
+            <div class="row tp-layout-row">
+              <span class="hint" style="margin:0;">滾速</span><input id="prompterSpeedRange" type="range" min="10" max="140" value="36" oninput="onPrompterSpeedChanged(this.value)" style="width:92px;">
+              <span class="hint" style="margin:0;">視線高度</span><input id="prompterEyeYRange" type="range" min="10" max="80" value="28" oninput="onPrompterEyeYChanged(this.value)" style="width:92px;"><span id="prompterEyeYLbl" class="hint" style="margin:0;min-width:30px;">28%</span>
+              <span class="hint" style="margin:0;">水平位置</span><input id="prompterOffsetXRange" type="range" min="-45" max="45" value="0" oninput="onPrompterOffsetXChanged(this.value)" ondblclick="onPrompterOffsetXChanged(0)" title="雙擊回到置中" style="width:96px;"><span id="prompterOffsetXLbl" class="hint" style="margin:0;min-width:42px;">置中</span>
+              <span class="hint" style="margin:0;">文字寬度</span><input id="prompterWidthRange" type="range" min="30" max="100" value="82" oninput="onPrompterWidthChanged(this.value)" style="width:92px;"><span id="prompterWidthLbl" class="hint" style="margin:0;min-width:32px;">82%</span>
+              <button type="button" class="btn btn-sm btn-outline" onclick="resetPrompterLayout()">重置版面</button>
               <span id="prompterDurationLbl" class="hint" style="margin-left:auto;">預估口播時長：約 0 秒</span>
             </div>
             <div id="prompterVoiceStatus" class="status tp-voice-status">就緒 · 開啟語音跟讀後按「開始提詞」，點擊講稿任意句子可跳段起讀。</div>
             <div id="prompterStageWrap" class="tp-stage-wrap">
-              <div class="tp-eye-guide"></div>
+              <div id="prompterEyeGuide" class="tp-eye-guide" title="上下拖曳調整視線橫線高度"><span class="tp-eye-pill">↕ 視線</span></div>
               <div id="prompterStage" class="tp-stage"><div id="prompterTextFlow" class="tp-flow"></div></div>
             </div>
             <label style="font-size:12px;font-weight:700;color:var(--muted);display:block;margin:10px 0 4px;">講稿編輯（可用 【重點】 或 **重點** 自動染色高亮）</label>
@@ -561,10 +564,10 @@
   <script src="cloud-sync.js?v=300"></script>
   <script src="web-teleprompter-aligner.js?v=302"></script>
   <script src="web-teleprompter-voice.js?v=302"></script>
-  <script src="web-teleprompter.js?v=302"></script>
+  <script src="web-teleprompter.js?v=303"></script>
   <script src="web-med-catalog.js?v=300"></script>
   <script src="zhuyin-med-web.js?v=302"></script>
   <script src="web-pro-modules.js?v=300"></script>
-  <script>if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=302').then(function(r){if(r&&r.update)r.update();}).catch(function(){});});}</script>
+  <script>if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=303').then(function(r){if(r&&r.update)r.update();}).catch(function(){});});}</script>
 </body>
 </html>

@@ -83,9 +83,18 @@
 
   // ---------- Browser State ----------
   let _tpState = null, _tpPlaying = false, _tpVoiceFollow = false, _tpMirror = false, _tpFontPx = 30;
-  let _tpSpeed = 36, _tpWidthPct = 82, _tpCursor = 0, _tpVoiceEngine = 'auto';
-  let _tpAligner = null, _tpAlignerScript = null, _tpVoiceCtrl = null;
+  let _tpSpeed = 36, _tpWidthPct = 82, _tpEyeYPct = 28, _tpOffsetXPct = 0, _tpCursor = 0, _tpVoiceEngine = 'auto';
+  let _tpAligner = null, _tpAlignerScript = null, _tpVoiceCtrl = null, _tpWinBound = false;
   let _tpScrollRaf = 0, _tpSmoothScrollTop = 0, _tpTargetScrollTop = 0, _tpProgrammaticScrollUntil = 0;
+
+  function _clamp(v, lo, hi, fb) {
+    const n = Number(v);
+    return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : fb;
+  }
+  function _offsetXLabel(v) {
+    if (!v) return '置中';
+    return v < 0 ? `左 ${Math.abs(v)}%` : `右 ${v}%`;
+  }
 
   function _nowMs() { return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now(); }
   function _esc(s) {
@@ -100,7 +109,7 @@
   function _defaultState() {
     return {
       active_script_id: 'builtin_welcome_v1',
-      settings: { font_size: 30, mirror_x: false, speed: 36, width_pct: 82, web_voice_engine: 'auto' },
+      settings: { font_size: 30, mirror_x: false, mirror_horizontal: false, speed: 36, width_pct: 82, eye_y_pct: 28, offset_x_pct: 0, web_voice_engine: 'auto' },
       scripts: [{ id: 'builtin_welcome_v1', title: '範例講稿', content: DEFAULT_CONTENT, last_char_index: 0, updated_at: 1 }],
       deleted: {},
     };
@@ -111,17 +120,29 @@
       const raw = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
       _tpState = (raw && Array.isArray(raw.scripts) && raw.scripts.length) ? raw : _defaultState();
     } catch { _tpState = _defaultState(); }
-    _tpFontPx = Number(_tpState.settings?.font_size || 30);
-    _tpMirror = Boolean(_tpState.settings?.mirror_x);
-    _tpSpeed = Number(_tpState.settings?.speed || 36);
-    _tpWidthPct = Number(_tpState.settings?.width_pct || 82);
+    _tpFontPx = _clamp(_tpState.settings?.font_size, 20, 64, 30);
+    _tpMirror = Boolean(_tpState.settings?.mirror_x ?? _tpState.settings?.mirror_horizontal);
+    _tpSpeed = _clamp(_tpState.settings?.speed, 8, 180, 36);
+    _tpWidthPct = _clamp(_tpState.settings?.width_pct, 30, 100, 82);
+    _tpEyeYPct = Math.round(_clamp(_tpState.settings?.eye_y_pct, 10, 80, 28));
+    _tpOffsetXPct = Math.round(_clamp(_tpState.settings?.offset_x_pct, -45, 45, 0));
     const eng = _tpState.settings?.web_voice_engine;
     _tpVoiceEngine = (eng === 'ai_live' || eng === 'browser_sr') ? eng : 'auto';
     return _tpState;
   }
   function _saveStore() {
     const st = _loadStore();
-    st.settings = { font_size: _tpFontPx, mirror_x: _tpMirror, speed: _tpSpeed, width_pct: _tpWidthPct, web_voice_engine: _tpVoiceEngine };
+    st.settings = {
+      ...(st.settings || {}),
+      font_size: _tpFontPx,
+      mirror_x: _tpMirror,
+      mirror_horizontal: _tpMirror,
+      speed: _tpSpeed,
+      width_pct: _tpWidthPct,
+      eye_y_pct: _tpEyeYPct,
+      offset_x_pct: _tpOffsetXPct,
+      web_voice_engine: _tpVoiceEngine,
+    };
     try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch {}
   }
   function _activeScript() {
@@ -169,6 +190,16 @@
     _renderPrompterStage(true);
   }
 
+  function _syncLayoutControls() {
+    const sR = document.getElementById('prompterSpeedRange'); if (sR) sR.value = String(_tpSpeed);
+    const yR = document.getElementById('prompterEyeYRange'); if (yR) yR.value = String(_tpEyeYPct);
+    const yL = document.getElementById('prompterEyeYLbl'); if (yL) yL.textContent = `${_tpEyeYPct}%`;
+    const xR = document.getElementById('prompterOffsetXRange'); if (xR) xR.value = String(_tpOffsetXPct);
+    const xL = document.getElementById('prompterOffsetXLbl'); if (xL) xL.textContent = _offsetXLabel(_tpOffsetXPct);
+    const wR = document.getElementById('prompterWidthRange'); if (wR) wR.value = String(_tpWidthPct);
+    const wL = document.getElementById('prompterWidthLbl'); if (wL) wL.textContent = `${_tpWidthPct}%`;
+  }
+
   function _renderPrompterSelect() {
     const sel = document.getElementById('prompterScriptSelect');
     if (sel) {
@@ -179,6 +210,7 @@
     }
     const engSel = document.getElementById('prompterVoiceEngine');
     if (engSel) engSel.value = _tpVoiceEngine;
+    _syncLayoutControls();
     const cur = _activeScript();
     const ed = document.getElementById('prompterEditor');
     if (ed && cur && document.activeElement !== ed) ed.value = cur.content || '';
@@ -192,15 +224,30 @@
     return `<span${iAttr}${cAttr} data-raw-start="${rawPos}">${_esc(slice)}</span>`;
   }
 
+  function _applyStageLayout(stage, contentEl) {
+    const eyeRatio = _tpEyeYPct / 100;
+    const clientH = stage.clientHeight || 340;
+    stage.style.fontSize = `${_tpFontPx}px`;
+    stage.style.paddingTop = `${Math.max(20, Math.round(clientH * eyeRatio))}px`;
+    stage.style.paddingBottom = `${Math.max(60, Math.round(clientH * (1 - eyeRatio) + 16))}px`;
+    const guide = document.getElementById('prompterEyeGuide');
+    if (guide) guide.style.top = `${_tpEyeYPct}%`;
+    const effWidth = Math.max(25, Math.min(_tpWidthPct, 100 - Math.abs(_tpOffsetXPct)));
+    const leftPct = Math.max(0, Math.min(100 - effWidth, Math.round((50 + _tpOffsetXPct - effWidth / 2) * 10) / 10));
+    contentEl.style.width = `${effWidth}%`;
+    contentEl.style.maxWidth = `${effWidth}%`;
+    contentEl.style.marginLeft = `${leftPct}%`;
+    contentEl.style.marginRight = '0';
+    contentEl.style.transform = _tpMirror ? 'scaleX(-1)' : 'none';
+  }
+
   function _renderPrompterStage(snapScroll = false) {
     const stage = document.getElementById('prompterStage');
     const contentEl = document.getElementById('prompterTextFlow');
     const cur = _activeScript();
     if (!stage || !contentEl || !cur) return;
     const prevScroll = stage.scrollTop || 0;
-    stage.style.fontSize = `${_tpFontPx}px`;
-    contentEl.style.maxWidth = `${_tpWidthPct}%`;
-    contentEl.style.transform = _tpMirror ? 'scaleX(-1)' : 'none';
+    _applyStageLayout(stage, contentEl);
 
     const raw = cur.content || '';
     const tokens = parseTeleprompterHighlights(raw);
@@ -264,7 +311,7 @@
     const anRect = anchor.getBoundingClientRect();
     const clientH = stage.clientHeight || stRect.height || 340;
     const maxScroll = Math.max(0, (stage.scrollHeight || 0) - clientH);
-    const rawTarget = (anRect.top - stRect.top) + (stage.scrollTop || 0) - clientH * 0.28;
+    const rawTarget = (anRect.top - stRect.top) + (stage.scrollTop || 0) - clientH * (_tpEyeYPct / 100);
     _tpTargetScrollTop = Math.max(0, maxScroll > 0 ? Math.min(maxScroll, rawTarget) : rawTarget);
     if (snapScroll) {
       _tpSmoothScrollTop = _tpTargetScrollTop;
@@ -300,7 +347,7 @@
         const nodes = contentEl?.querySelectorAll?.('[data-raw-start]');
         if (!nodes || !nodes.length || typeof stage.getBoundingClientRect !== 'function') return;
         const stRect = stage.getBoundingClientRect();
-        const eyeY = stRect.top + (stage.clientHeight || stRect.height || 340) * 0.28;
+        const eyeY = stRect.top + (stage.clientHeight || stRect.height || 340) * (_tpEyeYPct / 100);
         let bestIdx = _tpCursor, bestDist = Infinity;
         for (let i = 0; i < nodes.length; i++) {
           const r = nodes[i].getBoundingClientRect?.();
@@ -319,6 +366,46 @@
           _saveStore();
         }
       }, { passive: true });
+    }
+    const guide = document.getElementById('prompterEyeGuide');
+    const wrap = document.getElementById('prompterStageWrap');
+    if (guide && wrap && !guide._tpBound && typeof guide.addEventListener === 'function') {
+      guide._tpBound = true;
+      let dragging = false;
+      const moveFromClientY = (clientY) => {
+        const wr = wrap.getBoundingClientRect?.();
+        if (!wr || !wr.height) return;
+        const pct = Math.round(_clamp(((clientY - wr.top) / wr.height) * 100, 10, 80, 28));
+        if (pct !== _tpEyeYPct) onPrompterEyeYChanged(pct);
+      };
+      guide.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        guide.classList?.add('dragging');
+        if (typeof guide.setPointerCapture === 'function' && e.pointerId !== undefined) {
+          try { guide.setPointerCapture(e.pointerId); } catch {}
+        }
+        e.preventDefault?.();
+        moveFromClientY(e.clientY);
+      });
+      guide.addEventListener('pointermove', (e) => { if (dragging) moveFromClientY(e.clientY); });
+      const endDrag = () => { if (!dragging) return; dragging = false; guide.classList?.remove('dragging'); };
+      guide.addEventListener('pointerup', endDrag);
+      guide.addEventListener('pointercancel', endDrag);
+      if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+        window.addEventListener('pointermove', (e) => { if (dragging) moveFromClientY(e.clientY); });
+        window.addEventListener('pointerup', endDrag);
+      }
+    }
+    if (!_tpWinBound && typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      _tpWinBound = true;
+      const onResizeSync = () => {
+        const sec = document.getElementById('tab-prompter');
+        if (sec?.classList?.contains('active')) _renderPrompterStage(true);
+      };
+      window.addEventListener('resize', onResizeSync);
+      if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+        document.addEventListener('fullscreenchange', onResizeSync);
+      }
     }
   }
 
@@ -485,8 +572,29 @@
   }
   function togglePrompterMirror() { _tpMirror = !_tpMirror; _saveStore(); _renderPrompterStage(false); }
   function adjustPrompterFont(delta) { _tpFontPx = Math.max(20, Math.min(64, _tpFontPx + delta)); _saveStore(); _renderPrompterStage(false); }
-  function onPrompterSpeedChanged(val) { _tpSpeed = Math.max(8, Math.min(180, Number(val) || 36)); _saveStore(); }
-  function onPrompterWidthChanged(val) { _tpWidthPct = Math.max(50, Math.min(100, Number(val) || 82)); _saveStore(); _renderPrompterStage(false); }
+  function onPrompterSpeedChanged(val) { _tpSpeed = _clamp(val, 8, 180, 36); _saveStore(); _syncLayoutControls(); }
+  function onPrompterWidthChanged(val) { _tpWidthPct = Math.round(_clamp(val, 30, 100, 82)); _saveStore(); _syncLayoutControls(); _renderPrompterStage(false); }
+  function onPrompterEyeYChanged(val) {
+    _tpEyeYPct = Math.round(_clamp(val, 10, 80, 28));
+    _saveStore();
+    _syncLayoutControls();
+    _renderPrompterStage(true);
+  }
+  function onPrompterOffsetXChanged(val) {
+    _tpOffsetXPct = Math.round(_clamp(val, -45, 45, 0));
+    _saveStore();
+    _syncLayoutControls();
+    _renderPrompterStage(false);
+  }
+  function resetPrompterLayout() {
+    _tpEyeYPct = 28;
+    _tpOffsetXPct = 0;
+    _tpWidthPct = 82;
+    _saveStore();
+    _syncLayoutControls();
+    _renderPrompterStage(true);
+    if (typeof showToast === 'function') showToast('已重置提詞機版面位置', 'success');
+  }
   function onPrompterEngineChanged(val) {
     _tpVoiceEngine = (val === 'ai_live' || val === 'browser_sr') ? val : 'auto';
     _saveStore();
@@ -541,6 +649,9 @@
     adjustPrompterFont,
     onPrompterSpeedChanged,
     onPrompterWidthChanged,
+    onPrompterEyeYChanged,
+    onPrompterOffsetXChanged,
+    resetPrompterLayout,
     onPrompterEngineChanged,
     onPrompterVoiceModeChanged,
     pausePrompterIfPlaying,
