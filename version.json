@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-19T15:12:02+08:00",
+  "updated_at": "2026-12-19T16:48:46+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.148",
-    "notes": "熱修設定視窗「檢查更新」按鈕第二次點擊出現 QThread (_UpdW) 已釋放閃退而無反應的問題，並同步補齊即時「檢查中...」按鈕視覺回饋、背景異常保底提示，以及全專案另外 2 處同類 QThread 生命週期清理防呆（輸入法字表同步、素材同步視窗）。",
+    "version": "2.37.149",
+    "notes": "系統匣與懸浮球右鍵選單「外觀與進階開關」新增「手機語音自動貼到游標」一鍵快捷開關（完整連動隱私密碼鎖、自動連帶開啟跨裝置剪貼簿同步並與設定視窗即時雙向同步）。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.148/TypelessTW_Setup_v2.37.148.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.148/TypelessTW.exe",
-    "installer_sha256": "33e0f03602fac23ee7a3b7c14a03a0230c6793ee983884e25967657f3cfb9602"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.149/TypelessTW_Setup_v2.37.149.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.149/TypelessTW.exe",
+    "installer_sha256": "4a2c455b4632f94af62620f5044573a92fbdc9be8f1dcbce101d627c2eb36368"
   },
   "android": {
     "version": "1.49.279",
@@ -18,5 +18,5 @@
     "apk_size": 28685740,
     "apk_sha256": "de6cfdd74bec1303479d9a1ef9a3c36c5a3ca1cc40dc46fdfff1e4b145d55ac5"
   },
-  "signature_ed25519": "ca555c5bceceb3f7009f07bd9b0bd6e0b9b214fc2ce8a5a3ef51d5a8afd5d4c14a9046f5324cbca0430a97a307dfbab2b573bd9a9ac2c2ec56050e1362962a09"
+  "signature_ed25519": "4144ef028cb351b49b675520f5c5ce9fc7f4bc543759e0499a8adeb8683a4d34b4a1201c92f74057ea2768ee3cf016628a2df674f1371a07d00ce1864caecc0a"
 }
