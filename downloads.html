@@ -79,6 +79,28 @@
       font-size: 12px; color: var(--muted); background: var(--sub-bg);
       border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
       margin-top: 12px; word-break: break-all;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .copy-sha-btn {
+      background: var(--btn-sec-bg); color: var(--btn-sec-fg); border: 1px solid var(--border-strong);
+      border-radius: 7px; padding: 3px 10px; font-size: 11.5px; font-weight: 600;
+      cursor: pointer; white-space: nowrap; transition: background-color .14s;
+    }
+    .copy-sha-btn:hover { background: var(--btn-sec-hover); }
+    .step-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px; margin-top: 10px;
+    }
+    .step-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; font-size: 13px; color: var(--muted);
+    }
+    .step-box strong { color: var(--text); display: block; margin-bottom: 3px; }
+    .cmd-box {
+      margin-top: 8px; padding: 8px 10px; border-radius: 8px;
+      background: var(--card); border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px; color: var(--text); overflow-x: auto;
     }
     details.changelog-fold {
       margin-top: 10px;
@@ -146,14 +168,14 @@
     </div>
 
     <div class="card">
-      <h2>Windows 電腦版 <span id="winBadge" class="badge">v2.37.140</span><span class="badge-perm">永久直連</span></h2>
+      <h2>Windows 電腦版 <span id="winBadge" class="badge">v2.37.141</span><span class="badge-perm">永久直連</span></h2>
       <p style="margin: 0; color: var(--muted); font-size: 14px;">支援 Windows 10 / 11（64 位元）｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
       <div class="btn-row">
-        <a id="winSetupBtn" class="btn btn-primary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.140/TypelessTW_Setup_v2.37.140.exe">下載標準安裝程式（推薦）</a>
-        <a id="winPortableBtn" class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.140/TypelessTW.exe">下載免安裝可攜版</a>
+        <a id="winSetupBtn" class="btn btn-primary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.141/TypelessTW_Setup_v2.37.141.exe">下載標準安裝程式（推薦）</a>
+        <a id="winPortableBtn" class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.141/TypelessTW.exe">下載免安裝可攜版</a>
       </div>
       <ul id="winLatestList">
-        <li><strong>最新更新（v2.37.140）</strong>：商業合規開源授權與版權聲明頁（OSS Licenses）：安全與系統健檢中心新增 100% 客製深淺色開源授權彈窗，完整收錄 OpenCC (Apache-2.0)、PySide6 (LGPL-3.0)、Sherpa-ONNX、FFmpeg、CNS11643 等 7 項開源授權條款，置頂 100% BYOT 第三方字表零內建合規聲明，支援展開檢視與一鍵複製全文。</li>
+        <li><strong>最新更新（v2.37.141）</strong>：影片跟讀新增 Fox／CNN 等新聞台直播廣播 CC 自動偵測並切換零延遲正確 ASR 字幕；內建更新器升級 HTTPS＋強制 SHA-256 校驗；拆分核心模組並擴充跨平台 shared_spec 與自動化測試。</li>
       </ul>
       <details class="changelog-fold">
         <summary>展開過往版本更新紀錄</summary>
@@ -254,18 +276,19 @@
         </ul>
       </details>
       <div class="meta">
-        Setup SHA-256：<code id="winShaCode">f12e23b1704d15199a6ba3938556ec3d8a466a68b07b4a85d08f669c8e440767</code>
+        <span>Setup SHA-256：<code id="winShaCode">2bd8d1617daa4e0f6b9720808fa311680805af0acd92ffcd77119f9fcca71e17</code></span>
+        <button type="button" class="copy-sha-btn" onclick="copyShaCode('winShaCode', this)">複製 SHA-256</button>
       </div>
     </div>
 
     <div class="card">
-      <h2>Android 手機／平板通用版 <span id="andBadge" class="badge">v1.49.272</span><span class="badge-perm">永久直連</span></h2>
-      <p id="andMetaLine" style="margin: 0; color: var(--muted); font-size: 14px;">檔案大小：31.2 MB（32,734,153 bytes）｜ 支援 Android 8 以上 ｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
+      <h2>Android 手機／平板通用版 <span id="andBadge" class="badge">v1.49.273</span><span class="badge-perm">永久直連</span></h2>
+      <p id="andMetaLine" style="margin: 0; color: var(--muted); font-size: 14px;">檔案大小：31.2 MB（32,758,213 bytes）｜ 支援 Android 8 以上 ｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
       <div class="btn-row">
-        <a id="andApkBtn" class="btn btn-teal" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.49.272/TypelessTW_Android_v1.49.272.apk">下載 Android 手機／平板通用 APK（GitHub 永久直連）</a>
+        <a id="andApkBtn" class="btn btn-teal" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.141/TypelessTW_Android_v1.49.273.apk">下載 Android 手機／平板通用 APK（GitHub 永久直連）</a>
       </div>
       <ul id="andLatestList">
-        <li><strong>最新更新（v1.49.272）</strong>：全鍵盤 7 頁淡紫色鍵帽語意統一（所有換行鍵、ABC 啟用態 Shift、符號「常用」分類頁籤加柔紫微框），並修復 123／符號頁孤兒色與深色模式功能鍵對比度</li>
+        <li><strong>最新更新（v1.49.273）</strong>：注音首音簡拼／注音滑行／英文／嘸蝦米四大輸入模式全面打通長按強化記憶並支援跨裝置同步；影片跟讀自動偵測 Fox 等新聞台延遲全大寫廣播 CC 並無縫切換零延遲正確字幕；App 更新器升級強制 HTTPS＋SHA-256 校驗。</li>
       </ul>
       <details class="changelog-fold">
         <summary>展開過往版本更新紀錄</summary>
@@ -405,16 +428,34 @@
         </ul>
       </details>
       <div class="meta">
-        Android APK SHA-256：<code id="andShaCode">6f17cde2b85d10ebbedbfa600c889a7f7b10680e737db88fee8d8ac89485864d</code>
+        <span>Android APK SHA-256：<code id="andShaCode">4c22f766dbd4a5cc8499fca5915e461280790e4464484c8269a56ccaa30e1874</code></span>
+        <button type="button" class="copy-sha-btn" onclick="copyShaCode('andShaCode', this)">複製 SHA-256</button>
       </div>
     </div>
 
     <div class="card">
-      <h2>🛡 初次安裝安全提示 10 秒快速略過指南</h2>
+      <h2>初次安裝安全提示 10 秒安心指南（SmartScreen 與 SHA-256 驗碼）</h2>
       <div class="guide">
-        因本工具為個人自用與親友分享專案（未購買商業憑證與商店上架），新裝置<strong>第一次安裝</strong>時系統會跳出一次標準提醒：<br>
-        • <strong>Windows 電腦版</strong>：若跳出「Windows 已保護您的電腦」，點一下左側 <strong>「其他資訊」→「仍要執行」</strong> 即可安裝。<br>
-        • <strong>Android 手機版</strong>：若跳出「無法安裝未知應用程式」，點 <strong>「設定 → 允許來自此來源」</strong> 返回即可完成安裝；未來在 App 內按「檢查更新」即可一鍵自動升級。
+        本工具所有檔案皆直接託管於官方 GitHub Releases，並在 App 內自動升級時強制以 <strong>HTTPS + SHA-256</strong> 比對完整性。因屬獨立開發專案尚未購買付費商業憑證，新裝置<strong>第一次安裝</strong>時系統會跳出一次標準提醒，依下列步驟即可安心完成：
+        <div class="step-grid">
+          <div class="step-box">
+            <strong>Windows 步驟 1｜點選「其他資訊」</strong>
+            看到藍色「Windows 已保護您的電腦（SmartScreen）」畫面時，點擊左側的「其他資訊」展開按鈕。
+          </div>
+          <div class="step-box">
+            <strong>Windows 步驟 2｜點選「仍要執行」</strong>
+            展開後點擊下方「仍要執行」即可開始安裝；之後透過 App 內「檢查更新」即自動驗證 SHA-256 並靜默升級。
+          </div>
+          <div class="step-box">
+            <strong>Android 首次安裝授權</strong>
+            若提示「無法安裝未知應用程式」，點「設定 → 允許來自此來源」返回即可完成安裝，既有設定與詞庫完整保留。
+          </div>
+        </div>
+        <details class="changelog-fold" style="margin-top: 12px;">
+          <summary>進階：用 Windows PowerShell 1 秒自行核對安裝檔 SHA-256</summary>
+          <div class="cmd-box">Get-FileHash "$env:USERPROFILE\Downloads\TypelessTW_Setup_*.exe" -Algorithm SHA256</div>
+          <div style="margin-top: 6px; font-size: 12.5px;">比對輸出的雜湊值與上方 Windows 卡片的 <code>Setup SHA-256</code> 完全相符，即代表檔案 100% 原封不動來自官方發佈。</div>
+        </details>
       </div>
     </div>
 
@@ -423,6 +464,36 @@
     </div>
   </div>
   <script>
+    function copyShaCode(elId, btn){
+      var el=document.getElementById(elId);
+      var txt=el?(el.textContent||'').trim():'';
+      if(!txt) return;
+      function markCopied(){
+        var old=btn.textContent;
+        btn.textContent='✓ 已複製';
+        setTimeout(function(){btn.textContent=old;},1600);
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(markCopied).catch(function(){
+          fallbackCopy(txt, markCopied);
+        });
+      } else {
+        fallbackCopy(txt, markCopied);
+      }
+    }
+    function fallbackCopy(txt, onOk){
+      try{
+        var ta=document.createElement('textarea');
+        ta.value=txt;
+        ta.setAttribute('readonly','');
+        ta.style.position='fixed';
+        ta.style.opacity='0';
+        document.body.appendChild(ta);
+        ta.select();
+        if(document.execCommand('copy')&&onOk) onOk();
+        document.body.removeChild(ta);
+      }catch(_){}
+    }
     function applySiteTheme(t){
       var eff=t==='dark'?'dark':'light';
       document.documentElement.setAttribute('data-theme',eff);

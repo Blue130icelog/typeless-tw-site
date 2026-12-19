@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-19T06:49:05+08:00",
+  "updated_at": "2026-12-19T09:43:33+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.140",
-    "notes": "• 商業合規開源授權與版權聲明頁（OSS Licenses）：安全與系統健檢中心新增 100% 客製深淺色開源授權彈窗，完整收錄 OpenCC (Apache-2.0)、PySide6 (LGPL-3.0)、Sherpa-ONNX、FFmpeg、CNS11643 等 7 項開源授權條款，置頂 100% BYOT 第三方字表零內建合規聲明，支援展開檢視與一鍵複製全文。",
+    "version": "2.37.141",
+    "notes": "【影片跟讀 Fox／CNN／CNBC 新聞台廣播 CC 自動校正 ＋ 強制 SHA-256 安全更新 ＋ 核心架構重構】\n• 影片跟讀 YouTube 智慧軌道升級：精準偵測美式電視台（Fox Business、Fox News、CNN、CNBC 等）全大寫延遲且多錯字的直播 CEA-608 廣播 CC，自動切換為零延遲、大小寫正常且詞彙正確的 YouTube Neural ASR 軌（對 TED／BBC 等正常人工字幕零誤傷），並同步補齊多介面與 yt-dlp 備援。\n• 安全更新強化：內建更新器全面升級 HTTPS 強制校驗（防降級重導向）與串流 SHA-256 雜湊比對，更新對話框顯示完整 SHA-256 雜湊徽章。\n• 工程與架構深化：拆分 srt_engine_align.py 與 settings_config_io_mixin.py 降低單檔複雜度，擴充跨平台 shared_spec 單一真相與自動化煙霧測試。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.140/TypelessTW_Setup_v2.37.140.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.140/TypelessTW.exe",
-    "installer_sha256": "f12e23b1704d15199a6ba3938556ec3d8a466a68b07b4a85d08f669c8e440767"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.141/TypelessTW_Setup_v2.37.141.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.141/TypelessTW.exe",
+    "installer_sha256": "2bd8d1617daa4e0f6b9720808fa311680805af0acd92ffcd77119f9fcca71e17"
   },
   "android": {
-    "version": "1.49.272",
-    "notes": "• 全鍵盤 7 頁淡紫色鍵帽語意分層統一：將語音、注音、嘸蝦米、ABC、123、符號鍵盤的所有換行鍵全面升級為與注音聲調鍵（ˊ ˇ ˋ ˙）完全一致的無框淡紫立體鍵帽，並同步支援深色／淺色／海洋三套主題。\n• 啟用狀態鍵柔紫微邊框識別：ABC 鍵盤往上箭頭（Shift／Caps Lock）於大寫啟動時呈現淡紫鍵帽＋1dp 柔紫微邊框、切回小寫自動恢復中性灰；符號鍵盤「常用」與作用中分類頁籤（含 Emoji 分類列）同步升級為淡紫＋柔紫微邊框。\n• 消除孤兒色與深色對比度修復：123 鍵盤右側「符號」鍵與符號鍵盤左下「123」鍵回歸中性灰功能鍵（消除上下撞色與深色模式刺眼藍塊），同時修正深色／海洋模式下麥克風與返回鍵盤圖示對比度。",
+    "version": "1.49.273",
+    "notes": "【四大輸入模式長按強化記憶全面打通 ＋ 影片跟讀 Fox 新聞台字幕自動校正 ＋ 強制 SHA-256 安全更新】\n• 輸入法長按強化記憶全面打通（注音首音簡拼／混合簡拼／注音滑行／英文打字與滑行／嘸蝦米打字、萬用查碼與滑行）：\n  - 注音：長按強化詞自動建立首音簡拼與 2D 滑行曲線索引，只打或只滑每字第一個注音符號即可直接浮出並排第 1 名，同時完整保留前文語意辨義、完整雙音節不搶字與台灣模糊音封頂規範。\n  - 英文：2D 幾何滑行、離散滑行與拼字容錯全面納入長按強化詞（含字典外專有名詞、醫學罕見詞與撇號縮寫）。\n  - 嘸蝦米：平常打字 100% 嚴守正版 0/1/2/V/R/S/F 固定盲打字序；僅主動長按強化時同步連動精確碼、快捷角標、萬用查碼、聯想詞與 2D 滑行，再長按即還原原廠順序；主動長按詞表支援 Google 雲端跨裝置同步。\n• 影片跟讀 YouTube 智慧軌道升級：Android WebView 攔截引擎與 Innertube 同步升級，自動偵測 Fox Business／Fox News／CNN／CNBC 全大寫延遲廣播 CC，改用官方播放器真實簽章＋&pot= 雙階段無縫切換零延遲、詞彙正確的 YouTube ASR 軌。\n• 安全更新與架構升級：App 更新器強制 HTTPS（防 SSL 降級重導向）與 APK 串流 SHA-256 雜湊校驗，並完成大型模組拆分與自動化測試強化。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.49.272/TypelessTW_Android_v1.49.272.apk",
-    "apk_size": 32734153,
-    "apk_sha256": "6f17cde2b85d10ebbedbfa600c889a7f7b10680e737db88fee8d8ac89485864d"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.141/TypelessTW_Android_v1.49.273.apk",
+    "apk_size": 32758213,
+    "apk_sha256": "4c22f766dbd4a5cc8499fca5915e461280790e4464484c8269a56ccaa30e1874"
   }
 }
