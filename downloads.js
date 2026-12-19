@@ -486,8 +486,14 @@
     document.querySelectorAll('[data-guide-tab]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         const id = btn.getAttribute('data-guide-tab');
-        document.querySelectorAll('[data-guide-tab]').forEach(function (b) { b.classList.toggle('active', b === btn); });
-        document.querySelectorAll('[data-guide-pane]').forEach(function (p) { p.classList.toggle('active', p.id === id); });
+        document.querySelectorAll('[data-guide-tab]').forEach(function (b) {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        document.querySelectorAll('[data-guide-pane], .tab-pane').forEach(function (p) {
+          p.classList.toggle('active', p.id === id);
+        });
       });
     });
 
