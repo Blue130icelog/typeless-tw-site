@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-19T14:58:00+08:00",
+  "updated_at": "2026-12-19T15:12:02+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.147",
-    "notes": "新增「區域網路加密直連秒傳（手機無線麥克風 → 電腦 < 0.1 秒）」：採 AES-256-GCM 端對端加密與 HMAC-SHA256 驗證探索，透過 Google 帳號自動交換私網 IP 與金鑰（同時支援同網段 AP 與數據機上游有線＋分享器下游 Wi-Fi），跨網段自動無縫退回雲端接力；同步新增「收到手機語音文字自動貼到目前游標」無線麥克風秒貼模式與狀態設定卡。",
+    "version": "2.37.148",
+    "notes": "熱修設定視窗「檢查更新」按鈕第二次點擊出現 QThread (_UpdW) 已釋放閃退而無反應的問題，並同步補齊即時「檢查中...」按鈕視覺回饋、背景異常保底提示，以及全專案另外 2 處同類 QThread 生命週期清理防呆（輸入法字表同步、素材同步視窗）。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.147/TypelessTW_Setup_v2.37.147.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.147/TypelessTW.exe",
-    "installer_sha256": "102bbbe0be08afb0239f1074a3a87a245694904533bc50d886f15e9e0eed1622"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.148/TypelessTW_Setup_v2.37.148.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.148/TypelessTW.exe",
+    "installer_sha256": "33e0f03602fac23ee7a3b7c14a03a0230c6793ee983884e25967657f3cfb9602"
   },
   "android": {
     "version": "1.49.279",
@@ -18,5 +18,5 @@
     "apk_size": 28685740,
     "apk_sha256": "de6cfdd74bec1303479d9a1ef9a3c36c5a3ca1cc40dc46fdfff1e4b145d55ac5"
   },
-  "signature_ed25519": "d596c3fc062e06fbb1f8ec3e12f546daac8908de5ee349e3b3498904f65562c68e90a1d3b4f89e5dd3841c5667981197abaff1ce61cceffe52bb92c40da6a20a"
+  "signature_ed25519": "ca555c5bceceb3f7009f07bd9b0bd6e0b9b214fc2ce8a5a3ef51d5a8afd5d4c14a9046f5324cbca0430a97a307dfbab2b573bd9a9ac2c2ec56050e1362962a09"
 }
