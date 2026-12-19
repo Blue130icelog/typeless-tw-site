@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-20T00:41:39+08:00",
+  "updated_at": "2026-12-20T04:36:43+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.155",
-    "notes": "v3.0 殿堂級視覺與微互動全面升級：靈動島亞像素 QRectF 流體形變、聲學能量光邊、AI 思考旋轉極光與等寬計時字體；雙向口譯 60fps 阻尼正弦聲波；全面導入自訂圓角毛玻璃 TypelessToast 與 TypelessModalDialog 取代原生彈窗；歷史紀錄升級時間軸卡片與單排精簡工具列；淺色瓷白雙層景深、滑塊分段控制項、分頁無殘影快閃過渡與搜尋框一鍵清除，並新增自動化 WCAG 對比與防裁切測試守門。",
+    "version": "2.37.156",
+    "notes": "1. 新增手機無線 AI 麥克風模式：支援區網 Wi-Fi 與 USB 網路共享，採 TLW1 AES-256-GCM 每 100ms 加密音訊串流，並支援 TTW1 免登入離線配對碼與電腦全局快捷鍵反向喚醒手機收音。\n2. 升級自適應 20ms 包絡線底噪閘門與動態增益引擎（自動／輕聲／標準），濾除開麥前 80ms 脈衝、抑制靜音底噪誤放大與背景突波，待機時靈動島波形完全歸零。\n3. 優化貼上後手動改錯字一鍵記住進詞庫閉環：跨行程編輯框偵測移至背景執行緒零卡頓，並新增零 Token 本機 2 至 5 字讀音快篩。\n4. 三平台統一納入 shared_spec 單一真相來源與台灣臨床個資脫敏（身分證模 10 檢核、病歷號、電話、姓名）黃金測試向量。\n5. 完成絞殺者模式架構減債：移除 2 個歷史 Mixin 模組，棘輪上限進一步收斂。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.155/TypelessTW_Setup_v2.37.155.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.155/TypelessTW.exe",
-    "installer_sha256": "07f01228d9a28d90254c10c8058175c193a4ffa8b32e23638c17ac21675da8e1"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.156/TypelessTW_Setup_v2.37.156.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.156/TypelessTW.exe",
+    "installer_sha256": "a96c6554c6f447ad8f70258bdf11c1ce578a460b24daec145424fe8490593541"
   },
   "android": {
-    "version": "1.49.285",
-    "notes": "v3.0 殿堂級視覺與微互動全面升級：懸浮靈動島深色黑曜石／淺色珍珠霧白雙主題玻璃、呼吸狀態燈、2dp 極光思考流光與等寬計時字體；語音鍵盤首幀配色同步與 1dp 立體鍵帽頂光高光；全面導入前景圓角毛玻璃 TypelessToast 與阻尼彈簧對話框；底部導覽列升級 56dp 向量圖示＋柔光膠囊、歷史紀錄首屏極簡三膠囊工具列、三級精緻觸覺回饋與自動化 UI 對比守門測試。",
+    "version": "1.49.286",
+    "notes": "1. 新增手機無線 AI 麥克風待機面板：支援 Wi-Fi 與 USB 網路共享直連電腦、TTW1 免登入離線配對碼、AES-256-GCM 100ms 加密串流與電腦快捷鍵反向喚醒收音。\n2. 升級自適應 20ms 包絡線底噪閘門與動態增益引擎（自動／輕聲／標準），消除開麥硬體脈衝與靜音誤放大幻覺。\n3. 新增語音鍵盤免無障礙原生 InputConnection 改字自學詞庫閉環（錯字自動併入別名並附 4.5 秒復原提示）。\n4. Android APK 體積大幅瘦身約 32%：預設純 64 位元 arm64-v8a 架構並精簡語系資源；App 更新器新增 32 位元裝置偵測與通用版下載引導。\n5. 完成三平台 shared_spec 台灣臨床個資脫敏黃金向量對齊與 2 個舊有 UI Ext 模組減債。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.155/TypelessTW_Android_v1.49.285.apk",
-    "apk_size": 28811623,
-    "apk_sha256": "a37ad5b35a69f12d096331ca3d34a4a790f4799a40119435b0c0c0ee5015c32e"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.156/TypelessTW_Android_v1.49.286.apk",
+    "apk_size": 19944643,
+    "apk_sha256": "d28f3b0015485402bdfbab4dcb2393645a33b83ce69768e2d8ddc48c7193f4fc"
   },
-  "signature_ed25519": "052b45c3f7f8339c9ba3029cbfc1681573c5881a4b65d40faee8a828c71e2aa2e41a171f3e9a48adf8a8883143eba14e58e38bccb6b75db55d5fdb6539ced909"
+  "signature_ed25519": "74c45b7fd637a42af4b69eb5197903797094dc2ab4a205fdab57d89620a0a1657e669f05dfbc79da471aebfb5b1eab19d6a26b0d623bc1685cee23feb8671c07"
 }
