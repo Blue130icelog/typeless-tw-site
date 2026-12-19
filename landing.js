@@ -211,7 +211,7 @@
     } else if (activePreset === 'taigi') {
       formatted = text + '\n\n【台語口語對照】\n阿媽，你今仔日血壓量起來真正常喔！藥愛記得飯後食，明仔載愛多啉水、毋通傷忝。\n（台羅提示：A-má, lí kin-á-ji̍t hueh-ap niû--khí-lâi tsin tsìng-siông--ooh!）';
     } else if (activePreset === 'medical') {
-      formatted = '【SOAP 脫敏預覽】\n' + text + '\n\n💡 建議參考碼：O13.3（妊娠高血壓參考）／ Z3A.32（妊娠 32 週）';
+      formatted = '【醫療編碼送前脫敏預覽】\n' + text + '\n\n💡 建議參考碼：O13.3（妊娠高血壓參考）／ Z3A.32（妊娠 32 週）';
     }
 
     // Safe HTML rendering with highlighted PII badges
@@ -242,10 +242,26 @@
     const inputEl = document.getElementById('sbRawInput');
     if (!inputEl) return;
 
+    const demoBtn = document.getElementById('sbTypeDemoBtn');
+    const hintEl = document.getElementById('sbModeHint');
+    let demoTimer = null;
+
+    function stopTypeDemo() {
+      if (demoTimer) {
+        clearInterval(demoTimer);
+        demoTimer = null;
+      }
+      if (demoBtn) {
+        demoBtn.classList.remove('active');
+        demoBtn.textContent = '播放即時口述演繹';
+      }
+    }
+
     document.querySelectorAll('[data-sb-preset]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         const key = btn.getAttribute('data-sb-preset');
         if (!SANDBOX_PRESETS[key]) return;
+        stopTypeDemo();
         activePreset = key;
         document.querySelectorAll('[data-sb-preset]').forEach(function (b) {
           b.classList.toggle('active', b === btn);
@@ -255,84 +271,34 @@
       });
     });
 
-    inputEl.addEventListener('input', function () { runPiiAndPolish(false); });
+    inputEl.addEventListener('input', function () { stopTypeDemo(); runPiiAndPolish(false); });
     const runBtn = document.getElementById('sbRunBtn');
-    if (runBtn) runBtn.addEventListener('click', function () { runPiiAndPolish(true); });
+    if (runBtn) runBtn.addEventListener('click', function () { stopTypeDemo(); runPiiAndPolish(true); });
 
-    // Optional Browser Speech Recognition (Zero-Key Local Try)
-    const micBtn = document.getElementById('sbMicTryBtn');
-    const hintEl = document.getElementById('sbModeHint');
-    if (micBtn) {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      const setHint = function (msg) { if (hintEl) hintEl.textContent = msg; };
-      const resetMicBtn = function () {
-        micBtn.classList.remove('active');
-        micBtn.textContent = '點我試講一句（免 Key）';
-      };
-      if (!SR) {
-        micBtn.textContent = '此瀏覽器不支援試講（可直接改字）';
-        micBtn.disabled = true;
-      } else {
-        let rec = null, listening = false, lastMicErr = '', gotSpeech = false;
-        const mapErr = function (code) {
-          if (code === 'network') return '目前瀏覽器內建語音服務無法連線（Edge／Brave 或網路環境常見此限制；Typeless TW 正式版採 Gemini／離線 Whisper 不受影響）。請改用 Chrome 或直接修改左側文字實測。';
-          if (code === 'not-allowed' || code === 'service-not-allowed') return '未取得麥克風權限，請點網址列左側允許麥克風後再試，或直接修改左側文字實測。';
-          if (code === 'audio-capture') return '偵測不到可用麥克風，請檢查系統收音設定。';
-          if (code === 'no-speech') return '尚未偵測到說話聲音，請靠近麥克風再試一次。';
-          return '瀏覽器語音辨識無法啟動（代碼：' + (code || 'unknown') + '），可直接修改左側文字實測。';
-        };
-        const beginRec = function () {
-          try {
-            rec = new SR();
-            rec.lang = 'zh-TW';
-            rec.interimResults = true;
-            rec.continuous = true;
-            lastMicErr = ''; gotSpeech = false; listening = true;
-            micBtn.classList.add('active');
-            micBtn.textContent = '聆聽中…請開口說話（點擊停止）';
-            setHint('正在聆聽您的麥克風，說完請再按一次停止。');
-            rec.onresult = function (ev) {
-              let transcript = '';
-              for (let i = 0; i < ev.results.length; i++) transcript += ev.results[i][0].transcript;
-              if (transcript) { gotSpeech = true; inputEl.value = transcript; runPiiAndPolish(false); }
-            };
-            rec.onerror = function (ev) {
-              const code = (ev && ev.error) || '';
-              if (code === 'aborted' && gotSpeech) return;
-              lastMicErr = code || 'error';
-              listening = false;
-              resetMicBtn();
-              setHint(mapErr(lastMicErr));
-            };
-            rec.onend = function () {
-              listening = false;
-              resetMicBtn();
-              if (!lastMicErr && gotSpeech) runPiiAndPolish(true);
-            };
-            rec.start();
-          } catch (err) {
-            listening = false; resetMicBtn();
-            setHint(mapErr(err && err.name === 'NotAllowedError' ? 'not-allowed' : (err && err.name)));
+    // Cross-browser reliable live dictation typing replay (zero external speech API failures)
+    if (demoBtn) {
+      demoBtn.addEventListener('click', function () {
+        if (demoTimer) { stopTypeDemo(); return; }
+        const preset = SANDBOX_PRESETS[activePreset] || SANDBOX_PRESETS.medical;
+        const chars = Array.from(preset.raw);
+        let idx = 0;
+        inputEl.value = '';
+        demoBtn.classList.add('active');
+        demoBtn.textContent = '演繹中…（點擊停止）';
+        if (hintEl) hintEl.textContent = '即時模擬口述輸入與同步去贅詞／台灣個資脫敏（實際麥克風辨識請於 App 或 Web v3.0 體驗）。';
+        demoTimer = setInterval(function () {
+          idx += 2;
+          if (idx >= chars.length) {
+            inputEl.value = preset.raw;
+            stopTypeDemo();
+            runPiiAndPolish(true);
+            return;
           }
-        };
-        micBtn.addEventListener('click', function () {
-          if (listening && rec) { try { rec.stop(); } catch (_) {} return; }
-          if (window.isSecureContext === false) { setHint('語音試講需透過正式官網 HTTPS 或 localhost 開啟，請改用線上網址或直接修改左側文字實測。'); return; }
-          if (navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === 'function') {
-            micBtn.textContent = '正在請求麥克風權限…';
-            navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
-              try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (_) {}
-              beginRec();
-            }).catch(function (err) {
-              resetMicBtn();
-              const nm = err && err.name;
-              setHint(mapErr(nm === 'NotFoundError' ? 'audio-capture' : 'not-allowed'));
-            });
-          } else {
-            beginRec();
-          }
-        });
-      }
+          inputEl.value = chars.slice(0, idx).join('');
+          runPiiAndPolish(false);
+          if (hintEl) hintEl.textContent = '即時模擬口述輸入與同步去贅詞／台灣個資脫敏（實際麥克風辨識請於 App 或 Web v3.0 體驗）。';
+        }, 42);
+      });
     }
 
     inputEl.value = SANDBOX_PRESETS.medical.raw;
