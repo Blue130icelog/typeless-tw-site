@@ -11,6 +11,7 @@ const {
   formatReadingDuration,
   advanceTeleprompterCursor,
 } = require('../web-teleprompter.js');
+const { WebTeleprompterAligner } = require('../web-teleprompter-aligner.js');
 
 // 1. spoken-formatter.js
 test('verbatim mode preserves text verbatim without modifying corrections or commands', () => {
@@ -260,4 +261,64 @@ test('teleprompter highlight parser, duration estimator, and voice cursor advanc
   const script = '大家好歡迎體驗跨平台提詞器現在您可以直接照著畫面自然朗讀不需要死背台詞';
   const next = advanceTeleprompterCursor(script, 0, '體驗跨平台提詞器');
   assert.ok(next > 6, `Expected cursor > 6, got ${next}`);
+});
+
+test('WebTeleprompterAligner handles homophones, variants, Taiwan accents, and digit expansion', () => {
+  const mockZy = new Map([
+    ['藉', ['ㄐㄧㄝˋ']], ['借', ['ㄐㄧㄝˋ']],
+    ['由', ['ㄧㄡˊ']],
+    ['臨', ['ㄌㄧㄣˊ']], ['林', ['ㄌㄧㄣˊ']],
+    ['床', ['ㄔㄨㄤˊ']],
+    ['實', ['ㄕˊ']], ['時', ['ㄕˊ']],
+    ['證', ['ㄓㄥˋ']], ['政', ['ㄓㄥˋ']],
+    ['跨', ['ㄎㄨㄚˋ']], ['平', ['ㄆㄧㄥˊ']],
+    ['台', ['ㄊㄞˊ']], ['臺', ['ㄊㄞˊ']],
+    ['提', ['ㄊㄧˊ']], ['詞', ['ㄘˊ']],
+    ['機', ['ㄐㄧ']], ['器', ['ㄑㄧˋ']],
+  ]);
+  const a1 = new WebTeleprompterAligner('今天藉由臨床實證分享經驗', { zhuyinLookup: mockZy });
+  const r1 = a1.feedTranscript('今天借由林床時政');
+  assert.equal(r1.matched, true);
+  assert.equal(r1.charIndex, 8, `Expected cursor at end of 臨床實證 (8), got ${r1.charIndex}`);
+
+  const a2 = new WebTeleprompterAligner('歡迎體驗跨平台提詞機現在開始', { zhuyinLookup: mockZy });
+  const r2 = a2.feedTranscript('跨平臺提詞器');
+  assert.equal(r2.matched, true);
+  assert.ok(r2.charIndex >= 9, `Expected variant + tail-substitution match >= 9, got ${r2.charIndex}`);
+
+  const a3 = new WebTeleprompterAligner('開啟 0-Token 語音跟讀，妊娠 32 週追蹤');
+  const r3 = a3.feedTranscript('開啟零 token 語音跟讀');
+  assert.equal(r3.matched, true);
+  assert.ok(r3.charIndex >= 14, `Expected 0-Token expansion match >= 14, got ${r3.charIndex}`);
+  const r4 = a3.feedTranscript('妊娠三十二週');
+  assert.equal(r4.matched, true);
+  assert.ok(r4.charIndex >= 21, `Expected 32->三十二 match >= 21, got ${r4.charIndex}`);
+});
+
+test('WebTeleprompterAligner holds position on improvisation, resumes, and relocks across jump', () => {
+  const script = '第一段開場白先跟大家打招呼。第二段介紹今日重點醫療新知與臨床觀察。第三段結語提醒各位記得準時回診追蹤。';
+  const aligner = new WebTeleprompterAligner(script);
+  const s1 = aligner.feedTranscript('第一段開場白');
+  assert.equal(s1.matched, true);
+  const heldPos = s1.charIndex;
+
+  // Improvisation off-script must stay put
+  const imp = aligner.feedTranscript('今天外面天氣真的很冷記得多穿一件外套');
+  assert.equal(imp.matched, false);
+  assert.equal(imp.charIndex, heldPos);
+
+  // Resume smoothly after pause
+  const s2 = aligner.feedTranscript('先跟大家打招呼');
+  assert.equal(s2.matched, true);
+  assert.ok(s2.charIndex > heldPos);
+
+  // Simulate SpeechRecognition restart & jump far ahead (miss streak triggers global relock on 4th miss)
+  aligner.notifyUtteranceReset();
+  const farScript = '開頭段落說明背景資訊。' + '中間補充說明內容不重複的文字甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉戌亥。'.repeat(2) + '最後壓軸結論請大家立即行動預約諮詢。';
+  const aJump = new WebTeleprompterAligner(farScript);
+  assert.equal(aJump.feedTranscript('開頭段落說明').matched, true);
+  let res;
+  for (let k = 0; k < 4; k++) res = aJump.feedTranscript('最後壓軸結論請大家');
+  assert.equal(res.matched, true, 'Expected 4th high-confidence miss to trigger global relock');
+  assert.ok(res.charIndex > farScript.indexOf('最後壓軸結論'), `Expected relocked cursor past jump target, got ${res.charIndex}`);
 });

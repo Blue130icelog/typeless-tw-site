@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <script>(function(){try{var s=localStorage.getItem('ttw_web_theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content',d?'#0b0e14':'#f5f7fb');}catch(_){}})();</script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <link rel="stylesheet" href="app.css?v=300">
+  <link rel="stylesheet" href="app.css?v=301">
 </head>
 <body>
   <header class="header">
@@ -260,6 +260,10 @@
               <button type="button" id="btnPrompterPlay" class="btn btn-sm btn-primary" onclick="togglePrompterPlay()">開始提詞</button>
               <button type="button" class="btn btn-sm btn-outline" onclick="resetPrompterPosition()">回到開頭</button>
               <label class="check-lbl"><input type="checkbox" id="chkPrompterVoiceFollow" checked onchange="onPrompterVoiceModeChanged()"> 0-Token 語音跟讀</label>
+              <select id="prompterVoiceEngine" style="width:auto;min-width:165px;" onchange="onPrompterEngineChanged(this.value)" aria-label="語音跟讀引擎">
+                <option value="auto">自動（0-Token 優先）</option>
+                <option value="ai_live">AI 串流跟讀（跨瀏覽器）</option>
+              </select>
               <button type="button" class="btn btn-sm btn-outline" onclick="togglePrompterMirror()">鏡像翻轉</button>
               <button type="button" class="btn btn-sm btn-outline" onclick="adjustPrompterFont(-3)">A−</button>
               <span id="prompterFontLbl" class="hint" style="margin:0;">30px</span>
@@ -271,6 +275,7 @@
               <span class="hint" style="margin:0;">視線寬度</span><input type="range" min="55" max="100" value="82" oninput="onPrompterWidthChanged(this.value)" style="width:120px;">
               <span id="prompterDurationLbl" class="hint" style="margin-left:auto;">預估口播時長：約 0 秒</span>
             </div>
+            <div id="prompterVoiceStatus" class="status tp-voice-status">就緒 · 開啟語音跟讀後按「開始提詞」，點擊講稿任意句子可跳段起讀。</div>
             <div id="prompterStageWrap" class="tp-stage-wrap">
               <div class="tp-eye-guide"></div>
               <div id="prompterStage" class="tp-stage"><div id="prompterTextFlow" class="tp-flow"></div></div>
@@ -553,9 +558,10 @@
   <script src="web-interpreter.js?v=300"></script>
   <script src="srt-engine.js?v=300"></script>
   <script src="cloud-sync.js?v=300"></script>
-  <script src="web-teleprompter.js?v=300"></script>
+  <script src="web-teleprompter-aligner.js?v=301"></script>
+  <script src="web-teleprompter.js?v=301"></script>
   <script src="web-med-catalog.js?v=300"></script>
-  <script src="zhuyin-med-web.js?v=300"></script>
+  <script src="zhuyin-med-web.js?v=301"></script>
   <script src="web-pro-modules.js?v=300"></script>
   <script>if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}</script>
 </body>

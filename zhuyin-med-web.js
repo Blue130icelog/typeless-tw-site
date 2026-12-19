@@ -43,11 +43,11 @@
   };
 
   // ---------- 2. 延遲載入 CNS11643 96,840 字注音與嘸蝦米字根 ----------
-  async function ensureCnsLoaded() {
+  async function ensureCnsLoaded(silent = false) {
     if (cnsMap) return cnsMap;
     if (!cnsPromise) {
       cnsPromise = (async () => {
-        const st = document.getElementById('zhuyinStatus');
+        const st = silent ? null : document.getElementById('zhuyinStatus');
         if (st) st.textContent = '首次開啟，正在載入 96,840 字 CNS11643 標準注音庫...';
         const resp = await fetch('./data/cns_zhuyin_tw.tsv?v=300');
         if (!resp.ok) throw new Error('無法載入 CNS11643 字庫 (HTTP ' + resp.status + ')');
@@ -121,7 +121,12 @@
   }
   const isCjk = (cp) => (cp >= 0x3400 && cp <= 0x4DBF) || (cp >= 0x4E00 && cp <= 0x9FFF) || (cp >= 0xF900 && cp <= 0xFAFF) || (cp >= 0x20000 && cp <= 0x323AF);
 
-  window.onZhuyinTabOpened = () => ensureCnsLoaded().catch(err => {
+  window.ensureWebCnsZhuyinLoaded = () => ensureCnsLoaded(true);
+  window.getWebCnsZhuyinMap = () => cnsMap;
+  window.onZhuyinTabOpened = () => ensureCnsLoaded(false).then((map) => {
+    const st = document.getElementById('zhuyinStatus');
+    if (st && map) { st.className = 'status ok'; st.textContent = `已載入 ${map.size.toLocaleString()} 字 CNS11643 標準注音庫（離線可用 · 支援截圖 Ctrl+V）。`; }
+  }).catch(err => {
     const st = document.getElementById('zhuyinStatus'); if (st) { st.className = 'status err'; st.textContent = err.message; }
   });
   window.runWebZhuyinLookup = async function runWebZhuyinLookup() {
