@@ -305,6 +305,161 @@ test('teleprompter voice-follow end-to-end simulation updates status, caret anch
   assert.ok(flowHtml.includes('id="tpCaretAnchor"'), 'Expected #tpCaretAnchor in rendered teleprompter flow');
   assert.ok(flowHtml.includes('tp-read-done'), 'Expected spoken text to be marked tp-read-done');
 
+  // Test A: Verify multi-line script advances past "，\n" and never wraps <br> inside #tpCaretAnchor
+  const multiScript = '大家好，\n歡迎體驗 Typeless TW【懸浮提詞器】。\n\n現在你可以直接看著畫面';
+  ctx.applyMergedTeleprompterStore({
+    active_script_id: 's_multi',
+    settings: { font_size: 30, mirror_x: false, speed: 36, width_pct: 82, web_voice_engine: 'browser_sr' },
+    scripts: [{ id: 's_multi', title: '多行測試', content: multiScript, last_char_index: 0, updated_at: 100 }],
+    deleted: {},
+  });
+  activeRec.onresult({ resultIndex: 0, results: [{ length: 1, 0: { transcript: '大家好' } }] });
+  const multiHtml = byId.get('prompterTextFlow').innerHTML;
+  const anchorM = multiHtml.match(/<span id="tpCaretAnchor"[^>]*data-raw-start="(\d+)"[^>]*>([\s\S]*?)<\/span>/);
+  assert.ok(anchorM, `Expected #tpCaretAnchor in multi-line HTML: ${multiHtml}`);
+  assert.ok(!anchorM[2].includes('<br>'), `#tpCaretAnchor must never contain <br>: ${anchorM[0]}`);
+  assert.ok(Number(anchorM[1]) >= 5, `Expected cursor to skip past "，\\n" to line 2 (>=5), got ${anchorM[1]}`);
+  assert.ok(anchorM[2].includes('歡迎'), `Expected anchor to land on line 2 "歡迎", got ${anchorM[2]}`);
+
   ctx.pausePrompterIfPlaying();
   assert.ok(stopCalls >= 1, 'Expected recognizer.stop() on pausePrompterIfPlaying');
+});
+
+test('Doubao/third-party browser with Gemini key automatically uses AI REST sliding window fallback', async () => {
+  const html = fs.readFileSync(path.join(SITE_DIR, 'app.html'), 'utf8');
+  const scriptSrcs = [...html.matchAll(/<script\s+src="([^"?]+)(?:\?[^"]*)?"/g)]
+    .map(m => m[1])
+    .filter(s => !/^https?:\/\//.test(s));
+
+  const byId = new Map();
+  for (const m of html.matchAll(/<([a-zA-Z0-9-]+)\b[^>]*\bid="([^"]+)"([^>]*)>/g)) {
+    const clsM = m[0].match(/\bclass="([^"]*)"/);
+    const el = makeEl(m[1], m[2], clsM ? clsM[1] : '');
+    if (/\bchecked\b/.test(m[0])) el.checked = true;
+    const valM = m[0].match(/\bvalue="([^"]*)"/);
+    if (valM) el.value = valM[1];
+    byId.set(m[2], el);
+  }
+
+  let trackStopped = false;
+  let capturedInterval = null;
+  let capturedPcmCb = null;
+  let capturedFetch = null;
+
+  class FakeAudioContext {
+    constructor() { this.state = 'running'; this.sampleRate = 16000; this.destination = {}; }
+    async resume() {}
+    createMediaStreamSource() { return { connect() {} }; }
+    createScriptProcessor() { return { connect() {}, disconnect() {}, onaudioprocess: null }; }
+    async close() {}
+  }
+
+  const doc = {
+    documentElement: makeEl('html'),
+    head: makeEl('head'),
+    body: makeEl('body'),
+    activeElement: null,
+    visibilityState: 'visible',
+    fullscreenElement: null,
+    getElementById(id) {
+      if (id === 'tpCaretAnchor') {
+        const flow = byId.get('prompterTextFlow')?.innerHTML || '';
+        return flow.includes('id="tpCaretAnchor"') ? makeEl('span', 'tpCaretAnchor') : null;
+      }
+      return byId.get(id) || null;
+    },
+    querySelector() { return null; },
+    querySelectorAll() { return []; },
+    createElement(tag) { return makeEl(tag); },
+    addEventListener() {},
+    removeEventListener() {},
+    exitFullscreen() {},
+  };
+
+  const sandbox = {
+    console,
+    document: doc,
+    localStorage: makeStorage(),
+    sessionStorage: makeStorage(),
+    location: { protocol: 'https:', href: 'https://typeless.local/app.html', hash: '', search: '' },
+    navigator: {
+      userAgent: 'DoubaoBrowser-fake',
+      clipboard: { writeText: async () => {}, readText: async () => '' },
+      mediaDevices: {
+        async getUserMedia() {
+          return { getTracks: () => [{ stop() { trackStopped = true; } }] };
+        },
+      },
+    },
+    AudioContext: FakeAudioContext,
+    matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }),
+    requestAnimationFrame: () => 1,
+    cancelAnimationFrame: () => {},
+    setTimeout: () => 0,
+    clearTimeout: () => {},
+    setInterval: (fn) => { capturedInterval = fn; return 77; },
+    clearInterval: () => { capturedInterval = null; },
+    fetch: async (url, init) => {
+      capturedFetch = { url: String(url), headers: init?.headers || {} };
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          candidates: [{ content: { parts: [{ text: '大家好歡迎體驗 Typeless TW 跨平台提詞機' }] } }],
+        }),
+        text: async () => '',
+      };
+    },
+    TextEncoder, TextDecoder, URL, Blob, Uint8Array, Int16Array, Int32Array, Float32Array, Float64Array, DataView, ArrayBuffer,
+    Map, Set, Array, Object, Promise, Error, RegExp, Math, Date, JSON,
+    atob: (s) => Buffer.from(s, 'base64').toString('binary'),
+    btoa: (s) => Buffer.from(s, 'binary').toString('base64'),
+    encodeURIComponent, decodeURIComponent, parseInt, parseFloat, isNaN, isFinite,
+    addEventListener() {}, removeEventListener() {}, innerWidth: 1280, innerHeight: 800,
+  };
+  sandbox.window = sandbox; sandbox.self = sandbox; sandbox.globalThis = sandbox;
+  const ctx = vm.createContext(sandbox);
+  for (const rel of scriptSrcs) {
+    vm.runInContext(fs.readFileSync(path.join(SITE_DIR, rel), 'utf8'), ctx, { filename: rel });
+  }
+
+  // Override attachPcm16Capture to capture PCM callback directly
+  ctx.AudioCompressorWeb.attachPcm16Capture = async (_ctx, _src, cb) => {
+    capturedPcmCb = cb;
+    return { disconnect() {} };
+  };
+  ctx.state.apiKey = 'AIzaTEST';
+
+  ctx.switchTab('prompter');
+  ctx.togglePrompterPlay();
+  // Wait for async getUserMedia + attachPcm16Capture
+  await new Promise(r => setImmediate(r));
+  await new Promise(r => setImmediate(r));
+
+  assert.ok(capturedPcmCb, 'Expected AI stream PCM16 capture to attach automatically without SpeechRecognition');
+  assert.ok(capturedInterval, 'Expected 1.05s REST sliding window timer to start');
+
+  // Feed 8000 samples (~0.5s) of voiced PCM16 audio
+  const voiced = new Int16Array(8000);
+  for (let i = 0; i < voiced.length; i++) voiced[i] = Math.round(Math.sin(i * 0.2) * 8000);
+  capturedPcmCb(voiced);
+
+  // Trigger REST sliding window poll
+  capturedInterval();
+  await new Promise(r => setImmediate(r));
+  await new Promise(r => setImmediate(r));
+  await new Promise(r => setImmediate(r));
+
+  assert.ok(capturedFetch, 'Expected Gemini REST snapshot fetch to execute');
+  assert.ok(capturedFetch.url.includes('gemini-flash-lite-latest:generateContent'), `Unexpected URL: ${capturedFetch.url}`);
+  assert.ok(!capturedFetch.url.includes('?key='), 'API key must NEVER be in REST URL');
+  assert.equal(capturedFetch.headers['x-goog-api-key'], 'AIzaTEST');
+
+  const stTxt = byId.get('prompterVoiceStatus').textContent;
+  assert.ok(stTxt.includes('Gemini AI') && stTxt.includes('跨平台提詞機'), `Unexpected status: ${stTxt}`);
+  const flowHtml = byId.get('prompterTextFlow').innerHTML;
+  assert.ok(flowHtml.includes('tp-read-done'), 'Expected AI snapshot to mark read text as tp-read-done');
+
+  ctx.pausePrompterIfPlaying();
+  assert.equal(trackStopped, true, 'Expected microphone track stopped on pause');
 });

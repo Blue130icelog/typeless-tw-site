@@ -2,7 +2,7 @@
 // - 同源 data/*.tsv 字庫與品牌圖示採版本化 Cache-First（離線秒查 96,840 字注音與嘸蝦米）
 // - 同源 HTML/CSS/JS 採 Network-First（2.5 秒逾時秒退快取，杜絕 GitHub Pages 發版後舊快取卡死）
 // - 所有非同源外部請求（Gemini / Groq / Deepgram / Google Drive / OAuth / 媠聲）100% 跳過零快取
-const CACHE_SHELL = 'ttw-shell-v300';
+const CACHE_SHELL = 'ttw-shell-v302';
 const CACHE_DATA = 'ttw-data-v300';
 const DATA_ASSETS = [
   './data/cns_zhuyin_tw.tsv?v=300',
@@ -59,7 +59,7 @@ self.addEventListener('fetch', (event) => {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 2500);
     try {
-      const fresh = await fetch(req, { signal: ctrl.signal });
+      const fresh = await fetch(req, { cache: 'no-cache', signal: ctrl.signal });
       clearTimeout(timer);
       if (fresh && fresh.ok) cache.put(req, fresh.clone()).catch(() => {});
       return fresh;

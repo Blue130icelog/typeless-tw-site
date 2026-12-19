@@ -2,9 +2,9 @@
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://accounts.google.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; connect-src 'self' blob: data: https://generativelanguage.googleapis.com wss://generativelanguage.googleapis.com https://api.groq.com https://api.deepgram.com https://www.googleapis.com https://oauth2.googleapis.com https://accounts.google.com https://hapsing.ithuan.tw; img-src 'self' data: blob: https://*.googleusercontent.com; media-src 'self' data: blob: https://hapsing.ithuan.tw; frame-src https://accounts.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://accounts.google.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; connect-src 'self' blob: data: https://generativelanguage.googleapis.com wss://generativelanguage.googleapis.com https://api.groq.com https://api.deepgram.com wss://api.deepgram.com https://www.googleapis.com https://oauth2.googleapis.com https://accounts.google.com https://hapsing.ithuan.tw; img-src 'self' data: blob: https://*.googleusercontent.com; media-src 'self' data: blob: https://hapsing.ithuan.tw; frame-src https://accounts.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self';" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
-  <title>Typeless TW Web v3.0.0 — 跨平台 AI 語音輸入、置頂靈動島、口譯與雲端提詞機</title>
+  <title>Typeless TW Web v3.0.2 — 跨平台 AI 語音輸入、置頂靈動島、口譯與雲端提詞機</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="apple-touch-icon" href="./assets/icon-192.png" />
@@ -12,11 +12,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <script>(function(){try{var s=localStorage.getItem('ttw_web_theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content',d?'#0b0e14':'#f5f7fb');}catch(_){}})();</script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <link rel="stylesheet" href="app.css?v=301">
+  <link rel="stylesheet" href="app.css?v=302">
 </head>
 <body>
   <header class="header">
-    <h1>Typeless TW <span class="ver-pill">Web v3.0.0</span></h1>
+    <h1>Typeless TW <span class="ver-pill">Web v3.0.2</span></h1>
     <div class="header-actions">
       <button type="button" class="header-btn" onclick="openSpotlightSearch()">搜尋 <span class="kbd">Ctrl+K</span></button>
       <button type="button" class="header-btn" onclick="toggleWebPipIsland()" title="浮在 Word / HIS / LINE 最上層">置頂懸浮窗</button>
@@ -259,10 +259,11 @@
             <div class="row">
               <button type="button" id="btnPrompterPlay" class="btn btn-sm btn-primary" onclick="togglePrompterPlay()">開始提詞</button>
               <button type="button" class="btn btn-sm btn-outline" onclick="resetPrompterPosition()">回到開頭</button>
-              <label class="check-lbl"><input type="checkbox" id="chkPrompterVoiceFollow" checked onchange="onPrompterVoiceModeChanged()"> 0-Token 語音跟讀</label>
-              <select id="prompterVoiceEngine" style="width:auto;min-width:165px;" onchange="onPrompterEngineChanged(this.value)" aria-label="語音跟讀引擎">
-                <option value="auto">自動（0-Token 優先）</option>
-                <option value="ai_live">AI 串流跟讀（跨瀏覽器）</option>
+              <label class="check-lbl"><input type="checkbox" id="chkPrompterVoiceFollow" checked onchange="onPrompterVoiceModeChanged()"> AI 語音跟讀</label>
+              <select id="prompterVoiceEngine" style="width:auto;min-width:210px;" onchange="onPrompterEngineChanged(this.value)" aria-label="語音跟讀引擎">
+                <option value="auto">智慧雙軌（AI 優先 · 各瀏覽器通吃）</option>
+                <option value="ai_live">強制 AI 串流（豆包／各瀏覽器）</option>
+                <option value="browser_sr">純 0-Token（僅官方 Chrome）</option>
               </select>
               <button type="button" class="btn btn-sm btn-outline" onclick="togglePrompterMirror()">鏡像翻轉</button>
               <button type="button" class="btn btn-sm btn-outline" onclick="adjustPrompterFont(-3)">A−</button>
@@ -551,18 +552,19 @@
   <script src="spoken-formatter.js?v=300"></script>
   <script src="audio-compressor-web.js?v=300"></script>
   <script src="app-vault-utils.js?v=300"></script>
-  <script src="app-core.js?v=300"></script>
+  <script src="app-core.js?v=302"></script>
   <script src="web-coaches.js?v=300"></script>
   <script src="web-pip-island.js?v=300"></script>
-  <script src="voice-engine.js?v=300"></script>
+  <script src="voice-engine.js?v=302"></script>
   <script src="web-interpreter.js?v=300"></script>
   <script src="srt-engine.js?v=300"></script>
   <script src="cloud-sync.js?v=300"></script>
-  <script src="web-teleprompter-aligner.js?v=301"></script>
-  <script src="web-teleprompter.js?v=301"></script>
+  <script src="web-teleprompter-aligner.js?v=302"></script>
+  <script src="web-teleprompter-voice.js?v=302"></script>
+  <script src="web-teleprompter.js?v=302"></script>
   <script src="web-med-catalog.js?v=300"></script>
-  <script src="zhuyin-med-web.js?v=301"></script>
+  <script src="zhuyin-med-web.js?v=302"></script>
   <script src="web-pro-modules.js?v=300"></script>
-  <script>if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}</script>
+  <script>if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=302').then(function(r){if(r&&r.update)r.update();}).catch(function(){});});}</script>
 </body>
 </html>

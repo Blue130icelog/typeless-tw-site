@@ -47,7 +47,7 @@ const HALLUCINATIONS = new Set([
 ]);
 
 const GEMINI_LIVE_WS_URL = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent';
-const GEMINI_LIVE_MODELS = ['models/gemini-3.5-transcribe-live', 'models/gemini-3.8-live'];
+const GEMINI_LIVE_MODELS = ['models/gemini-transcribe-live-1', 'models/gemini-3.5-transcribe-live', 'models/gemini-3.8-live'];
 const SYNC_MAIN_FILENAME = 'typeless_tw_sync_v1.json';
 const SYNC_RELAY_FILENAME = 'typeless_tw_relay_v1.json';
 const DRIVE_FILES_URL = 'https://www.googleapis.com/drive/v3/files';

@@ -1,5 +1,5 @@
-// Typeless TW Web v3.0.1 — Voice-Following Cloud Teleprompter
-// Semi-global Banded DP aligner + pixel-accurate #tpCaretAnchor damping scroll + 0-Token SR & AI Live fallback
+// Typeless TW Web v3.0.2 — Voice-Following Cloud Teleprompter
+// Single-line #tpCaretAnchor + trailing-punct/newline advance + 60fps damping scroll + WebTeleprompterVoice controller
 (function (root, factory) {
   const api = factory();
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
@@ -9,12 +9,15 @@
 
   const AlignerMod = (typeof WebTeleprompterAligner !== 'undefined' && WebTeleprompterAligner)
     || (typeof require === 'function' ? require('./web-teleprompter-aligner.js') : null);
+  const VoiceMod = (typeof WebTeleprompterVoice !== 'undefined' && WebTeleprompterVoice)
+    || (typeof require === 'function' ? require('./web-teleprompter-voice.js') : null);
 
   const STORE_KEY = 'ttw_teleprompter_store_v1';
   const HL_RE = /【([^【】\n]{1,40})】|\*\*([^*\n]{1,40})\*\*/g;
   const CJK_RE = /[\u4e00-\u9fff\u3400-\u4dbf]/g;
   const WORD_RE = /[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g;
-  const DEFAULT_CONTENT = '大家好，歡迎體驗 Typeless TW 跨平台提詞機。\n\n現在您可以直接照著畫面【自然朗讀】，不必死背台詞。\n開啟「0-Token 語音跟讀」，就會【你快它快、你停它停】，臨時即興補充兩句也會安靜等您。\n\n講稿與電腦版、手機版透過 Google Drive 雲端雙向互通！';
+  const TRAILING_PUNCT_RE = /[\s，。！？、；：,.!?;:」』）》”’—…]/;
+  const DEFAULT_CONTENT = '大家好，歡迎體驗 Typeless TW 跨平台提詞機。\n\n現在您可以直接照著畫面【自然朗讀】，不必死背台詞。\n開啟「AI 語音跟讀」，就會【你快它快、你停它停】，臨時即興補充兩句也會安靜等您。\n\n講稿與電腦版、手機版透過 Google Drive 雲端雙向互通！';
 
   function parseTeleprompterHighlights(text) {
     const src = String(text || '');
@@ -34,6 +37,20 @@
       tokens.push({ text: src.slice(last), hl: false, rawStart: last, rawEnd: src.length, contentStart: last });
     }
     return tokens;
+  }
+
+  function _advancePastTrailingPunct(raw, idx, tokens) {
+    let curIdx = Math.max(0, Math.min(raw.length, Number(idx || 0)));
+    if (Array.isArray(tokens)) {
+      for (const tk of tokens) {
+        if (tk.hl && curIdx === tk.contentStart + tk.text.length) {
+          curIdx = tk.rawEnd;
+          break;
+        }
+      }
+    }
+    while (curIdx < raw.length && TRAILING_PUNCT_RE.test(raw[curIdx])) curIdx++;
+    return curIdx;
   }
 
   function countSpokenUnits(text) {
@@ -67,11 +84,8 @@
   // ---------- Browser State ----------
   let _tpState = null, _tpPlaying = false, _tpVoiceFollow = false, _tpMirror = false, _tpFontPx = 30;
   let _tpSpeed = 36, _tpWidthPct = 82, _tpCursor = 0, _tpVoiceEngine = 'auto';
-  let _tpAligner = null, _tpAlignerScript = null;
+  let _tpAligner = null, _tpAlignerScript = null, _tpVoiceCtrl = null;
   let _tpScrollRaf = 0, _tpSmoothScrollTop = 0, _tpTargetScrollTop = 0, _tpProgrammaticScrollUntil = 0;
-  let _tpRec = null, _tpSrRestartTimer = 0, _tpSrWatchdog = 0, _tpSrFatalError = false, _tpActiveTrack = '';
-  let _tpAiWs = null, _tpAiCtx = null, _tpAiStream = null, _tpAiPcmHandle = null;
-  let _tpGroqTimer = 0, _tpGroqBusy = false, _tpGroqRing = [], _tpGroqRingLen = 0, _tpAiLastTextAt = 0, _tpAiLastRms = 0;
 
   function _nowMs() { return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now(); }
   function _esc(s) {
@@ -101,7 +115,8 @@
     _tpMirror = Boolean(_tpState.settings?.mirror_x);
     _tpSpeed = Number(_tpState.settings?.speed || 36);
     _tpWidthPct = Number(_tpState.settings?.width_pct || 82);
-    _tpVoiceEngine = _tpState.settings?.web_voice_engine === 'ai_live' ? 'ai_live' : 'auto';
+    const eng = _tpState.settings?.web_voice_engine;
+    _tpVoiceEngine = (eng === 'ai_live' || eng === 'browser_sr') ? eng : 'auto';
     return _tpState;
   }
   function _saveStore() {
@@ -128,8 +143,18 @@
     }
     return _tpAligner;
   }
+  function _getKeys() {
+    if (typeof state === 'undefined' || !state) return {};
+    return {
+      apiKey: String(state.apiKey || '').trim(),
+      groqKey: String(state.groqKey || '').trim(),
+      deepgramKey: String(state.deepgramKey || '').trim(),
+      model: String(state.model || 'gemini-flash-latest').trim(),
+    };
+  }
   function _hasAnyAiKey() {
-    return typeof state !== 'undefined' && Boolean((state?.apiKey || '').trim() || (state?.groqKey || '').trim());
+    const k = _getKeys();
+    return Boolean(k.apiKey || k.groqKey || k.deepgramKey);
   }
 
   function exportWebTeleprompterStore() { return _loadStore(); }
@@ -162,10 +187,9 @@
   }
 
   function _spanHtml(slice, cls, rawPos, idAttr = '') {
-    const escTxt = _esc(slice).replace(/\n/g, '<br>');
     const cAttr = cls ? ` class="${cls}"` : '';
     const iAttr = idAttr ? ` id="${idAttr}"` : '';
-    return `<span${iAttr}${cAttr} data-raw-start="${rawPos}">${escTxt}</span>`;
+    return `<span${iAttr}${cAttr} data-raw-start="${rawPos}">${_esc(slice)}</span>`;
   }
 
   function _renderPrompterStage(snapScroll = false) {
@@ -184,25 +208,39 @@
     let anchorPlaced = false;
 
     for (const tk of tokens) {
-      const txt = tk.text || '';
       const hlCls = tk.hl ? 'tp-hl' : '';
-      let i = 0;
-      while (i < txt.length) {
-        const rawPos = tk.contentStart + i;
-        if (rawPos < _tpCursor) {
-          const endInTk = Math.min(txt.length, _tpCursor - tk.contentStart);
-          const chunkEnd = Math.min(endInTk, i + 12);
-          parts.push(_spanHtml(txt.slice(i, chunkEnd), hlCls ? `${hlCls} tp-read-done` : 'tp-read-done', rawPos));
-          i = chunkEnd;
-        } else if (!anchorPlaced) {
-          const chunkEnd = Math.min(txt.length, i + 8);
-          parts.push(_spanHtml(txt.slice(i, chunkEnd), hlCls ? `${hlCls} tp-reading-now` : 'tp-reading-now', rawPos, 'tpCaretAnchor'));
-          anchorPlaced = true;
-          i = chunkEnd;
-        } else {
-          const chunkEnd = Math.min(txt.length, i + 10);
-          parts.push(_spanHtml(txt.slice(i, chunkEnd), hlCls, rawPos));
-          i = chunkEnd;
+      const lines = String(tk.text || '').split('\n');
+      let charOff = 0;
+      for (let li = 0; li < lines.length; li++) {
+        const lineTxt = lines[li];
+        let i = 0;
+        while (i < lineTxt.length) {
+          const rawPos = tk.contentStart + charOff + i;
+          if (rawPos < _tpCursor) {
+            const endInLine = Math.min(lineTxt.length, _tpCursor - (tk.contentStart + charOff));
+            const chunkEnd = Math.min(endInLine, i + 12);
+            parts.push(_spanHtml(lineTxt.slice(i, chunkEnd), hlCls ? `${hlCls} tp-read-done` : 'tp-read-done', rawPos));
+            i = chunkEnd;
+          } else if (!anchorPlaced && lineTxt[i].trim()) {
+            const chunkEnd = Math.min(lineTxt.length, i + 8);
+            parts.push(_spanHtml(lineTxt.slice(i, chunkEnd), hlCls ? `${hlCls} tp-reading-now` : 'tp-reading-now', rawPos, 'tpCaretAnchor'));
+            anchorPlaced = true;
+            i = chunkEnd;
+          } else if (!anchorPlaced) {
+            let wsEnd = i + 1;
+            while (wsEnd < lineTxt.length && !lineTxt[wsEnd].trim()) wsEnd++;
+            parts.push(_spanHtml(lineTxt.slice(i, wsEnd), hlCls, rawPos));
+            i = wsEnd;
+          } else {
+            const chunkEnd = Math.min(lineTxt.length, i + 10);
+            parts.push(_spanHtml(lineTxt.slice(i, chunkEnd), hlCls, rawPos));
+            i = chunkEnd;
+          }
+        }
+        charOff += lineTxt.length;
+        if (li < lines.length - 1) {
+          parts.push('<br>');
+          charOff += 1;
         }
       }
     }
@@ -321,238 +359,51 @@
       const r = aligner.feedTranscript(cand);
       if (r.matched) { res = r; break; }
     }
-    if (res && res.matched && res.charIndex !== _tpCursor) {
-      _tpCursor = Math.max(0, Math.min(String(cur.content || '').length, res.charIndex));
-      cur.last_char_index = _tpCursor;
-      _saveStore();
-      _renderPrompterStage(false);
-    }
-  }
-
-  function _stopAiLiveTrack() {
-    if (_tpGroqTimer) { clearInterval(_tpGroqTimer); _tpGroqTimer = 0; }
-    _tpGroqBusy = false; _tpGroqRing = []; _tpGroqRingLen = 0;
-    if (_tpAiWs) { try { _tpAiWs.stop(); } catch {} _tpAiWs = null; }
-    if (_tpAiPcmHandle) { try { _tpAiPcmHandle.disconnect(); } catch {} _tpAiPcmHandle = null; }
-    if (_tpAiCtx) { try { _tpAiCtx.close(); } catch {} _tpAiCtx = null; }
-    if (_tpAiStream) { try { _tpAiStream.getTracks().forEach(t => t.stop()); } catch {} _tpAiStream = null; }
-  }
-
-  function _stopBrowserSrTrack() {
-    if (_tpSrWatchdog) { clearTimeout(_tpSrWatchdog); _tpSrWatchdog = 0; }
-    if (_tpSrRestartTimer) { clearTimeout(_tpSrRestartTimer); _tpSrRestartTimer = 0; }
-    if (_tpRec) {
-      try { _tpRec.onstart = null; _tpRec.onresult = null; _tpRec.onerror = null; _tpRec.onend = null; _tpRec.stop(); } catch {}
-      _tpRec = null;
-    }
-  }
-
-  function _stopVoiceFollow() {
-    _tpActiveTrack = '';
-    _stopBrowserSrTrack();
-    _stopAiLiveTrack();
-  }
-
-  function _fallbackToCruise(msg) {
-    _stopVoiceFollow();
-    _tpVoiceFollow = false;
-    const chk = document.getElementById('chkPrompterVoiceFollow'); if (chk) chk.checked = false;
-    _setVoiceStatus(msg, 'err');
-    if (typeof showToast === 'function') showToast(msg, 'warn');
-  }
-
-  function _buildWavFromInt16(int16Arr, sr = 16000) {
-    if (typeof encodeInt16ToWavBlob === 'function') return encodeInt16ToWavBlob(int16Arr, sr);
-    const buf = new ArrayBuffer(44 + int16Arr.byteLength), v = new DataView(buf);
-    const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
-    w(0, 'RIFF'); v.setUint32(4, 36 + int16Arr.byteLength, true); w(8, 'WAVE'); w(12, 'fmt ');
-    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
-    v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true);
-    v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, int16Arr.byteLength, true);
-    new Int16Array(buf, 44).set(int16Arr);
-    return new Blob([buf], { type: 'audio/wav' });
-  }
-
-  async function _pollGroqWindow() {
-    if (!_tpPlaying || !_tpVoiceFollow || _tpActiveTrack !== 'ai_live' || _tpGroqBusy) return;
-    if (!state?.groqKey || _tpGroqRingLen < 8000 || _tpAiLastRms < 0.008) return;
-    if (_tpAiWs && (Date.now() - _tpAiLastTextAt) < 2500) return;
-    _tpGroqBusy = true;
-    try {
-      const merged = new Int16Array(_tpGroqRingLen);
-      let off = 0;
-      for (const ch of _tpGroqRing) { merged.set(ch, off); off += ch.length; }
-      const blob = _buildWavFromInt16(merged, 16000);
-      const fd = new FormData();
-      fd.append('file', blob, 'tp.wav');
-      fd.append('model', 'whisper-large-v3-turbo');
-      fd.append('language', 'zh');
-      fd.append('response_format', 'json');
-      const resp = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
-        method: 'POST', headers: { Authorization: `Bearer ${state.groqKey}` }, body: fd,
-      });
-      if (resp.ok && _tpPlaying && _tpVoiceFollow && _tpActiveTrack === 'ai_live') {
-        const data = await resp.json();
-        const txt = String(data?.text || '').trim();
-        if (txt) {
-          _tpAiLastTextAt = Date.now();
-          _consumeHeardAlternatives([txt], 'Groq Whisper');
-        }
+    if (res && res.matched) {
+      const raw = String(cur.content || '');
+      const tokens = parseTeleprompterHighlights(raw);
+      const nextIdx = _advancePastTrailingPunct(raw, res.charIndex, tokens);
+      if (nextIdx !== _tpCursor) {
+        _tpCursor = nextIdx;
+        cur.last_char_index = _tpCursor;
+        _saveStore();
+        _renderPrompterStage(false);
       }
-    } catch {} finally { _tpGroqBusy = false; }
+    }
   }
 
-  async function _startAiLiveFollow(reasonMsg) {
-    _stopVoiceFollow();
-    if (!_hasAnyAiKey()) {
-      _fallbackToCruise(reasonMsg || '瀏覽器不支援語音跟讀，且尚未填寫 Gemini / Groq Key，已切回等速滾動。');
-      return;
-    }
-    if (!navigator.mediaDevices?.getUserMedia || typeof AudioCompressorWeb === 'undefined') {
-      _fallbackToCruise('此環境無法開啟麥克風音訊串流，已切回等速滾動。');
-      return;
-    }
-    _tpActiveTrack = 'ai_live';
-    _setVoiceStatus(reasonMsg ? `${reasonMsg}，啟動 AI 串流麥克風...` : '正在開啟 AI 串流麥克風...', '');
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
-      if (!_tpPlaying || !_tpVoiceFollow || _tpActiveTrack !== 'ai_live') {
-        stream.getTracks().forEach(t => t.stop());
-        return;
-      }
-      _tpAiStream = stream;
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      const ctx = new AudioCtx();
-      if (ctx.state === 'suspended') await ctx.resume().catch(() => {});
-      _tpAiCtx = ctx;
-      const src = ctx.createMediaStreamSource(stream);
-      _tpAiLastTextAt = Date.now();
-      _tpGroqRing = []; _tpGroqRingLen = 0;
-
-      if (state.apiKey && typeof WebGeminiLiveClient !== 'undefined') {
-        _tpAiWs = new WebGeminiLiveClient(state.apiKey, [], (txt) => {
-          if (!_tpPlaying || !_tpVoiceFollow || _tpActiveTrack !== 'ai_live') return;
-          _tpAiLastTextAt = Date.now();
-          _consumeHeardAlternatives([txt], 'Gemini Live');
-        });
-        _tpAiWs.start();
-        _setVoiceStatus('聆聽中（Gemini Live 0.3s 串流）｜請開始朗讀...', 'ok');
-      } else {
-        _setVoiceStatus('聆聽中（Groq Whisper 滑動視窗）｜請開始朗讀...', 'ok');
-      }
-
-      _tpAiPcmHandle = await AudioCompressorWeb.attachPcm16Capture(ctx, src, (pcm16) => {
-        if (!_tpPlaying || !_tpVoiceFollow || _tpActiveTrack !== 'ai_live') return;
-        let sq = 0;
-        for (let i = 0; i < pcm16.length; i += 4) { const v = pcm16[i] / 32768; sq += v * v; }
-        _tpAiLastRms = Math.sqrt(sq / Math.max(1, Math.ceil(pcm16.length / 4)));
-        if (_tpAiWs) _tpAiWs.feedPcm16(pcm16);
-        _tpGroqRing.push(pcm16);
-        _tpGroqRingLen += pcm16.length;
-        const maxS = Math.floor(16000 * 2.2);
-        while (_tpGroqRingLen > maxS && _tpGroqRing.length > 1) {
-          _tpGroqRingLen -= _tpGroqRing.shift().length;
-        }
-      });
-      if (state.groqKey) _tpGroqTimer = setInterval(_pollGroqWindow, 1300);
-    } catch (err) {
-      if (err?.name === 'NotAllowedError') {
+  function _ensureVoiceCtrl() {
+    if (_tpVoiceCtrl || !VoiceMod) return _tpVoiceCtrl;
+    _tpVoiceCtrl = VoiceMod.createTeleprompterVoiceController({
+      isPlaying: () => _tpPlaying && _tpVoiceFollow,
+      getEngineMode: () => _tpVoiceEngine,
+      getKeys: _getKeys,
+      hasAnyAiKey: _hasAnyAiKey,
+      getScriptHint: () => {
+        const cur = _activeScript();
+        if (!cur) return '';
+        const raw = String(cur.content || '').replace(/[【】*]/g, '');
+        return raw.slice(Math.max(0, _tpCursor - 6), _tpCursor + 48);
+      },
+      onStatus: (msg, kind) => _setVoiceStatus(msg, kind || ''),
+      onHeardAlternatives: (alts, label) => _consumeHeardAlternatives(alts, label),
+      onUtteranceReset: () => _ensureAligner()?.notifyUtteranceReset(),
+      onPermissionDenied: (msg) => {
         pausePrompterIfPlaying();
-        _setVoiceStatus('麥克風權限被拒絕，請在瀏覽器網址列允許麥克風後重試。', 'err');
-      } else {
-        _fallbackToCruise(`無法啟動 AI 串流跟讀（${err?.message || err}），已切回等速滾動。`);
-      }
-    }
+        _setVoiceStatus(msg, 'err');
+      },
+      onFallbackCruise: (msg) => {
+        _tpVoiceFollow = false;
+        const chk = document.getElementById('chkPrompterVoiceFollow'); if (chk) chk.checked = false;
+        _setVoiceStatus(msg, 'err');
+        if (typeof showToast === 'function') showToast(msg, 'warn');
+      },
+    });
+    return _tpVoiceCtrl;
   }
 
-  function _startBrowserSrFollow() {
-    const SR = typeof window !== 'undefined' && (window.SpeechRecognition || window.webkitSpeechRecognition);
-    if (!SR) {
-      if (_hasAnyAiKey()) _startAiLiveFollow('此瀏覽器不支援 0-Token 語音辨識，自動切換 AI 串流');
-      else _fallbackToCruise('此瀏覽器不支援 0-Token 語音辨識（建議使用 Chrome 或填入 Gemini/Groq Key），已切回等速滾動。');
-      return;
-    }
-    _stopVoiceFollow();
-    _tpActiveTrack = 'sr';
-    _tpSrFatalError = false;
-    let srStarted = false;
-
-    const launch = () => {
-      if (!_tpPlaying || !_tpVoiceFollow || _tpActiveTrack !== 'sr' || _tpSrFatalError) return;
-      _tpRec = new SR();
-      _tpRec.lang = 'zh-TW';
-      _tpRec.interimResults = true;
-      _tpRec.continuous = true;
-      _tpRec.maxAlternatives = 3;
-      _tpRec.onstart = () => {
-        srStarted = true;
-        if (_tpSrWatchdog) { clearTimeout(_tpSrWatchdog); _tpSrWatchdog = 0; }
-        _setVoiceStatus('聆聽中（0-Token）｜請開始照著講稿朗讀...', 'ok');
-      };
-      _tpRec.onresult = (e) => {
-        if (!srStarted) { srStarted = true; if (_tpSrWatchdog) { clearTimeout(_tpSrWatchdog); _tpSrWatchdog = 0; } }
-        const len = e?.results?.length || 0;
-        if (!len) return;
-        const startI = Math.max(0, len - 4);
-        let prefix = '';
-        for (let i = startI; i < len - 1; i++) prefix += (e.results[i]?.[0]?.transcript || '');
-        const lastRes = e.results[len - 1];
-        const alts = [];
-        const altCnt = Math.min(3, lastRes?.length || 1);
-        for (let a = 0; a < altCnt; a++) {
-          const t = lastRes?.[a]?.transcript;
-          if (t) alts.push((prefix + t).trim());
-        }
-        _consumeHeardAlternatives(alts, '0-Token');
-      };
-      _tpRec.onerror = (e) => {
-        const code = String(e?.error || '');
-        if (code === 'no-speech' || code === 'aborted') return;
-        if (code === 'not-allowed') {
-          _tpSrFatalError = true;
-          pausePrompterIfPlaying();
-          _setVoiceStatus('麥克風權限被拒絕，請在瀏覽器網址列允許麥克風後重試。', 'err');
-          return;
-        }
-        if (['network', 'service-not-allowed', 'language-not-supported', 'audio-capture'].includes(code)) {
-          _tpSrFatalError = true;
-          _stopBrowserSrTrack();
-          if (_hasAnyAiKey()) _startAiLiveFollow(`0-Token 辨識不可用（${code}），已自動切換 AI 串流`);
-          else _fallbackToCruise(`0-Token 辨識無法連線（${code}），請改用 Chrome 或填入 Gemini/Groq Key；已切回等速滾動。`);
-        }
-      };
-      _tpRec.onend = () => {
-        _ensureAligner()?.notifyUtteranceReset();
-        if (_tpPlaying && _tpVoiceFollow && _tpActiveTrack === 'sr' && !_tpSrFatalError) {
-          _tpSrRestartTimer = setTimeout(launch, 120);
-        }
-      };
-      try { _tpRec.start(); } catch {
-        _tpSrFatalError = true;
-        if (_hasAnyAiKey()) _startAiLiveFollow('0-Token 辨識啟動失敗，已自動切換 AI 串流');
-        else _fallbackToCruise('0-Token 辨識啟動失敗，已切回等速滾動。');
-      }
-    };
-
-    _setVoiceStatus('正在啟動 0-Token 語音辨識...', '');
-    _tpSrWatchdog = setTimeout(() => {
-      if (!_tpPlaying || !_tpVoiceFollow || _tpActiveTrack !== 'sr' || srStarted) return;
-      _tpSrFatalError = true;
-      _stopBrowserSrTrack();
-      if (_hasAnyAiKey()) _startAiLiveFollow('0-Token 辨識 2.5 秒無回應，已自動切換 AI 串流');
-      else _fallbackToCruise('0-Token 辨識無回應，請確認瀏覽器語音服務或填入 Gemini/Groq Key；已切回等速滾動。');
-    }, 2500);
-    launch();
-  }
-
-  function _startVoiceFollow() {
-    if (typeof isVoiceRec !== 'undefined' && isVoiceRec && typeof cancelVoiceRecord === 'function') {
-      cancelVoiceRecord();
-      if (typeof showToast === 'function') showToast('已停止主頁語音輸入，改由提詞機收音');
-    }
-    if (_tpVoiceEngine === 'ai_live') _startAiLiveFollow('');
-    else _startBrowserSrFollow();
-  }
+  function _stopVoiceFollow() { _tpVoiceCtrl?.stop(); }
+  function _startVoiceFollow() { _ensureVoiceCtrl()?.start(); }
 
   function onPrompterTabOpened() {
     _tpCursor = Math.max(0, Number(_activeScript()?.last_char_index || 0));
@@ -637,7 +488,7 @@
   function onPrompterSpeedChanged(val) { _tpSpeed = Math.max(8, Math.min(180, Number(val) || 36)); _saveStore(); }
   function onPrompterWidthChanged(val) { _tpWidthPct = Math.max(50, Math.min(100, Number(val) || 82)); _saveStore(); _renderPrompterStage(false); }
   function onPrompterEngineChanged(val) {
-    _tpVoiceEngine = val === 'ai_live' ? 'ai_live' : 'auto';
+    _tpVoiceEngine = (val === 'ai_live' || val === 'browser_sr') ? val : 'auto';
     _saveStore();
     if (_tpPlaying && _tpVoiceFollow) {
       _stopVoiceFollow();

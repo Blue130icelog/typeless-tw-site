@@ -156,11 +156,12 @@ class WebGeminiLiveClient {
   constructor(apiKey, vocabTerms, onText) {
     this.apiKey = apiKey; this.vocabTerms = vocabTerms.slice(0, 30); this.onText = onText;
     this.ws = null; this.ready = false; this.closed = false; this.modelIdx = 0;
+    this.hasReceivedText = false; this.exhausted = false;
     this.committed = []; this.interim = ''; this.pcmQueue = [];
   }
   start() { if (this.apiKey) this._connect(); }
   _connect() {
-    if (this.closed || this.modelIdx >= GEMINI_LIVE_MODELS.length) return;
+    if (this.closed || this.modelIdx >= GEMINI_LIVE_MODELS.length) { this.exhausted = true; return; }
     const model = GEMINI_LIVE_MODELS[this.modelIdx];
     this.ready = false;
     try {
@@ -181,8 +182,8 @@ class WebGeminiLiveClient {
           const sc = obj.serverContent || obj.server_content || {};
           const im = sc.interimInputTranscription || sc.interim_input_transcription;
           const fn = sc.inputTranscription || sc.input_transcription;
-          if (im?.text) { this.interim = normalizeCjkSpacing(im.text); this.onText(joinTranscriptSegments([...this.committed, this.interim])); }
-          else if (fn?.text) { this.committed.push(normalizeCjkSpacing(fn.text)); this.interim = ''; this.onText(joinTranscriptSegments(this.committed)); }
+          if (im?.text) { this.hasReceivedText = true; this.interim = normalizeCjkSpacing(im.text); this.onText(joinTranscriptSegments([...this.committed, this.interim])); }
+          else if (fn?.text) { this.hasReceivedText = true; this.committed.push(normalizeCjkSpacing(fn.text)); this.interim = ''; this.onText(joinTranscriptSegments(this.committed)); }
         } catch {}
       };
       ws.onclose = () => {
