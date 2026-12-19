@@ -626,7 +626,8 @@
 
     document.querySelectorAll('.media-frame').forEach(function (frame) {
       const openFrame = function () {
-        const img = frame.querySelector('img');
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const img = frame.querySelector(isDark ? 'img.img-dark' : 'img.img-light') || frame.querySelector('img');
         if (img) openLightbox(img.currentSrc || img.src, img.alt);
       };
       frame.addEventListener('click', openFrame);

@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" href="./assets/icon-192.png">
   <meta id="metaThemeColor" name="theme-color" content="#ffffff">
   <script>(function(){try{var s=localStorage.getItem('ttw_web_theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content',d?'#111827':'#ffffff');}catch(_){}})();</script>
-  <link rel="stylesheet" href="./landing.css?v=400">
+  <link rel="stylesheet" href="./landing.css?v=403">
 </head>
 <body>
   <header class="topbar">
@@ -83,8 +83,16 @@
       <div class="hero-visual">
         <div class="media-frame" role="button" tabindex="0" aria-label="放大檢視跨平台生態系主視覺">
           <img
+            class="theme-img img-light"
+            src="./assets/hero_ecosystem_light.webp?v=403"
+            alt="Typeless TW 跨平台生態系淺色主視覺：Windows 11 桌面工作台、Android 旗艦手機與 3D 極光靈動島無縫串聯"
+            width="1440"
+            height="810"
+            fetchpriority="high">
+          <img
+            class="theme-img img-dark"
             src="./assets/hero_ecosystem.webp?v=400"
-            alt="Typeless TW 跨平台生態系主視覺：Windows 11 桌面工作台、Android 旗艦手機與 3D 極光靈動島無縫串聯"
+            alt="Typeless TW 跨平台生態系深色主視覺：Windows 11 桌面工作台、Android 旗艦手機與 3D 極光靈動島無縫串聯"
             width="1440"
             height="810"
             fetchpriority="high">
@@ -279,7 +287,8 @@
         <article id="sp-voice" class="spotlight">
           <div class="sp-media">
             <div class="media-frame" role="button" tabindex="0" aria-label="放大檢視靈動島與滑行鍵盤視覺">
-              <img src="./assets/feat_voice_island.webp?v=400" alt="3D 極光靈動島懸浮聲波與純向量極簡滑行鍵盤特寫" width="1440" height="810" loading="lazy">
+              <img class="theme-img img-light" src="./assets/feat_voice_island_light.webp?v=403" alt="3D 極光靈動島懸浮聲波與純向量極簡滑行鍵盤淺色特寫" width="1440" height="810" loading="lazy">
+              <img class="theme-img img-dark" src="./assets/feat_voice_island.webp?v=400" alt="3D 極光靈動島懸浮聲波與純向量極簡滑行鍵盤深色特寫" width="1440" height="810" loading="lazy">
               <span class="media-badge">v3.0 靈動島流體聲波 × 純向量滑行鍵盤</span>
             </div>
           </div>
@@ -302,7 +311,7 @@
             <div class="interp-mock" aria-label="面對面雙向口譯微介面示意">
               <div class="interp-head">
                 <span>面對面雙向口譯 ・ 60fps 阻尼聲波</span>
-                <span style="color:#34d399;font-weight:700;">● 雙語自由選</span>
+                <span style="color:var(--ok);font-weight:700;">● 雙語自由選</span>
               </div>
               <div class="interp-bubble a">
                 <div class="interp-lang">台灣繁中 → 日本語（自動朗讀）</div>
@@ -314,7 +323,7 @@
                 <div>ご安心ください。こちらは完全不使用ですので大丈夫ですよ。</div>
                 <div class="interp-sub">請放心，這道餐點完全沒有使用堅果與蝦蟹，可以安心享用喔。</div>
               </div>
-              <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#94a3b8;padding-top:4px;">
+              <div class="interp-foot">
                 <span>支援 <span data-lang-count>25</span> 語系＋任意語言自由指定</span>
                 <span>雙語前後順序一鍵切換</span>
               </div>
@@ -336,7 +345,8 @@
         <article id="sp-media" class="spotlight">
           <div class="sp-media">
             <div class="media-frame" role="button" tabindex="0" aria-label="放大檢視影音剪片與影片跟讀工作台視覺">
-              <img src="./assets/feat_media_studio.webp?v=400" alt="AI 影音粗剪 LUT 調色環、9:16 豎屏預覽與多軌聲學字幕時間軸" width="1440" height="810" loading="lazy">
+              <img class="theme-img img-light" src="./assets/feat_media_studio_light.webp?v=403" alt="AI 影音粗剪 LUT 調色環、9:16 豎屏預覽與多軌聲學字幕時間軸淺色視覺" width="1440" height="810" loading="lazy">
+              <img class="theme-img img-dark" src="./assets/feat_media_studio.webp?v=400" alt="AI 影音粗剪 LUT 調色環、9:16 豎屏預覽與多軌聲學字幕時間軸深色視覺" width="1440" height="810" loading="lazy">
               <span class="media-badge">AI 文字改稿剪片 × 0-Token 雙語影片跟讀</span>
             </div>
           </div>
@@ -357,7 +367,8 @@
         <article id="sp-medical" class="spotlight rev">
           <div class="sp-media">
             <div class="media-frame" role="button" tabindex="0" aria-label="放大檢視醫療隱私盾牌與雲端離線雙引擎架構視覺">
-              <img src="./assets/feat_privacy_engine.webp?v=400" alt="藍寶石安全盾牌、毛玻璃個資脫敏濾鏡與本機離線／雲端多 AI 核心架構" width="1440" height="810" loading="lazy">
+              <img class="theme-img img-light" src="./assets/feat_privacy_engine_light.webp?v=403" alt="藍寶石安全盾牌、毛玻璃個資脫敏濾鏡與本機離線／雲端多 AI 核心架構淺色視覺" width="1440" height="810" loading="lazy">
+              <img class="theme-img img-dark" src="./assets/feat_privacy_engine.webp?v=400" alt="藍寶石安全盾牌、毛玻璃個資脫敏濾鏡與本機離線／雲端多 AI 核心架構深色視覺" width="1440" height="810" loading="lazy">
               <span class="media-badge">台灣個資 PII 本機脫敏 × 多 AI 引擎與純離線運算</span>
             </div>
           </div>
@@ -650,6 +661,6 @@
   </div>
 
   <script src="./web-qr-share.js?v=300" defer></script>
-  <script src="./landing.js?v=402" defer></script>
+  <script src="./landing.js?v=403" defer></script>
 </body>
 </html>
