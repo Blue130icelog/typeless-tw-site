@@ -124,7 +124,7 @@
     _tpMirror = Boolean(_tpState.settings?.mirror_x ?? _tpState.settings?.mirror_horizontal);
     _tpSpeed = _clamp(_tpState.settings?.speed, 8, 180, 36);
     _tpWidthPct = _clamp(_tpState.settings?.width_pct, 30, 100, 82);
-    _tpEyeYPct = Math.round(_clamp(_tpState.settings?.eye_y_pct, 10, 80, 28));
+    _tpEyeYPct = Math.round(_clamp(_tpState.settings?.eye_y_pct, 4, 85, 28));
     _tpOffsetXPct = Math.round(_clamp(_tpState.settings?.offset_x_pct, -45, 45, 0));
     const eng = _tpState.settings?.web_voice_engine;
     _tpVoiceEngine = (eng === 'ai_live' || eng === 'browser_sr') ? eng : 'auto';
@@ -225,15 +225,16 @@
   }
 
   function _applyStageLayout(stage, contentEl) {
-    const eyeRatio = _tpEyeYPct / 100;
     const clientH = stage.clientHeight || 340;
+    const eyeY = clientH * (_tpEyeYPct / 100);
+    const halfLine = Math.round(_tpFontPx * 0.88);
     stage.style.fontSize = `${_tpFontPx}px`;
-    stage.style.paddingTop = `${Math.max(20, Math.round(clientH * eyeRatio))}px`;
-    stage.style.paddingBottom = `${Math.max(60, Math.round(clientH * (1 - eyeRatio) + 16))}px`;
     const guide = document.getElementById('prompterEyeGuide');
     if (guide) guide.style.top = `${_tpEyeYPct}%`;
     const effWidth = Math.max(25, Math.min(_tpWidthPct, 100 - Math.abs(_tpOffsetXPct)));
     const leftPct = Math.max(0, Math.min(100 - effWidth, Math.round((50 + _tpOffsetXPct - effWidth / 2) * 10) / 10));
+    contentEl.style.paddingTop = `${Math.max(2, Math.round(eyeY - halfLine))}px`;
+    contentEl.style.paddingBottom = `${Math.max(60, Math.round(clientH - eyeY + halfLine))}px`;
     contentEl.style.width = `${effWidth}%`;
     contentEl.style.maxWidth = `${effWidth}%`;
     contentEl.style.marginLeft = `${leftPct}%`;
@@ -311,7 +312,8 @@
     const anRect = anchor.getBoundingClientRect();
     const clientH = stage.clientHeight || stRect.height || 340;
     const maxScroll = Math.max(0, (stage.scrollHeight || 0) - clientH);
-    const rawTarget = (anRect.top - stRect.top) + (stage.scrollTop || 0) - clientH * (_tpEyeYPct / 100);
+    const anchorMid = anRect.top + (anRect.height > 0 ? anRect.height * 0.5 : _tpFontPx * 0.88);
+    const rawTarget = (anchorMid - stRect.top) + (stage.scrollTop || 0) - clientH * (_tpEyeYPct / 100);
     _tpTargetScrollTop = Math.max(0, maxScroll > 0 ? Math.min(maxScroll, rawTarget) : rawTarget);
     if (snapScroll) {
       _tpSmoothScrollTop = _tpTargetScrollTop;
@@ -375,7 +377,7 @@
       const moveFromClientY = (clientY) => {
         const wr = wrap.getBoundingClientRect?.();
         if (!wr || !wr.height) return;
-        const pct = Math.round(_clamp(((clientY - wr.top) / wr.height) * 100, 10, 80, 28));
+        const pct = Math.round(_clamp(((clientY - wr.top) / wr.height) * 100, 4, 85, 28));
         if (pct !== _tpEyeYPct) onPrompterEyeYChanged(pct);
       };
       guide.addEventListener('pointerdown', (e) => {
@@ -575,7 +577,7 @@
   function onPrompterSpeedChanged(val) { _tpSpeed = _clamp(val, 8, 180, 36); _saveStore(); _syncLayoutControls(); }
   function onPrompterWidthChanged(val) { _tpWidthPct = Math.round(_clamp(val, 30, 100, 82)); _saveStore(); _syncLayoutControls(); _renderPrompterStage(false); }
   function onPrompterEyeYChanged(val) {
-    _tpEyeYPct = Math.round(_clamp(val, 10, 80, 28));
+    _tpEyeYPct = Math.round(_clamp(val, 4, 85, 28));
     _saveStore();
     _syncLayoutControls();
     _renderPrompterStage(true);

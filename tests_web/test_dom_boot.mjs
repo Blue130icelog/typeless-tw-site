@@ -234,6 +234,18 @@ test('app.html sequential VM boot loads all local scripts with zero errors and e
   assert.equal(rightLeft, 45);
   assert.ok(rightLeft + parseFloat(flowEl.style.width) <= 100);
 
+  // Anti-inflation regression: repeated eye-Y drags must NEVER mutate #prompterStage vertical padding
+  const stageEl = byId.get('prompterStage');
+  for (let k = 0; k < 20; k++) {
+    ctx.onPrompterEyeYChanged(k % 3 === 0 ? 4 : (k % 3 === 1 ? 40 : 8));
+  }
+  assert.equal(stageEl.style.paddingTop || '', '', '#prompterStage paddingTop must stay empty to prevent border-box growth');
+  assert.equal(stageEl.style.paddingBottom || '', '', '#prompterStage paddingBottom must stay empty to prevent border-box growth');
+  ctx.onPrompterEyeYChanged(4);
+  assert.equal(byId.get('prompterEyeGuide').style.top, '4%');
+  assert.equal(byId.get('prompterEyeYLbl').textContent, '4%');
+  assert.ok(flowEl.style.paddingTop && flowEl.style.paddingBottom, 'Inner #prompterTextFlow must own dynamic vertical padding');
+
   ctx.resetPrompterLayout();
   assert.equal(byId.get('prompterEyeGuide').style.top, '28%');
   assert.equal(byId.get('prompterEyeYLbl').textContent, '28%');

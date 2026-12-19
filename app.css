@@ -200,9 +200,9 @@ textarea { min-height: 155px; resize: vertical; line-height: 1.65; }
 .tp-eye-guide:hover::before, .tp-eye-guide.dragging::before { height: 2.5px; background: linear-gradient(90deg, transparent, rgba(165, 180, 252, .95), transparent); }
 .tp-eye-pill { position: relative; z-index: 1; font-size: 10.5px; font-weight: 700; color: #c7d2fe; background: rgba(30, 41, 59, .78); border: 1px solid rgba(129, 140, 248, .42); border-radius: 999px; padding: 1px 7px; opacity: .72; transition: opacity .15s, background-color .15s; }
 .tp-eye-guide:hover .tp-eye-pill, .tp-eye-guide.dragging .tp-eye-pill { opacity: 1; background: rgba(79, 70, 229, .45); color: #ffffff; }
-.tp-stage { position: relative; height: 340px; overflow-y: auto; overflow-x: hidden; padding: 96px 20px 252px; color: #f8fafc; line-height: 1.75; }
-.tp-stage-wrap:fullscreen .tp-stage { height: 100vh; }
-.tp-flow { margin: 0; white-space: normal; }
+.tp-stage { position: relative; height: 340px; max-height: 340px; overflow-y: auto; overflow-x: hidden; padding: 0 20px; color: #f8fafc; line-height: 1.75; }
+.tp-stage-wrap:fullscreen .tp-stage { height: 100vh; max-height: 100vh; }
+.tp-flow { margin: 0; padding: 68px 0 250px; white-space: normal; }
 .tp-flow [data-raw-start] { cursor: pointer; }
 .tp-hl { color: #fcd34d; background: rgba(245, 158, 11, .16); padding: 0 3px; border-radius: 4px; font-weight: 700; }
 .tp-reading-now { color: #ffffff; background: rgba(99, 102, 241, .28); box-shadow: inset 0 -2px 0 #818cf8; border-radius: 4px; }
