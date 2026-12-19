@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-19T18:41:30+08:00",
+  "updated_at": "2026-12-19T20:42:32+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.150",
-    "notes": "• 介面美學與防黑框升級：全 App 下拉式選單統一單層四圓角卡片（Win10/11 皆消除直角與雙層長方形），滑鼠懸停說明框全面隔絕無選擇器樣式污染、徹底根治全黑無字並升級四圓角高對比\n• 雙向口譯升級雙邊 25 國語言任意選擇與 ⇄ 一鍵互換（與 Android 完整對齊）\n• 影片跟讀修復 YouTube SABR 畫面載入失敗與自動配音干擾，支援 Deno/yt-dlp 自癒與首幀預載\n• 右鍵快捷選單依邏輯重整，新增工作區場景精簡模式與零金鑰離線新手教練，並完成核心模組瘦身",
+    "version": "2.37.151",
+    "notes": "• 架構全面升級（絞殺者模式清零）：完成全專案 36 個破千行核心大檔模組化瘦身（36 → 0，最高 992 行），新增 53 支單一職責純邏輯／狀態機／獨立介面模組\n• 型別與品質閘門再強化：mypy 100% 覆蓋全部 184 支模組零豁免零錯誤、ruff 0 警告、290 項自動化測試與 183 支獨立匯入零循環全數通過\n• 永久架構防退化棘輪：鎖定 75 支雙端核心檔行數上限與 0/0 破千行門檻，並維持冷啟動延遲載入零污染",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.150/TypelessTW_Setup_v2.37.150.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.150/TypelessTW.exe",
-    "installer_sha256": "28ebe2c665511834865898b1308fcd7e51273d044ae271d711aff0b5131ab31b"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.151/TypelessTW_Setup_v2.37.151.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.151/TypelessTW.exe",
+    "installer_sha256": "da03d9c1bb52d5448b16d219e368145f3dd07a2cfe230a6f604af3be6a5453f5"
   },
   "android": {
-    "version": "1.49.280",
-    "notes": "• 新增「工作區場景模式」（日常辦公／醫療臨床／影音外語／完整工作台），精簡分頁一鍵切換\n• 新增「零金鑰新手引導」，尚未填寫 API Key 時可直接啟用離線體驗或快速貼上金鑰\n• 雲端同步與資產管理核心模組瘦身重構、統一深淺色彈窗質感，並擴充 6 支 androidTest 實機測試與 CI 驗證",
+    "version": "1.49.281",
+    "notes": "• 架構全面升級（絞殺者模式清零）：完成全專案 36 個破千行核心大檔模組化瘦身（36 → 0，最高 992 行），新增 72 支純 JVM StateFlow 控制器、演算法與獨立 UI 模組\n• 完整覆蓋主控台、懸浮球、影片跟讀、注音／嘸蝦米雙引擎鍵盤、AI 剪片、Media3 轉檔、無障礙注入與醫療編碼等全領域分層\n• 通過全部單元測試、androidTest 編譯、Release 零警告編譯、Lint 與正式 R8 混淆壓縮驗證",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.150/TypelessTW_Android_v1.49.280.apk",
-    "apk_size": 28693608,
-    "apk_sha256": "71b5de0724a920a1c8df87c66a514dbd6bf0a16495fe794a4aac403962e8d7de"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.151/TypelessTW_Android_v1.49.281.apk",
+    "apk_size": 28744184,
+    "apk_sha256": "230b2334965b826fb960c1c2ab047421c23a2a04253a62ae8cdcd33086ce543a"
   },
-  "signature_ed25519": "836dbf56a834ca01f3aee2c6ab43962d480b0a469fe0a8633d3a513ab4e44afaa37939b607f1cda0a1465f1ff3151a88a31dd62f5cf93c8082541e7bb2045b0d"
+  "signature_ed25519": "859f60241166640a5507d81dda0a234e309756ecbea0cb9a6ce6763b941cc7b13458e05ddb0c17fcc670c6098fe027f89b49b84aa6bee1449310540aff69370f"
 }
