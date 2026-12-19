@@ -3,12 +3,8 @@
   'use strict';
 
   const SITE_BASE = 'https://blue130icelog.github.io/typeless-tw-site/';
-  let cachedVersion = null;
-  let islandMode = 'recording';
-  let islandStartMs = performance.now();
-  let wavePhase = 0;
-  let karaokeTimer = null;
-  let karaokeIndex = -1;
+  let cachedVersion = null, islandMode = 'recording', islandStartMs = performance.now();
+  let wavePhase = 0, karaokeTimer = null, karaokeIndex = -1;
 
   // --- 1. Theme Sync (shared key with downloads.html & app.html) ---
   function applySiteTheme(theme) {
@@ -61,34 +57,24 @@
     const secondary = document.getElementById('idxWebCta');
 
     if (os === 'ios' || os === 'macos') {
-      if (hint) {
-        hint.innerHTML = '已偵測為 Apple 裝置：免安裝即可直接使用 <strong>Web v3.0 PWA</strong>（含置頂靈動島與提詞機）';
-      }
+      if (hint) hint.innerHTML = '已偵測為 Apple 裝置：免安裝即可直接使用 <strong>Web v3.0 PWA</strong>（含置頂靈動島與提詞機）';
       if (secondary) {
-        secondary.classList.remove('btn-sec');
-        secondary.classList.add('btn-primary');
+        secondary.classList.remove('btn-sec'); secondary.classList.add('btn-primary');
         secondary.textContent = os === 'ios' ? '立即開啟 iPhone 網頁版（Web v3.0）' : '立即開啟 Mac 網頁版（Web v3.0）';
       }
-      if (primary) {
-        primary.classList.remove('btn-primary');
-        primary.classList.add('btn-sec');
-      }
+      if (primary) { primary.classList.remove('btn-primary'); primary.classList.add('btn-sec'); }
       if (mobTitle) mobTitle.textContent = 'Typeless TW Web v3.0';
       if (mobSub) mobSub.textContent = 'iPhone / Mac 免安裝即用';
       if (mobBtn) { mobBtn.href = './app.html'; mobBtn.textContent = '開啟網頁版'; }
     } else if (os === 'android') {
-      if (hint) {
-        hint.innerHTML = '已偵測為 Android 裝置：推薦下載原生鍵盤與懸浮球 APK（<strong>v' + andVer + '</strong>）';
-      }
+      if (hint) hint.innerHTML = '已偵測為 Android 裝置：推薦下載原生鍵盤與懸浮球 APK（<strong>v' + andVer + '</strong>）';
       if (mobTitle) mobTitle.textContent = 'Android v' + andVer;
       if (mobSub) mobSub.textContent = '語音／注音／嘸蝦米鍵盤＋懸浮球';
       if (mobBtn) { mobBtn.href = './downloads.html'; mobBtn.textContent = '下載 APK'; }
-    } else if (os === 'windows') {
-      if (hint) {
-        hint.innerHTML = '已偵測為 Windows 裝置：推薦下載桌面旗艦版（<strong>v' + winVer + '</strong>）或 <button type="button" id="openQrInlineBtn">手機掃碼安裝</button>';
-        const qrBtn = document.getElementById('openQrInlineBtn');
-        if (qrBtn) qrBtn.addEventListener('click', function () { openQrModal('android'); });
-      }
+    } else if (os === 'windows' && hint) {
+      hint.innerHTML = '已偵測為 Windows 裝置：推薦下載桌面旗艦版（<strong>v' + winVer + '</strong>）或 <button type="button" id="openQrInlineBtn">手機掃碼安裝</button>';
+      const qrBtn = document.getElementById('openQrInlineBtn');
+      if (qrBtn) qrBtn.addEventListener('click', function () { openQrModal('android'); });
     }
   }
 
@@ -109,24 +95,18 @@
           });
         }
         if (d.windows && d.android) {
-          const wv = d.windows.version;
-          const av = d.android.version;
+          const wv = d.windows.version, av = d.android.version;
           const tag = '（Win v' + wv + ' / Android v' + av + '）';
-          const cta = document.getElementById('idxDownloadCta');
-          if (cta) cta.textContent = '前往下載中心' + tag;
-          const ft = document.getElementById('idxFooterDl');
-          if (ft) ft.textContent = '最新版本下載中心' + tag;
-          const btm = document.getElementById('bottomDownloadCta');
-          if (btm) btm.textContent = '前往下載中心' + tag;
+          const cta = document.getElementById('idxDownloadCta'); if (cta) cta.textContent = '前往下載中心' + tag;
+          const ft = document.getElementById('idxFooterDl'); if (ft) ft.textContent = '最新版本下載中心' + tag;
+          const btm = document.getElementById('bottomDownloadCta'); if (btm) btm.textContent = '前往下載中心' + tag;
           const liveVer = document.getElementById('liveVersionSummary');
           if (liveVer) {
             const dateStr = d.updated_at ? String(d.updated_at).slice(0, 10) : '';
             liveVer.textContent = '最新發布 Win v' + wv + ' ・ Android v' + av + (dateStr ? '（' + dateStr + ' 更新）' : '') + ' ・ Ed25519 已簽章';
           }
           const noteEl = document.getElementById('liveReleaseNote');
-          if (noteEl && d.windows.notes) {
-            noteEl.textContent = d.windows.notes;
-          }
+          if (noteEl && d.windows.notes) noteEl.textContent = d.windows.notes;
           applySmartOsCta(wv, av);
         }
       })
@@ -145,13 +125,9 @@
     if (!/^[A-Z][1289]\d{8}$/.test(s)) return false;
     const code = TW_ID_MAP[s[0]];
     if (!code) return false;
-    const d0 = Math.floor(code / 10);
-    const d1 = code % 10;
     const weights = [8, 7, 6, 5, 4, 3, 2, 1, 1];
-    let sum = d0 * 1 + d1 * 9;
-    for (let i = 0; i < 9; i++) {
-      sum += Number(s[i + 1]) * weights[i];
-    }
+    let sum = Math.floor(code / 10) + (code % 10) * 9;
+    for (let i = 0; i < 9; i++) sum += Number(s[i + 1]) * weights[i];
     return sum % 10 === 0;
   }
 
@@ -285,47 +261,75 @@
 
     // Optional Browser Speech Recognition (Zero-Key Local Try)
     const micBtn = document.getElementById('sbMicTryBtn');
+    const hintEl = document.getElementById('sbModeHint');
     if (micBtn) {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const setHint = function (msg) { if (hintEl) hintEl.textContent = msg; };
+      const resetMicBtn = function () {
+        micBtn.classList.remove('active');
+        micBtn.textContent = '點我試講一句（免 Key）';
+      };
       if (!SR) {
         micBtn.textContent = '此瀏覽器不支援試講（可直接改字）';
         micBtn.disabled = true;
       } else {
-        let rec = null;
-        let listening = false;
-        micBtn.addEventListener('click', function () {
-          if (listening && rec) {
-            rec.stop();
-            return;
-          }
+        let rec = null, listening = false, lastMicErr = '', gotSpeech = false;
+        const mapErr = function (code) {
+          if (code === 'network') return '目前瀏覽器內建語音服務無法連線（Edge／Brave 或網路環境常見此限制；Typeless TW 正式版採 Gemini／離線 Whisper 不受影響）。請改用 Chrome 或直接修改左側文字實測。';
+          if (code === 'not-allowed' || code === 'service-not-allowed') return '未取得麥克風權限，請點網址列左側允許麥克風後再試，或直接修改左側文字實測。';
+          if (code === 'audio-capture') return '偵測不到可用麥克風，請檢查系統收音設定。';
+          if (code === 'no-speech') return '尚未偵測到說話聲音，請靠近麥克風再試一次。';
+          return '瀏覽器語音辨識無法啟動（代碼：' + (code || 'unknown') + '），可直接修改左側文字實測。';
+        };
+        const beginRec = function () {
           try {
             rec = new SR();
             rec.lang = 'zh-TW';
             rec.interimResults = true;
-            rec.continuous = false;
-            listening = true;
-            micBtn.textContent = '聆聽中…（點擊停止）';
+            rec.continuous = true;
+            lastMicErr = ''; gotSpeech = false; listening = true;
+            micBtn.classList.add('active');
+            micBtn.textContent = '聆聽中…請開口說話（點擊停止）';
+            setHint('正在聆聽您的麥克風，說完請再按一次停止。');
             rec.onresult = function (ev) {
               let transcript = '';
-              for (let i = 0; i < ev.results.length; i++) {
-                transcript += ev.results[i][0].transcript;
-              }
-              inputEl.value = transcript;
-              runPiiAndPolish(false);
+              for (let i = 0; i < ev.results.length; i++) transcript += ev.results[i][0].transcript;
+              if (transcript) { gotSpeech = true; inputEl.value = transcript; runPiiAndPolish(false); }
+            };
+            rec.onerror = function (ev) {
+              const code = (ev && ev.error) || '';
+              if (code === 'aborted' && gotSpeech) return;
+              lastMicErr = code || 'error';
+              listening = false;
+              resetMicBtn();
+              setHint(mapErr(lastMicErr));
             };
             rec.onend = function () {
               listening = false;
-              micBtn.textContent = '點我試講一句（免 Key）';
-              runPiiAndPolish(true);
-            };
-            rec.onerror = function () {
-              listening = false;
-              micBtn.textContent = '點我試講一句（免 Key）';
+              resetMicBtn();
+              if (!lastMicErr && gotSpeech) runPiiAndPolish(true);
             };
             rec.start();
-          } catch (_) {
-            listening = false;
-            micBtn.textContent = '點我試講一句（免 Key）';
+          } catch (err) {
+            listening = false; resetMicBtn();
+            setHint(mapErr(err && err.name === 'NotAllowedError' ? 'not-allowed' : (err && err.name)));
+          }
+        };
+        micBtn.addEventListener('click', function () {
+          if (listening && rec) { try { rec.stop(); } catch (_) {} return; }
+          if (window.isSecureContext === false) { setHint('語音試講需透過正式官網 HTTPS 或 localhost 開啟，請改用線上網址或直接修改左側文字實測。'); return; }
+          if (navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === 'function') {
+            micBtn.textContent = '正在請求麥克風權限…';
+            navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+              try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (_) {}
+              beginRec();
+            }).catch(function (err) {
+              resetMicBtn();
+              const nm = err && err.name;
+              setHint(mapErr(nm === 'NotFoundError' ? 'audio-capture' : 'not-allowed'));
+            });
+          } else {
+            beginRec();
           }
         });
       }
