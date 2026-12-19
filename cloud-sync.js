@@ -77,10 +77,17 @@
     return code ? { code, name: String(raw.name || raw.zh_name || '').trim(), type: raw.type || type, updated_at: Number(raw.updated_at || 0) } : null;
   }
 
-  function _mergeMedCodePinned(localFavs, remotePayload) {
+  function _mergeMedCodePinned(localFavs, remotePayload, localTombs) {
     const rp = (remotePayload && typeof remotePayload.med_code_pinned === 'object' && remotePayload.med_code_pinned) ? remotePayload.med_code_pinned : {};
     const legacy = Array.isArray(remotePayload?.medical_favorites) ? remotePayload.medical_favorites : [];
-    const tombs = { ...(rp.tombstones && typeof rp.tombstones === 'object' ? rp.tombstones : {}) };
+    const tombs = {};
+    for (const src of [rp.tombstones, localTombs]) {
+      if (!src || typeof src !== 'object') continue;
+      for (const [rk, rv] of Object.entries(src)) {
+        const ts = Number(rv || 0);
+        if (rk && ts > 0) tombs[rk] = Math.max(tombs[rk] || 0, ts);
+      }
+    }
     const icdMap = new Map(), nhiMap = new Map();
     const put = (item, fallbackType) => {
       const n = _normalizePinnedItem(item, fallbackType);
@@ -156,6 +163,7 @@
     const rDg = String(rs.deepgram_api_key || '').trim();
     const remHasKey = _remoteHasAnyKey(rs);
     const locHasKey = _hasAnyLocalKey(localState);
+    const hasExplicitRemKeyTs = Number(rs.api_keys_updated_at || 0) > 0;
     const remKeyTs = Number(rs.api_keys_updated_at || remote.settings_updated_at || 0);
     const locKeyTs = Number(localState.apiKeysUpdatedAt || 0);
     const blankLocalAdopt = !locHasKey && !localState.apiKeysExplicitlyCleared && remHasKey;
@@ -168,9 +176,15 @@
     let nextCleared = Boolean(localState.apiKeysExplicitlyCleared);
 
     if (blankLocalAdopt || (opts.isPublicPcMode && !locHasKey && remHasKey) || (syncKeysEnabled && remoteKeysWin)) {
-      if (rGem || (!localState.apiKeysExplicitlyCleared && remoteKeysWin)) nextApiKey = rGem || nextApiKey;
-      if (rGroq || (!localState.apiKeysExplicitlyCleared && remoteKeysWin)) nextGroqKey = rGroq || nextGroqKey;
-      if (rDg || (!localState.apiKeysExplicitlyCleared && remoteKeysWin)) nextDgKey = rDg || nextDgKey;
+      if (hasExplicitRemKeyTs && Number(rs.api_keys_updated_at) > locKeyTs && remHasKey) {
+        nextApiKey = rGem;
+        nextGroqKey = rGroq;
+        nextDgKey = rDg;
+      } else {
+        if (rGem) nextApiKey = rGem;
+        if (rGroq) nextGroqKey = rGroq;
+        if (rDg) nextDgKey = rDg;
+      }
       nextKeyTs = Math.max(locKeyTs, remKeyTs);
       if (_hasAnyLocalKey({ apiKey: nextApiKey, groqKey: nextGroqKey, deepgramKey: nextDgKey })) nextCleared = false;
     }
@@ -219,7 +233,7 @@
       .slice(0, 200);
 
     // 醫療常用碼（標準 med_code_pinned）＋ 50 診歷史
-    const medPin = _mergeMedCodePinned(opts.localMedFavorites, remote);
+    const medPin = _mergeMedCodePinned(opts.localMedFavorites, remote, opts.localMedFavTombstones);
     const medKeySet = new Set(), mergedMedHist = [];
     for (const m of [...(Array.isArray(opts.localMedHistory) ? opts.localMedHistory : []), ...(Array.isArray(remote.med_code_history) ? remote.med_code_history : [])]) {
       const k = `${m?.timestamp || ''}|${m?.summary || ''}`;
@@ -264,6 +278,7 @@
       nextLocalState,
       uploadPayload,
       medFavoritesFlat: medPin.flatList,
+      medFavTombstones: medPin.pinnedPayload.tombstones,
       medHistory: mergedMedHist.slice(0, 50),
       teleprompterStore: mergedTp,
       syncHistLimit,
@@ -419,12 +434,14 @@
         isPublicPcMode: typeof isPublicPcMode !== 'undefined' && isPublicPcMode,
         syncHistoryLimit: Number(localStorage.getItem('ttw_sync_hist_limit') || '100'),
         localMedFavorites: typeof window.getWebMedFavorites === 'function' ? window.getWebMedFavorites() : [],
+        localMedFavTombstones: typeof window.getWebMedFavTombstones === 'function' ? window.getWebMedFavTombstones() : {},
         localMedHistory: _readLocalMedHistMerged(),
         localTeleprompter: typeof window.exportWebTeleprompterStore === 'function' ? window.exportWebTeleprompterStore() : null,
       });
       await driveUploadJson(SYNC_MAIN_FILENAME, res.uploadPayload, fid);
       Object.assign(state, res.nextLocalState);
       if (typeof window.setWebMedFavorites === 'function') window.setWebMedFavorites(res.medFavoritesFlat);
+      if (typeof window.setWebMedFavTombstones === 'function') window.setWebMedFavTombstones(res.medFavTombstones);
       if (typeof window.setWebMedCodeHistory === 'function') window.setWebMedCodeHistory(res.medHistory);
       if (typeof window.applyMergedTeleprompterStore === 'function') window.applyMergedTeleprompterStore(res.teleprompterStore);
       saveState(); syncUiFromState(); renderVocabAndSnippets(); renderHistory();

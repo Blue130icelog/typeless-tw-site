@@ -19,11 +19,11 @@
     HL_RE.lastIndex = 0;
     let m;
     while ((m = HL_RE.exec(src)) !== null) {
-      if (m.index > last) tokens.push({ text: src.slice(last, m.index), hl: false });
-      tokens.push({ text: m[1] || m[2] || '', hl: true });
+      if (m.index > last) tokens.push({ text: src.slice(last, m.index), hl: false, rawStart: last, rawEnd: m.index });
+      tokens.push({ text: m[1] || m[2] || '', hl: true, rawStart: m.index, rawEnd: m.index + m[0].length });
       last = m.index + m[0].length;
     }
-    if (last < src.length) tokens.push({ text: src.slice(last), hl: false });
+    if (last < src.length) tokens.push({ text: src.slice(last), hl: false, rawStart: last, rawEnd: src.length });
     return tokens;
   }
 
@@ -136,11 +136,8 @@
     contentEl.style.transform = _tpMirror ? 'scaleX(-1)' : 'none';
     const raw = cur.content || '';
     const tokens = parseTeleprompterHighlights(raw);
-    let offset = 0;
     contentEl.innerHTML = tokens.map((tk) => {
-      const len = tk.text.length;
-      const done = offset + len <= _tpCursor;
-      offset += len;
+      const done = tk.rawEnd <= _tpCursor;
       const cls = tk.hl ? 'tp-hl' : '';
       const dim = done ? ' tp-read-done' : '';
       return `<span class="${cls}${dim}">${_esc(tk.text).replace(/\n/g, '<br>')}</span>`;
@@ -251,6 +248,23 @@
   function adjustPrompterFont(delta) { _tpFontPx = Math.max(20, Math.min(64, _tpFontPx + delta)); _saveStore(); _renderPrompterStage(); }
   function onPrompterSpeedChanged(val) { _tpSpeed = Math.max(8, Math.min(180, Number(val) || 36)); _saveStore(); }
   function onPrompterWidthChanged(val) { _tpWidthPct = Math.max(50, Math.min(100, Number(val) || 82)); _saveStore(); _renderPrompterStage(); }
+  function onPrompterVoiceModeChanged() {
+    _tpVoiceFollow = Boolean(document.getElementById('chkPrompterVoiceFollow')?.checked);
+    if (!_tpPlaying) return;
+    cancelAnimationFrame(_tpScrollRaf);
+    _stopVoiceFollow();
+    if (_tpVoiceFollow) _startVoiceFollow();
+    else _tpScrollRaf = requestAnimationFrame(_scrollStep);
+  }
+  function pausePrompterIfPlaying() {
+    if (!_tpPlaying) return;
+    _tpPlaying = false;
+    cancelAnimationFrame(_tpScrollRaf);
+    _stopVoiceFollow();
+    const btn = document.getElementById('btnPrompterPlay');
+    if (btn) { btn.textContent = '開始提詞'; btn.classList.remove('btn-danger'); btn.classList.add('btn-primary'); }
+    if (typeof AudioCompressorWeb !== 'undefined') AudioCompressorWeb.ScreenWakeLockGuard.release('prompter');
+  }
   function togglePrompterFullscreen() {
     const el = document.getElementById('prompterStageWrap'); if (!el) return;
     if (document.fullscreenElement) document.exitFullscreen?.();
@@ -276,6 +290,8 @@
     adjustPrompterFont,
     onPrompterSpeedChanged,
     onPrompterWidthChanged,
+    onPrompterVoiceModeChanged,
+    pausePrompterIfPlaying,
     togglePrompterFullscreen,
   };
 });

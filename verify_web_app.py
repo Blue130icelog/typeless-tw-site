@@ -114,16 +114,17 @@ def main() -> int:
         if cnt != 25:
             errors.append(f"app-core.js LANGUAGES 數量不符：預期 25，實際 {cnt}")
 
-    # 5. Run Node.js unit tests
-    test_file = SITE_DIR / "tests_web" / "test_web_core.mjs"
-    if not test_file.is_file():
-        errors.append("缺少 tests_web/test_web_core.mjs")
-    else:
-        res = subprocess.run(["node", "--test", str(test_file)], cwd=str(SITE_DIR), capture_output=True, text=True, encoding="utf-8", errors="replace")
-        if res.returncode != 0:
-            errors.append(f"Node.js 單元測試失敗：\n{res.stdout}\n{res.stderr}")
+    # 5. Run Node.js unit & VM boot smoke tests
+    for rel_test in ("tests_web/test_web_core.mjs", "tests_web/test_dom_boot.mjs"):
+        test_file = SITE_DIR / rel_test
+        if not test_file.is_file():
+            errors.append(f"缺少 {rel_test}")
         else:
-            print(res.stdout.strip())
+            res = subprocess.run(["node", "--test", str(test_file)], cwd=str(SITE_DIR), capture_output=True, text=True, encoding="utf-8", errors="replace")
+            if res.returncode != 0:
+                errors.append(f"Node.js 測試失敗 ({rel_test})：\n{res.stdout}\n{res.stderr}")
+            else:
+                print(res.stdout.strip())
 
     if errors:
         print("WEB APP VERIFY FAILED:")

@@ -230,11 +230,11 @@
         }
       }
       const fmt = bchFormat(m);
-      for (let i = 0; i <= 5; i++) test[8][i] = (fmt >>> i) & 1;
-      test[8][7] = (fmt >>> 6) & 1;
+      for (let i = 0; i <= 5; i++) test[i][8] = (fmt >>> i) & 1;
+      test[7][8] = (fmt >>> 6) & 1;
       test[8][8] = (fmt >>> 7) & 1;
-      test[7][8] = (fmt >>> 8) & 1;
-      for (let i = 9; i < 15; i++) test[14 - i][8] = (fmt >>> i) & 1;
+      test[8][7] = (fmt >>> 8) & 1;
+      for (let i = 9; i < 15; i++) test[8][14 - i] = (fmt >>> i) & 1;
       for (let i = 0; i < 8; i++) test[8][size - 1 - i] = (fmt >>> i) & 1;
       for (let i = 8; i < 15; i++) test[size - 15 + i][8] = (fmt >>> i) & 1;
       test[size - 8][8] = 1;

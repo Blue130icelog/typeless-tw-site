@@ -155,10 +155,107 @@ test('offline QR generator builds valid matrix for UTF-8 Chinese and session has
   assert.deepEqual(decodeSessionKeyHash('#' + hash), { g: 'AIzaTEST', q: 'gsk_TEST' });
 });
 
-// 4. web-teleprompter.js
+test('QR format information matches ISO/IEC 18004 coordinates, dual copies, ECC-L, mask, and BCH(15,5)', () => {
+  for (const sample of ['HI', '妊娠 32 週合併高血壓追蹤', 'https://example.com/' + 'a'.repeat(180)]) {
+    const qr = createQrMatrix(sample);
+    const { size, modules, mask } = qr;
+    let copy1 = 0, copy2 = 0;
+    for (let i = 0; i <= 5; i++) copy1 |= modules[i][8] << i;
+    copy1 |= modules[7][8] << 6;
+    copy1 |= modules[8][8] << 7;
+    copy1 |= modules[8][7] << 8;
+    for (let i = 9; i < 15; i++) copy1 |= modules[8][14 - i] << i;
+
+    for (let i = 0; i < 8; i++) copy2 |= modules[8][size - 1 - i] << i;
+    for (let i = 8; i < 15; i++) copy2 |= modules[size - 15 + i][8] << i;
+
+    assert.equal(copy1, copy2, `Format info mismatch for sample len=${sample.length}`);
+    assert.equal(modules[size - 8][8], 1, 'Dark module must be set at (size-8, 8)');
+
+    const rawFmt = copy1 ^ 0x5412;
+    assert.equal((rawFmt >>> 13) & 0b11, 0b01, 'ECC level must be L (0b01)');
+    assert.equal((rawFmt >>> 10) & 0b111, mask, 'Format mask bits must match qr.mask');
+    let rem = rawFmt;
+    for (let i = 14; i >= 10; i--) {
+      if ((rem >>> i) & 1) rem ^= 0x537 << (i - 10);
+    }
+    assert.equal(rem, 0, 'BCH(15,5) remainder must be 0');
+  }
+});
+
+// 4. cloud-sync.js key clearing & med_code_pinned tombstones
+test('newer explicit api_keys_updated_at clears secondary keys while legacy payload preserves them', () => {
+  const local = {
+    apiKey: 'AIzaKEEP', groqKey: 'gsk_OLD', deepgramKey: 'dg_OLD',
+    apiKeysUpdatedAt: 100, apiKeysExplicitlyCleared: false,
+    vocab: [], vocabTombstones: {}, snippets: [], snippetTombstones: {}, history: [],
+  };
+  const remoteExplicit = {
+    settings_updated_at: 200,
+    shared_settings: {
+      api_keys_updated_at: 200,
+      sync_api_keys_enabled: true,
+      providers: { gemini: { api_key: 'AIzaKEEP' } },
+      custom_stt_api_key: '',
+      deepgram_api_key: '',
+    },
+  };
+  const res1 = mergeCloudSyncPayloads(local, remoteExplicit, { nowMs: 1000 });
+  assert.equal(res1.nextLocalState.apiKey, 'AIzaKEEP');
+  assert.equal(res1.nextLocalState.groqKey, '');
+  assert.equal(res1.nextLocalState.deepgramKey, '');
+  assert.equal(res1.uploadPayload.shared_settings.custom_stt_api_key, '');
+
+  const remoteLegacy = {
+    settings_updated_at: 200,
+    shared_settings: {
+      sync_api_keys_enabled: true,
+      providers: { gemini: { api_key: 'AIzaNEW' } },
+    },
+  };
+  const res2 = mergeCloudSyncPayloads(local, remoteLegacy, { nowMs: 1000 });
+  assert.equal(res2.nextLocalState.apiKey, 'AIzaNEW');
+  assert.equal(res2.nextLocalState.groqKey, 'gsk_OLD');
+  assert.equal(res2.nextLocalState.deepgramKey, 'dg_OLD');
+});
+
+test('med_code_pinned tombstones prevent deleted favorites from resurrecting and allow re-add', () => {
+  const res = mergeCloudSyncPayloads(
+    { vocab: [], snippets: [], history: [] },
+    {
+      med_code_pinned: {
+        icd10: [{ code: 'I10', name: '高血壓', updated_at: 200 }],
+        nhi: [{ code: '19001C', name: '超音波', updated_at: 200 }],
+        tombstones: { 'nhi:19001C': 300 },
+      },
+    },
+    {
+      localMedFavorites: [{ type: 'nhi', code: '19001C', name: '超音波', updated_at: 600 }],
+      localMedFavTombstones: { 'icd10:I10': 500 },
+      nowMs: 1000,
+    },
+  );
+  assert.equal(res.uploadPayload.med_code_pinned.icd10.length, 0);
+  assert.equal(res.medFavTombstones['icd10:I10'], 500);
+  assert.equal(res.uploadPayload.med_code_pinned.nhi.length, 1);
+  assert.equal(res.medFavoritesFlat[0].code, '19001C');
+});
+
+// 5. web-teleprompter.js
 test('teleprompter highlight parser, duration estimator, and voice cursor advance', () => {
-  const tokens = parseTeleprompterHighlights('開場【自然朗讀】以及 **直視鏡頭** 結尾');
+  const txt = '開場【自然朗讀】以及**直視鏡頭**結尾';
+  const tokens = parseTeleprompterHighlights(txt);
   assert.deepEqual(tokens.filter(t => t.hl).map(t => t.text), ['自然朗讀', '直視鏡頭']);
+  assert.equal(tokens[0].rawStart, 0);
+  assert.equal(tokens[0].rawEnd, 2);
+  assert.equal(tokens[1].rawStart, 2);
+  assert.equal(tokens[1].rawEnd, 8);
+  assert.equal(tokens[3].rawStart, 10);
+  assert.equal(tokens[3].rawEnd, 18);
+  assert.equal(tokens[tokens.length - 1].rawEnd, txt.length);
+  const partial = advanceTeleprompterCursor(txt, 0, '自然朗讀');
+  assert.equal(partial, 7);
+  assert.ok(tokens[1].rawEnd > partial, 'Highlight token must not dim prematurely before closing bracket');
   assert.equal(formatReadingDuration('一二三四五六七', 210), '約 2 秒');
   const script = '大家好歡迎體驗跨平台提詞器現在您可以直接照著畫面自然朗讀不需要死背台詞';
   const next = advanceTeleprompterCursor(script, 0, '體驗跨平台提詞器');

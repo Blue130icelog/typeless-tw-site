@@ -5,6 +5,7 @@
   const CLIP_KEY = 'ttw_web_clip_history_v1';
   const SNAP_KEY = 'ttw_web_snapshots_v1';
   const MED_FAV_KEY = 'ttw_web_med_favs_v1';
+  const MED_FAV_TOMB_KEY = 'ttw_web_med_fav_tombs_v1';
   const MED_HIST_KEY = 'ttw_med_code_history_v1';
   const SYNC_LIMIT_KEY = 'ttw_sync_hist_limit';
 
@@ -346,11 +347,16 @@
   };
 
   // ---------- 6. Medical Favorites & Live Predictor (med_code_pinned + ttw_med_code_history_v1) ----------
-  let _medFavs = [];
+  let _medFavs = [], _medFavTombs = {};
   try { _medFavs = JSON.parse(localStorage.getItem(MED_FAV_KEY) || '[]'); if (!Array.isArray(_medFavs)) _medFavs = []; } catch { _medFavs = []; }
+  try { _medFavTombs = JSON.parse(localStorage.getItem(MED_FAV_TOMB_KEY) || '{}'); if (!_medFavTombs || typeof _medFavTombs !== 'object' || Array.isArray(_medFavTombs)) _medFavTombs = {}; } catch { _medFavTombs = {}; }
   const saveMedFavs = () => { try { localStorage.setItem(MED_FAV_KEY, JSON.stringify(_medFavs)); } catch {} };
+  const saveMedFavTombs = () => { try { localStorage.setItem(MED_FAV_TOMB_KEY, JSON.stringify(_medFavTombs)); } catch {} };
+  const _medTombKey = (type, code) => `${type === 'nhi' ? 'nhi' : 'icd10'}:${String(code || '').trim().toUpperCase()}`;
   window.getWebMedFavorites = () => _medFavs;
   window.setWebMedFavorites = (arr) => { if (Array.isArray(arr)) { _medFavs = arr; saveMedFavs(); renderMedFavorites(); } };
+  window.getWebMedFavTombstones = () => _medFavTombs;
+  window.setWebMedFavTombstones = (obj) => { if (obj && typeof obj === 'object' && !Array.isArray(obj)) { _medFavTombs = { ...obj }; saveMedFavTombs(); } };
   window.renderMedFavorites = () => {
     const box = document.getElementById('medFavList'); if (!box) return;
     if (!_medFavs.length) { box.innerHTML = '<span class="hint">尚無常用診斷碼／健保碼，可在上方結果點「＋」收藏（雲端自動與雙端 med_code_pinned 互通）。</span>'; return; }
@@ -362,6 +368,8 @@
   };
   window.addMedFavorite = (type, code, name) => {
     if (_medFavs.some(f => f.code === code && f.type === type)) return showToast('已在常用清單中');
+    delete _medFavTombs[_medTombKey(type, code)];
+    saveMedFavTombs();
     _medFavs.unshift({ type, code, name, updated_at: Date.now() }); saveMedFavs(); renderMedFavorites(); showToast(`已收藏 ${code}`, 'success');
   };
   window.runWebMedPredict = async () => {
@@ -446,7 +454,7 @@
     const sCopy = t.closest('[data-snippet-copy]'); if (sCopy) { e.stopPropagation(); copySnippetContent(Number(sCopy.dataset.snippetCopy)); return; }
     const sEd = t.closest('[data-snippet-edit]'); if (sEd) { editSnippetItem(Number(sEd.dataset.snippetEdit)); return; }
     const spIt = t.closest('[data-spot-idx]'); if (spIt) { pickSpotlightItem(Number(spIt.dataset.spotIdx)); return; }
-    const mfDel = t.closest('[data-med-fav-del]'); if (mfDel) { e.stopPropagation(); _medFavs.splice(Number(mfDel.dataset.medFavDel), 1); saveMedFavs(); renderMedFavorites(); return; }
+    const mfDel = t.closest('[data-med-fav-del]'); if (mfDel) { e.stopPropagation(); const idx = Number(mfDel.dataset.medFavDel), item = _medFavs[idx]; if (item?.code) { _medFavTombs[_medTombKey(item.type, item.code)] = Date.now(); saveMedFavTombs(); } _medFavs.splice(idx, 1); saveMedFavs(); renderMedFavorites(); return; }
     const snRes = t.closest('[data-snap-restore]'); if (snRes) { restoreLocalSnapshot(Number(snRes.dataset.snapRestore)); return; }
     const cAct = t.closest('[data-clip-act]');
     if (cAct) {

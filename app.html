@@ -259,7 +259,7 @@
             <div class="row">
               <button type="button" id="btnPrompterPlay" class="btn btn-sm btn-primary" onclick="togglePrompterPlay()">開始提詞</button>
               <button type="button" class="btn btn-sm btn-outline" onclick="resetPrompterPosition()">回到開頭</button>
-              <label class="check-lbl"><input type="checkbox" id="chkPrompterVoiceFollow" checked> 0-Token 語音跟讀</label>
+              <label class="check-lbl"><input type="checkbox" id="chkPrompterVoiceFollow" checked onchange="onPrompterVoiceModeChanged()"> 0-Token 語音跟讀</label>
               <button type="button" class="btn btn-sm btn-outline" onclick="togglePrompterMirror()">鏡像翻轉</button>
               <button type="button" class="btn btn-sm btn-outline" onclick="adjustPrompterFont(-3)">A−</button>
               <span id="prompterFontLbl" class="hint" style="margin:0;">30px</span>

@@ -155,6 +155,8 @@ function saveState() {
 // ---------- Navigation (Desktop Sidebar + Mobile 5-Tab Bottom Bar & Toolbox Sheet) ----------
 const TOOLBOX_TABS = new Set(['zhuyin', 'file', 'prompter', 'clip', 'med']);
 function switchTab(id, btn) {
+  const wasPrompter = document.getElementById('tab-prompter')?.classList.contains('active');
+  if (wasPrompter && id !== 'prompter' && typeof pausePrompterIfPlaying === 'function') pausePrompterIfPlaying();
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('.tab-btn, .mbnav-btn').forEach(b => b.classList.remove('active'));
   const sec = document.getElementById('tab-' + id);
@@ -417,12 +419,14 @@ function dismissHistoryUndo() { _histUndoSnapshot = null; document.getElementByI
 function undoHistoryDelete() {
   if (!_histUndoSnapshot) return;
   state.history = _histUndoSnapshot.slice(); _histUndoSnapshot = null;
+  if (window._histSelected) window._histSelected.clear();
   document.getElementById('histUndoBanner')?.classList.remove('show');
   saveState(); renderHistory(); showToast('已復原歷史紀錄', 'success');
 }
 function deleteHistoryItem(idx) {
   if (idx < 0 || idx >= state.history.length) return;
   _histUndoSnapshot = state.history.slice();
+  if (window._histSelected) window._histSelected.clear();
   state.history.splice(idx, 1); saveState(); renderHistory();
   showHistoryUndo('已刪除 1 筆歷史紀錄');
 }
@@ -467,7 +471,7 @@ function deduplicateHistory() {
     if (!k || !seen.has(k)) { if (k) seen.add(k); kept.push(h); }
   }
   const removed = state.history.length - kept.length;
-  if (removed > 0) { state.history = kept; saveState(); renderHistory(); showToast(`已清除 ${removed} 筆重複紀錄`, 'success'); }
+  if (removed > 0) { if (window._histSelected) window._histSelected.clear(); state.history = kept; saveState(); renderHistory(); showToast(`已清除 ${removed} 筆重複紀錄`, 'success'); }
   else showToast('目前沒有重複紀錄');
 }
 async function clearHistory() {
@@ -475,6 +479,7 @@ async function clearHistory() {
   const ok = await TypelessWebModal.confirm('清空歷史紀錄', `確定要清空全部 ${state.history.length} 筆本機歷史紀錄嗎？（清空後仍可按「復原」還原）`, { confirmText: '清空', danger: true });
   if (!ok) return;
   _histUndoSnapshot = state.history.slice();
+  if (window._histSelected) window._histSelected.clear();
   const cnt = state.history.length;
   state.history = []; saveState(); renderHistory();
   showHistoryUndo(`已清空 ${cnt} 筆歷史紀錄`);
@@ -526,6 +531,9 @@ async function saveSettings() {
       { confirmText: '仍要儲存', cancelText: '返回修正', danger: true }
     );
     if (!force) return;
+  }
+  if (typeof window.createLocalSnapshot === 'function') {
+    try { window.createLocalSnapshot('儲存設定前自動備份'); } catch {}
   }
   const newGem = (document.getElementById('apiKeyInput')?.value || '').trim();
   const newGroq = (document.getElementById('webGroqKeyInput')?.value || '').trim();
@@ -650,6 +658,15 @@ function initGlobalDragAndDrop() {
       const o = document.createElement('option');
       o.value = l.id; o.textContent = l.label; sel.appendChild(o);
     });
+  }
+  const srtSel = document.getElementById('srtBiLangSelect');
+  if (srtSel) {
+    srtSel.innerHTML = '';
+    LANGUAGES.forEach(l => {
+      const o = document.createElement('option');
+      o.value = l.id; o.textContent = `雙語目標：${l.label}`; srtSel.appendChild(o);
+    });
+    srtSel.value = 'en';
   }
   const iA = document.getElementById('interpLangA'), iB = document.getElementById('interpLangB');
   if (iA) iA.value = localStorage.getItem('ttw_interp_lang_a') || 'zh_tw';

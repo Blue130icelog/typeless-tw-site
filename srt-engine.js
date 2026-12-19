@@ -192,7 +192,7 @@ async function processAudioFile(mode) {
 async function processAudioFileSrt() {
   const f = document.getElementById('audioFileInput')?.files?.[0];
   if (!f) { await TypelessWebModal.alert('尚未選取檔案', '請先選擇音檔或影片檔！'); return; }
-  if (!state.apiKey) { await TypelessWebModal.alert('需要 Gemini API Key', '請先至「同步／設定／紀錄」填入 Google Gemini API Key！'); return; }
+  if (!state.apiKey && !state.groqKey) { await TypelessWebModal.alert('需要 API Key', '請先至「同步／設定／紀錄」填入 Gemini 或 Groq API Key！'); return; }
   const groqKey = (document.getElementById('webGroqKeyInput')?.value || state.groqKey || '').trim();
   const dgKey = (document.getElementById('webDeepgramKeyInput')?.value || state.deepgramKey || '').trim();
   if (!groqKey && !dgKey) {
@@ -218,10 +218,11 @@ async function processAudioFileSrt() {
     const isPort = orient === 'portrait';
     const sysPrompt = `你是頂級中英雙語逐字稿字幕聽打師。依說話語言原字轉錄（中文用台灣繁體中文，英文保留原文不翻譯）。自然語意斷句：中文每行 <= ${isPort ? 11 : 15} 字，英文每行 ${isPort ? '28–34' : '48–56'} 字元。移除句中逗號句號（保留？！與小數點），每行一條字幕，不加編號或時間戳。${buildVocabPrompt()}${buildCustomInst()}`;
 
-    let srcLabel = '';
+    let srcLabel = '', segEngine = state.apiKey ? 'Gemini' : 'Groq';
     for (let ci = startCi; ci < prep.chunks.length; ci++) {
       const ck = prep.chunks[ci], tag = prep.chunks.length > 1 ? `（${ci + 1}/${prep.chunks.length}）` : '';
       const wToks = [];
+      let rawTranscript = '';
       const pushTokens = (words, stS, enS) => {
         const toks = tokenize(words); if (!toks.length) return;
         const dur = Math.max(0.05, enS - stS), totW = toks.reduce((a, t) => a + Math.max(1, t.length), 0);
@@ -234,6 +235,7 @@ async function processAudioFileSrt() {
           const dr = await fetch('https://api.deepgram.com/v1/listen?model=nova-2&detect_language=true&punctuate=true&smart_format=true', { method: 'POST', headers: { Authorization: `Token ${dgKey}`, 'Content-Type': ck.mime }, body: ck.blob });
           if (!dr.ok) throw new Error(`HTTP ${dr.status}`);
           const dj = await dr.json();
+          rawTranscript = String(dj?.results?.channels?.[0]?.alternatives?.[0]?.transcript || '').trim();
           for (const w of (dj?.results?.channels?.[0]?.alternatives?.[0]?.words || [])) pushTokens(w.punctuated_word || w.word, Number(w.start || 0) + ck.offsetSec, Math.max(Number(w.start || 0) + 0.05, Number(w.end || 0)) + ck.offsetSec);
           if (wToks.length) srcLabel = 'Deepgram Nova-2';
         } catch { if (!groqKey) throw new Error('Deepgram 失敗且未設定 Groq 備援 Key'); }
@@ -248,13 +250,21 @@ async function processAudioFileSrt() {
         let wr = await callG(true); if (!wr.ok && (wr.status === 400 || wr.status === 422)) wr = await callG(false);
         if (!wr.ok) throw new Error(`Groq Whisper HTTP ${wr.status}`);
         const wj = await wr.json();
+        rawTranscript = String(wj.text || '').trim();
         for (const it of (wj.words?.length ? wj.words : (wj.segments || []))) pushTokens(it.word || it.text, Number(it.start || 0) + ck.offsetSec, Math.max(Number(it.start || 0) + 0.05, Number(it.end || 0)) + ck.offsetSec);
         if (!srcLabel) srcLabel = 'Groq Whisper';
       }
       if (!wToks.length) continue;
 
-      st.textContent = `步驟 2/2${tag}：Gemini 語意斷句 ＋ Banded DP 對齊...`;
-      const rawLines = await callGeminiStream([{ inlineData: { mimeType: ck.mime, data: await blobToBase64(ck.blob) } }, { text: '嚴格逐字轉錄並依自然語意每行一條字幕輸出。' }], sysPrompt, () => {});
+      let rawLines = '';
+      if (state.apiKey) {
+        st.textContent = `步驟 2/2${tag}：Gemini 語意斷句 ＋ Banded DP 對齊...`;
+        rawLines = await callGeminiStream([{ inlineData: { mimeType: ck.mime, data: await blobToBase64(ck.blob) } }, { text: '嚴格逐字轉錄並依自然語意每行一條字幕輸出。' }], sysPrompt, () => {});
+      } else {
+        st.textContent = `步驟 2/2${tag}：Groq Llama 語意斷句 ＋ Banded DP 對齊...`;
+        const baseTxt = rawTranscript || wToks.map(w => w.tok).join(' ');
+        rawLines = await callGroqChatStream(`請依據以下逐字內容自然語意斷句，每行一條字幕輸出：\n\n${baseTxt}`, sysPrompt, () => {});
+      }
       const lines = rawLines.split(/\r?\n/).map(s => s.trim().replace(/^\d+[.)．、]\s*/, '').trim()).filter(s => s && !s.startsWith('```'));
       if (!lines.length) continue;
 
@@ -314,7 +324,7 @@ async function processAudioFileSrt() {
     const srt = cuesToSrtText(allCues); if (out) out.value = srt;
     loadWebSrtPreview(f, srt);
     st.className = 'status ok';
-    st.textContent = `已完成 SRT 字幕（${allCues.length} 條｜${srcLabel || '時間軸'}＋Gemini 強制對齊），可一鍵翻譯成雙語字幕或匯出 .srt / .vtt！`;
+    st.textContent = `已完成 SRT 字幕（${allCues.length} 條｜${srcLabel || '時間軸'}＋${segEngine} 強制對齊），可一鍵翻譯成雙語字幕或匯出 .srt / .vtt！`;
   } catch (err) { st.className = 'status err'; st.textContent = `${err.message}（已完成段落已保存斷點）`; }
 }
 
