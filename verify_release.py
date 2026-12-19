@@ -18,7 +18,9 @@ from pathlib import Path
 SITE_DIR = Path(__file__).resolve().parent
 WIN_INIT = Path(r"C:\Users\IBOla\.gemini\antigravity\scratch\typeless-tw\src\__init__.py")
 WIN_ISS = Path(r"C:\Users\IBOla\.gemini\antigravity\scratch\typeless-tw\build\installer.iss")
+WIN_README = Path(r"C:\Users\IBOla\.gemini\antigravity\scratch\typeless-tw\README.md")
 AND_GRADLE = Path(r"C:\Users\IBOla\.gemini\antigravity\scratch\typeless-tw-android\app\build.gradle.kts")
+AND_README = Path(r"C:\Users\IBOla\.gemini\antigravity\scratch\typeless-tw-android\README.md")
 
 
 def check_http_200(url: str) -> int:
@@ -32,8 +34,14 @@ def main() -> int:
     vj = json.loads((SITE_DIR / "version.json").read_text(encoding="utf-8"))
     win_ver = vj["windows"]["version"]
     and_ver = vj["android"]["version"]
-    win_sha = vj["windows"]["installer_sha256"]
-    and_sha = vj["android"]["apk_sha256"]
+    win_sha = str(vj["windows"].get("installer_sha256", "")).strip()
+    and_sha = str(vj["android"].get("apk_sha256", "")).strip()
+
+    # 0. 強制檢查 SHA-256 必須為合法 64 碼小寫十六進位字串（配合雙端 Fail-Closed 更新器）
+    if not re.fullmatch(r"[0-9a-f]{64}", win_sha):
+        errors.append(f"version.json windows.installer_sha256 格式無效或遺漏: {win_sha!r}")
+    if not re.fullmatch(r"[0-9a-f]{64}", and_sha):
+        errors.append(f"version.json android.apk_sha256 格式無效或遺漏: {and_sha!r}")
 
     # 1. 核對原始碼版號
     if WIN_INIT.exists():
@@ -48,6 +56,14 @@ def main() -> int:
         m = re.search(r'versionName\s*=\s*"([^"]+)"', AND_GRADLE.read_text(encoding="utf-8"))
         if not m or m.group(1) != and_ver:
             errors.append(f"Android build.gradle.kts ({m.group(1) if m else '?'}) != version.json ({and_ver})")
+    if WIN_README.exists():
+        txt = WIN_README.read_text(encoding="utf-8")
+        if f"v{win_ver}" not in txt or f"v{and_ver}" not in txt:
+            errors.append(f"Windows README.md 未同步包含 v{win_ver} 與 v{and_ver}")
+    if AND_README.exists():
+        txt = AND_README.read_text(encoding="utf-8")
+        if f"v{win_ver}" not in txt or f"v{and_ver}" not in txt:
+            errors.append(f"Android README.md 未同步包含 v{win_ver} 與 v{and_ver}")
 
     # 1b. 核對 language_count 與網頁版 LANGUAGES 清單一致
     lang_cnt = vj.get("language_count")
