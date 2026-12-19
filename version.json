@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-19T20:42:32+08:00",
+  "updated_at": "2026-12-19T22:07:41+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.151",
-    "notes": "• 架構全面升級（絞殺者模式清零）：完成全專案 36 個破千行核心大檔模組化瘦身（36 → 0，最高 992 行），新增 53 支單一職責純邏輯／狀態機／獨立介面模組\n• 型別與品質閘門再強化：mypy 100% 覆蓋全部 184 支模組零豁免零錯誤、ruff 0 警告、290 項自動化測試與 183 支獨立匯入零循環全數通過\n• 永久架構防退化棘輪：鎖定 75 支雙端核心檔行數上限與 0/0 破千行門檻，並維持冷啟動延遲載入零污染",
+    "version": "2.37.152",
+    "notes": "• 冷啟動延遲載入與視窗隱藏記憶體自動回收優化，並精簡 PyInstaller 打包冗餘資源\n• 新增深淺色與多字級 WCAG 對比度自動化巡檢、免金鑰 30 秒開講懸浮指引與 SmartScreen／管理員貼上 15 秒排障小幫手，並補齊純邏輯核心單元測試與 CI 閘門",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.151/TypelessTW_Setup_v2.37.151.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.151/TypelessTW.exe",
-    "installer_sha256": "da03d9c1bb52d5448b16d219e368145f3dd07a2cfe230a6f604af3be6a5453f5"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.152/TypelessTW_Setup_v2.37.152.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.152/TypelessTW.exe",
+    "installer_sha256": "d57246d197b577cddbef2a624201be1ef9be31538a2f1cf33a88a7d89cea9c2a"
   },
   "android": {
-    "version": "1.49.281",
-    "notes": "• 架構全面升級（絞殺者模式清零）：完成全專案 36 個破千行核心大檔模組化瘦身（36 → 0，最高 992 行），新增 72 支純 JVM StateFlow 控制器、演算法與獨立 UI 模組\n• 完整覆蓋主控台、懸浮球、影片跟讀、注音／嘸蝦米雙引擎鍵盤、AI 剪片、Media3 轉檔、無障礙注入與醫療編碼等全領域分層\n• 通過全部單元測試、androidTest 編譯、Release 零警告編譯、Lint 與正式 R8 混淆壓縮驗證",
+    "version": "1.49.282",
+    "notes": "• 免金鑰 30 秒開講引導新增「Android 13/14/15 解除受限設定」15 秒圖解步驟與一鍵直達系統資訊頁按鈕\n• 新增懸浮語音、導覽鎖定、設定映射、AI 剪片刪字、提詞器巡航與候選詞排序等純邏輯狀態機單元測試",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.151/TypelessTW_Android_v1.49.281.apk",
-    "apk_size": 28744184,
-    "apk_sha256": "230b2334965b826fb960c1c2ab047421c23a2a04253a62ae8cdcd33086ce543a"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.152/TypelessTW_Android_v1.49.282.apk",
+    "apk_size": 28745028,
+    "apk_sha256": "86f1b044f91dff8b1edf92276fd95d64c32e7c18c1cee15536689b1ce77d3831"
   },
-  "signature_ed25519": "859f60241166640a5507d81dda0a234e309756ecbea0cb9a6ce6763b941cc7b13458e05ddb0c17fcc670c6098fe027f89b49b84aa6bee1449310540aff69370f"
+  "signature_ed25519": "e737e646e0e182bb1398eb244b57fe7cad89dfc33f1d840ef4d44f14c4a7ffe8fc9ba904e137aef9ec4fcf42d776efb63d0f9b6d1705e1ab3cf8eefc504d040f"
 }

@@ -168,14 +168,33 @@
     </div>
 
     <div class="card">
-      <h2>Windows 電腦版 <span id="winBadge" class="badge">v2.37.151</span><span class="badge-perm">永久直連</span></h2>
+      <h2>新手 30 秒開講指南 <span class="badge">免綁卡・零門檻</span></h2>
+      <p style="margin: 0; color: var(--muted); font-size: 14px;">裝好後不用懂複雜參數，選擇以下任一免費方案就能立刻開始語音輸入：</p>
+      <div class="step-grid">
+        <div class="step-box">
+          <strong>方案 A｜免申請・純離線語音模式</strong>
+          開啟 App 後直接點選「一鍵啟用純離線語音」，自動下載輕量本機模型（Windows 60 MB／Android 25 MB），完全斷網也能 100% 在本機辨識開講。
+        </div>
+        <div class="step-box">
+          <strong>方案 B 步驟 1｜免費取得 Gemini 金鑰</strong>
+          前往 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color: var(--primary); font-weight: 600;">Google AI Studio</a> 登入 Google 帳號並點「Create API Key」，免綁信用卡即可享免費雲端深度潤飾與多語翻譯。
+        </div>
+        <div class="step-box">
+          <strong>方案 B 步驟 2｜剪貼簿智慧偵測秒填</strong>
+          複製 <code>AIza...</code> 開頭的金鑰後回到 Typeless TW，點一下「偵測剪貼簿 AIza 金鑰」，系統會自動測試連線並以硬體級加密（DPAPI／Keystore）保存。
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Windows 電腦版 <span id="winBadge" class="badge">v2.37.152</span><span class="badge-perm">永久直連</span></h2>
       <p style="margin: 0; color: var(--muted); font-size: 14px;">支援 Windows 10 / 11（64 位元）｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
       <div class="btn-row">
-        <a id="winSetupBtn" class="btn btn-primary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.151/TypelessTW_Setup_v2.37.151.exe">下載標準安裝程式（推薦）</a>
-        <a id="winPortableBtn" class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.151/TypelessTW.exe">下載免安裝可攜版</a>
+        <a id="winSetupBtn" class="btn btn-primary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.152/TypelessTW_Setup_v2.37.152.exe">下載標準安裝程式（推薦）</a>
+        <a id="winPortableBtn" class="btn btn-secondary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.152/TypelessTW.exe">下載免安裝可攜版</a>
       </div>
       <ul id="winLatestList">
-        <li><strong>最新更新（v2.37.151）</strong>：全專案 36 個破千行核心檔全面模組化清零（0 檔破千、184/184 mypy 零錯誤、290 測試全綠與 0/0 架構棘輪鎖死）</li>
+        <li><strong>最新更新（v2.37.152）</strong>：冷啟動延遲載入與視窗隱藏記憶體自動回收、PyInstaller 打包瘦身、深淺色 WCAG 對比度自動巡檢與 30 秒免金鑰開講排障引導升級</li>
       </ul>
       <details class="changelog-fold">
         <summary>展開過往版本更新紀錄</summary>
@@ -276,19 +295,19 @@
         </ul>
       </details>
       <div class="meta">
-        <span>Setup SHA-256：<code id="winShaCode">da03d9c1bb52d5448b16d219e368145f3dd07a2cfe230a6f604af3be6a5453f5</code></span>
+        <span>Setup SHA-256：<code id="winShaCode">d57246d197b577cddbef2a624201be1ef9be31538a2f1cf33a88a7d89cea9c2a</code></span>
         <button type="button" class="copy-sha-btn" onclick="copyShaCode('winShaCode', this)">複製 SHA-256</button>
       </div>
     </div>
 
     <div class="card">
-      <h2>Android 手機／平板通用版 <span id="andBadge" class="badge">v1.49.281</span><span class="badge-perm">永久直連</span></h2>
-      <p id="andMetaLine" style="margin: 0; color: var(--muted); font-size: 14px;">檔案大小：27.4 MB（28,744,184 bytes）｜ 支援 Android 8 以上 ｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
+      <h2>Android 手機／平板通用版 <span id="andBadge" class="badge">v1.49.282</span><span class="badge-perm">永久直連</span></h2>
+      <p id="andMetaLine" style="margin: 0; color: var(--muted); font-size: 14px;">檔案大小：27.4 MB（28,745,028 bytes）｜ 支援 Android 8 以上 ｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
       <div class="btn-row">
-        <a id="andApkBtn" class="btn btn-teal" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.151/TypelessTW_Android_v1.49.281.apk">下載 Android 手機／平板通用 APK（GitHub 永久直連）</a>
+        <a id="andApkBtn" class="btn btn-teal" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.152/TypelessTW_Android_v1.49.282.apk">下載 Android 手機／平板通用 APK（GitHub 永久直連）</a>
       </div>
       <ul id="andLatestList">
-        <li><strong>最新更新（v1.49.281）</strong>：全專案 36 個破千行核心檔全面分層清零（0 檔破千、新增 72 支 StateFlow 與專責模組、R8 混淆與全量編譯零警告）</li>
+        <li><strong>最新更新（v1.49.282）</strong>：免金鑰引導新增 Android 13/14/15「受限設定」15 秒一鍵直達解鎖卡，並補齊全套 StateFlow 狀態機與候選詞純邏輯單元測試</li>
       </ul>
       <details class="changelog-fold">
         <summary>展開過往版本更新紀錄</summary>
@@ -428,7 +447,7 @@
         </ul>
       </details>
       <div class="meta">
-        <span>Android APK SHA-256：<code id="andShaCode">230b2334965b826fb960c1c2ab047421c23a2a04253a62ae8cdcd33086ce543a</code></span>
+        <span>Android APK SHA-256：<code id="andShaCode">86f1b044f91dff8b1edf92276fd95d64c32e7c18c1cee15536689b1ce77d3831</code></span>
         <button type="button" class="copy-sha-btn" onclick="copyShaCode('andShaCode', this)">複製 SHA-256</button>
       </div>
     </div>
@@ -450,11 +469,20 @@
             <strong>Android 首次安裝授權</strong>
             若提示「無法安裝未知應用程式」，點「設定 → 允許來自此來源」返回即可完成安裝，既有設定與詞庫完整保留。
           </div>
+          <div class="step-box">
+            <strong>Android 13 / 14 / 15+ 解除「受限設定」</strong>
+            若「無障礙自動貼上」開關反灰：前往系統「設定 → 應用程式 → Typeless TW → 右上角 ⋮ → 允許受限設定」驗證螢幕鎖，15 秒即可解鎖開啟。
+          </div>
         </div>
         <details class="changelog-fold" style="margin-top: 12px;">
           <summary>進階：用 Windows PowerShell 1 秒自行核對安裝檔 SHA-256</summary>
           <div class="cmd-box">Get-FileHash "$env:USERPROFILE\Downloads\TypelessTW_Setup_*.exe" -Algorithm SHA256</div>
           <div style="margin-top: 6px; font-size: 12.5px;">比對輸出的雜湊值與上方 Windows 卡片的 <code>Setup SHA-256</code> 完全相符，即代表檔案 100% 原封不動來自官方發佈。</div>
+        </details>
+        <details class="changelog-fold" style="margin-top: 8px;">
+          <summary>進階：Android 使用 Obtainium 自動追蹤 GitHub 官方更新</summary>
+          <div style="margin-top: 4px; font-size: 12.5px;">除 App 內建一鍵更新（強制 HTTPS + SHA-256 + Ed25519 數位驗簽）外，亦可在 Obtainium 新增下方官方倉庫網址自動追蹤新版本 APK：</div>
+          <div class="cmd-box">https://github.com/Blue130icelog/typeless-tw-site</div>
         </details>
       </div>
     </div>
