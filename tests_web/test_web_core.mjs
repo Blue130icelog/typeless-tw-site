@@ -16,6 +16,10 @@ const {
   WEB_PROVIDERS,
   PROVIDER_ORDER,
   sanitizeModelId,
+  isChatCapableModelId,
+  formatProviderApiError,
+  getProviderModel,
+  getMergedModelsForProvider,
   stripReasoningThinkTags,
 } = require('../web-ai-providers.js');
 
@@ -379,4 +383,60 @@ test('cloud-sync.js merges openai, claude, deepseek keys/models and custom_stt_m
   assert.equal(res.nextLocalState.groqSttModel, 'whisper-large-v3');
   assert.equal(res.uploadPayload.shared_settings.providers.claude.api_key, 'sk-ant-1');
   assert.equal(res.uploadPayload.shared_settings.custom_stt_model, 'whisper-large-v3');
+});
+
+test('WebAiProviders filters non-chat models, auto-heals saved TTS model, preserves discovered label, and formats terms error', () => {
+  for (const bad of [
+    ['groq', 'canopylabs/orpheus-v1-english'],
+    ['groq', 'canopylabs/orpheus-arabic-saudi'],
+    ['groq', 'playai-tts'],
+    ['groq', 'whisper-large-v3'],
+    ['groq', 'meta-llama/llama-prompt-guard-2-86m'],
+    ['openai', 'dall-e-3'],
+    ['openai', 'text-embedding-3-small'],
+    ['openai', 'gpt-4o-realtime-preview'],
+    ['openai', 'gpt-3.5-turbo-instruct'],
+  ]) {
+    assert.equal(isChatCapableModelId(bad[0], bad[1]), false, `Expected ${bad[0]}:${bad[1]} to be filtered`);
+  }
+  for (const good of [
+    ['groq', 'llama-3.3-70b-versatile'],
+    ['groq', 'qwen/qwen3-32b'],
+    ['groq', 'moonshotai/kimi-k2-instruct'],
+    ['openai', 'gpt-4.1-mini'],
+  ]) {
+    assert.equal(isChatCapableModelId(good[0], good[1]), true, `Expected ${good[0]}:${good[1]} to be allowed`);
+  }
+
+  const prevState = globalThis.state;
+  const prevStorage = globalThis.localStorage;
+  const mem = new Map();
+  globalThis.state = { aiEngine: 'groq', groqModel: 'canopylabs/orpheus-v1-english' };
+  globalThis.localStorage = {
+    getItem: (k) => (mem.has(k) ? mem.get(k) : null),
+    setItem: (k, v) => mem.set(k, String(v)),
+    removeItem: (k) => mem.delete(k),
+  };
+  try {
+    assert.equal(getProviderModel('groq'), 'llama-3.3-70b-versatile');
+    assert.equal(globalThis.state.groqModel, 'llama-3.3-70b-versatile');
+
+    mem.set('ttw_discovered_models_v1', JSON.stringify({ groq: ['moonshotai/kimi-k2-instruct', 'canopylabs/orpheus-v1-english'] }));
+    globalThis.state.groqModel = 'moonshotai/kimi-k2-instruct';
+    const merged = getMergedModelsForProvider('groq');
+    const kimi = merged.find(([id]) => id === 'moonshotai/kimi-k2-instruct');
+    assert.ok(kimi, 'Expected discovered chat model in merged list');
+    assert.equal(kimi[1], 'moonshotai/kimi-k2-instruct（線上偵測）');
+    assert.equal(merged.find(([id]) => id === 'canopylabs/orpheus-v1-english'), undefined);
+  } finally {
+    if (prevState === undefined) delete globalThis.state; else globalThis.state = prevState;
+    if (prevStorage === undefined) delete globalThis.localStorage; else globalThis.localStorage = prevStorage;
+  }
+
+  const fullUrl = 'https://console.groq.com/playground?model=canopylabs/orpheus-v1-english';
+  const formatted = formatProviderApiError('Groq', 400, JSON.stringify({
+    error: { message: `The model \`canopylabs/orpheus-v1-english\` requires terms acceptance. Please have the org admin accept the terms at ${fullUrl}` },
+  }));
+  assert.ok(formatted.includes('API Key 驗證正常'));
+  assert.ok(formatted.includes(fullUrl), `Expected full URL intact in: ${formatted}`);
 });

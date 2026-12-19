@@ -1,4 +1,4 @@
-// Typeless TW Web v3.1.0 — Multi-Provider AI Router, Online Model Discovery & Reasoning Tag Stripper
+// Typeless TW Web v3.1.1 — Multi-Provider AI Router, Online Model Discovery & Reasoning Tag Stripper
 // Zero relay server: direct browser HTTPS to Gemini, Groq, OpenAI, Claude, OpenRouter & DeepSeek
 (function (root, factory) {
   const api = factory();
@@ -9,6 +9,49 @@
 
   const DISCOVERED_KEY = 'ttw_discovered_models_v1';
   const MODEL_ID_RE = /^[A-Za-z0-9._:/-]{2,120}$/;
+  const NON_CHAT_MODEL_RE = /(?:^|[-_/.:])(whisper|tts|orpheus|playai|guard|safeguard|prompt-guard|embed|embedding|embeddings|moderation|omni-moderation|dall-e|gpt-image|imagen|veo|sora|aqa|robotics|babbage|davinci|realtime|audio-preview|transcribe|computer-use|lyria)(?:$|[-_/.:0-9])/i;
+
+  function isChatCapableModelId(pid, id) {
+    const clean = sanitizeModelId(id, '');
+    if (!clean) return false;
+    const meta = getProviderMeta(pid);
+    if (meta.models.some(([mid]) => mid === clean)) return true;
+    if (NON_CHAT_MODEL_RE.test(clean) || /^gpt-3\.5-turbo-instruct/i.test(clean)) return false;
+    if (pid === 'openai' && getProviderBaseUrl('openai').includes('api.openai.com')) {
+      return /^(gpt-|o[1-9]|chatgpt-)/i.test(clean);
+    }
+    return true;
+  }
+
+  function formatProviderApiError(label, status, rawBody) {
+    const name = label || 'AI';
+    const raw = String(rawBody || '').trim();
+    let msg = raw;
+    try {
+      const obj = JSON.parse(raw);
+      msg = String(obj?.error?.message || obj?.message || raw);
+    } catch {}
+    const cleanMsg = msg.replace(/\s+/g, ' ').trim();
+    const low = cleanMsg.toLowerCase();
+    if (low.includes('requires terms acceptance')) {
+      const urlMatch = cleanMsg.match(/https:\/\/[^\s"'`<>)]+/);
+      const url = urlMatch ? urlMatch[0].replace(/[.,;]+$/, '') : 'https://console.groq.com/';
+      return `API Key 驗證正常！但所選模型需先至官方控制台勾選同意條款（${url}），建議直接改選上方免簽署的主力模型（如 Llama 3.3 70B / Qwen3 32B）。`;
+    }
+    if (/decommissioned|deprecated|model_not_found|does not exist|not a chat model|does not support chat|model_not_supported/i.test(cleanMsg)) {
+      return `API Key 驗證正常，但所選模型已下架或不支援文字對話（HTTP ${status}），請改選其他對話模型。`;
+    }
+    if (status === 401 || /invalid_api_key|incorrect api key|api key not valid|authentication_error/i.test(cleanMsg)) {
+      return `${name} API Key 無效或填錯欄位（HTTP ${status}），請確認金鑰是否完整複製。`;
+    }
+    if (status === 402 || /insufficient_balance|insufficient_quota|credit balance is too low/i.test(cleanMsg)) {
+      return `${name} 帳號額度或餘額不足（HTTP ${status}），可改選 Gemini / Groq 免費模型。`;
+    }
+    if (status === 429 || /rate_limit|rate limit|too many requests|resource_exhausted/i.test(cleanMsg)) {
+      return `${name} 請求頻率或免費額度暫達上限（HTTP 429），請稍候幾秒或啟用自動切換備援。`;
+    }
+    return `${name} 錯誤（HTTP ${status}）：${cleanMsg.slice(0, 220)}`;
+  }
 
   const WEB_PROVIDERS = {
     gemini: {
@@ -199,7 +242,12 @@
   function getProviderModel(pid) {
     const meta = getProviderMeta(pid);
     const st = _getState();
-    return sanitizeModelId(st[meta.modelField], meta.defaultModel);
+    const clean = sanitizeModelId(st[meta.modelField], meta.defaultModel);
+    if (!isChatCapableModelId(pid, clean)) {
+      st[meta.modelField] = meta.defaultModel;
+      return meta.defaultModel;
+    }
+    return clean;
   }
 
   function getProviderApiKey(pid) {
@@ -228,10 +276,12 @@
       out.push([clean, label || clean]);
     };
     meta.models.forEach(([id, lbl]) => add(id, lbl));
+    const disc = _loadDiscovered()[pid];
+    if (Array.isArray(disc)) {
+      disc.forEach((m) => { if (isChatCapableModelId(pid, m)) add(m, `${m}（線上偵測）`); });
+    }
     const curModel = getProviderModel(pid);
     if (curModel && !seen.has(curModel)) add(curModel, `${curModel}（自訂）`);
-    const disc = _loadDiscovered()[pid];
-    if (Array.isArray(disc)) disc.forEach((m) => add(m, `${m}（線上偵測）`));
     return out;
   }
 
@@ -304,7 +354,7 @@
       throw err;
     }
     if (!resp.ok) {
-      const err = new Error(`${label || 'AI'} 錯誤（HTTP ${resp.status}）：${(await resp.text().catch(() => '')).slice(0, 140)}`);
+      const err = new Error(formatProviderApiError(label || 'AI', resp.status, await resp.text().catch(() => '')));
       err.status = resp.status;
       throw err;
     }
@@ -337,7 +387,7 @@
       }),
     });
     if (!resp.ok) {
-      const err = new Error(`Claude 錯誤（HTTP ${resp.status}）：${(await resp.text().catch(() => '')).slice(0, 140)}`);
+      const err = new Error(formatProviderApiError('Claude', resp.status, await resp.text().catch(() => '')));
       err.status = resp.status;
       throw err;
     }
@@ -507,30 +557,37 @@
     let list = [];
     if (pid === 'gemini') {
       const r = await fetch(`${base}/v1beta/models?pageSize=200`, { headers: { 'x-goog-api-key': key } });
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      if (!r.ok) throw new Error(formatProviderApiError(meta.shortLabel, r.status, await r.text().catch(() => '')));
       const j = await r.json();
       list = (j.models || [])
         .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
         .map(m => String(m.name || '').replace(/^models\//, ''))
-        .filter(id => id && !/(embedding|imagen|veo|aqa|-tts|robotics)/i.test(id));
+        .filter(id => isChatCapableModelId('gemini', id));
     } else if (pid === 'claude') {
       const r = await fetch(`${base.replace(/\/v1$/, '')}/v1/models`, {
         headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
       });
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      if (!r.ok) throw new Error(formatProviderApiError(meta.shortLabel, r.status, await r.text().catch(() => '')));
       const j = await r.json();
-      list = (j.data || []).map(m => String(m.id || '')).filter(Boolean);
+      list = (j.data || []).map(m => String(m.id || '')).filter(id => isChatCapableModelId('claude', id));
     } else {
       const r = await fetch(`${base}/models`, { headers: { Authorization: `Bearer ${key}` } });
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      if (!r.ok) throw new Error(formatProviderApiError(meta.shortLabel, r.status, await r.text().catch(() => '')));
       const j = await r.json();
-      const rawIds = (j.data || []).map(m => String(m.id || '')).filter(Boolean);
-      list = pid === 'groq' ? rawIds.filter(id => !/whisper|tts|guard/i.test(id)) : rawIds;
+      list = (j.data || [])
+        .filter(m => {
+          if (pid === 'groq' && m?.active === false) return false;
+          if (pid === 'openrouter' && Array.isArray(m?.architecture?.output_modalities) && !m.architecture.output_modalities.includes('text')) return false;
+          return isChatCapableModelId(pid, String(m?.id || ''));
+        })
+        .map(m => String(m.id || ''));
     }
     const clean = Array.from(new Set(list.filter(id => MODEL_ID_RE.test(id)))).slice(0, 120);
     const cache = _loadDiscovered();
     cache[pid] = clean;
     _saveDiscovered(cache);
+    const st = _getState();
+    if (st[meta.modelField] && !isChatCapableModelId(pid, st[meta.modelField])) st[meta.modelField] = meta.defaultModel;
     return clean;
   }
 
@@ -676,7 +733,7 @@
 
   return {
     WEB_PROVIDERS, PROVIDER_ORDER, GROQ_STT_MODELS, STT_ENGINE_OPTIONS, ALL_KEY_FIELDS, ALL_KEY_STORAGE,
-    sanitizeModelId, stripReasoningThinkTags, getProviderMeta, getProviderBaseUrl, getProviderModel,
+    sanitizeModelId, isChatCapableModelId, formatProviderApiError, stripReasoningThinkTags, getProviderMeta, getProviderBaseUrl, getProviderModel,
     getProviderApiKey, hasAnyConfiguredAiKey, getActiveProviderModelLabel, getMergedModelsForProvider,
     streamOpenAiCompatibleChat, streamClaudeMessages, callActiveTextStream, transcribeAudioBestEffort,
     callActiveAudioStream, fetchOnlineModelsForProvider, populateWebProviderControls,

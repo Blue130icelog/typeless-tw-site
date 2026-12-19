@@ -54,7 +54,11 @@ async function callGeminiStream(parts, systemPrompt, onDelta, disableThinking = 
   let resp = await doFetch(useNoThink);
   if (!resp.ok && resp.status === 400 && useNoThink) resp = await doFetch(false);
   if (!resp.ok) {
-    const err = new Error(`Gemini API 錯誤（HTTP ${resp.status}）：${(await resp.text()).slice(0, 140)}`);
+    const rawErr = await resp.text().catch(() => '');
+    const msg = typeof formatProviderApiError === 'function'
+      ? formatProviderApiError('Gemini', resp.status, rawErr)
+      : `Gemini API 錯誤（HTTP ${resp.status}）：${rawErr.slice(0, 140)}`;
+    const err = new Error(msg);
     err.status = resp.status;
     throw err;
   }

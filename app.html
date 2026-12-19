@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://accounts.google.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; connect-src 'self' blob: data: https: wss://generativelanguage.googleapis.com wss://api.deepgram.com; img-src 'self' data: blob: https://*.googleusercontent.com; media-src 'self' data: blob: https://hapsing.ithuan.tw; frame-src https://accounts.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self';" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
-  <title>Typeless TW Web v3.1.0 — 跨平台 6 大 AI 供應商語音輸入、置頂靈動島、口譯與雲端提詞機</title>
+  <title>Typeless TW Web v3.1.1 — 跨平台 6 大 AI 供應商語音輸入、置頂靈動島、口譯與雲端提詞機</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="apple-touch-icon" href="./assets/icon-192.png" />
@@ -16,7 +16,7 @@
 </head>
 <body>
   <header class="header">
-    <h1>Typeless TW <span class="ver-pill">Web v3.1.0</span></h1>
+    <h1>Typeless TW <span class="ver-pill">Web v3.1.1</span></h1>
     <div class="header-actions">
       <button type="button" class="header-btn" onclick="openSpotlightSearch()">搜尋 <span class="kbd">Ctrl+K</span></button>
       <button type="button" class="header-btn" onclick="toggleWebPipIsland()" title="浮在 Word / HIS / LINE 最上層">置頂懸浮窗</button>
@@ -575,10 +575,10 @@
   <script src="audio-compressor-web.js?v=300"></script>
   <script src="app-vault-utils.js?v=310"></script>
   <script src="app-core.js?v=310"></script>
-  <script src="web-ai-providers.js?v=310"></script>
+  <script src="web-ai-providers.js?v=311"></script>
   <script src="web-coaches.js?v=310"></script>
   <script src="web-pip-island.js?v=300"></script>
-  <script src="voice-engine.js?v=310"></script>
+  <script src="voice-engine.js?v=311"></script>
   <script src="web-interpreter.js?v=300"></script>
   <script src="srt-engine.js?v=310"></script>
   <script src="cloud-sync.js?v=310"></script>
@@ -588,6 +588,6 @@
   <script src="web-med-catalog.js?v=300"></script>
   <script src="zhuyin-med-web.js?v=302"></script>
   <script src="web-pro-modules.js?v=310"></script>
-  <script>if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=310').then(function(r){if(r&&r.update)r.update();}).catch(function(){});});}</script>
+  <script>if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=311').then(function(r){if(r&&r.update)r.update();}).catch(function(){});});}</script>
 </body>
 </html>
