@@ -1,0 +1,146 @@
+{
+  "version": "1.1",
+  "description": "Windows (pytest) 與 Android (JUnit) 雙平台共用黃金測試向量，由 shared_spec/golden_vectors.json 單一來源同步，防止演算法漂移。",
+  "vocab_auto_learn": [
+    {
+      "id": "VAL-01",
+      "orig": "吃普拿藤的病人",
+      "edited": "吃普拿疼的病人",
+      "expected_pairs": [["普拿藤", "普拿疼"]]
+    },
+    {
+      "id": "VAL-02",
+      "orig": "請找王小名討論一下",
+      "edited": "請找王小明討論一下",
+      "expected_pairs": [["王小名", "王小明"]]
+    },
+    {
+      "id": "VAL-03",
+      "orig": "注意子癲前症的風險",
+      "edited": "注意子癇前症的風險",
+      "expected_pairs": [["子癲前症", "子癇前症"]]
+    },
+    {
+      "id": "VAL-04",
+      "orig": "建議開立 Metforman 500mg",
+      "edited": "建議開立 Metformin 500mg",
+      "expected_pairs": [["Metforman", "Metformin"]]
+    }
+  ],
+  "vocab_plausibility": [
+    {"wrong": "今天", "right": "明天", "expected": false},
+    {"wrong": "好", "right": "對", "expected": false},
+    {"wrong": "普拿藤", "right": "普拿疼", "expected": true},
+    {"wrong": "子癲前症", "right": "子癇前症", "expected": true}
+  ],
+  "hallucination_filter": [
+    {"id": "HAL-01", "raw": "謝謝觀看", "expect_empty": true},
+    {"id": "HAL-02", "raw": "字幕由 amara.org 社區提供", "expect_empty": true},
+    {"id": "HAL-03", "raw": "台灣繁體中文即時語音轉錄引擎", "expect_empty": true},
+    {"id": "HAL-04", "raw": "[[NO_SPEECH]]", "expect_empty": true},
+    {"id": "HAL-05", "raw": "今天下午三點要記得去接小孩放學。", "expect_empty": false}
+  ],
+  "shadowing_sentence_rechunk": [
+    {
+      "id": "SHAD-S01",
+      "cues": [
+        {
+          "index": 1,
+          "start_sec": 1.0,
+          "end_sec": 3.2,
+          "text": "Dr. Smith declared an",
+          "words": [
+            {"text": "Dr.", "start_sec": 1.0, "end_sec": 1.35},
+            {"text": "Smith", "start_sec": 1.35, "end_sec": 1.8},
+            {"text": "declared", "start_sec": 1.8, "end_sec": 2.35},
+            {"text": "an", "start_sec": 2.35, "end_sec": 3.2}
+          ]
+        },
+        {
+          "index": 2,
+          "start_sec": 3.25,
+          "end_sec": 5.25,
+          "text": "emergency. The U.S. responded.",
+          "words": [
+            {"text": "emergency.", "start_sec": 3.25, "end_sec": 3.95},
+            {"text": "The", "start_sec": 3.95, "end_sec": 4.3},
+            {"text": "U.S.", "start_sec": 4.3, "end_sec": 4.7},
+            {"text": "responded.", "start_sec": 4.7, "end_sec": 5.25}
+          ]
+        }
+      ],
+      "expected_texts": [
+        "Dr. Smith declared an emergency.",
+        "The U.S. responded."
+      ]
+    }
+  ],
+  "bilingual_glued_redistribute": [
+    {
+      "id": "GLUE-01",
+      "cues": [
+        {"index": 1, "start_sec": 0.0, "end_sec": 2.0, "text": "The essay titled", "secondary_text": "這篇文章的標題是，我們現在需要大膽行動。"},
+        {"index": 2, "start_sec": 2.0, "end_sec": 4.2, "text": "We need bold action now", "secondary_text": ""}
+      ],
+      "require_all_non_blank": true
+    }
+  ],
+  "tw_traditional_and_vocab": [
+    {
+      "id": "TW-01",
+      "raw": "这个软件在网络和电脑上都能离线识别头发和发现",
+      "must_contain": ["軟體", "網路", "電腦", "頭髮", "發現"],
+      "must_not_contain": ["软件", "网络", "电脑"]
+    },
+    {
+      "id": "TW-02",
+      "raw": "今 天 天 氣 真 好， 我們用 Python 和 TypeScript 寫程式。",
+      "cjk_expected": "今天天氣真好，我們用 Python 和 TypeScript 寫程式。"
+    },
+    {
+      "id": "TW-03",
+      "raw": "建議 20 週安排高層次超音波檢查，同時追蹤子癲前症與 nipt。",
+      "vocab": [
+        {"term": "高層次超音波", "aliases": "高層次"},
+        {"term": "子癇前症", "aliases": "子癲前症"},
+        {"term": "NIPT", "aliases": "nipt"}
+      ],
+      "expected": "建議 20 週安排高層次超音波檢查，同時追蹤子癇前症與 NIPT。"
+    },
+    {
+      "id": "TW-04",
+      "raw": "建議 20 週先做高層次檢查。",
+      "vocab": [
+        {"term": "高層次超音波", "aliases": "高層次"}
+      ],
+      "expected": "建議 20 週先做高層次超音波檢查。"
+    }
+  ],
+  "cloud_sync_merge": {
+    "full_vocab": ["藍醫師", "子癇前症", "高層次超音波", "NIPT", "Metformin", "Oxytocin"],
+    "expect_smart_empty_local_keeps_all": 6,
+    "expect_smart_empty_remote_keeps_all": 6,
+    "expect_smart_wipe_blocked": true,
+    "expect_union_only_rescues_all": 6
+  },
+  "pii_redactor": [
+    {
+      "id": "PII-01",
+      "raw": "病人姓名：王大明，身分證 A123456789，手機 0912-345-678，血壓 142/88 mmHg，懷孕 32 週。",
+      "must_contain": ["[PII_NAME]", "[PII_ID]", "[PII_PHONE]", "142/88 mmHg", "32 週"],
+      "must_not_contain": ["王大明", "A123456789", "0912-345-678"]
+    },
+    {
+      "id": "PII-02",
+      "raw": "居留證 A800000014，病歷號：M123456，檢驗代號 A111111111 正常。",
+      "must_contain": ["[PII_ID]", "[PII_MRN]", "A111111111"],
+      "must_not_contain": ["A800000014", "M123456"]
+    },
+    {
+      "id": "PII-03",
+      "raw": "生日：1990-05-12，Email: doc.test@example.com，建議兩週後追蹤。",
+      "must_contain": ["[PII_DOB]", "[PII_EMAIL]", "兩週後追蹤"],
+      "must_not_contain": ["1990-05-12", "doc.test@example.com"]
+    }
+  ]
+}

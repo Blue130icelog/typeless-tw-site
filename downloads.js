@@ -3,7 +3,9 @@
   'use strict';
 
   const SITE_BASE = 'https://blue130icelog.github.io/typeless-tw-site/';
-  const MANIFEST_ED25519_PUB_HEX = 'cb8278e32a55ab837b9c4c1091eac700b395e0df21cc56f489b7c5438e7500f1';
+  const MANIFEST_ED25519_PUB_HEX = (typeof window !== 'undefined' && window.SHARED_SPEC && window.SHARED_SPEC.MANIFEST_ED25519_PUBLIC_KEY)
+    ? String(window.SHARED_SPEC.MANIFEST_ED25519_PUBLIC_KEY).trim().toLowerCase()
+    : 'cb8278e32a55ab837b9c4c1091eac700b395e0df21cc56f489b7c5438e7500f1';
   const ED25519_SPKI_PREFIX_HEX = '302a300506032b6570032100';
   const ARCHIVE_PAGE_SIZE = 12;
 

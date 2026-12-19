@@ -381,8 +381,9 @@
     if (!_hasAi()) { st.textContent = '請先填入 API Key 以啟用深度 AI 編碼預測（上方已提供免金鑰離線快速匹配）。'; return; }
     st.textContent = 'AI 正在依據 2023 ICD-10-CM 與台灣健保碼進行預測...'; outBox.innerHTML = '';
     try {
+      const safeInp = (typeof window.redactClinicalPii === 'function') ? window.redactClinicalPii(inp).text : inp;
       const sys = '你是台灣資深臨床醫療編碼師，熟悉 2023 ICD-10-CM 與健保碼。嚴格只回傳 JSON：{"icd10":[{"code":"代碼","name":"繁中名稱"}],"nhi":[{"code":"代碼","name":"繁中項目"}]}。';
-      const raw = await _runText(inp, sys, () => {});
+      const raw = await _runText(safeInp, sys, () => {});
       const s = raw.indexOf('{'), e = raw.lastIndexOf('}');
       const obj = JSON.parse(s >= 0 && e > s ? raw.slice(s, e + 1) : raw);
       const icds = Array.isArray(obj.icd10) ? obj.icd10 : [], nhis = Array.isArray(obj.nhi) ? obj.nhi : [];
@@ -394,7 +395,7 @@
       st.textContent = '預測完成（僅供臨床編碼輔助參考，請由醫師最終確認）。';
       if ((icds.length || nhis.length) && typeof setWebMedCodeHistory === 'function') {
         const cur = JSON.parse(localStorage.getItem(MED_HIST_KEY) || '[]');
-        cur.unshift({ timestamp: new Date().toLocaleString('zh-TW', { hour12: false }), summary: inp.slice(0, 200), icd10: icds, nhi: nhis });
+        cur.unshift({ timestamp: new Date().toLocaleString('zh-TW', { hour12: false }), summary: safeInp.slice(0, 200), icd10: icds, nhi: nhis });
         setWebMedCodeHistory(cur.slice(0, 50));
       }
     } catch (err) { st.textContent = '編碼預測失敗：' + (err.message || err); }

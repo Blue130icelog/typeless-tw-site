@@ -440,3 +440,30 @@ test('WebAiProviders filters non-chat models, auto-heals saved TTS model, preser
   assert.ok(formatted.includes('API Key 驗證正常'));
   assert.ok(formatted.includes(fullUrl), `Expected full URL intact in: ${formatted}`);
 });
+
+test('shared_spec data & golden_vectors pii_redactor stay aligned with Windows and Android', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const { fileURLToPath } = require('node:url');
+  const testDir = path.dirname(fileURLToPath(import.meta.url));
+  const SHARED_SPEC = require('../shared-spec-data.js');
+  const { redactClinicalPii } = require('../web-pii-redactor.js');
+  const golden = JSON.parse(fs.readFileSync(path.join(testDir, 'golden_vectors.json'), 'utf8'));
+
+  assert.equal(SHARED_SPEC.EXPECTED_LANGUAGE_COUNT, 25);
+  assert.equal(SHARED_SPEC.LANGUAGES_META.length, 25);
+  assert.equal(SHARED_SPEC.PROVIDER_ORDER[0], 'gemini');
+  assert.equal(SHARED_SPEC.PROVIDER_ORDER[SHARED_SPEC.PROVIDER_ORDER.length - 1], 'deepseek');
+  assert.equal(SHARED_SPEC.TELEMETRY_DEFAULT_OPT_IN, false);
+  assert.match(SHARED_SPEC.MANIFEST_ED25519_PUBLIC_KEY, /^[0-9a-f]{64}$/);
+
+  for (const c of golden.pii_redactor) {
+    const res = redactClinicalPii(c.raw);
+    for (const req of c.must_contain) {
+      assert.ok(res.text.includes(req), `[${c.id}] missing ${req} in: ${res.text}`);
+    }
+    for (const ban of c.must_not_contain) {
+      assert.ok(!res.text.includes(ban), `[${c.id}] leaked ${ban} in: ${res.text}`);
+    }
+  }
+});
