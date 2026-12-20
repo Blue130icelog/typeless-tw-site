@@ -50,7 +50,7 @@
       <nav class="tabs" aria-label="主要導覽">
         <button type="button" class="tab-btn active" data-tab-id="voice" onclick="switchTab('voice', this)">語音輸入</button>
         <button type="button" class="tab-btn" data-tab-id="interp" onclick="switchTab('interp', this)">雙向口譯</button>
-        <button type="button" class="tab-btn" data-tab-id="zhuyin" onclick="switchTab('zhuyin', this)">查注音（離線）</button>
+        <button type="button" class="tab-btn" data-tab-id="zhuyin" onclick="switchTab('zhuyin', this)">查注音</button>
         <button type="button" class="tab-btn" data-tab-id="file" onclick="switchTab('file', this)">錄音檔／SRT</button>
         <button type="button" class="tab-btn" data-tab-id="prompter" onclick="switchTab('prompter', this)">雲端提詞機</button>
         <button type="button" class="tab-btn" data-tab-id="clip" onclick="switchTab('clip', this)">剪貼簿歷史</button>
@@ -67,7 +67,7 @@
             <div class="row">
               <select id="voiceMode" style="flex:1.2;min-width:155px;">
                 <option value="dictate">中英雙語語音輸入</option>
-                <option value="translate" id="optVoiceModeTranslate">語音即時翻譯（25 語）</option>
+                <option value="translate" id="optVoiceModeTranslate">語音即時翻譯</option>
                 <option value="edit">語音改寫／指令生成</option>
                 <option value="summary">重點條列摘要</option>
                 <option value="email">正式商務 Email</option>
@@ -260,9 +260,9 @@
               <button type="button" class="btn btn-sm btn-outline" onclick="resetPrompterPosition()">回到開頭</button>
               <label class="check-lbl"><input type="checkbox" id="chkPrompterVoiceFollow" checked onchange="onPrompterVoiceModeChanged()"> AI 語音跟讀</label>
               <select id="prompterVoiceEngine" style="width:auto;min-width:210px;" onchange="onPrompterEngineChanged(this.value)" aria-label="語音跟讀引擎">
-                <option value="auto">智慧雙軌（AI 優先 · 各瀏覽器通吃）</option>
-                <option value="ai_live">強制 AI 串流（豆包／各瀏覽器）</option>
-                <option value="browser_sr">純 0-Token（僅官方 Chrome）</option>
+                <option value="auto">智慧雙軌模式</option>
+                <option value="ai_live">強制 AI 雲端串流</option>
+                <option value="browser_sr">瀏覽器原生辨識</option>
               </select>
               <button type="button" class="btn btn-sm btn-outline" onclick="togglePrompterMirror()">鏡像翻轉</button>
               <button type="button" class="btn btn-sm btn-outline" onclick="adjustPrompterFont(-3)">A−</button>
@@ -436,7 +436,7 @@
               </div>
               <div style="flex:1.1;min-width:230px;">
                 <label class="hint" style="font-weight:700;display:block;margin-bottom:4px;">主力 AI 供應商</label>
-                <select id="aiEngineSelect" onchange="onWebProviderChanged(this.value)"><option value="gemini">Google Gemini（預設）</option></select>
+                <select id="aiEngineSelect" onchange="onWebProviderChanged(this.value)"><option value="gemini">Google Gemini</option></select>
                 <label id="modelSelectLabel" class="hint" style="font-weight:700;display:block;margin:8px 0 4px;">Gemini 模型與常青檔位</label>
                 <div id="modelTierBar" class="tier-capsule-bar" role="tablist" aria-label="AI 模型常青檔位">
                   <button type="button" id="btnTierFast" class="tier-pill" role="tab" aria-selected="false" onclick="onWebModelTierSelected('fast')" title="最低延遲、最省額度，自動對應最新輕量模型"><svg class="tier-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5h6.5L10 22l9.5-11.5h-6.5L13 2z"/></svg><span>極速省額度</span></button>
@@ -515,7 +515,7 @@
 
   <!-- Mobile 56dp 5-Tab Bottom Navigation + Toolbox Sheet -->
   <div id="mobileToolboxSheet" class="mobile-toolbox-sheet">
-    <button type="button" class="mob-tool-btn" onclick="switchTab('zhuyin')">查注音（離線）</button>
+    <button type="button" class="mob-tool-btn" onclick="switchTab('zhuyin')">查注音</button>
     <button type="button" class="mob-tool-btn" onclick="switchTab('file')">錄音檔／SRT</button>
     <button type="button" class="mob-tool-btn" onclick="switchTab('prompter')">雲端提詞機</button>
     <button type="button" class="mob-tool-btn" onclick="switchTab('clip')">剪貼簿歷史</button>
@@ -534,7 +534,7 @@
   <div id="rewriteModal" class="modal-backdrop" onclick="if(event.target===this)closeRewriteModal()">
     <div class="modal-card" style="max-width:560px;"><div class="ttw-modal-hdr"><h3>AI 再潤飾／自訂翻譯</h3><button type="button" class="chip-x" onclick="closeRewriteModal()">×</button></div>
       <textarea id="rwOrigText" style="min-height:76px;margin-bottom:10px;"></textarea>
-      <div class="row"><select id="rwActionSelect" style="flex:1;" onchange="syncRewriteLangRow()"><option value="translate">翻譯成指定語言（25 語／自訂）</option><option value="formal">更正式禮貌</option><option value="casual">更親切自然</option><option value="bullets">重點條列</option><option value="concise">精簡濃縮</option></select><button type="button" id="btnRwRun" class="btn btn-primary" onclick="runHistoryRewrite()">開始 AI 改寫</button></div>
+      <div class="row"><select id="rwActionSelect" style="flex:1;" onchange="syncRewriteLangRow()"><option value="translate">翻譯成指定語言</option><option value="formal">更正式禮貌</option><option value="casual">更親切自然</option><option value="bullets">重點條列</option><option value="concise">精簡濃縮</option></select><button type="button" id="btnRwRun" class="btn btn-primary" onclick="runHistoryRewrite()">開始 AI 改寫</button></div>
       <div id="rwLangRow" class="row"><select id="rwLangSelect" style="flex:1;"></select><input type="text" id="rwCustomLangInput" style="flex:1;" placeholder="或輸入任意語言" /></div>
       <div id="rwStatus" class="hint" style="margin-bottom:6px;"></div>
       <textarea id="rwResultText" style="min-height:110px;margin-bottom:10px;"></textarea>
