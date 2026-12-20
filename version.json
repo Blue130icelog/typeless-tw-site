@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-20T15:00:04+08:00",
+  "updated_at": "2026-12-20T17:22:45+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.38.0",
-    "notes": "雙擊免持鎖定快捷鍵修復（360ms/480ms 門檻優化、右／中鍵長短分流雙擊鎖定、左鍵先壓和弦支援、靈動島常駐狀態標題與提示音）；升級離線模型常青架構 2.0（Ed25519 簽章離線型錄與熱更新、上架 Breeze-ASR-25 / Breeze 2 3B / Qwen3.5 / FireRedASR2-CTC / Qwen3-ASR-0.6B / SenseVoice、llama-server 懶啟動常駐引擎並於閒置 5 分鐘自動卸載、AES-256-GCM 區網跨裝置共享模型秒傳、四重下載安全鎖與自訂 GGUF 匯入管理）。",
+    "version": "2.39.0",
+    "notes": "• 升級純離線全管線與顯卡硬體加速：透過 Win32 DXGI 精準探測獨立顯存與共用顯存，自動挑選 Whisper CUDA 12 / OpenBLAS 與 llama-server Vulkan 防爆顯存階梯加速（失敗自動降級 CPU）。\n• 全功能零外網純離線支援：AI 剪片、SRT 字幕（含靜音谷底切片與 GGUF 鎖時間軸精修）、影片跟讀（本機快取保護）、面對面雙向口譯、筆記彙整與詞庫推薦全面打通純離線模式。\n• 修正離線型錄跨平台 Schema 並通過 25 道零技術債永久自我審查閘門（含離線型錄防污染、雙平台純離線路由完整性、ARM64 .so 瘦身與 OpenCL 符號閉包驗證）。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.38.0/TypelessTW_Setup_v2.38.0.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.38.0/TypelessTW.exe",
-    "installer_sha256": "6ed7beaa9c6b9a3648d46a726d30e0fb096dd64df68983069afaad3b196c2234"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.39.0/TypelessTW_Setup_v2.39.0.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.39.0/TypelessTW.exe",
+    "installer_sha256": "1bc0ac8598aad95cb59578239ab4d7f8fc5b6c12745444a77dda84fbc00b0a5c"
   },
   "android": {
-    "version": "1.50.0",
-    "notes": "升級離線模型常青架構 2.0（Ed25519 簽章離線型錄熱更新、新增 FireRedASR2-CTC 與 Qwen3-ASR-0.6B 支援、客製深淺色離線模型管理中心、行動網路大檔下載確認、AES-256-GCM 區網加密模型秒傳與 SHA-256 原子切換）。",
+    "version": "1.51.0",
+    "notes": "• 升級高通 Snapdragon 硬體加速與 ARM64 本機 GGUF AI 潤飾守護引擎：支援 Hexagon NPU / Adreno GPU / 效能大核三階自動調度、5 分鐘閒置自動卸載與低記憶體自動回收。\n• Android 原生函式庫除錯符號精準瘦身（246.65 MiB → 29.22 MiB，節省 217.43 MiB 空間），並內建 16KB 頁對齊之非高通 libOpenCL.so 保底存根（完整覆蓋 35 個 OpenCL 符號與 5 組版本標籤），兼顧高通全速加速與非高通舊機相容啟動。\n• 上架 Breeze-ASR-25 台灣繁中 Whisper ONNX 模型並修復新世代模型錄音載入、重型模型串流自適應節流、「更新離線型錄」重複 addView 閃退與測試台離線 AI 潤飾；AI 剪片／SRT／影片跟讀／雙向口譯全面支援零外網純離線運作。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.38.0/TypelessTW_Android_v1.50.0.apk",
-    "apk_size": 20017399,
-    "apk_sha256": "e067d2241adba9fbde3feb3ce835a11201d6dc8d9dfedede11e6885d43ef32e1"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.39.0/TypelessTW_Android_v1.51.0.apk",
+    "apk_size": 39771963,
+    "apk_sha256": "80099f0ace9c9863151c3b6cca0bfe47d0612925d7d02872baec346ce4e9f14a"
   },
-  "signature_ed25519": "f4ddbd96af62fa7d1b17fb582fc8bdd707ba20a78eb2531e97febbbd968ef2363969179dcbf502f9cfebd98262e64a3e1ceed3ab7e0069ea1c789832a69b2b0a"
+  "signature_ed25519": "d4b2fb01583fd86ea5eac2e06645da0b902fc46b838964bcd70248a400784469756f88c564b11f5768e3520060591d296c0cfd7a18676573f1fae12a268f870a"
 }
