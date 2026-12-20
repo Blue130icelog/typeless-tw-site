@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-20T08:30:26+08:00",
+  "updated_at": "2026-12-20T09:36:45+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.157",
-    "notes": "Typeless TW Windows v2.37.157 零 Mixin 純組合架構里程碑版\n\n主要升級：\n1. 全面清零全專案 22 個歷史 Mixin（13 個 *_mixin.py 檔案與 9 個隱藏 class *Mixin 類別），重構為 100% 單一繼承宿主加上 QObject + weakref 零循環參照組合控制器。\n2. 新增獨立 src/_host_controller.py 與 src/settings_cloud_backup_controller.py，瘦身 settings_sync_media.py 與 overlay_painter.py，全專案破千行檔案維持 0 檔。\n3. 升級 scripts/check_strangler_guard.py 架構守門員，永久鎖定 AST 零 *Mixin 類別、PyInstaller 雙 .spec hiddenimports 完全同步與 controller/service 100% 覆蓋率。\n4. 通過完整 ruff、mypy（204 檔零豁免零錯誤）與 pytest 回歸驗證，所有既有功能、熱鍵、懸浮球、AI 剪片與影片跟讀體驗完全保留並更輕盈穩定。",
+    "version": "2.37.158",
+    "notes": "• 跨裝置配對升級：點擊「複製無線麥克風離線配對碼」即同步開啟 3 分鐘同區網 UDP 快速配對與雲端配對時間窗，同 Wi-Fi 手機點「貼上配對碼」免傳字即可自動秒連，並自動過濾 WSL／Hyper-V 虛擬網卡位址\n• 架構守門員升級：新增 Android 零原生彈窗與選單靜態自我審查防線，確保雙平台 100% 維持自訂深淺色高對比視覺規範",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.157/TypelessTW_Setup_v2.37.157.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.157/TypelessTW.exe",
-    "installer_sha256": "94af1ae62ffb42040ba7958ccc3f508ea4e08d3f719aa8c85cd5f3cd73b5b2a5"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.158/TypelessTW_Setup_v2.37.158.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.158/TypelessTW.exe",
+    "installer_sha256": "3a85fdbc82c1f7099586218ae0688d9d46a5404bd52fe1a4ca03cc67d5e1cf7e"
   },
   "android": {
-    "version": "1.49.287",
-    "notes": "Typeless TW Android v1.49.287 零 ui/*Ext.kt 分層架構里程碑版\n\n主要升級：\n1. 全面清零全專案 13 個歷史 ui/*Ext.kt 檔案（5 個 MainActivity*Ext.kt 與 8 個 VideoShadowing*Ext.kt），重構為 state/ 純邏輯控制器與獨立 ui/*Dialog、*Sheet、*Renderer、*Adapter、*WaveformView 模組。\n2. VideoShadowingActivity.kt 由 956 行瘦身至 592 行（保留 YtJsBridge 供 ProGuard 相容），所有協程 UI 更新皆加上 isFinishing / isDestroyed 安全守護。\n3. 升級跨平台 strangler guard，永久鎖定 0 個 ui/*Ext.kt、0 個 fun VideoShadowingActivity.* 擴充函式，與凍結既有分頁 DSL 棘輪上限。\n4. 通過完整單元測試與 Release Kotlin 離線編譯，持續維持 arm64-v8a 輕量化 APK 與 100% 客製深淺色 UI。",
+    "version": "1.49.288",
+    "notes": "• 全專案升級 100% 自訂深淺色彈窗與選單系統，修復「匯出全機完整備份」缺少確認選項與 Android 15 頂部狀態列時鐘重疊問題，並鎖死零原生 UI 自動化守門員\n• 無線 AI 麥克風待機面板全面改版：同步系統深淺色主題、移植語音鍵盤同款 60fps 動態聲波與呼吸／流光膠囊按鈕，並打通電腦「複製配對碼」→ 手機「貼上配對碼」同區網免傳字自動秒連",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.157/TypelessTW_Android_v1.49.287.apk",
-    "apk_size": 19952335,
-    "apk_sha256": "a7e9568c31a60af85dfd934f5b152958e49be96515e0dd843acc4c7418a22bc6"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.158/TypelessTW_Android_v1.49.288.apk",
+    "apk_size": 19965235,
+    "apk_sha256": "591a21febddf190f9c94acdc13d0589308960ef31d15eb93a7d581d87041af1b"
   },
-  "signature_ed25519": "22fec0a2b03467dcbe892b677f7098ede9dc94018790ec4c1d64e134fec790cc7d5ecb1414961583370e3961ee41a5b90dae91d8bab541404be929f89a13960f"
+  "signature_ed25519": "ed9053f540d66435216bc9d9475453cc538d0d6d6aa3dc4b47e9ee79f72a832e95dd598267e23e2a06511abf7a2a5d6f4d7be8fd8bc59eec4e300d69cdc80608"
 }
