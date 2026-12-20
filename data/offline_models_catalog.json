@@ -1,0 +1,656 @@
+{
+  "schema_version": 1,
+  "catalog_seq": 2026122001,
+  "catalog_url": "https://blue130icelog.github.io/typeless-tw-site/data/offline_models_catalog.json",
+  "catalog_raw_url": "https://raw.githubusercontent.com/Blue130icelog/typeless-tw-site/main/data/offline_models_catalog.json",
+  "runtimes": {
+    "whisper_cpp": {
+      "version": "v1.8.4",
+      "url": "https://github.com/ggml-org/whisper.cpp/releases/download/v1.8.4/whisper-bin-x64.zip",
+      "expected_bytes": 4078768,
+      "sha256": "74f973345cb52ef5ba3ec9e7e7af8e48cc8c71722d1528603b80588a11f82e3e"
+    },
+    "sherpa_onnx": {
+      "version": "v2.0.4",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-v2.0.4-win-x64-shared-MD-Release-no-tts.tar.bz2",
+      "expected_bytes": 27600878,
+      "sha256": "1499cb2ef70798fec2cd9061ef7d632b4cd437bb6505d253d19f8fa4156bba24"
+    },
+    "llama_cpp_cpu": {
+      "version": "b13526",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13526/llama-b13526-bin-win-cpu-x64.zip",
+      "expected_bytes": 27726376,
+      "sha256": "143ba3c139075cff930f65b2a8a042e4fdfbb1494df7d594e785d2d8a5477be2"
+    },
+    "llama_cpp_vulkan": {
+      "version": "b13526",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13526/llama-b13526-bin-win-vulkan-x64.zip",
+      "expected_bytes": 31107162,
+      "sha256": "c33bd0cfc352f926aed876feee6648c48e95ca96c06e4bf4a2d8024ff1ceeb61"
+    }
+  },
+  "win_asr": [
+    {
+      "id": "breeze_asr_25_q4_k",
+      "label": "Breeze-ASR-25 台灣繁中量化版 · 848 MB",
+      "tier": "recommended",
+      "backend": "whisper",
+      "size_desc": "848 MB",
+      "min_ram_gb": 6,
+      "status": "active",
+      "superseded_by": "",
+      "filename": "ggml-breeze-asr-25-q4_k.bin",
+      "files": [
+        {
+          "local_name": "ggml-breeze-asr-25-q4_k.bin",
+          "urls": [
+            "https://huggingface.co/alan314159/Breeze-ASR-25-whispercpp/resolve/main/ggml-model-q4_k.bin?download=true"
+          ],
+          "expected_bytes": 888932908,
+          "sha256": "b923ce32ff8fd9696576c883eec7c487e602e9ddde83a95c352a78dc2cab4f20"
+        }
+      ]
+    },
+    {
+      "id": "sense_voice_230m",
+      "label": "SenseVoice 五語輕量旗艦 · 226 MB",
+      "tier": "light",
+      "backend": "sherpa_sensevoice",
+      "size_desc": "226 MB",
+      "min_ram_gb": 4,
+      "status": "active",
+      "superseded_by": "",
+      "filename": "sense_voice_230m",
+      "files": [
+        {
+          "local_name": "model.int8.onnx",
+          "urls": [
+            "https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09/resolve/main/model.int8.onnx?download=true"
+          ],
+          "expected_bytes": 237115547,
+          "sha256": "12ca1a2ae7ecf3e0019ef2822307ee0b5cadc9196569e379b4c4026f8205276d"
+        },
+        {
+          "local_name": "tokens.txt",
+          "urls": [
+            "https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09/resolve/main/tokens.txt?download=true"
+          ],
+          "expected_bytes": 315894,
+          "sha256": ""
+        }
+      ]
+    },
+    {
+      "id": "firered_asr2_ctc_int8",
+      "label": "FireRedASR2 中英與方言 CTC 版 · 740 MB",
+      "tier": "recommended",
+      "backend": "sherpa_firered_ctc",
+      "size_desc": "740 MB",
+      "min_ram_gb": 6,
+      "status": "active",
+      "superseded_by": "",
+      "filename": "firered_asr2_ctc_int8",
+      "files": [
+        {
+          "local_name": "model.int8.onnx",
+          "urls": [
+            "https://huggingface.co/csukuangfj2/sherpa-onnx-fire-red-asr2-ctc-zh_en-int8-2026-02-25/resolve/main/model.int8.onnx?download=true"
+          ],
+          "expected_bytes": 775861420,
+          "sha256": "ca3dbabd82170110cc0b343c2890866d449984bc9cd92b9a18371ff80a81bb99"
+        },
+        {
+          "local_name": "tokens.txt",
+          "urls": [
+            "https://huggingface.co/csukuangfj2/sherpa-onnx-fire-red-asr2-ctc-zh_en-int8-2026-02-25/resolve/main/tokens.txt?download=true"
+          ],
+          "expected_bytes": 79172,
+          "sha256": ""
+        }
+      ]
+    },
+    {
+      "id": "qwen3_asr_0_6b_int8",
+      "label": "Qwen3-ASR 0.6B 多語旗艦版 · 940 MB",
+      "tier": "flagship",
+      "backend": "sherpa_qwen3_asr",
+      "size_desc": "940 MB",
+      "min_ram_gb": 8,
+      "status": "active",
+      "superseded_by": "",
+      "filename": "qwen3_asr_0_6b_int8",
+      "files": [
+        {
+          "local_name": "conv_frontend.onnx",
+          "urls": [
+            "https://huggingface.co/csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25/resolve/main/conv_frontend.onnx?download=true"
+          ],
+          "expected_bytes": 44148281,
+          "sha256": "d22dc4423e0940e49884e903d2ea2f7e5567c14fc1aed97e4e26d6b8f208ef9e"
+        },
+        {
+          "local_name": "encoder.int8.onnx",
+          "urls": [
+            "https://huggingface.co/csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25/resolve/main/encoder.int8.onnx?download=true"
+          ],
+          "expected_bytes": 182491662,
+          "sha256": "60748d3e6744a57c9c91e1b17424a6c2990567e8adceb0783940c03ed98fa9d9"
+        },
+        {
+          "local_name": "decoder.int8.onnx",
+          "urls": [
+            "https://huggingface.co/csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25/resolve/main/decoder.int8.onnx?download=true"
+          ],
+          "expected_bytes": 755914231,
+          "sha256": "4f6885be5959ae26af3089d38ee7972c5fafbeeb1cf8d5e76eab6d8b61ca5771"
+        },
+        {
+          "local_name": "tokenizer/vocab.json",
+          "urls": [
+            "https://huggingface.co/csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25/resolve/main/tokenizer/vocab.json?download=true"
+          ],
+          "expected_bytes": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        },
+        {
+          "local_name": "tokenizer/merges.txt",
+          "urls": [
+            "https://huggingface.co/csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25/resolve/main/tokenizer/merges.txt?download=true"
+          ],
+          "expected_bytes": 1671853,
+          "sha256": ""
+        },
+        {
+          "local_name": "tokenizer/tokenizer_config.json",
+          "urls": [
+            "https://huggingface.co/csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25/resolve/main/tokenizer/tokenizer_config.json?download=true"
+          ],
+          "expected_bytes": 12487,
+          "sha256": "4942d005604266809309cabc9f4e9cb89ce855d59b14681fdc0e1cc62ea26c4c"
+        }
+      ]
+    },
+    {
+      "id": "small_q5_1",
+      "label": "Whisper Small 量化版 · 190 MB",
+      "tier": "light",
+      "backend": "whisper",
+      "size_desc": "190 MB",
+      "min_ram_gb": 4,
+      "status": "active",
+      "superseded_by": "",
+      "filename": "ggml-small-q5_1.bin",
+      "files": [
+        {
+          "local_name": "ggml-small-q5_1.bin",
+          "urls": [
+            "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small-q5_1.bin?download=true"
+          ],
+          "expected_bytes": 190085487,
+          "sha256": "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb"
+        }
+      ]
+    },
+    {
+      "id": "base_q5_1",
+      "label": "Whisper Base 極速輕量版 · 60 MB",
+      "tier": "light",
+      "backend": "whisper",
+      "size_desc": "60 MB",
+      "min_ram_gb": 4,
+      "status": "active",
+      "superseded_by": "",
+      "filename": "ggml-base-q5_1.bin",
+      "files": [
+        {
+          "local_name": "ggml-base-q5_1.bin",
+          "urls": [
+            "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base-q5_1.bin?download=true"
+          ],
+          "expected_bytes": 59707625,
+          "sha256": "422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898"
+        }
+      ]
+    },
+    {
+      "id": "large_v3_turbo_q5_0",
+      "label": "Whisper Large-v3-Turbo 舊版 · 574 MB",
+      "tier": "recommended",
+      "backend": "whisper",
+      "size_desc": "574 MB",
+      "min_ram_gb": 6,
+      "status": "superseded",
+      "superseded_by": "breeze_asr_25_q4_k",
+      "filename": "ggml-large-v3-turbo-q5_0.bin",
+      "files": [
+        {
+          "local_name": "ggml-large-v3-turbo-q5_0.bin",
+          "urls": [
+            "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin?download=true"
+          ],
+          "expected_bytes": 574041195,
+          "sha256": "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2"
+        }
+      ]
+    },
+    {
+      "id": "cohere_transcribe_14lang_int8",
+      "label": "Cohere Transcribe 14語舊版 · 2.89 GB",
+      "tier": "flagship",
+      "backend": "sherpa_cohere",
+      "size_desc": "2.89 GB",
+      "min_ram_gb": 16,
+      "status": "superseded",
+      "superseded_by": "qwen3_asr_0_6b_int8",
+      "filename": "cohere_transcribe_14lang_int8",
+      "files": [
+        {
+          "local_name": "encoder.int8.onnx",
+          "urls": [
+            "https://huggingface.co/csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01/resolve/main/encoder.int8.onnx?download=true"
+          ],
+          "expected_bytes": 3090822,
+          "sha256": "cf704f8cfa90e3f0a76f9ffc05998bdf00ba9ae983192c14a85a3a5eb008b367"
+        },
+        {
+          "local_name": "encoder.int8.onnx.data",
+          "urls": [
+            "https://huggingface.co/csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01/resolve/main/encoder.int8.onnx.data?download=true"
+          ],
+          "expected_bytes": 2731503072,
+          "sha256": "bcf1b7148c8518ae52df1ad2d2fc2b4e89261ea23e6c874eef1d9f55bcbaa4a3"
+        },
+        {
+          "local_name": "decoder.int8.onnx",
+          "urls": [
+            "https://huggingface.co/csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01/resolve/main/decoder.int8.onnx?download=true"
+          ],
+          "expected_bytes": 153250705,
+          "sha256": "8372ca6c8ff4db8b916ca3592f5c757a715e691b9edec751ba19b29fc854baf9"
+        },
+        {
+          "local_name": "tokens.txt",
+          "urls": [
+            "https://huggingface.co/csukuangfj2/sherpa-onnx-cohere-transcribe-14-lang-int8-2026-04-01/resolve/main/tokens.txt?download=true"
+          ],
+          "expected_bytes": 207437,
+          "sha256": ""
+        }
+      ]
+    }
+  ],
+  "win_llm": [
+    {
+      "id": "qwen35_0_8b_q4",
+      "label": "Qwen3.5-0.8B 輕量極速版 · 508 MB",
+      "tier": "light",
+      "size_desc": "508 MB",
+      "filename": "Qwen3.5-0.8B-Q4_K_M.gguf",
+      "prompt_format": "chatml",
+      "strip_think_tags": true,
+      "min_runtime_version": "b13526",
+      "min_ram_gb": 4,
+      "status": "active",
+      "superseded_by": "",
+      "description": "適合 8GB 記憶體輕薄筆電，低延遲去贅詞、補標點與繁體中文潤飾。",
+      "files": [
+        {
+          "local_name": "Qwen3.5-0.8B-Q4_K_M.gguf",
+          "urls": [
+            "https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/resolve/main/Qwen3.5-0.8B-Q4_K_M.gguf?download=true"
+          ],
+          "expected_bytes": 532517120,
+          "sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517"
+        }
+      ]
+    },
+    {
+      "id": "qwen35_2b_q4",
+      "label": "Qwen3.5-2B 推薦均衡版 · 1.22 GB",
+      "tier": "recommended",
+      "size_desc": "1.22 GB",
+      "filename": "Qwen3.5-2B-Q4_K_M.gguf",
+      "prompt_format": "chatml",
+      "strip_think_tags": true,
+      "min_runtime_version": "b13526",
+      "min_ram_gb": 8,
+      "status": "active",
+      "superseded_by": "",
+      "description": "新一代混合架構均衡主力，搭配常駐引擎單句潤飾僅需數百毫秒。",
+      "files": [
+        {
+          "local_name": "Qwen3.5-2B-Q4_K_M.gguf",
+          "urls": [
+            "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/main/Qwen3.5-2B-Q4_K_M.gguf?download=true"
+          ],
+          "expected_bytes": 1280835840,
+          "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223"
+        }
+      ]
+    },
+    {
+      "id": "breeze2_3b_q4",
+      "label": "Breeze 2 3B 台灣繁中特化版 · 2.09 GB",
+      "tier": "recommended",
+      "size_desc": "2.09 GB",
+      "filename": "Llama-Breeze2-3B-Instruct-Text.Q4_K_M.gguf",
+      "prompt_format": "llama3",
+      "strip_think_tags": false,
+      "min_runtime_version": "b12843",
+      "min_ram_gb": 8,
+      "status": "active",
+      "superseded_by": "",
+      "description": "聯發科研究院台灣繁體中文特化模型，書面潤飾語氣最貼近台灣慣用語。",
+      "files": [
+        {
+          "local_name": "Llama-Breeze2-3B-Instruct-Text.Q4_K_M.gguf",
+          "urls": [
+            "https://huggingface.co/mradermacher/Llama-Breeze2-3B-Instruct-Text-GGUF/resolve/main/Llama-Breeze2-3B-Instruct-Text.Q4_K_M.gguf?download=true"
+          ],
+          "expected_bytes": 2241004032,
+          "sha256": "c6cc86eea1084ddc03b682f2c966a7a8fa8c03375178d2902c4e6cb560d073d4"
+        }
+      ]
+    },
+    {
+      "id": "qwen35_4b_q4",
+      "label": "Qwen3.5-4B 旗艦精修版 · 2.55 GB",
+      "tier": "flagship",
+      "size_desc": "2.55 GB",
+      "filename": "Qwen3.5-4B-Q4_K_M.gguf",
+      "prompt_format": "chatml",
+      "strip_think_tags": true,
+      "min_runtime_version": "b13526",
+      "min_ram_gb": 16,
+      "status": "active",
+      "superseded_by": "",
+      "description": "適合 16GB 以上記憶體或 Vulkan 獨顯電腦，專業術語與長句改寫精度最佳。",
+      "files": [
+        {
+          "local_name": "Qwen3.5-4B-Q4_K_M.gguf",
+          "urls": [
+            "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf?download=true"
+          ],
+          "expected_bytes": 2740937888,
+          "sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4"
+        }
+      ]
+    },
+    {
+      "id": "qwen25_1_5b_q4",
+      "label": "Qwen2.5-1.5B 舊版 · 940 MB",
+      "tier": "light",
+      "size_desc": "940 MB",
+      "filename": "Qwen2.5-1.5B-Instruct-Q4_K_M.gguf",
+      "prompt_format": "chatml",
+      "strip_think_tags": false,
+      "min_runtime_version": "b12843",
+      "min_ram_gb": 6,
+      "status": "superseded",
+      "superseded_by": "qwen35_2b_q4",
+      "description": "舊版相容模型，已安裝者可繼續使用，建議升級至 Qwen3.5-2B。",
+      "files": [
+        {
+          "local_name": "Qwen2.5-1.5B-Instruct-Q4_K_M.gguf",
+          "urls": [
+            "https://huggingface.co/bartowski/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/Qwen2.5-1.5B-Instruct-Q4_K_M.gguf?download=true"
+          ],
+          "expected_bytes": 986048768,
+          "sha256": "1adf0b11065d8ad2e8123ea110d1ec956dab4ab038eab665614adba04b6c3370"
+        }
+      ]
+    },
+    {
+      "id": "qwen25_3b_q4",
+      "label": "Qwen2.5-3B 舊版 · 1.80 GB",
+      "tier": "recommended",
+      "size_desc": "1.80 GB",
+      "filename": "Qwen2.5-3B-Instruct-Q4_K_M.gguf",
+      "prompt_format": "chatml",
+      "strip_think_tags": false,
+      "min_runtime_version": "b12843",
+      "min_ram_gb": 8,
+      "status": "superseded",
+      "superseded_by": "breeze2_3b_q4",
+      "description": "舊版相容模型，已安裝者可繼續使用，建議升級至 Breeze 2 3B。",
+      "files": [
+        {
+          "local_name": "Qwen2.5-3B-Instruct-Q4_K_M.gguf",
+          "urls": [
+            "https://huggingface.co/bartowski/Qwen2.5-3B-Instruct-GGUF/resolve/main/Qwen2.5-3B-Instruct-Q4_K_M.gguf?download=true"
+          ],
+          "expected_bytes": 1929903264,
+          "sha256": "9c9f56a391a3abbd5b89d0245bf6106081bcc3173119d4229235dd9d23253f94"
+        }
+      ]
+    }
+  ],
+  "android_asr": [
+    {
+      "id": "sense_voice_230m",
+      "label": "SenseVoice 五語旗艦版 · 226 MB",
+      "kind": "OFFLINE_SENSE_VOICE",
+      "size_desc": "226 MB",
+      "min_android_version_code": 400,
+      "min_ram_gb": 4,
+      "status": "active",
+      "superseded_by": "",
+      "files": [
+        {
+          "remote_name": "model.int8.onnx",
+          "local_name": "model.onnx",
+          "urls": [
+            "https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09/resolve/main/model.int8.onnx?download=true"
+          ],
+          "expected_bytes": 237115547,
+          "sha256": "12ca1a2ae7ecf3e0019ef2822307ee0b5cadc9196569e379b4c4026f8205276d"
+        },
+        {
+          "remote_name": "tokens.txt",
+          "local_name": "tokens.txt",
+          "urls": [
+            "https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2025-09-09/resolve/main/tokens.txt?download=true"
+          ],
+          "expected_bytes": 315894,
+          "sha256": ""
+        }
+      ]
+    },
+    {
+      "id": "firered_asr2_ctc_int8",
+      "label": "FireRedASR2 中英與方言 CTC 版 · 740 MB",
+      "kind": "OFFLINE_FIRERED_CTC",
+      "size_desc": "740 MB",
+      "min_android_version_code": 440,
+      "min_ram_gb": 6,
+      "status": "active",
+      "superseded_by": "",
+      "files": [
+        {
+          "remote_name": "model.int8.onnx",
+          "local_name": "model.int8.onnx",
+          "urls": [
+            "https://huggingface.co/csukuangfj2/sherpa-onnx-fire-red-asr2-ctc-zh_en-int8-2026-02-25/resolve/main/model.int8.onnx?download=true"
+          ],
+          "expected_bytes": 775861420,
+          "sha256": "ca3dbabd82170110cc0b343c2890866d449984bc9cd92b9a18371ff80a81bb99"
+        },
+        {
+          "remote_name": "tokens.txt",
+          "local_name": "tokens.txt",
+          "urls": [
+            "https://huggingface.co/csukuangfj2/sherpa-onnx-fire-red-asr2-ctc-zh_en-int8-2026-02-25/resolve/main/tokens.txt?download=true"
+          ],
+          "expected_bytes": 79172,
+          "sha256": ""
+        }
+      ]
+    },
+    {
+      "id": "qwen3_asr_0_6b_int8",
+      "label": "Qwen3-ASR 0.6B 多語旗艦版 · 940 MB",
+      "kind": "OFFLINE_QWEN3_ASR",
+      "size_desc": "940 MB",
+      "min_android_version_code": 440,
+      "min_ram_gb": 8,
+      "status": "active",
+      "superseded_by": "",
+      "files": [
+        {
+          "remote_name": "conv_frontend.onnx",
+          "local_name": "conv_frontend.onnx",
+          "urls": [
+            "https://huggingface.co/csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25/resolve/main/conv_frontend.onnx?download=true"
+          ],
+          "expected_bytes": 44148281,
+          "sha256": "d22dc4423e0940e49884e903d2ea2f7e5567c14fc1aed97e4e26d6b8f208ef9e"
+        },
+        {
+          "remote_name": "encoder.int8.onnx",
+          "local_name": "encoder.int8.onnx",
+          "urls": [
+            "https://huggingface.co/csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25/resolve/main/encoder.int8.onnx?download=true"
+          ],
+          "expected_bytes": 182491662,
+          "sha256": "60748d3e6744a57c9c91e1b17424a6c2990567e8adceb0783940c03ed98fa9d9"
+        },
+        {
+          "remote_name": "decoder.int8.onnx",
+          "local_name": "decoder.int8.onnx",
+          "urls": [
+            "https://huggingface.co/csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25/resolve/main/decoder.int8.onnx?download=true"
+          ],
+          "expected_bytes": 755914231,
+          "sha256": "4f6885be5959ae26af3089d38ee7972c5fafbeeb1cf8d5e76eab6d8b61ca5771"
+        },
+        {
+          "remote_name": "tokenizer/vocab.json",
+          "local_name": "tokenizer/vocab.json",
+          "urls": [
+            "https://huggingface.co/csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25/resolve/main/tokenizer/vocab.json?download=true"
+          ],
+          "expected_bytes": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        },
+        {
+          "remote_name": "tokenizer/merges.txt",
+          "local_name": "tokenizer/merges.txt",
+          "urls": [
+            "https://huggingface.co/csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25/resolve/main/tokenizer/merges.txt?download=true"
+          ],
+          "expected_bytes": 1671853,
+          "sha256": ""
+        },
+        {
+          "remote_name": "tokenizer/tokenizer_config.json",
+          "local_name": "tokenizer/tokenizer_config.json",
+          "urls": [
+            "https://huggingface.co/csukuangfj2/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25/resolve/main/tokenizer/tokenizer_config.json?download=true"
+          ],
+          "expected_bytes": 12487,
+          "sha256": "4942d005604266809309cabc9f4e9cb89ce855d59b14681fdc0e1cc62ea26c4c"
+        }
+      ]
+    },
+    {
+      "id": "paraformer_bilingual_226m",
+      "label": "Paraformer 中英雙語串流旗艦 · 226 MB",
+      "kind": "ONLINE_PARAFORMER",
+      "size_desc": "226 MB",
+      "min_android_version_code": 400,
+      "min_ram_gb": 4,
+      "status": "active",
+      "superseded_by": "",
+      "files": [
+        {
+          "remote_name": "encoder.int8.onnx",
+          "local_name": "encoder.onnx",
+          "urls": [
+            "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-paraformer-bilingual-zh-en/resolve/main/encoder.int8.onnx?download=true"
+          ],
+          "expected_bytes": 165462184,
+          "sha256": "81a70226a8934e6ed92aa1d4fc486b428b5398e2f2619ed4897b7294cab90e9a"
+        },
+        {
+          "remote_name": "decoder.int8.onnx",
+          "local_name": "decoder.onnx",
+          "urls": [
+            "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-paraformer-bilingual-zh-en/resolve/main/decoder.int8.onnx?download=true"
+          ],
+          "expected_bytes": 71664561,
+          "sha256": "f3cca9f77bb9d93c8fcbfb63ae617b6b1ee96818df3aa3b151c40658fe38594f"
+        },
+        {
+          "remote_name": "tokens.txt",
+          "local_name": "tokens.txt",
+          "urls": [
+            "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-paraformer-bilingual-zh-en/resolve/main/tokens.txt?download=true"
+          ],
+          "expected_bytes": 75756,
+          "sha256": ""
+        }
+      ]
+    },
+    {
+      "id": "zipformer_bilingual_190m",
+      "label": "Zipformer 中英雙語舊版 · 189 MB",
+      "kind": "ONLINE_TRANSDUCER",
+      "size_desc": "189 MB",
+      "min_android_version_code": 400,
+      "min_ram_gb": 4,
+      "status": "superseded",
+      "superseded_by": "firered_asr2_ctc_int8",
+      "files": [
+        {
+          "remote_name": "encoder-epoch-99-avg-1.int8.onnx",
+          "local_name": "encoder.onnx",
+          "urls": [
+            "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20/resolve/main/encoder-epoch-99-avg-1.int8.onnx?download=true"
+          ],
+          "expected_bytes": 181895032,
+          "sha256": "8fa764187a261844f859d7143ebaa563af5d10adfece4c18a8f414c88cba2a9b"
+        },
+        {
+          "remote_name": "decoder-epoch-99-avg-1.int8.onnx",
+          "local_name": "decoder.onnx",
+          "urls": [
+            "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20/resolve/main/decoder-epoch-99-avg-1.int8.onnx?download=true"
+          ],
+          "expected_bytes": 13091040,
+          "sha256": "1a70c593d71e53f023f5f55b0b4cfff5055abb786ee3992e5f63dc2e273cc4fa"
+        },
+        {
+          "remote_name": "joiner-epoch-99-avg-1.int8.onnx",
+          "local_name": "joiner.onnx",
+          "urls": [
+            "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20/resolve/main/joiner-epoch-99-avg-1.int8.onnx?download=true"
+          ],
+          "expected_bytes": 3228404,
+          "sha256": "1ed689c5ed19dbaa725d9d191bb4822b5f4855a39e1ffd28cbc1f340d25b2ee0"
+        },
+        {
+          "remote_name": "tokens.txt",
+          "local_name": "tokens.txt",
+          "urls": [
+            "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20/resolve/main/tokens.txt?download=true"
+          ],
+          "expected_bytes": 56317,
+          "sha256": ""
+        }
+      ]
+    },
+    {
+      "id": "zh_multi_76m",
+      "label": "Zipformer 中文多域輕量版 · 76 MB",
+      "kind": "ONLINE_TRANSDUCER",
+      "size_desc": "76 MB",
+      "min_android_version_code": 400,
+      "min_ram_gb": 3,
+      "status": "active",
+      "superseded_by": "",
+      "files": []
+    }
+  ],
+  "updated_at": "2026-12-20T14:30:48+08:00",
+  "signature_ed25519": "68bd4e09a099a0b84830d76cf7c3b8e31b5eaed9887b767ea45ee4005cb725a70c5f28a1f4a351ecc3bd11e83248aec550f5ee15965290a4b910395beed63f0e"
+}

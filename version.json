@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-20T13:47:15+08:00",
+  "updated_at": "2026-12-20T15:00:04+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.161",
-    "notes": "1. 全新滑鼠與四鍵軌跡球 V3 快捷鍵引擎：內建「四鍵軌跡球配置」（上方同按滑鼠中鍵 + 第四鍵、左側同按滑鼠左鍵 + 中鍵）與「多鍵滑鼠配置」快速範本，支援 50 毫秒雙鍵和弦防誤觸緩衝、單手空閒右鍵即刻取消、按住加連按兩下免持鎖定混合模式、四向推球即時切換翻譯／改寫，以及 4K 高 DPI 螢幕位移自動縮放。\n2. 設定頁新增零額度「即時試按感應區」與撞鍵一鍵互換，並優化「錄製快捷鍵」深淺色高對比介面與取消按鈕；完全相容 KensingtonWorks、Konnect 與 Logi Options+ 原廠改鍵且全螢幕獨佔遊戲自動避讓。\n3. 修正系統匣與懸浮球右鍵選單「AI 模型」子選單打勾後文字未靠左垂直對齊問題，並建立選單勾選對齊靜態 AST 與離線像素雙重自我審查機制。",
+    "version": "2.38.0",
+    "notes": "雙擊免持鎖定快捷鍵修復（360ms/480ms 門檻優化、右／中鍵長短分流雙擊鎖定、左鍵先壓和弦支援、靈動島常駐狀態標題與提示音）；升級離線模型常青架構 2.0（Ed25519 簽章離線型錄與熱更新、上架 Breeze-ASR-25 / Breeze 2 3B / Qwen3.5 / FireRedASR2-CTC / Qwen3-ASR-0.6B / SenseVoice、llama-server 懶啟動常駐引擎並於閒置 5 分鐘自動卸載、AES-256-GCM 區網跨裝置共享模型秒傳、四重下載安全鎖與自訂 GGUF 匯入管理）。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.161/TypelessTW_Setup_v2.37.161.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.161/TypelessTW.exe",
-    "installer_sha256": "2fe2f1c082a7fdc27ef29199eb4ec292ebb2ecd8808bb4703499d7e506693b96"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.38.0/TypelessTW_Setup_v2.38.0.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.38.0/TypelessTW.exe",
+    "installer_sha256": "6ed7beaa9c6b9a3648d46a726d30e0fb096dd64df68983069afaad3b196c2234"
   },
   "android": {
-    "version": "1.49.291",
-    "notes": "1. 同步雙平台介面文案正式度與簡潔度規範，統一按鈕、卡片標題與 AI 剪片標點選單用語。\n2. 與 Windows v2.37.161 同步雲端設定欄位（本機滑鼠與軌跡球硬體快捷鍵偏好獨立保存，跨機同步互不干擾）。",
+    "version": "1.50.0",
+    "notes": "升級離線模型常青架構 2.0（Ed25519 簽章離線型錄熱更新、新增 FireRedASR2-CTC 與 Qwen3-ASR-0.6B 支援、客製深淺色離線模型管理中心、行動網路大檔下載確認、AES-256-GCM 區網加密模型秒傳與 SHA-256 原子切換）。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.161/TypelessTW_Android_v1.49.291.apk",
-    "apk_size": 19997787,
-    "apk_sha256": "01cf0dcd64ccab7cba2e1ee54b80afcfe61a5a8f6138aa930f41f19ad3bd4da4"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.38.0/TypelessTW_Android_v1.50.0.apk",
+    "apk_size": 20017399,
+    "apk_sha256": "e067d2241adba9fbde3feb3ce835a11201d6dc8d9dfedede11e6885d43ef32e1"
   },
-  "signature_ed25519": "adeba3735889a98dd8a56146f51a5e63c1f0d84d04d28ea0d3f75e13aafd848a6467679f467a6b88e58f1c2538a31d9c94f13800e5d145e1085dd02afa68bf0a"
+  "signature_ed25519": "f4ddbd96af62fa7d1b17fb582fc8bdd707ba20a78eb2531e97febbbd968ef2363969179dcbf502f9cfebd98262e64a3e1ceed3ab7e0069ea1c789832a69b2b0a"
 }
