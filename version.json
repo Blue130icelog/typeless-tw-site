@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-20T22:39:00+08:00",
+  "updated_at": "2026-12-20T23:44:20+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.40.2",
-    "notes": "• 徹底根治 Windows 64 位元背景靜默閃退（0xC0000005）：全專案清零未定型 ctypes.windll 共享單例，改由統一 64 位元安全封裝層宣告完整 HANDLE／HWND／HGLOBAL／c_void_p 簽章，修復外部軟體按 Ctrl+C 觸發剪貼簿監聽與 250ms 全螢幕偵測之指標截斷崩潰\n• UI Automation 升級為單一常駐 MTA 專用背景執行緒（含 0.45 秒有界逾時與防堆積背壓），根絕短命執行緒 STA COM 洩漏與跨執行緒 GC 崩潰；同步修復無線麥克風背景執行緒主執行緒派發、熱鍵 Hook 重建競態與 64 位元 ctypes 永久靜態防線",
+    "version": "2.41.0",
+    "notes": "• 全新 v3.0 設定視窗資訊架構：依聲音物理流水線重整為「收音與麥克風 → AI 與離線模型 → 潤稿、翻譯與專業 → 快捷鍵與懸浮球」4 核心頁 ＋ 4 資料系統頁 ＋ 預設收合專業工具箱，每頁精簡高留白免長捲軸\n• 新增頂部「4 節點互動語音管線狀態總覽列」、內嵌「60fps 麥克風即時試音電平條」與「智慧混合／純本機離線／純雲端 AI」三態分段切換器\n• 全面升級為「設定變更即時自動套用 ＋ 一鍵復原上一步（Undo）」，並於隱私與系統頁補齊「以系統管理員身分執行」開關、獨立系統健檢入口與保留金鑰詞庫的「還原預設偏好設定」\n• Ctrl+K 搜尋支援口語排障症狀（如「貼不進去」、「沒聲音」、「太小聲」、「手機」、「管理員」）秒跳定位並脈衝高亮",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.40.2/TypelessTW_Setup_v2.40.2.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.40.2/TypelessTW.exe",
-    "installer_sha256": "d08eb6418575fc82091bbf3ac0275b984e9eab7c120785c4df15fd94891a347d"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.41.0/TypelessTW_Setup_v2.41.0.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.41.0/TypelessTW.exe",
+    "installer_sha256": "167027ea87298fa218061eacee736418ebd498da45f74432f230dce888238225"
   },
   "android": {
     "version": "1.52.1",
@@ -18,5 +18,5 @@
     "apk_size": 39780207,
     "apk_sha256": "a90e668c151bdcbe671f01efa6d9d9fb2d0fa2867a9c6ab041ec49c256429370"
   },
-  "signature_ed25519": "a68529b1b3260c6ba191efc419bd3df796f93ab2a896e1dc002f12c45a1c15111e77c726085397fc615681b9f7a816e5403625643b83e34667e4287b6115d90f"
+  "signature_ed25519": "c300fa084b69aca30a1c7a814eff9a5b74385a95e56ec0f81c522ff22c3a5c46c5d87a4db9d82d849214288204b37d554c29fdb9ed1f68fe78afbded40f45104"
 }
