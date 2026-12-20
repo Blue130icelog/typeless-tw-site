@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-20T20:12:19+08:00",
+  "updated_at": "2026-12-20T21:57:07+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.40.0",
-    "notes": "• 修復雙顯卡筆電獨立顯卡（如 NVIDIA RTX 4090）被內顯共用記憶體蓋過問題：改採獨立顯存優先分級、llama-server 鎖定獨顯裝置、新增「啟用 CUDA 獨顯加速」一鍵升級與錄音按鍵零阻塞預熱\n• 離線語音與本機 AI 潤飾全面導入三層自訂詞庫：支援字碼頁安全熱詞提示、KV 快取靜態系統提示詞＋動態 Top-40 相關詞條檢索，以及中英數混合詞與台灣口音注音同音確定性校正\n• 精簡快捷鍵觸發模式為「按住說話」與「按一下切換錄音」（舊設定自動無痛遷移），並修復區域網路中繼埠號重疊問題",
+    "version": "2.40.1",
+    "notes": "• 強化影片跟讀跨執行緒防閃退保護：背景雲端同步與延遲回呼全面補齊元件存活檢查，杜絕關閉視窗瞬間誤觸 C++ 物件\n• 最佳化離線黑盒子診斷報告：原生閃退改為優先保留頂部崩潰執行緒關鍵堆疊，並修正管理員提權與單實例啟動重複寫入啟動紀錄問題\n• 離線型錄新增可下載性防呆過濾，未具備有效 HTTPS 下載檔的模型不顯示於畫面",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.40.0/TypelessTW_Setup_v2.40.0.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.40.0/TypelessTW.exe",
-    "installer_sha256": "585c7a19b0e7c308f0b0c58d0e9507dda660d169db11f62cf632d80441dd6a91"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.40.1/TypelessTW_Setup_v2.40.1.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.40.1/TypelessTW.exe",
+    "installer_sha256": "e5805ea46960dfa0cf005159317ec1f113d3735a9146d164a29f47dc1d49a278"
   },
   "android": {
-    "version": "1.52.0",
-    "notes": "• 工作台場景模式全面連動懸浮球快捷選單與設定頁：依「完整工作台／日常辦公／醫療臨床／影音創作」自動顯隱「懸浮提詞、AI 剪片、影片跟讀」與「ICD 碼／健保碼」，並自動整理對稱排版\n• 離線語音（Qwen3-ASR／Zipformer／Breeze-ASR-25）與本機 GGUF 潤飾全面導入三層自訂詞庫：支援動態熱詞、詞庫指紋快取、中英數混合詞與台灣口音注音同音校正，並於按下錄音瞬間背景預熱常駐模型\n• 最佳化設定頁離線模型卡片按鈕命名為「管理離線模型」並統一三顆操作按鈕高度與對稱間距",
+    "version": "1.52.1",
+    "notes": "• 精簡手機端離線模型為極致流暢陣容：語音辨識聚焦 SenseVoice (226 MB)、Paraformer 雙語串流 (226 MB) 與超輕量中文 (25 MB)，本機潤飾聚焦 Qwen3.5-0.8B (508 MB)，移除手機跑不動的大型模型與不可下載項目\n• 新增手機實體記憶體自動偵測過濾，依裝置 RAM 自動隱藏過重模型，同時為先前已下載舊大型模型的裝置保留一鍵刪除釋放空間退路",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.40.0/TypelessTW_Android_v1.52.0.apk",
-    "apk_size": 39781495,
-    "apk_sha256": "48378179f5aa95d533b8a0aa918af162d5d399467fe8e2389ebddd2212882942"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.40.1/TypelessTW_Android_v1.52.1.apk",
+    "apk_size": 39780207,
+    "apk_sha256": "a90e668c151bdcbe671f01efa6d9d9fb2d0fa2867a9c6ab041ec49c256429370"
   },
-  "signature_ed25519": "6c63d969b40e1078b2e62b5dcea69a60a1f52a6b91d82149ab94a54272e679deae7a0c191db921875985206856e8f4b17a227e526ded7188b138bea225687002"
+  "signature_ed25519": "3a4333d9f985da1f6d9c66f9b223db5beb361647eb852cbde2ba5dbfb0f72997313a170e4d6f3fc568b4e74590be4217c01800c1c429c7824d8e989377887c04"
 }

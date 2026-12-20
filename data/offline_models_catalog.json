@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "catalog_seq": 2026122003,
+  "catalog_seq": 2026122005,
   "catalog_url": "https://blue130icelog.github.io/typeless-tw-site/data/offline_models_catalog.json",
   "catalog_raw_url": "https://raw.githubusercontent.com/Blue130icelog/typeless-tw-site/main/data/offline_models_catalog.json",
   "runtimes": {
@@ -328,8 +328,8 @@
       "strip_think_tags": true,
       "min_runtime_version": "b13526",
       "min_ram_gb": 8,
-      "android_supported": true,
-      "android_min_ram_gb": 8,
+      "android_supported": false,
+      "android_min_ram_gb": 12,
       "status": "active",
       "superseded_by": "",
       "description": "新一代混合架構均衡主力，搭配常駐引擎單句潤飾僅需數百毫秒。",
@@ -354,7 +354,7 @@
       "strip_think_tags": false,
       "min_runtime_version": "b12843",
       "min_ram_gb": 8,
-      "android_supported": true,
+      "android_supported": false,
       "android_min_ram_gb": 12,
       "status": "active",
       "superseded_by": "",
@@ -480,9 +480,9 @@
       "kind": "OFFLINE_WHISPER",
       "size_desc": "1.65 GB",
       "min_android_version_code": 440,
-      "min_ram_gb": 8,
-      "status": "active",
-      "superseded_by": "",
+      "min_ram_gb": 12,
+      "status": "superseded",
+      "superseded_by": "sense_voice_230m",
       "files": [
         {
           "remote_name": "breeze-asr-25-half-encoder.int8.onnx",
@@ -519,9 +519,9 @@
       "kind": "OFFLINE_FIRERED_CTC",
       "size_desc": "740 MB",
       "min_android_version_code": 440,
-      "min_ram_gb": 6,
-      "status": "active",
-      "superseded_by": "",
+      "min_ram_gb": 12,
+      "status": "superseded",
+      "superseded_by": "sense_voice_230m",
       "files": [
         {
           "remote_name": "model.int8.onnx",
@@ -549,9 +549,9 @@
       "kind": "OFFLINE_QWEN3_ASR",
       "size_desc": "940 MB",
       "min_android_version_code": 440,
-      "min_ram_gb": 8,
-      "status": "active",
-      "superseded_by": "",
+      "min_ram_gb": 12,
+      "status": "superseded",
+      "superseded_by": "sense_voice_230m",
       "files": [
         {
           "remote_name": "conv_frontend.onnx",
@@ -649,6 +649,54 @@
       ]
     },
     {
+      "id": "zh_14m_25m",
+      "label": "超輕量入門中文串流模型 · 25 MB",
+      "kind": "ONLINE_TRANSDUCER",
+      "size_desc": "25 MB",
+      "min_android_version_code": 400,
+      "min_ram_gb": 3,
+      "status": "active",
+      "superseded_by": "",
+      "files": [
+        {
+          "remote_name": "encoder-epoch-99-avg-1.int8.onnx",
+          "local_name": "encoder.onnx",
+          "urls": [
+            "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/resolve/main/encoder-epoch-99-avg-1.int8.onnx?download=true"
+          ],
+          "expected_bytes": 21621684,
+          "sha256": "1c556ea57cec304e55ec4b72e52c1cc098bb01476ed7d90f3de939fe126487b1"
+        },
+        {
+          "remote_name": "decoder-epoch-99-avg-1.int8.onnx",
+          "local_name": "decoder.onnx",
+          "urls": [
+            "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/resolve/main/decoder-epoch-99-avg-1.int8.onnx?download=true"
+          ],
+          "expected_bytes": 1888682,
+          "sha256": "22f123bb8cba9b38974b3df18a3f45e7081f4985ebb2e075d9f21f618c468bbf"
+        },
+        {
+          "remote_name": "joiner-epoch-99-avg-1.int8.onnx",
+          "local_name": "joiner.onnx",
+          "urls": [
+            "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/resolve/main/joiner-epoch-99-avg-1.int8.onnx?download=true"
+          ],
+          "expected_bytes": 1795562,
+          "sha256": "a7cf9d82757bdcf786059454495a9ca95e4bd7347f72473fc08d794475c36169"
+        },
+        {
+          "remote_name": "tokens.txt",
+          "local_name": "tokens.txt",
+          "urls": [
+            "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/resolve/main/tokens.txt?download=true"
+          ],
+          "expected_bytes": 48697,
+          "sha256": ""
+        }
+      ]
+    },
+    {
       "id": "zipformer_bilingual_190m",
       "label": "Zipformer 中英雙語舊版 · 189 MB",
       "kind": "ONLINE_TRANSDUCER",
@@ -656,7 +704,7 @@
       "min_android_version_code": 400,
       "min_ram_gb": 4,
       "status": "superseded",
-      "superseded_by": "firered_asr2_ctc_int8",
+      "superseded_by": "sense_voice_230m",
       "files": [
         {
           "remote_name": "encoder-epoch-99-avg-1.int8.onnx",
@@ -695,19 +743,8 @@
           "sha256": ""
         }
       ]
-    },
-    {
-      "id": "zh_multi_76m",
-      "label": "Zipformer 中文多域輕量版 · 76 MB",
-      "kind": "ONLINE_TRANSDUCER",
-      "size_desc": "76 MB",
-      "min_android_version_code": 400,
-      "min_ram_gb": 3,
-      "status": "active",
-      "superseded_by": "",
-      "files": []
     }
   ],
-  "updated_at": "2026-12-20T16:54:48+08:00",
-  "signature_ed25519": "ee902e061f984d670df692ced68f5dfe6703d9dc6a9dc1e5ed4c97a2b55c31332aa7d99bc99b216e9edc00d88d482807473ae649825111e377043b46f2f01907"
+  "updated_at": "2026-12-20T21:06:13+08:00",
+  "signature_ed25519": "4fa7fb882791babe54a3c0816c117d8acbec4f7e38149405101890ef74a48989b2edbfb82e6a23023cd54df47164eabd127ab4fed6f8a98205d2859b678f7609"
 }
