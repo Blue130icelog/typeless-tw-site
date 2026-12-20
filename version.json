@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-20T18:24:01+08:00",
+  "updated_at": "2026-12-20T20:12:19+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.39.1",
-    "notes": "• 升級離線語音辨識響度標準化與一般室內收音增益：於 AdaptiveAcousticProcessor 補齊一般室內底噪區間（auto_norm）平滑增益，並於所有離線辨識管線（Whisper.cpp / Sherpa-ONNX / 離線 SRT 字幕）新增送審前 DC 偏移消除與 P05/P95 動態 SNR 防幻覺響度標準化。\n• 強化跨裝置連線教學與自我審查：於「檢視防火牆與網段」新增無 Wi-Fi 桌機透過手機系統 USB 網路共享直連 4 步驟教學，補齊語音測試台與雙向口譯純離線增益參數，並新增第 26 道離線音訊標準化永久守門。",
+    "version": "2.40.0",
+    "notes": "• 修復雙顯卡筆電獨立顯卡（如 NVIDIA RTX 4090）被內顯共用記憶體蓋過問題：改採獨立顯存優先分級、llama-server 鎖定獨顯裝置、新增「啟用 CUDA 獨顯加速」一鍵升級與錄音按鍵零阻塞預熱\n• 離線語音與本機 AI 潤飾全面導入三層自訂詞庫：支援字碼頁安全熱詞提示、KV 快取靜態系統提示詞＋動態 Top-40 相關詞條檢索，以及中英數混合詞與台灣口音注音同音確定性校正\n• 精簡快捷鍵觸發模式為「按住說話」與「按一下切換錄音」（舊設定自動無痛遷移），並修復區域網路中繼埠號重疊問題",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.39.1/TypelessTW_Setup_v2.39.1.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.39.1/TypelessTW.exe",
-    "installer_sha256": "8d2c8393e0acb808a730ee7fa49fa60215b4fdc03386bfba2d338ff15702df0f"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.40.0/TypelessTW_Setup_v2.40.0.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.40.0/TypelessTW.exe",
+    "installer_sha256": "585c7a19b0e7c308f0b0c58d0e9507dda660d169db11f62cf632d80441dd6a91"
   },
   "android": {
-    "version": "1.51.1",
-    "notes": "• 修復離線模式波形偏小與音量未標準化問題：SherpaStreamingSession 全面整合 AdaptiveAcousticProcessor，移至 64ms 即時麥克風執行緒推送視覺聲波（消除大模型解碼期間波形停頓與漏波峰），並保留 320ms 開口前預緩衝與送審前 P05/P95 防幻覺響度標準化。\n• 修復 WaveformView 停錄後跨執行緒競態導致動畫空轉問題，補齊懸浮球／語音鍵盤／測試台／雙向口譯／選字改寫全入口增益參數，並新增客製深淺色「連線與 USB 教學」彈窗（支援一鍵開啟系統網路共享設定與純離線 USB 介面偵測）。",
+    "version": "1.52.0",
+    "notes": "• 工作台場景模式全面連動懸浮球快捷選單與設定頁：依「完整工作台／日常辦公／醫療臨床／影音創作」自動顯隱「懸浮提詞、AI 剪片、影片跟讀」與「ICD 碼／健保碼」，並自動整理對稱排版\n• 離線語音（Qwen3-ASR／Zipformer／Breeze-ASR-25）與本機 GGUF 潤飾全面導入三層自訂詞庫：支援動態熱詞、詞庫指紋快取、中英數混合詞與台灣口音注音同音校正，並於按下錄音瞬間背景預熱常駐模型\n• 最佳化設定頁離線模型卡片按鈕命名為「管理離線模型」並統一三顆操作按鈕高度與對稱間距",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.39.1/TypelessTW_Android_v1.51.1.apk",
-    "apk_size": 39773623,
-    "apk_sha256": "fc682b0d4c60850f6f4555666e8a9544f6f44c2a23edbdbcf095a6b88daf8faa"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.40.0/TypelessTW_Android_v1.52.0.apk",
+    "apk_size": 39781495,
+    "apk_sha256": "48378179f5aa95d533b8a0aa918af162d5d399467fe8e2389ebddd2212882942"
   },
-  "signature_ed25519": "faba9fd9b0af8a3dbf6eaa7ec04bcf62774b933ce9dcfc68717f03e5dec188cc6ac9aa65dbc579685a21c5779513b76f023183897f5a2de86b5f4b64f365040a"
+  "signature_ed25519": "6c63d969b40e1078b2e62b5dcea69a60a1f52a6b91d82149ab94a54272e679deae7a0c191db921875985206856e8f4b17a227e526ded7188b138bea225687002"
 }
