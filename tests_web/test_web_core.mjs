@@ -15,12 +15,28 @@ const { WebTeleprompterAligner } = require('../web-teleprompter-aligner.js');
 const {
   WEB_PROVIDERS,
   PROVIDER_ORDER,
+  STT_ENGINE_OPTIONS,
   sanitizeModelId,
   isChatCapableModelId,
   formatProviderApiError,
+  getProviderModelTier,
+  setProviderModelTier,
   getProviderModel,
   getMergedModelsForProvider,
   stripReasoningThinkTags,
+  buildModelsCatalogSigningPayload,
+  verifyModelsCatalogSignature,
+  validateAndAcceptRemoteCatalog,
+  refreshRemoteModelsCatalog,
+  isDatedSnapshotModelId,
+  sortModelsNonSnapshotFirst,
+  isDeprecatedModelError,
+  resolveSuccessorModel,
+  streamOpenAiCompatibleChat,
+  callActiveTextStream,
+  fetchOnlineModelsForProvider,
+  hasNoTemperatureModelCached,
+  clearModelCapabilityCache,
 } = require('../web-ai-providers.js');
 
 // 1. spoken-formatter.js
@@ -465,5 +481,239 @@ test('shared_spec data & golden_vectors pii_redactor stay aligned with Windows a
     for (const ban of c.must_not_contain) {
       assert.ok(!res.text.includes(ban), `[${c.id}] leaked ${ban} in: ${res.text}`);
     }
+  }
+});
+
+test('Layer 1: semantic tiers resolve catalog targets while existing saved gemini-transcribe-1 stays pinned & untouched', () => {
+  assert.equal(isChatCapableModelId('gemini', 'gemini-transcribe-1'), true);
+  assert.equal(isChatCapableModelId('gemini', 'gemini-transcribe-2'), true);
+  assert.equal(isChatCapableModelId('gemini', 'gemini-transcribe-live-1'), true);
+  assert.equal(isChatCapableModelId('openai', 'gpt-4o-transcribe'), false);
+
+  const prevState = globalThis.state;
+  const prevStorage = globalThis.localStorage;
+  const mem = new Map([['ttw_model', 'gemini-transcribe-1']]);
+  globalThis.localStorage = {
+    getItem: (k) => (mem.has(k) ? mem.get(k) : null),
+    setItem: (k, v) => mem.set(k, String(v)),
+    removeItem: (k) => mem.delete(k),
+  };
+  globalThis.state = { aiEngine: 'gemini', model: 'gemini-transcribe-1' };
+  try {
+    // Existing saved gemini-transcribe-1 defaults to 'pinned' and is NEVER overwritten
+    assert.equal(getProviderModelTier('gemini'), 'pinned');
+    assert.equal(getProviderModel('gemini'), 'gemini-transcribe-1');
+    assert.equal(globalThis.state.model, 'gemini-transcribe-1');
+    assert.equal(resolveSuccessorModel('gemini', 'gemini-transcribe-1'), 'gemini-transcribe-1');
+
+    // Explicit semantic tiers dynamically resolve from catalog tier_targets
+    setProviderModelTier('gemini', 'fast');
+    assert.equal(getProviderModel('gemini'), 'gemini-flash-lite-latest');
+    assert.equal(globalThis.state.model, 'gemini-flash-lite-latest');
+
+    setProviderModelTier('gemini', 'pro');
+    assert.equal(getProviderModel('gemini'), 'gemini-pro-latest');
+
+    setProviderModelTier('gemini', 'audio_long');
+    assert.equal(getProviderModel('gemini'), 'gemini-transcribe-1');
+    assert.equal(globalThis.state.model, 'gemini-transcribe-1');
+
+    setProviderModelTier('claude', 'pro');
+    assert.equal(getProviderModel('claude'), 'claude-opus-4-1');
+    assert.equal(globalThis.state.claudeModel, 'claude-opus-4-1');
+  } finally {
+    if (prevState === undefined) delete globalThis.state; else globalThis.state = prevState;
+    if (prevStorage === undefined) delete globalThis.localStorage; else globalThis.localStorage = prevStorage;
+  }
+});
+
+test('Layer 2: Ed25519 signature verification on data/models_catalog.json, anti-rollback & evergreen STT chains', async () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const { fileURLToPath } = require('node:url');
+  const siteDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const signedDoc = JSON.parse(fs.readFileSync(path.join(siteDir, 'data', 'models_catalog.json'), 'utf8'));
+
+  assert.equal(await verifyModelsCatalogSignature(signedDoc), true, 'Official signed models_catalog.json must verify');
+
+  const tampered = JSON.parse(JSON.stringify(signedDoc));
+  tampered.providers.openai.tier_targets.balanced = 'evil-injected-model';
+  assert.equal(await verifyModelsCatalogSignature(tampered), false, 'Tampered tier_targets must fail Ed25519 verification');
+
+  // Generate ephemeral Ed25519 test keypair via WebCrypto to test anti-rollback & OTA caching
+  const kp = await globalThis.crypto.subtle.generateKey({ name: 'Ed25519' }, true, ['sign', 'verify']);
+  const pubHex = Buffer.from(await globalThis.crypto.subtle.exportKey('raw', kp.publicKey)).toString('hex');
+  const signWithTestKey = async (docObj) => {
+    const copy = JSON.parse(JSON.stringify(docObj));
+    const sigBuf = await globalThis.crypto.subtle.sign({ name: 'Ed25519' }, kp.privateKey, buildModelsCatalogSigningPayload(copy));
+    copy.signature_ed25519 = Buffer.from(sigBuf).toString('hex');
+    return copy;
+  };
+
+  const rollbackDoc = await signWithTestKey({ ...signedDoc, catalog_seq: signedDoc.catalog_seq - 1 });
+  assert.equal(await validateAndAcceptRemoteCatalog(rollbackDoc, { publicKeyHex: pubHex }), null, 'Downgraded catalog_seq must be rejected');
+
+  const futureSeq = signedDoc.catalog_seq + 5;
+  const futureDoc = await signWithTestKey({ ...signedDoc, catalog_seq: futureSeq });
+  const accepted = await validateAndAcceptRemoteCatalog(futureDoc, { publicKeyHex: pubHex });
+  assert.ok(accepted && accepted.catalog_seq === futureSeq, 'Valid higher catalog_seq must be accepted');
+  // Cannot roll back from cachedSeq=futureSeq down to signedDoc.catalog_seq
+  const replayOld = await signWithTestKey({ ...signedDoc, catalog_seq: futureSeq - 1 });
+  assert.equal(await validateAndAcceptRemoteCatalog(replayOld, { cachedSeq: futureSeq, publicKeyHex: pubHex }), null);
+
+  // Evergreen STT options include nova-3, nova-2, gpt-4o-transcribe, gpt-4o-mini-transcribe
+  const sttIds = STT_ENGINE_OPTIONS.map(([id]) => id);
+  assert.ok(sttIds.includes('deepgram:nova-3'));
+  assert.ok(sttIds.includes('deepgram:nova-2'));
+  assert.ok(sttIds.includes('openai:gpt-4o-transcribe'));
+  assert.ok(sttIds.includes('openai:gpt-4o-mini-transcribe'));
+
+  // 24h background throttle & localStorage OTA cache
+  const prevStorage = globalThis.localStorage;
+  const mem = new Map();
+  globalThis.localStorage = {
+    getItem: (k) => (mem.has(k) ? mem.get(k) : null),
+    setItem: (k, v) => mem.set(k, String(v)),
+    removeItem: (k) => mem.delete(k),
+  };
+  let netHits = 0;
+  try {
+    const r1 = await refreshRemoteModelsCatalog({
+      force: true,
+      nowMs: 1_700_000_000_000,
+      urls: ['https://test.local/models_catalog.json'],
+      fetchFn: async () => { netHits++; return { ok: true, status: 200, json: async () => signedDoc }; },
+    });
+    assert.equal(r1.updated, true);
+    assert.equal(netHits, 1);
+    assert.ok(mem.has('ttw_models_catalog_ota_v1'));
+
+    const r2 = await refreshRemoteModelsCatalog({
+      force: false,
+      nowMs: 1_700_000_000_000 + 3600_000,
+      urls: ['https://test.local/models_catalog.json'],
+      fetchFn: async () => { netHits++; return { ok: true, status: 200, json: async () => signedDoc }; },
+    });
+    assert.equal(r2.reason, 'throttled');
+    assert.equal(netHits, 1, 'Must not re-fetch within 24h window');
+  } finally {
+    if (prevStorage === undefined) delete globalThis.localStorage; else globalThis.localStorage = prevStorage;
+  }
+});
+
+test('Layer 3 & Layer 4: snapshot sorting, header-only Gemini discovery, 404/400 self-healing & reasoning temperature adaptation', async () => {
+  assert.equal(isDatedSnapshotModelId('gpt-4o-2024-08-06'), true);
+  assert.equal(isDatedSnapshotModelId('claude-3-5-sonnet-20241022'), true);
+  assert.equal(isDatedSnapshotModelId('gpt-4.1-mini'), false);
+  assert.equal(isDatedSnapshotModelId('deepseek/deepseek-chat-v3-0324:free'), false);
+  assert.deepEqual(
+    sortModelsNonSnapshotFirst(['gpt-4o-2024-08-06', 'gpt-4.1', 'gpt-4-0613', 'chatgpt-4o-latest']),
+    ['chatgpt-4o-latest', 'gpt-4.1', 'gpt-4-0613', 'gpt-4o-2024-08-06'],
+  );
+
+  // Strict exclusion of 401/402/403/429 from deprecated self-healing
+  assert.equal(isDeprecatedModelError(401, 'model_not_found invalid_api_key'), false);
+  assert.equal(isDeprecatedModelError(402, 'insufficient_quota'), false);
+  assert.equal(isDeprecatedModelError(403, 'forbidden model'), false);
+  assert.equal(isDeprecatedModelError(429, 'rate_limit model'), false);
+  assert.equal(isDeprecatedModelError(404, '{"error":{"message":"The model `gpt-3.5-turbo-0613` does not exist"}}'), true);
+  assert.equal(isDeprecatedModelError(400, 'model has been decommissioned'), true);
+  assert.equal(resolveSuccessorModel('openai', 'gpt-3.5-turbo-0613'), 'gpt-4o-mini');
+  assert.equal(resolveSuccessorModel('claude', 'claude-3-5-sonnet-20241022'), 'claude-sonnet-4-5');
+  assert.equal(resolveSuccessorModel('gemini', 'gemini-1.5-pro-002'), 'gemini-pro-latest');
+
+  const prevFetch = globalThis.fetch;
+  const prevState = globalThis.state;
+  const prevStorage = globalThis.localStorage;
+  const prevToast = globalThis.showToast;
+  const mem = new Map();
+  const toasts = [];
+  const calls = [];
+  clearModelCapabilityCache();
+
+  globalThis.localStorage = {
+    getItem: (k) => (mem.has(k) ? mem.get(k) : null),
+    setItem: (k, v) => mem.set(k, String(v)),
+    removeItem: (k) => mem.delete(k),
+  };
+  globalThis.showToast = (msg, kind) => toasts.push({ msg, kind });
+  globalThis.state = {
+    aiEngine: 'openai',
+    apiKey: 'AIzaTEST',
+    openaiKey: 'sk-test',
+    openaiModel: 'gpt-3.5-turbo-0613',
+    modelTiers: { openai: 'pinned' },
+  };
+  globalThis.fetch = async (url, init) => {
+    const u = String(url);
+    const bodyObj = init?.body ? JSON.parse(init.body) : null;
+    calls.push({ url: u, headers: init?.headers || {}, body: bodyObj });
+    if (u.includes('generativelanguage.googleapis.com/v1beta/models')) {
+      return {
+        ok: true, status: 200,
+        json: async () => ({
+          models: [
+            { name: 'models/gemini-2.5-flash-001', supportedGenerationMethods: ['generateContent'] },
+            { name: 'models/gemini-3.8-flash', supportedGenerationMethods: ['generateContent'] },
+            { name: 'models/text-embedding-004', supportedGenerationMethods: ['embedContent'] },
+          ],
+        }),
+      };
+    }
+    if (bodyObj?.model === 'gpt-3.5-turbo-0613') {
+      return {
+        ok: false, status: 404,
+        text: async () => JSON.stringify({ error: { message: 'The model `gpt-3.5-turbo-0613` has been deprecated and does not exist.' } }),
+      };
+    }
+    if (bodyObj?.model === 'o3-mini' && 'temperature' in bodyObj) {
+      return {
+        ok: false, status: 400,
+        text: async () => JSON.stringify({ error: { message: "Unsupported parameter: 'temperature' is not supported with this model." } }),
+      };
+    }
+    return {
+      ok: true, status: 200,
+      headers: { get: () => 'application/json' },
+      json: async () => ({ choices: [{ message: { content: `OK:${bodyObj?.model}` } }] }),
+    };
+  };
+
+  try {
+    // 1) Gemini /models discovery uses x-goog-api-key header and sorts non-snapshots first
+    const gemList = await fetchOnlineModelsForProvider('gemini');
+    assert.ok(!calls[0].url.includes('AIzaTEST'), 'Gemini API key must never appear in discovery URL');
+    assert.equal(calls[0].headers['x-goog-api-key'], 'AIzaTEST');
+    assert.deepEqual(gemList, ['gemini-3.8-flash', 'gemini-2.5-flash-001']);
+
+    // 2) Runtime 404 deprecated model self-heals in-flight, persists state.openaiModel, and shows toast
+    const healedOut = await callActiveTextStream('測試自癒', 'sys', null, { allowFallback: false });
+    assert.equal(healedOut, 'OK:gpt-4o-mini');
+    assert.equal(globalThis.state.openaiModel, 'gpt-4o-mini');
+    assert.ok(toasts.some(t => t.msg.includes('原模型 gpt-3.5-turbo-0613 已退役，已自動無感升級至 gpt-4o-mini')));
+
+    // 3) Reasoning model temperature 400 auto-adapts and caches capability for subsequent calls
+    const beforeLen = calls.length;
+    const rOut1 = await streamOpenAiCompatibleChat({
+      baseUrl: 'https://api.openai.com/v1', apiKey: 'sk-test', model: 'o3-mini', systemPrompt: 'sys', userText: 'hi', label: 'OpenAI',
+    });
+    assert.equal(rOut1, 'OK:o3-mini');
+    assert.equal(calls.length - beforeLen, 2, 'First o3-mini call retries once without temperature');
+    assert.equal('temperature' in calls[calls.length - 1].body, false);
+    assert.equal(hasNoTemperatureModelCached('o3-mini'), true);
+
+    const beforeLen2 = calls.length;
+    const rOut2 = await streamOpenAiCompatibleChat({
+      baseUrl: 'https://api.openai.com/v1', apiKey: 'sk-test', model: 'o3-mini', systemPrompt: 'sys', userText: 'hi2', label: 'OpenAI',
+    });
+    assert.equal(rOut2, 'OK:o3-mini');
+    assert.equal(calls.length - beforeLen2, 1, 'Second o3-mini call omits temperature immediately from cache');
+    assert.equal('temperature' in calls[calls.length - 1].body, false);
+  } finally {
+    globalThis.fetch = prevFetch;
+    if (prevToast === undefined) delete globalThis.showToast; else globalThis.showToast = prevToast;
+    if (prevState === undefined) delete globalThis.state; else globalThis.state = prevState;
+    if (prevStorage === undefined) delete globalThis.localStorage; else globalThis.localStorage = prevStorage;
+    clearModelCapabilityCache();
   }
 });

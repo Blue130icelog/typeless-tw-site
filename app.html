@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <script>(function(){try{var s=localStorage.getItem('ttw_web_theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content',d?'#0b0e14':'#f5f7fb');}catch(_){}})();</script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <link rel="stylesheet" href="app.css?v=304">
+  <link rel="stylesheet" href="app.css?v=312">
 </head>
 <body>
   <header class="header">
@@ -437,7 +437,19 @@
               <div style="flex:1.1;min-width:230px;">
                 <label class="hint" style="font-weight:700;display:block;margin-bottom:4px;">主力 AI 供應商</label>
                 <select id="aiEngineSelect" onchange="onWebProviderChanged(this.value)"><option value="gemini">Google Gemini（預設）</option></select>
-                <label id="modelSelectLabel" class="hint" style="font-weight:700;display:block;margin:8px 0 4px;">Gemini 模型</label>
+                <label id="modelSelectLabel" class="hint" style="font-weight:700;display:block;margin:8px 0 4px;">Gemini 模型與常青檔位</label>
+                <div id="modelTierBar" class="tier-capsule-bar" role="tablist" aria-label="AI 模型常青檔位">
+                  <button type="button" id="btnTierFast" class="tier-pill" role="tab" aria-selected="false" onclick="onWebModelTierSelected('fast')" title="最低延遲、最省額度，自動對應最新輕量模型"><svg class="tier-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5h6.5L10 22l9.5-11.5h-6.5L13 2z"/></svg><span>極速省額度</span></button>
+                  <button type="button" id="btnTierBalanced" class="tier-pill active" role="tab" aria-selected="true" onclick="onWebModelTierSelected('balanced')" title="推薦預設：速度與繁中潤飾最佳平衡，永不過時"><svg class="tier-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg><span>均衡主力</span></button>
+                  <button type="button" id="btnTierPro" class="tier-pill" role="tab" aria-selected="false" onclick="onWebModelTierSelected('pro')" title="最高推理與專業術語精準度"><svg class="tier-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg><span>旗艦精準</span></button>
+                  <button type="button" id="btnTierAudioLong" class="tier-pill" role="tab" aria-selected="false" onclick="onWebModelTierSelected('audio_long')" title="Gemini Transcribe 1 專用長音訊與詞級時間軸聽打"><svg class="tier-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M8 7v10"/><path d="M16 7v10"/><path d="M4 10v4"/><path d="M20 10v4"/></svg><span>專用聽打</span></button>
+                  <button type="button" id="btnTierPinned" class="tier-pill" role="tab" aria-selected="false" onclick="onWebModelTierSelected('pinned')" title="手動指定並鎖定特定模型 ID"><svg class="tier-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5l-4 4L7 10l-1.5 1.5 7 7L14 17l1.5-4 4-4"/><path d="M9 15l-4.5 4.5"/><path d="M14.5 4L20 9.5"/></svg><span>指定模型</span></button>
+                </div>
+                <div id="modelTierHint" class="tier-hint">常青均衡主力 · 自動對應 gemini-flash-latest</div>
+                <div id="modelFilterRow" class="model-filter-row" style="display:none;">
+                  <div class="model-filter-wrap"><svg class="tier-svg model-filter-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="text" id="modelFilterInput" class="model-filter-input" placeholder="篩選模型關鍵字..." oninput="onWebModelFilterChanged(this.value)" /></div>
+                  <button type="button" id="btnToggleModelSnapshots" class="tier-snap-btn" aria-pressed="false" onclick="toggleWebModelSnapshots()" title="顯示或隱藏帶日期後綴的歷史快照模型"><svg class="tier-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>歷史快照</span></button>
+                </div>
                 <select id="modelSelect" onchange="onWebModelSelectChanged(this.value)"><option value="gemini-flash-latest">Gemini Flash Latest</option></select>
                 <div class="row" style="margin:6px 0 0;gap:6px;">
                   <button type="button" class="btn btn-sm btn-outline" onclick="refreshProviderModelsOnline()">偵測最新模型</button>
@@ -577,7 +589,8 @@
   <script src="audio-compressor-web.js?v=300"></script>
   <script src="app-vault-utils.js?v=310"></script>
   <script src="app-core.js?v=310"></script>
-  <script src="web-ai-providers.js?v=311"></script>
+  <script src="web-model-catalog.js?v=312"></script>
+  <script src="web-ai-providers.js?v=312"></script>
   <script src="web-coaches.js?v=310"></script>
   <script src="web-pip-island.js?v=300"></script>
   <script src="voice-engine.js?v=311"></script>
@@ -590,6 +603,6 @@
   <script src="web-med-catalog.js?v=300"></script>
   <script src="zhuyin-med-web.js?v=302"></script>
   <script src="web-pro-modules.js?v=310"></script>
-  <script>if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=312').then(function(r){if(r&&r.update)r.update();}).catch(function(){});});}</script>
+  <script>if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=313').then(function(r){if(r&&r.update)r.update();}).catch(function(){});});}</script>
 </body>
 </html>

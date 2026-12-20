@@ -598,17 +598,40 @@ test('multi-provider UI switching, custom model ID, and mocked Claude/OpenAI SSE
     vm.runInContext(fs.readFileSync(path.join(SITE_DIR, rel), 'utf8'), ctx, { filename: rel });
   }
 
-  // Switch across all 6 providers & apply custom model ID
+  // Switch across all 6 providers & verify tier bar + audio_long visibility + zero emoji icons
+  const tierBarM = html.match(/<div id="modelTierBar"[\s\S]*?<select id="modelSelect"/);
+  assert.ok(tierBarM, 'Expected #modelTierBar directly above #modelSelect in app.html');
+  assert.ok(!/\p{Extended_Pictographic}/u.test(tierBarM[0]), 'Tier bar and filter controls must contain zero emoji icons');
+  assert.ok(tierBarM[0].includes('stroke-width="1.5"'), 'Tier bar icons must use crisp 1.5px stroke inline SVGs');
+
   for (const pid of ['gemini', 'groq', 'openai', 'claude', 'openrouter', 'deepseek']) {
     ctx.onWebProviderChanged(pid);
     assert.ok(byId.get('modelSelect').innerHTML.includes('<option'), `Expected model options for ${pid}`);
     assert.equal(ctx.state.aiEngine, pid);
+    assert.equal(
+      byId.get('btnTierAudioLong').style.display,
+      pid === 'gemini' ? 'inline-flex' : 'none',
+      `#btnTierAudioLong visibility mismatch for ${pid}`,
+    );
   }
   ctx.onWebProviderChanged('gemini');
+  ctx.onWebModelTierSelected('audio_long');
+  assert.equal(ctx.state.model, 'gemini-transcribe-1');
+  assert.equal(byId.get('btnTierAudioLong').classList.contains('active'), true);
+
+  ctx.onWebModelTierSelected('fast');
+  assert.equal(ctx.state.model, 'gemini-flash-lite-latest');
+  assert.equal(byId.get('btnTierFast').classList.contains('active'), true);
+
   byId.get('customModelIdInput').value = 'gemini-2.5-pro-exp-03-25';
   ctx.applyCustomWebModel();
   assert.equal(ctx.state.model, 'gemini-2.5-pro-exp-03-25');
+  assert.equal(byId.get('btnTierPinned').classList.contains('active'), true);
   assert.ok(byId.get('modelSelect').innerHTML.includes('gemini-2.5-pro-exp-03-25'));
+  assert.equal(byId.get('modelFilterRow').style.display, 'flex', 'Filter row should show when >8 models exist');
+  ctx.onWebModelFilterChanged('transcribe-1');
+  assert.ok(byId.get('modelSelect').innerHTML.includes('gemini-transcribe-1'));
+  ctx.onWebModelFilterChanged('');
 
   // Test Claude SSE direct browser access header & streaming
   ctx.state.claudeKey = 'sk-ant-test';

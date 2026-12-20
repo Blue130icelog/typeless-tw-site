@@ -12,6 +12,13 @@
   --card-shadow: 0 2px 10px rgba(15, 23, 42, .045), 0 1px 2px rgba(15, 23, 42, .03);
   --card-top-sheen: none;
   --nav-soft-bg: rgba(79, 70, 229, .10);
+  --tier-track-bg: #eef2f8;
+  --tier-pill-fg: #475569;
+  --tier-pill-hover-bg: rgba(79, 70, 229, .08);
+  --tier-active-bg: #ffffff;
+  --tier-active-fg: #4338ca;
+  --tier-active-border: rgba(79, 70, 229, .32);
+  --tier-active-shadow: 0 1px 4px rgba(15, 23, 42, .08);
 }
 [data-theme="dark"] {
   color-scheme: dark; accent-color: #818cf8;
@@ -26,6 +33,13 @@
   --card-shadow: 0 6px 20px rgba(0, 0, 0, .28);
   --card-top-sheen: inset 0 1px 0 rgba(255, 255, 255, .06);
   --nav-soft-bg: rgba(129, 140, 248, .16);
+  --tier-track-bg: #0e121b;
+  --tier-pill-fg: #94a3b8;
+  --tier-pill-hover-bg: rgba(129, 140, 248, .12);
+  --tier-active-bg: #1e2638;
+  --tier-active-fg: #c7d2fe;
+  --tier-active-border: rgba(129, 140, 248, .48);
+  --tier-active-shadow: 0 2px 8px rgba(0, 0, 0, .34);
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 body {
@@ -299,4 +313,43 @@ textarea { min-height: 155px; resize: vertical; line-height: 1.65; }
 .kbd { background: var(--chip-bg); border: 1px solid var(--border-strong); border-radius: 5px; padding: 1px 6px; font-family: ui-monospace, monospace; font-size: 11.5px; }
 .check-lbl { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; user-select: none; }
 .health-dot { width: 8px; height: 8px; border-radius: 50%; } .health-ok { background: var(--ok); } .health-warn { background: var(--warn); } .health-err { background: var(--danger); }
+
+/* Evergreen Semantic Model Tier Capsule Bar & Filter Controls */
+.tier-capsule-bar {
+  display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin: 2px 0 5px;
+  background: var(--tier-track-bg); border: 1px solid var(--border); border-radius: 12px;
+}
+.tier-pill {
+  flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 5.5px 9px; border-radius: 8.5px; border: 1px solid transparent;
+  background: transparent; color: var(--tier-pill-fg); font-family: inherit; font-size: 12px; font-weight: 600;
+  cursor: pointer; white-space: nowrap; transition: background-color .14s, color .14s, border-color .14s, box-shadow .14s, transform .09s;
+}
+.tier-pill:hover { background: var(--tier-pill-hover-bg); color: var(--text); }
+.tier-pill:active, .tier-snap-btn:active { transform: scale(.97); }
+.tier-pill.active {
+  background: var(--tier-active-bg); color: var(--tier-active-fg);
+  border-color: var(--tier-active-border); box-shadow: var(--tier-active-shadow); font-weight: 700;
+}
+.tier-svg { width: 14px; height: 14px; flex-shrink: 0; display: block; }
+.tier-hint {
+  font-size: 11.5px; font-weight: 600; color: var(--muted); margin: 0 0 6px; padding-left: 2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.model-filter-row { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.model-filter-wrap { position: relative; display: flex; align-items: center; flex: 1; min-width: 120px; }
+.model-filter-icon { position: absolute; left: 9px; color: var(--muted); pointer-events: none; }
+.model-filter-input {
+  width: 100%; padding: 6px 10px 6px 28px !important; font-size: 12.5px !important; border-radius: 8.5px !important;
+}
+.tier-snap-btn {
+  display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 8.5px;
+  border: 1px solid var(--border-strong); background: var(--btn-sec-bg); color: var(--muted);
+  font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  transition: background-color .14s, color .14s, border-color .14s;
+}
+.tier-snap-btn:hover { background: var(--btn-sec-hover); color: var(--text); }
+.tier-snap-btn.active {
+  background: var(--tier-active-bg); color: var(--tier-active-fg); border-color: var(--tier-active-border); font-weight: 700;
+}
 @keyframes ttwFadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
