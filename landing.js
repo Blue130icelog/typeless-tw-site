@@ -86,8 +86,8 @@
 
   // --- 3. Live version.json Sync (Evergreen Architecture) ---
   function loadLiveVersion() {
-    const fallbackWin = '2.37.155';
-    const fallbackAnd = '1.49.285';
+    const fallbackWin = '2.39.0';
+    const fallbackAnd = '1.51.0';
     applySmartOsCta(fallbackWin, fallbackAnd);
 
     fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
@@ -111,8 +111,21 @@
             const dateStr = d.updated_at ? String(d.updated_at).slice(0, 10) : '';
             liveVer.textContent = '最新發布 Win v' + wv + ' ・ Android v' + av + (dateStr ? '（' + dateStr + ' 更新）' : '') + ' ・ Ed25519 已簽章';
           }
+          const noteLabel = document.getElementById('liveReleaseLabel');
+          if (noteLabel) noteLabel.textContent = '最新動態（Win v' + wv + ' / Android v' + av + '）：';
           const noteEl = document.getElementById('liveReleaseNote');
-          if (noteEl && d.windows.notes) noteEl.textContent = d.windows.notes;
+          if (noteEl) {
+            const firstLine = function (s) {
+              return String(s || '').split(/\r?\n/)[0].replace(/^[•\-\s]+/, '').trim();
+            };
+            const winNote = firstLine(d.windows.notes);
+            const andNote = firstLine(d.android.notes);
+            if (winNote && andNote) {
+              noteEl.textContent = 'Windows：' + winNote + ' ｜ Android：' + andNote;
+            } else if (winNote || andNote) {
+              noteEl.textContent = winNote || andNote;
+            }
+          }
           applySmartOsCta(wv, av);
         }
       })
