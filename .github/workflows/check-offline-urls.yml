@@ -1,0 +1,43 @@
+name: Check Offline Model Catalog URLs
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+jobs:
+  check-urls:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify all URLs in data/offline_models_catalog.json via HTTP HEAD
+        run: |
+          python3 - <<'EOF'
+          import json, sys, urllib.request
+
+          doc = json.load(open("data/offline_models_catalog.json", encoding="utf-8"))
+          urls = []
+          for rid, info in (doc.get("runtimes") or {}).items():
+              urls.append((f"runtime:{rid}", info.get("url", "")))
+          for sec in ("win_asr", "win_llm", "android_asr"):
+              for item in doc.get(sec) or []:
+                  mid = item.get("id", "")
+                  for f in item.get("files") or []:
+                      for u in f.get("urls") or []:
+                          urls.append((f"{sec}:{mid}:{f.get('local_name','')}", u))
+          failed = []
+          for label, u in urls:
+              req = urllib.request.Request(u, method="HEAD", headers={"User-Agent": "TypelessTW-LinkGuard/1.0"})
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as resp:
+                      ok = 200 <= resp.status < 400
+                      print(f"[{'OK' if ok else 'FAIL'}] {resp.status} {label}")
+                      if not ok:
+                          failed.append((label, u, resp.status))
+              except Exception as exc:
+                  print(f"[FAIL] {label}: {exc}")
+                  failed.append((label, u, str(exc)))
+          if failed:
+              sys.exit(1)
+          print(f"All {len(urls)} offline catalog URLs healthy.")
+          EOF
