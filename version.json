@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-20T21:57:07+08:00",
+  "updated_at": "2026-12-20T22:39:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.40.1",
-    "notes": "• 強化影片跟讀跨執行緒防閃退保護：背景雲端同步與延遲回呼全面補齊元件存活檢查，杜絕關閉視窗瞬間誤觸 C++ 物件\n• 最佳化離線黑盒子診斷報告：原生閃退改為優先保留頂部崩潰執行緒關鍵堆疊，並修正管理員提權與單實例啟動重複寫入啟動紀錄問題\n• 離線型錄新增可下載性防呆過濾，未具備有效 HTTPS 下載檔的模型不顯示於畫面",
+    "version": "2.40.2",
+    "notes": "• 徹底根治 Windows 64 位元背景靜默閃退（0xC0000005）：全專案清零未定型 ctypes.windll 共享單例，改由統一 64 位元安全封裝層宣告完整 HANDLE／HWND／HGLOBAL／c_void_p 簽章，修復外部軟體按 Ctrl+C 觸發剪貼簿監聽與 250ms 全螢幕偵測之指標截斷崩潰\n• UI Automation 升級為單一常駐 MTA 專用背景執行緒（含 0.45 秒有界逾時與防堆積背壓），根絕短命執行緒 STA COM 洩漏與跨執行緒 GC 崩潰；同步修復無線麥克風背景執行緒主執行緒派發、熱鍵 Hook 重建競態與 64 位元 ctypes 永久靜態防線",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.40.1/TypelessTW_Setup_v2.40.1.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.40.1/TypelessTW.exe",
-    "installer_sha256": "e5805ea46960dfa0cf005159317ec1f113d3735a9146d164a29f47dc1d49a278"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.40.2/TypelessTW_Setup_v2.40.2.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.40.2/TypelessTW.exe",
+    "installer_sha256": "d08eb6418575fc82091bbf3ac0275b984e9eab7c120785c4df15fd94891a347d"
   },
   "android": {
     "version": "1.52.1",
@@ -18,5 +18,5 @@
     "apk_size": 39780207,
     "apk_sha256": "a90e668c151bdcbe671f01efa6d9d9fb2d0fa2867a9c6ab041ec49c256429370"
   },
-  "signature_ed25519": "3a4333d9f985da1f6d9c66f9b223db5beb361647eb852cbde2ba5dbfb0f72997313a170e4d6f3fc568b4e74590be4217c01800c1c429c7824d8e989377887c04"
+  "signature_ed25519": "a68529b1b3260c6ba191efc419bd3df796f93ab2a896e1dc002f12c45a1c15111e77c726085397fc615681b9f7a816e5403625643b83e34667e4287b6115d90f"
 }
