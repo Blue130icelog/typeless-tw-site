@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-20T11:15:17+08:00",
+  "updated_at": "2026-12-20T12:55:44+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.159",
-    "notes": "• 新增「四層永不過時 AI 模型架構」：支援語意常青檔位（極速／均衡／旗艦／Gemini 專用聽打）、Ed25519 數位簽章雲端型錄熱更新、即時線上 /models 探索、舊模型退役（404/400）原請求無感自癒接替，以及新世代推理模型參數自適應（完整保留長語音、逐字稿與字幕之 Gemini Transcribe 1 自動雙軌邏輯）\n• 全面修復雙向跨裝置剪貼簿自動同步（按 Ctrl+C 即背景推送至手機、含敏感密碼過濾與防回音）與手機語音說完自動秒貼至電腦游標（預設啟用並支援前景自身視窗時自動退回最近外部文件視窗貼上）",
+    "version": "2.37.160",
+    "notes": "1. 快捷鍵新增滑鼠左鍵、滑鼠右鍵與雙鍵同按和弦（如滑鼠左鍵 + 右鍵），內建主左鍵防鎖死保護、自家視窗防誤觸與右鍵放開自動抑制系統右鍵選單。\n2. 全面整理按鈕、卡片標題與下拉選單文案為正式簡潔用語（包含 AI 剪片標點選單「去除逗號、句號」、區網直連卡片與「檢視防火牆與網段」按鈕）。\n3. 新增跨平台 UI 文案正式度靜態自動審查閘門，防止未來介面出現口語反問或非必要括號備註。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.159/TypelessTW_Setup_v2.37.159.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.159/TypelessTW.exe",
-    "installer_sha256": "b251584447f95082731ed8526494a2c45c4c54872cf558317b63b1e885931285"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.160/TypelessTW_Setup_v2.37.160.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.160/TypelessTW.exe",
+    "installer_sha256": "a6dce81e746b84dbdfa94e7cb478996bfd4ba3cef46ead0d5d67908321312d5e"
   },
   "android": {
-    "version": "1.49.289",
-    "notes": "• 新增「四層永不過時 AI 模型架構」與 100% 全自繪深淺色模型智慧選擇面板（含語意常青檔位、Ed25519 簽章雲端型錄熱更新、線上 /models 即時探索、舊模型退役無感自癒），並徹底清零全專案所有殘留 Android 原生系統圖示與原生進度條\n• 全面修復雙向跨裝置剪貼簿自動同步（複製文字自動同步至電腦、不亂打入游標）與手機語音說完自動秒貼電腦游標（支援免登入區網直連秒貼與「雲端」分頁雙開關直控）",
+    "version": "1.49.290",
+    "notes": "1. 全面整理按鈕、卡片標題與標點選項文案為正式簡潔用語（同步改為「去除逗號、句號」、「區域網路直連秒傳」與「優先使用區域網路加密直連」）。\n2. 納入全平台 UI 文案正式度靜態自動審查閘門，確保日後改版持續維持統一專業介面風格。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.159/TypelessTW_Android_v1.49.289.apk",
-    "apk_size": 19998559,
-    "apk_sha256": "4de67487a9e4a3001af2155138596dce91056c3d119fb9e0d72e92912ec4f740"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.160/TypelessTW_Android_v1.49.290.apk",
+    "apk_size": 19997783,
+    "apk_sha256": "dec104d50bbc34a70bb8f3ed19a73d4f019c8e4cf5bc92c42ea8dc9a7b852993"
   },
-  "signature_ed25519": "a207a5d4af40cd03d2240178c1b526b99d4a60ff4a3fe5aee0661b9e04171999f5c3326f3fcac93ae32fc278e54775057b0cf78cef92f09f96340ffa6bb14902"
+  "signature_ed25519": "a9db65ef39b4b523e63a9a4900f72f310d531abbf2e7a566e407f26293a0a2df1760fdc247cd61b6e5380ae74bdabaf81098f9d52cf6b2abc2721acbed31df05"
 }
