@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "catalog_seq": 2026122001,
+  "catalog_seq": 2026122003,
   "catalog_url": "https://blue130icelog.github.io/typeless-tw-site/data/offline_models_catalog.json",
   "catalog_raw_url": "https://raw.githubusercontent.com/Blue130icelog/typeless-tw-site/main/data/offline_models_catalog.json",
   "runtimes": {
@@ -9,6 +9,18 @@
       "url": "https://github.com/ggml-org/whisper.cpp/releases/download/v1.8.4/whisper-bin-x64.zip",
       "expected_bytes": 4078768,
       "sha256": "74f973345cb52ef5ba3ec9e7e7af8e48cc8c71722d1528603b80588a11f82e3e"
+    },
+    "whisper_cpp_blas": {
+      "version": "v1.8.4",
+      "url": "https://github.com/ggml-org/whisper.cpp/releases/download/v1.8.4/whisper-blas-bin-x64.zip",
+      "expected_bytes": 16645654,
+      "sha256": "d85e60bdba2dcb35cf42fd07c0cd1481ef6ca631f81872c1f2204ea8cdb7d001"
+    },
+    "whisper_cpp_cuda12": {
+      "version": "v1.8.4",
+      "url": "https://github.com/ggml-org/whisper.cpp/releases/download/v1.8.4/whisper-cublas-12.4.0-bin-x64.zip",
+      "expected_bytes": 457024596,
+      "sha256": "b07cff4e59831b227896018facbb6334907bf324a342c84597c44f087823d252"
     },
     "sherpa_onnx": {
       "version": "v2.0.4",
@@ -290,9 +302,11 @@
       "strip_think_tags": true,
       "min_runtime_version": "b13526",
       "min_ram_gb": 4,
+      "android_supported": true,
+      "android_min_ram_gb": 4,
       "status": "active",
       "superseded_by": "",
-      "description": "適合 8GB 記憶體輕薄筆電，低延遲去贅詞、補標點與繁體中文潤飾。",
+      "description": "適合 8GB 記憶體輕薄筆電與手機本機運算，低延遲去贅詞、補標點與繁體中文潤飾。",
       "files": [
         {
           "local_name": "Qwen3.5-0.8B-Q4_K_M.gguf",
@@ -314,6 +328,8 @@
       "strip_think_tags": true,
       "min_runtime_version": "b13526",
       "min_ram_gb": 8,
+      "android_supported": true,
+      "android_min_ram_gb": 8,
       "status": "active",
       "superseded_by": "",
       "description": "新一代混合架構均衡主力，搭配常駐引擎單句潤飾僅需數百毫秒。",
@@ -338,6 +354,8 @@
       "strip_think_tags": false,
       "min_runtime_version": "b12843",
       "min_ram_gb": 8,
+      "android_supported": true,
+      "android_min_ram_gb": 12,
       "status": "active",
       "superseded_by": "",
       "description": "聯發科研究院台灣繁體中文特化模型，書面潤飾語氣最貼近台灣慣用語。",
@@ -453,6 +471,45 @@
           ],
           "expected_bytes": 315894,
           "sha256": ""
+        }
+      ]
+    },
+    {
+      "id": "breeze_asr_25_int8",
+      "label": "Breeze-ASR-25 台灣繁中 Whisper ONNX · 1.65 GB",
+      "kind": "OFFLINE_WHISPER",
+      "size_desc": "1.65 GB",
+      "min_android_version_code": 440,
+      "min_ram_gb": 8,
+      "status": "active",
+      "superseded_by": "",
+      "files": [
+        {
+          "remote_name": "breeze-asr-25-half-encoder.int8.onnx",
+          "local_name": "encoder.int8.onnx",
+          "urls": [
+            "https://huggingface.co/MediaTek-Research/Breeze-ASR-25-onnx-250806/resolve/main/breeze-asr-25-half-encoder.int8.onnx?download=true"
+          ],
+          "expected_bytes": 765942323,
+          "sha256": "fc3e99d1d3abf553d355fe35cc72ff943c6b2b77eeeea97e8d56338bff132fea"
+        },
+        {
+          "remote_name": "breeze-asr-25-half-decoder.int8.onnx",
+          "local_name": "decoder.int8.onnx",
+          "urls": [
+            "https://huggingface.co/MediaTek-Research/Breeze-ASR-25-onnx-250806/resolve/main/breeze-asr-25-half-decoder.int8.onnx?download=true"
+          ],
+          "expected_bytes": 1008223031,
+          "sha256": "be492b3bf597690dcd9871ac20c555faa9b78514d3e830402afdf2be0689fb20"
+        },
+        {
+          "remote_name": "breeze-asr-25-half-tokens.txt",
+          "local_name": "tokens.txt",
+          "urls": [
+            "https://huggingface.co/MediaTek-Research/Breeze-ASR-25-onnx-250806/resolve/main/breeze-asr-25-half-tokens.txt?download=true"
+          ],
+          "expected_bytes": 816730,
+          "sha256": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126"
         }
       ]
     },
@@ -651,6 +708,6 @@
       "files": []
     }
   ],
-  "updated_at": "2026-12-20T14:30:48+08:00",
-  "signature_ed25519": "68bd4e09a099a0b84830d76cf7c3b8e31b5eaed9887b767ea45ee4005cb725a70c5f28a1f4a351ecc3bd11e83248aec550f5ee15965290a4b910395beed63f0e"
+  "updated_at": "2026-12-20T16:54:48+08:00",
+  "signature_ed25519": "ee902e061f984d670df692ced68f5dfe6703d9dc6a9dc1e5ed4c97a2b55c31332aa7d99bc99b216e9edc00d88d482807473ae649825111e377043b46f2f01907"
 }

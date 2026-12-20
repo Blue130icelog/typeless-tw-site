@@ -549,6 +549,16 @@
     }
   }
 
+  function _fillSelectOptions(sel, items) {
+    sel.textContent = '';
+    items.forEach(([id, lbl]) => {
+      const o = document.createElement('option');
+      o.value = String(id);
+      o.textContent = String(lbl);
+      sel.appendChild(o);
+    });
+  }
+
   function _renderModelSelectOptions(pid) {
     const mdlSel = document.getElementById('modelSelect');
     if (!mdlSel) return;
@@ -562,7 +572,7 @@
       snapBtn.setAttribute('aria-pressed', _uiIncludeSnapshots ? 'true' : 'false');
     }
     const models = getMergedModelsForProvider(pid, { includeSnapshots: _uiIncludeSnapshots, searchQuery: _uiModelFilterQuery });
-    mdlSel.innerHTML = models.map(([id, lbl]) => `<option value="${id}">${lbl}</option>`).join('');
+    _fillSelectOptions(mdlSel, models);
     mdlSel.value = activeModel;
   }
 
@@ -571,7 +581,7 @@
     const engSel = document.getElementById('aiEngineSelect');
     if (engSel) {
       if (!engSel.options?.length || engSel.options.length !== PROVIDER_ORDER.length) {
-        engSel.innerHTML = PROVIDER_ORDER.map(id => `<option value="${id}">${WEB_PROVIDERS[id].label}</option>`).join('');
+        _fillSelectOptions(engSel, PROVIDER_ORDER.map(id => [id, WEB_PROVIDERS[id].label]));
       }
       engSel.value = pid;
     }
@@ -582,7 +592,7 @@
     const sttSel = document.getElementById('groqSttModelSelect');
     if (sttSel) {
       if (!sttSel.options?.length || sttSel.options.length !== STT_ENGINE_OPTIONS.length) {
-        sttSel.innerHTML = STT_ENGINE_OPTIONS.map(([id, lbl]) => `<option value="${id}">${lbl}</option>`).join('');
+        _fillSelectOptions(sttSel, STT_ENGINE_OPTIONS);
       }
       sttSel.value = st.sttPreference || 'auto';
     }

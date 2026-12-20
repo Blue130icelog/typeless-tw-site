@@ -2,12 +2,12 @@
 // - 同源 data/*.tsv 字庫與品牌圖示採版本化 Cache-First（離線秒查 96,840 字注音與嘸蝦米）
 // - 同源 HTML/CSS/JS 採 Network-First（2.5 秒逾時秒退快取，杜絕 GitHub Pages 發版後舊快取卡死）
 // - 所有非同源外部請求（Gemini / Groq / Deepgram / Google Drive / OAuth / 媠聲）100% 跳過零快取
-const CACHE_SHELL = 'ttw-shell-v313';
-const CACHE_DATA = 'ttw-data-v301';
+const CACHE_SHELL = 'ttw-shell-v314';
+const CACHE_DATA = 'ttw-data-v302';
 const DATA_ASSETS = [
   './data/cns_zhuyin_tw.tsv?v=300',
   './data/boshiamy_table.tsv?v=300',
-  './shared-spec-data.js?v=312',
+  './shared-spec-data.js?v=314',
   './assets/favicon.svg',
   './assets/icon-192.png',
   './assets/icon-512.png',
@@ -41,7 +41,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.endsWith('/version.json')) return;
 
-  const isStaticData = url.pathname.includes('/data/') || url.pathname.includes('/assets/icon-') || url.pathname.endsWith('/favicon.svg');
+  const isStaticData = !url.pathname.endsWith('_catalog.json') && (url.pathname.includes('/data/') || url.pathname.includes('/assets/icon-') || url.pathname.endsWith('/favicon.svg'));
   if (isStaticData) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_DATA);

@@ -6,6 +6,12 @@
   let cachedVersion = null, islandMode = 'recording', islandStartMs = performance.now();
   let wavePhase = 0, karaokeTimer = null, karaokeIndex = -1;
 
+  function escHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
   // --- 1. Theme Sync (shared key with downloads.html & app.html) ---
   function applySiteTheme(theme) {
     const eff = theme === 'dark' ? 'dark' : 'light';
@@ -67,12 +73,12 @@
       if (mobSub) mobSub.textContent = 'iPhone / Mac 免安裝即用';
       if (mobBtn) { mobBtn.href = './app.html'; mobBtn.textContent = '開啟網頁版'; }
     } else if (os === 'android') {
-      if (hint) hint.innerHTML = '已偵測為 Android 裝置：推薦下載原生鍵盤與懸浮球 APK（<strong>v' + andVer + '</strong>）';
+      if (hint) hint.innerHTML = '已偵測為 Android 裝置：推薦下載原生鍵盤與懸浮球 APK（<strong>v' + escHtml(andVer) + '</strong>）';
       if (mobTitle) mobTitle.textContent = 'Android v' + andVer;
       if (mobSub) mobSub.textContent = '語音／注音／嘸蝦米鍵盤＋懸浮球';
       if (mobBtn) { mobBtn.href = './downloads.html'; mobBtn.textContent = '下載 APK'; }
     } else if (os === 'windows' && hint) {
-      hint.innerHTML = '已偵測為 Windows 裝置：推薦下載桌面旗艦版（<strong>v' + winVer + '</strong>）或 <button type="button" id="openQrInlineBtn">手機掃碼安裝</button>';
+      hint.innerHTML = '已偵測為 Windows 裝置：推薦下載桌面旗艦版（<strong>v' + escHtml(winVer) + '</strong>）或 <button type="button" id="openQrInlineBtn">手機掃碼安裝</button>';
       const qrBtn = document.getElementById('openQrInlineBtn');
       if (qrBtn) qrBtn.addEventListener('click', function () { openQrModal('android'); });
     }
@@ -215,10 +221,7 @@
     }
 
     // Safe HTML rendering with highlighted PII badges
-    const escaped = formatted
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
+    const escaped = escHtml(formatted)
       .replace(/\[\[([A-Z_]+)\]\]/g, '<span class="pii-tag">[$1]</span>');
 
     outEl.innerHTML = escaped;
@@ -495,7 +498,7 @@
       sp.addEventListener('click', function () {
         enBox.querySelectorAll('.k-word').forEach(function (el) { el.classList.remove('lit'); });
         sp.classList.add('lit');
-        if (tipBox) tipBox.innerHTML = '<strong>AI 單字精講（' + item.w + '）</strong>：' + item.tip;
+        if (tipBox) tipBox.innerHTML = '<strong>AI 單字精講（' + escHtml(item.w) + '）</strong>：' + escHtml(item.tip);
       });
       enBox.appendChild(sp);
       enBox.appendChild(document.createTextNode(' '));

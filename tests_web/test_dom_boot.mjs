@@ -606,7 +606,8 @@ test('multi-provider UI switching, custom model ID, and mocked Claude/OpenAI SSE
 
   for (const pid of ['gemini', 'groq', 'openai', 'claude', 'openrouter', 'deepseek']) {
     ctx.onWebProviderChanged(pid);
-    assert.ok(byId.get('modelSelect').innerHTML.includes('<option'), `Expected model options for ${pid}`);
+    const mdlOpts = byId.get('modelSelect').children;
+    assert.ok(mdlOpts.length > 0 && mdlOpts.every(o => o.tagName === 'OPTION'), `Expected model options for ${pid}`);
     assert.equal(ctx.state.aiEngine, pid);
     assert.equal(
       byId.get('btnTierAudioLong').style.display,
@@ -627,10 +628,10 @@ test('multi-provider UI switching, custom model ID, and mocked Claude/OpenAI SSE
   ctx.applyCustomWebModel();
   assert.equal(ctx.state.model, 'gemini-2.5-pro-exp-03-25');
   assert.equal(byId.get('btnTierPinned').classList.contains('active'), true);
-  assert.ok(byId.get('modelSelect').innerHTML.includes('gemini-2.5-pro-exp-03-25'));
+  assert.ok(byId.get('modelSelect').children.some(o => o.value === 'gemini-2.5-pro-exp-03-25'));
   assert.equal(byId.get('modelFilterRow').style.display, 'flex', 'Filter row should show when >8 models exist');
   ctx.onWebModelFilterChanged('transcribe-1');
-  assert.ok(byId.get('modelSelect').innerHTML.includes('gemini-transcribe-1'));
+  assert.ok(byId.get('modelSelect').children.some(o => o.value === 'gemini-transcribe-1'));
   ctx.onWebModelFilterChanged('');
 
   // Test Claude SSE direct browser access header & streaming

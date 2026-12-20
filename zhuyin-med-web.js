@@ -251,7 +251,7 @@
     box.innerHTML = '<div class="vocab-group-hdr">離線快速匹配（免金鑰 · &lt;10ms 點擊複製／＋收藏）</div><div class="med-pill-row">' +
       hits.map(x => {
         const code = (x.type === 'icd' && noDot) ? x.code.replace(/\./g, '') : x.code;
-        return `<span class="med-pill ${x.type === 'nhi' ? 'med-nhi' : 'med-icd'}" data-copy-text="${escapeHtml(code)}"><b>${escapeHtml(code)}</b> ${escapeHtml(x.name)}<button class="chip-x" type="button" data-med-fav-type="${x.type}" data-med-code="${escapeHtml(x.code)}" data-med-name="${escapeHtml(x.name)}" title="加入常用">＋</button></span>`;
+        return `<span class="med-pill ${x.type === 'nhi' ? 'med-nhi' : 'med-icd'}" data-copy-text="${escapeHtml(code)}"><b>${escapeHtml(code)}</b> ${escapeHtml(x.name)}<button class="chip-x" type="button" data-med-fav-type="${escapeHtml(x.type)}" data-med-code="${escapeHtml(x.code)}" data-med-name="${escapeHtml(x.name)}" title="加入常用">＋</button></span>`;
       }).join('') + '</div>';
   };
   window.renderWebMedHistory = function renderWebMedHistory() {
@@ -270,7 +270,7 @@
       const nhiList = Array.isArray(s.nhi) ? s.nhi : (Array.isArray(s.nhi_codes) ? s.nhi_codes : []);
       const icdHtml = icdList.map(c => { const rc = String(c.code || c || ''), cc = noDot ? rc.replace(/\./g, '') : rc; return `<button type="button" class="med-pill med-icd" data-copy-text="${escapeHtml(cc)}"><strong>${escapeHtml(cc)}</strong> ${escapeHtml(c.name || c.zh_name || '')}</button>`; }).join('');
       const nhiHtml = nhiList.map(c => { const rc = String(c.code || c || ''); return `<button type="button" class="med-pill med-nhi" data-copy-text="${escapeHtml(rc)}"><strong>${escapeHtml(rc)}</strong> ${escapeHtml(c.name || c.zh_name || '')}</button>`; }).join('');
-      return `<div class="hist-item med-card"><div class="hist-meta"><span>${escapeHtml(s.timestamp || s.time || '診次紀錄')}</span><span>ICD-10：${icdList.length} ｜ 健保碼：${nhiList.length}</span></div>${s.summary ? `<div style="font-size:13px;margin:4px 0 8px;">${escapeHtml(s.summary).slice(0, 220)}</div>` : ''}${icdHtml ? `<div class="med-pill-row">${icdHtml}</div>` : ''}${nhiHtml ? `<div class="med-pill-row" style="margin-top:5px;">${nhiHtml}</div>` : ''}</div>`;
+      return `<div class="hist-item med-card"><div class="hist-meta"><span>${escapeHtml(s.timestamp || s.time || '診次紀錄')}</span><span>ICD-10：${icdList.length} ｜ 健保碼：${nhiList.length}</span></div>${s.summary ? `<div style="font-size:13px;margin:4px 0 8px;">${escapeHtml(String(s.summary).slice(0, 220))}</div>` : ''}${icdHtml ? `<div class="med-pill-row">${icdHtml}</div>` : ''}${nhiHtml ? `<div class="med-pill-row" style="margin-top:5px;">${nhiHtml}</div>` : ''}</div>`;
     }).join('');
   };
 

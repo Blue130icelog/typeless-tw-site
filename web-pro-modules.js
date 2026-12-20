@@ -412,7 +412,7 @@
   window.renderLocalSnapshots = () => {
     const box = document.getElementById('localSnapList'); if (!box) return;
     const snaps = loadSnaps();
-    box.innerHTML = snaps.length ? snaps.map((s, i) => `<div class="snap-row"><div><div style="font-size:13px;font-weight:600;">${esc(s.ts)} · ${esc(s.reason)}</div><div class="hint" style="margin:0;">詞庫 ${s.vocabCount} 筆 · 片語 ${s.snippetCount} 筆</div></div><button type="button" class="btn btn-sm btn-outline" data-snap-restore="${i}">還原</button></div>`).join('') : '<p class="hint">尚無本機快照。</p>';
+    box.innerHTML = snaps.length ? snaps.map((s, i) => `<div class="snap-row"><div><div style="font-size:13px;font-weight:600;">${esc(s.ts)} · ${esc(s.reason)}</div><div class="hint" style="margin:0;">詞庫 ${Number(s.vocabCount) || 0} 筆 · 片語 ${Number(s.snippetCount) || 0} 筆</div></div><button type="button" class="btn btn-sm btn-outline" data-snap-restore="${i}">還原</button></div>`).join('') : '<p class="hint">尚無本機快照。</p>';
   };
   window.restoreLocalSnapshot = async (i) => {
     const s = loadSnaps()[i]; if (!s?.data) return;

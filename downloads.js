@@ -256,22 +256,22 @@
       resEl.className = 'verify-result show ok';
       resEl.innerHTML = '<strong>✓ 驗證通過：100% 官方原版檔案（Windows Setup v' + escapeHtml(state.winVer) + '）</strong>'
         + '<div>檔案：' + escapeHtml(fileName) + '（完全於本機計算，未上傳至任何伺服器）</div>'
-        + '<code>' + clean + '</code>';
+        + '<code>' + escapeHtml(clean) + '</code>';
     } else if (clean === state.andSha) {
       resEl.className = 'verify-result show ok';
       resEl.innerHTML = '<strong>✓ 驗證通過：100% 官方原版檔案（Android APK v' + escapeHtml(state.andVer) + '）</strong>'
         + '<div>檔案：' + escapeHtml(fileName) + '（完全於本機計算，未上傳至任何伺服器）</div>'
-        + '<code>' + clean + '</code>';
+        + '<code>' + escapeHtml(clean) + '</code>';
     } else {
       resEl.className = 'verify-result show err';
       resEl.innerHTML = '<strong>⚠ 雜湊值與最新版 Setup / APK 不相符</strong>'
         + '<div>檔案：' + escapeHtml(fileName) + '。若您下載的是舊版本或 Windows 免安裝可攜版（Portable），請以 GitHub Releases 頁面核對；若非預期，請刪除並重新自上方直連按鈕下載。</div>'
-        + '<code>' + clean + '</code>';
+        + '<code>' + escapeHtml(clean) + '</code>';
     }
   }
 
   function escapeHtml(s) {
-    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
   async function hashLocalFile(file) {
@@ -368,23 +368,56 @@
     });
   }
 
+  function appendSafeInlineText(parent, text) {
+    const stack = [parent];
+    String(text || '').split(/(<\/?(?:code|strong)>)/g).forEach(function (tok) {
+      if (tok === '<code>' || tok === '<strong>') {
+        const el = document.createElement(tok === '<code>' ? 'code' : 'strong');
+        stack[stack.length - 1].appendChild(el);
+        stack.push(el);
+      } else if (tok === '</code>' || tok === '</strong>') {
+        const want = tok === '</code>' ? 'CODE' : 'STRONG';
+        if (stack.length > 1 && stack[stack.length - 1].tagName === want) stack.pop();
+      } else if (tok) {
+        stack[stack.length - 1].appendChild(document.createTextNode(tok));
+      }
+    });
+  }
+
   function renderArchive() {
     const listEl = document.getElementById('clArchiveList');
     const countEl = document.getElementById('clArchiveCount');
     const moreBtn = document.getElementById('clLoadMoreBtn');
     if (!listEl) return;
     if (!state.archive) {
-      listEl.innerHTML = '';
+      listEl.textContent = '';
       if (countEl) countEl.textContent = state.archiveLoading ? '正在載入過往更新紀錄…' : '點擊「展開／載入過往紀錄」或輸入關鍵字查詢。';
       if (moreBtn) moreBtn.style.display = 'none';
       return;
     }
     const items = filterArchiveItems();
     const visible = state.clShowAll ? items : items.slice(0, ARCHIVE_PAGE_SIZE);
-    listEl.innerHTML = visible.map(function (it) {
-      const verTag = it.ver ? '<span class="cl-ver">v' + escapeHtml(it.ver) + '</span>' : '';
-      return '<li class="cl-item"><div class="cl-item-head">' + verTag + '<strong>' + escapeHtml(it.title) + '</strong></div><div>' + it.desc + '</div></li>';
-    }).join('');
+    listEl.textContent = '';
+    visible.forEach(function (it) {
+      const li = document.createElement('li');
+      li.className = 'cl-item';
+      const head = document.createElement('div');
+      head.className = 'cl-item-head';
+      if (it.ver) {
+        const verSpan = document.createElement('span');
+        verSpan.className = 'cl-ver';
+        verSpan.textContent = 'v' + String(it.ver);
+        head.appendChild(verSpan);
+      }
+      const titleEl = document.createElement('strong');
+      titleEl.textContent = String(it.title || '');
+      head.appendChild(titleEl);
+      const descEl = document.createElement('div');
+      appendSafeInlineText(descEl, it.desc);
+      li.appendChild(head);
+      li.appendChild(descEl);
+      listEl.appendChild(li);
+    });
     if (countEl) {
       const platLabel = state.clPlatform === 'windows' ? 'Windows' : 'Android';
       countEl.textContent = platLabel + ' 符合條件 ' + items.length + ' 筆（目前顯示 ' + visible.length + ' 筆）';
