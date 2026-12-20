@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-20T04:36:43+08:00",
+  "updated_at": "2026-12-20T08:30:26+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.37.156",
-    "notes": "1. 新增手機無線 AI 麥克風模式：支援區網 Wi-Fi 與 USB 網路共享，採 TLW1 AES-256-GCM 每 100ms 加密音訊串流，並支援 TTW1 免登入離線配對碼與電腦全局快捷鍵反向喚醒手機收音。\n2. 升級自適應 20ms 包絡線底噪閘門與動態增益引擎（自動／輕聲／標準），濾除開麥前 80ms 脈衝、抑制靜音底噪誤放大與背景突波，待機時靈動島波形完全歸零。\n3. 優化貼上後手動改錯字一鍵記住進詞庫閉環：跨行程編輯框偵測移至背景執行緒零卡頓，並新增零 Token 本機 2 至 5 字讀音快篩。\n4. 三平台統一納入 shared_spec 單一真相來源與台灣臨床個資脫敏（身分證模 10 檢核、病歷號、電話、姓名）黃金測試向量。\n5. 完成絞殺者模式架構減債：移除 2 個歷史 Mixin 模組，棘輪上限進一步收斂。",
+    "version": "2.37.157",
+    "notes": "Typeless TW Windows v2.37.157 零 Mixin 純組合架構里程碑版\n\n主要升級：\n1. 全面清零全專案 22 個歷史 Mixin（13 個 *_mixin.py 檔案與 9 個隱藏 class *Mixin 類別），重構為 100% 單一繼承宿主加上 QObject + weakref 零循環參照組合控制器。\n2. 新增獨立 src/_host_controller.py 與 src/settings_cloud_backup_controller.py，瘦身 settings_sync_media.py 與 overlay_painter.py，全專案破千行檔案維持 0 檔。\n3. 升級 scripts/check_strangler_guard.py 架構守門員，永久鎖定 AST 零 *Mixin 類別、PyInstaller 雙 .spec hiddenimports 完全同步與 controller/service 100% 覆蓋率。\n4. 通過完整 ruff、mypy（204 檔零豁免零錯誤）與 pytest 回歸驗證，所有既有功能、熱鍵、懸浮球、AI 剪片與影片跟讀體驗完全保留並更輕盈穩定。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.156/TypelessTW_Setup_v2.37.156.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.156/TypelessTW.exe",
-    "installer_sha256": "a96c6554c6f447ad8f70258bdf11c1ce578a460b24daec145424fe8490593541"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.157/TypelessTW_Setup_v2.37.157.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.157/TypelessTW.exe",
+    "installer_sha256": "94af1ae62ffb42040ba7958ccc3f508ea4e08d3f719aa8c85cd5f3cd73b5b2a5"
   },
   "android": {
-    "version": "1.49.286",
-    "notes": "1. 新增手機無線 AI 麥克風待機面板：支援 Wi-Fi 與 USB 網路共享直連電腦、TTW1 免登入離線配對碼、AES-256-GCM 100ms 加密串流與電腦快捷鍵反向喚醒收音。\n2. 升級自適應 20ms 包絡線底噪閘門與動態增益引擎（自動／輕聲／標準），消除開麥硬體脈衝與靜音誤放大幻覺。\n3. 新增語音鍵盤免無障礙原生 InputConnection 改字自學詞庫閉環（錯字自動併入別名並附 4.5 秒復原提示）。\n4. Android APK 體積大幅瘦身約 32%：預設純 64 位元 arm64-v8a 架構並精簡語系資源；App 更新器新增 32 位元裝置偵測與通用版下載引導。\n5. 完成三平台 shared_spec 台灣臨床個資脫敏黃金向量對齊與 2 個舊有 UI Ext 模組減債。",
+    "version": "1.49.287",
+    "notes": "Typeless TW Android v1.49.287 零 ui/*Ext.kt 分層架構里程碑版\n\n主要升級：\n1. 全面清零全專案 13 個歷史 ui/*Ext.kt 檔案（5 個 MainActivity*Ext.kt 與 8 個 VideoShadowing*Ext.kt），重構為 state/ 純邏輯控制器與獨立 ui/*Dialog、*Sheet、*Renderer、*Adapter、*WaveformView 模組。\n2. VideoShadowingActivity.kt 由 956 行瘦身至 592 行（保留 YtJsBridge 供 ProGuard 相容），所有協程 UI 更新皆加上 isFinishing / isDestroyed 安全守護。\n3. 升級跨平台 strangler guard，永久鎖定 0 個 ui/*Ext.kt、0 個 fun VideoShadowingActivity.* 擴充函式，與凍結既有分頁 DSL 棘輪上限。\n4. 通過完整單元測試與 Release Kotlin 離線編譯，持續維持 arm64-v8a 輕量化 APK 與 100% 客製深淺色 UI。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.156/TypelessTW_Android_v1.49.286.apk",
-    "apk_size": 19944643,
-    "apk_sha256": "d28f3b0015485402bdfbab4dcb2393645a33b83ce69768e2d8ddc48c7193f4fc"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.37.157/TypelessTW_Android_v1.49.287.apk",
+    "apk_size": 19952335,
+    "apk_sha256": "a7e9568c31a60af85dfd934f5b152958e49be96515e0dd843acc4c7418a22bc6"
   },
-  "signature_ed25519": "74c45b7fd637a42af4b69eb5197903797094dc2ab4a205fdab57d89620a0a1657e669f05dfbc79da471aebfb5b1eab19d6a26b0d623bc1685cee23feb8671c07"
+  "signature_ed25519": "22fec0a2b03467dcbe892b677f7098ede9dc94018790ec4c1d64e134fec790cc7d5ecb1414961583370e3961ee41a5b90dae91d8bab541404be929f89a13960f"
 }
