@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-20T23:44:20+08:00",
+  "updated_at": "2026-12-21T01:27:04+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.41.0",
-    "notes": "• 全新 v3.0 設定視窗資訊架構：依聲音物理流水線重整為「收音與麥克風 → AI 與離線模型 → 潤稿、翻譯與專業 → 快捷鍵與懸浮球」4 核心頁 ＋ 4 資料系統頁 ＋ 預設收合專業工具箱，每頁精簡高留白免長捲軸\n• 新增頂部「4 節點互動語音管線狀態總覽列」、內嵌「60fps 麥克風即時試音電平條」與「智慧混合／純本機離線／純雲端 AI」三態分段切換器\n• 全面升級為「設定變更即時自動套用 ＋ 一鍵復原上一步（Undo）」，並於隱私與系統頁補齊「以系統管理員身分執行」開關、獨立系統健檢入口與保留金鑰詞庫的「還原預設偏好設定」\n• Ctrl+K 搜尋支援口語排障症狀（如「貼不進去」、「沒聲音」、「太小聲」、「手機」、「管理員」）秒跳定位並脈衝高亮",
+    "version": "2.42.0",
+    "notes": "• 全新 Typeless Design System v4 頂級美學重塑：升級雙語光學字體棧（Segoe UI Variable Text ＋ 正黑體 UI）、嚴格五級字階與 146% 舒適閱讀行高，根除卡片標題下伸筆畫裁切與 ClearType 殘影\n• 全面改用單一左對齊軸線「左文右控」建築網格、全控制項 34px 雷射等高、165ms 物理滑動分段膠囊、13 分頁幾何向量導覽圖示與零跳動頂部分頁標頭",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.41.0/TypelessTW_Setup_v2.41.0.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.41.0/TypelessTW.exe",
-    "installer_sha256": "167027ea87298fa218061eacee736418ebd498da45f74432f230dce888238225"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.42.0/TypelessTW_Setup_v2.42.0.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.42.0/TypelessTW.exe",
+    "installer_sha256": "1614a417ae66ae98600fac8af4b629f40aa92217a102b594124fae1d5f456122"
   },
   "android": {
-    "version": "1.52.1",
-    "notes": "• 精簡手機端離線模型為極致流暢陣容：語音辨識聚焦 SenseVoice (226 MB)、Paraformer 雙語串流 (226 MB) 與超輕量中文 (25 MB)，本機潤飾聚焦 Qwen3.5-0.8B (508 MB)，移除手機跑不動的大型模型與不可下載項目\n• 新增手機實體記憶體自動偵測過濾，依裝置 RAM 自動隱藏過重模型，同時為先前已下載舊大型模型的裝置保留一鍵刪除釋放空間退路",
+    "version": "1.53.0",
+    "notes": "• 設定選單五大黃金邏輯分區重整（收音與安全閥 → AI 與離線模型 → 潤稿翻譯與醫療 → 懸浮球與內建鍵盤獨立雙卡 → 隱私與系統），支援關鍵字快搜、6 大分類秒切膠囊、即時自動套用與一步復原\n• 升級與 Windows 同源之五級字階與客製「左文右控」彈性開關列，修復頂部懸浮球橫幅捲動漏縫切字與深色預覽底板，並將區網直連無線麥克風置頂於雲端分頁首卡",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.40.1/TypelessTW_Android_v1.52.1.apk",
-    "apk_size": 39780207,
-    "apk_sha256": "a90e668c151bdcbe671f01efa6d9d9fb2d0fa2867a9c6ab041ec49c256429370"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.42.0/TypelessTW_Android_v1.53.0.apk",
+    "apk_size": 39806771,
+    "apk_sha256": "b5d149295eb05b67c137f88ff8132ff37892ffc275bf2a736d0b8ab9ea25c324"
   },
-  "signature_ed25519": "c300fa084b69aca30a1c7a814eff9a5b74385a95e56ec0f81c522ff22c3a5c46c5d87a4db9d82d849214288204b37d554c29fdb9ed1f68fe78afbded40f45104"
+  "signature_ed25519": "ce4a5d161c85b92d463a04c156968f0ef3e4160acf770d89261dbaa32f5f49e9949044fd8b5ed603b99328f5601fb277ea8f3e298547b4227f575c48e7ec9001"
 }
