@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-20T17:22:45+08:00",
+  "updated_at": "2026-12-20T18:24:01+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.39.0",
-    "notes": "• 升級純離線全管線與顯卡硬體加速：透過 Win32 DXGI 精準探測獨立顯存與共用顯存，自動挑選 Whisper CUDA 12 / OpenBLAS 與 llama-server Vulkan 防爆顯存階梯加速（失敗自動降級 CPU）。\n• 全功能零外網純離線支援：AI 剪片、SRT 字幕（含靜音谷底切片與 GGUF 鎖時間軸精修）、影片跟讀（本機快取保護）、面對面雙向口譯、筆記彙整與詞庫推薦全面打通純離線模式。\n• 修正離線型錄跨平台 Schema 並通過 25 道零技術債永久自我審查閘門（含離線型錄防污染、雙平台純離線路由完整性、ARM64 .so 瘦身與 OpenCL 符號閉包驗證）。",
+    "version": "2.39.1",
+    "notes": "• 升級離線語音辨識響度標準化與一般室內收音增益：於 AdaptiveAcousticProcessor 補齊一般室內底噪區間（auto_norm）平滑增益，並於所有離線辨識管線（Whisper.cpp / Sherpa-ONNX / 離線 SRT 字幕）新增送審前 DC 偏移消除與 P05/P95 動態 SNR 防幻覺響度標準化。\n• 強化跨裝置連線教學與自我審查：於「檢視防火牆與網段」新增無 Wi-Fi 桌機透過手機系統 USB 網路共享直連 4 步驟教學，補齊語音測試台與雙向口譯純離線增益參數，並新增第 26 道離線音訊標準化永久守門。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.39.0/TypelessTW_Setup_v2.39.0.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.39.0/TypelessTW.exe",
-    "installer_sha256": "1bc0ac8598aad95cb59578239ab4d7f8fc5b6c12745444a77dda84fbc00b0a5c"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.39.1/TypelessTW_Setup_v2.39.1.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.39.1/TypelessTW.exe",
+    "installer_sha256": "8d2c8393e0acb808a730ee7fa49fa60215b4fdc03386bfba2d338ff15702df0f"
   },
   "android": {
-    "version": "1.51.0",
-    "notes": "• 升級高通 Snapdragon 硬體加速與 ARM64 本機 GGUF AI 潤飾守護引擎：支援 Hexagon NPU / Adreno GPU / 效能大核三階自動調度、5 分鐘閒置自動卸載與低記憶體自動回收。\n• Android 原生函式庫除錯符號精準瘦身（246.65 MiB → 29.22 MiB，節省 217.43 MiB 空間），並內建 16KB 頁對齊之非高通 libOpenCL.so 保底存根（完整覆蓋 35 個 OpenCL 符號與 5 組版本標籤），兼顧高通全速加速與非高通舊機相容啟動。\n• 上架 Breeze-ASR-25 台灣繁中 Whisper ONNX 模型並修復新世代模型錄音載入、重型模型串流自適應節流、「更新離線型錄」重複 addView 閃退與測試台離線 AI 潤飾；AI 剪片／SRT／影片跟讀／雙向口譯全面支援零外網純離線運作。",
+    "version": "1.51.1",
+    "notes": "• 修復離線模式波形偏小與音量未標準化問題：SherpaStreamingSession 全面整合 AdaptiveAcousticProcessor，移至 64ms 即時麥克風執行緒推送視覺聲波（消除大模型解碼期間波形停頓與漏波峰），並保留 320ms 開口前預緩衝與送審前 P05/P95 防幻覺響度標準化。\n• 修復 WaveformView 停錄後跨執行緒競態導致動畫空轉問題，補齊懸浮球／語音鍵盤／測試台／雙向口譯／選字改寫全入口增益參數，並新增客製深淺色「連線與 USB 教學」彈窗（支援一鍵開啟系統網路共享設定與純離線 USB 介面偵測）。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.39.0/TypelessTW_Android_v1.51.0.apk",
-    "apk_size": 39771963,
-    "apk_sha256": "80099f0ace9c9863151c3b6cca0bfe47d0612925d7d02872baec346ce4e9f14a"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.39.1/TypelessTW_Android_v1.51.1.apk",
+    "apk_size": 39773623,
+    "apk_sha256": "fc682b0d4c60850f6f4555666e8a9544f6f44c2a23edbdbcf095a6b88daf8faa"
   },
-  "signature_ed25519": "d4b2fb01583fd86ea5eac2e06645da0b902fc46b838964bcd70248a400784469756f88c564b11f5768e3520060591d296c0cfd7a18676573f1fae12a268f870a"
+  "signature_ed25519": "faba9fd9b0af8a3dbf6eaa7ec04bcf62774b933ce9dcfc68717f03e5dec188cc6ac9aa65dbc579685a21c5779513b76f023183897f5a2de86b5f4b64f365040a"
 }
