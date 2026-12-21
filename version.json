@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-22T00:05:02+08:00",
+  "updated_at": "2026-12-22T01:32:34+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.43.8",
-    "notes": "修復開啟 Google 雲端自動同步時啟動階段 requests.adapters 多執行緒併發匯入死結，完善混合憑證信任庫對 urllib3 驗證模式之隔離，並最佳化冷啟動背景同步與離線型錄延遲載入時序。",
+    "version": "2.43.9",
+    "notes": "新增 Alt+T 全域選取文字智慧雙向繁簡轉換快捷鍵，重組系統匣右鍵選單為語言學習與影音製作並新增本機加密剪貼簿歷史視窗，移除條件跳動項目與重複開關並預設常駐懸浮語音按鈕，且於語音輸入時自動暫停 YouTube 等媒體播放並靜音系統聲音、結束後自動恢復。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.43.8/TypelessTW_Setup_v2.43.8.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.43.8/TypelessTW.exe",
-    "installer_sha256": "506e4690746ad0d2e89e008e480373f40bac3ae243b4db346ca07e6c0c87eb43"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.43.9/TypelessTW_Setup_v2.43.9.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.43.9/TypelessTW.exe",
+    "installer_sha256": "3241f3fe8fa8a3f9114f2e74f41ad70aa16f386bd66c110d7aa35d4ce99307dd"
   },
   "android": {
     "version": "1.54.13",
@@ -18,11 +18,11 @@
     "apk_size": 39898427,
     "apk_sha256": "2345046d438f6945b8030c64bdbc10d35db7f1d80ec35f59311335fa8253aae9"
   },
-  "signature_ed25519": "ed4039a942b153a13e4a338736944ffae7a796cd34d25d9b26fbfc7dbef6fac70ffd3e69285e9aae4006ff8b0f2f3f58af9d141026150d562a9b5829dd26fe05",
+  "signature_ed25519": "f543d0492ee36a17aeb50cc94bbd66913063d35573b073f3ab936372c1d9f62ee03d0fb75d7ce3790977254ff3a9ce64f51a2c4db48c91a03f897175e244d80d",
   "security_envelope": {
-    "manifest_seq": 2026122201,
+    "manifest_seq": 2026122202,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "5e6604b4e177affa454cf5ce55e79d81a757df7f8ada45df1cab0abee681e213341900b5e13bfd04bfc2009231dab69773fa9305ebd7847653a513283c36d600"
+    "signature_ed25519": "16ce034fda1c402829e1a2ad5d8f4fb492dc8aad5e8e054398355b8bb1fb764ba0e95d1ee91453cfc6d4569c7489e01bfa878e217a1180aebc97282c557f4001"
   }
 }
