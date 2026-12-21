@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "catalog_seq": 2026122101,
+  "catalog_seq": 2026122102,
   "catalog_url": "https://blue130icelog.github.io/typeless-tw-site/data/runtime_endpoints_catalog.json",
   "catalog_raw_url": "https://raw.githubusercontent.com/Blue130icelog/typeless-tw-site/main/data/runtime_endpoints_catalog.json",
   "youtube": {
-    "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36",
+    "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
     "consent_cookie": "YES+cb.20210328-17-p0.en+FX+999",
     "innertube_clients": [
       {
@@ -96,6 +96,6 @@
       }
     }
   },
-  "updated_at": "2026-12-21T20:08:26+08:00",
-  "signature_ed25519": "790dc785fe5f72dfafcaa7cc307f5be8bade3fef86cb9266cc116999b5361e36dd81c440e3a129d2a510d2bd1d1867fdb049fe8fea4e30937131cee311d2c404"
+  "updated_at": "2026-12-21T20:24:52+08:00",
+  "signature_ed25519": "9860ccc9f1c4bbdb7a6f1a77cec416192d4ab73c95c3708330bd5b04aa350a3d39b66948e2fad6886c6bf234a1870e6d6060cb985a53f3e4c9f8de70978bb604"
 }
