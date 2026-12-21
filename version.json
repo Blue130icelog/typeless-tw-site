@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T13:07:42+08:00",
+  "updated_at": "2026-12-21T13:55:32+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,12 +11,12 @@
     "installer_sha256": "262c120fc29d5ebc33736d9a5741afc03f9973e4758a0f7c5179a52fbf6ba2c2"
   },
   "android": {
-    "version": "1.54.7",
-    "notes": "全新「繁體組字選字、送出即時繁／簡純字形轉換」：內嵌 OpenCC 官方四表離線引擎（精準保護多義詞與台灣慣用語／醫療術語）；涵蓋語音（鍵盤＋懸浮球、雲端＋離線）、注音與嘸蝦米三大輸入法統一出口；鍵盤、懸浮球快捷選單與設定頁三端同步快捷開關，搭配琥珀橘防忘切提醒與重貼上次 1 秒救回。",
+    "version": "1.54.8",
+    "notes": "統一鍵盤與懸浮快捷選單極簡單色設計（清除青綠與琥珀黃雜色），新增鍵盤內嵌零重複快捷選單（支援外觀與高度原地即時預覽、繁／簡切換、輸入法細項、快捷工具與固定置底導覽）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.54.7/TypelessTW_Android_v1.54.7.apk",
-    "apk_size": 39875075,
-    "apk_sha256": "9b3ddfd70de0302e135b11ab6b5b0a930e0278944d72eaed16f67237a8d1df5a"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.54.8/TypelessTW_Android_v1.54.8.apk",
+    "apk_size": 39882311,
+    "apk_sha256": "25496b4a371fc399cabe196ec07e9c744cb2a80ffcfd56e3d5e09fb66aa09999"
   },
-  "signature_ed25519": "b2e079f98a93b67a1e258ef40a2a52120458ad81644a43741e61c10f68cddfa442196bbe1831b97fc148e33c3c5447b8286b4a4382f60c7ca0456adc4a468808"
+  "signature_ed25519": "790518f50e4f4ab6359792559e6031e27cee9d689a5df15d9a250d83a6120cd570f975a851a2a843ab86f053332b79bb3ba7c6c81368b00022a5560aaf22eb03"
 }
