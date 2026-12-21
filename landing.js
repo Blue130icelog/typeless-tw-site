@@ -86,8 +86,8 @@
 
   // --- 3. Live version.json Sync (Evergreen Architecture) ---
   function loadLiveVersion() {
-    const fallbackWin = '2.39.0';
-    const fallbackAnd = '1.51.0';
+    const fallbackWin = '2.43.4';
+    const fallbackAnd = '1.54.11';
     applySmartOsCta(fallbackWin, fallbackAnd);
 
     fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
@@ -173,7 +173,9 @@
     },
   };
 
-  let activePreset = 'medical';
+  let activePreset = 'medical', sbSimpMode = false;
+  const DEMO_T2S_MAP = { '臺':'台','體':'体','簡':'简','個':'个','證':'证','機':'机','說':'说','診':'诊','後':'后','壓':'压','懷':'怀','週':'周','輕':'轻','腫':'肿','檢':'检','驗':'验','號':'号','議':'议','兩':'两','蹤':'踪','醫':'医','療':'疗','編':'编','碼':'码','脫':'脱','預':'预','覽':'览','參':'参','點':'点','們':'们','廠':'厂','開':'开','會':'会','記':'记','報':'报','價':'价','單':'单','準':'准','備':'备','來':'来','話':'话','經':'经','關':'关','於':'于','統':'统','這':'这','邊':'边','測':'测','試':'试','計':'计','禮':'礼','時':'时','確':'确','認':'认','謝':'谢','語':'语','對':'对','嬤':'嬷','藥':'药','愛':'爱','飯':'饭','載':'载','傷':'伤','羅':'罗','實':'实','無':'无','為':'为','轉':'转','網':'网','電':'电','腦':'脑','軟':'软','譯':'译','寫':'写','讀':'读','設':'设','應':'应','動':'动','車':'车','門':'门','長':'长','問':'问','間':'间','書':'书','畫':'画','場':'场','國':'国','樂':'乐','義':'义','處':'处','見':'见','視':'视','覺':'觉','聽':'听','進':'进','運':'运','過':'过','還':'还','遠':'远','雙':'双','離':'离','雜':'杂','頭':'头','顏':'颜','飛':'飞','養':'养','鳥':'鸟','魚':'鱼','龍':'龙','氣':'气','產':'产','業':'业','學':'学','請':'请','給':'给','發':'发','裡':'里','裏':'里','當':'当','與':'与','從':'从','將':'将','總':'总','達':'达','讓':'让','種':'种','該':'该','區':'区','數':'数','據':'据','線':'线','傳':'传','標':'标','題':'题','選':'选','項':'项','係':'系','媽':'妈','樣':'样','僅':'仅','純':'纯','組':'组','輸':'输','衛':'卫','啟':'启','眾':'众','贊':'赞','讚':'赞','麵':'面' };
+  const toDemoSimp = (s) => Array.from(s).map((ch) => DEMO_T2S_MAP[ch] || ch).join('');
 
   function runPiiAndPolish(animate) {
     const inputEl = document.getElementById('sbRawInput');
@@ -233,6 +235,7 @@
       formatted = '【醫療編碼送前脫敏預覽】\n' + text + '\n\n💡 建議參考碼：O13.3（妊娠高血壓參考）／ Z3A.32（妊娠 32 週）';
     }
 
+    if (sbSimpMode) formatted = toDemoSimp(formatted);
     // Safe HTML rendering with highlighted PII badges
     const escaped = escHtml(formatted)
       .replace(/\[\[([A-Z_]+)\]\]/g, '<span class="pii-tag">[$1]</span>');
@@ -290,6 +293,13 @@
     inputEl.addEventListener('input', function () { stopTypeDemo(); runPiiAndPolish(false); });
     const runBtn = document.getElementById('sbRunBtn');
     if (runBtn) runBtn.addEventListener('click', function () { stopTypeDemo(); runPiiAndPolish(true); });
+    const scriptBtn = document.getElementById('sbScriptToggleBtn');
+    if (scriptBtn) scriptBtn.addEventListener('click', function () {
+      sbSimpMode = !sbSimpMode;
+      scriptBtn.classList.toggle('active', sbSimpMode);
+      scriptBtn.textContent = sbSimpMode ? '輸出字形：簡體中文' : '輸出字形：繁體中文';
+      runPiiAndPolish(true);
+    });
 
     // Cross-browser reliable live dictation typing replay (zero external speech API failures)
     if (demoBtn) {

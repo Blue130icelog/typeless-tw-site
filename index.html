@@ -5,24 +5,24 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://github.com https://objects.githubusercontent.com https://raw.githubusercontent.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Typeless TW — 說出口，就是成品｜台灣繁體中文 AI 語音輸入、25 語口譯、影片跟讀與剪片工作台</title>
-  <meta name="description" content="專為台灣繁體中文與 25 語系打造的零月費跨平台 AI 語音工作台（Windows 11 / Android / Mac & iPhone Web v3.0）：自然語音潤飾、台語媠聲與雙向口譯、0-Token 雙語影片跟讀、文字改稿 AI 剪片、醫療 ICD-10 防核刪、常青防過時模型架構、手機無線 AI 麥克風區網直連，以及雙平台 Breeze-ASR-25 / Qwen3.5 / Breeze 2 顯卡與高通 Snapdragon NPU 硬體加速純離線全管線。">
+  <meta name="description" content="專為台灣繁體中文與 25 語系打造的零月費跨平台 AI 語音工作台（Windows 11 / Android / Mac & iPhone Web v3.0）：繁體組字與純字形簡體自由輸出、Design System v5 四大場景工作台、台語媠聲與雙向口譯、0-Token 雙語影片跟讀、文字改稿 AI 剪片、醫療 ICD-10 防核刪、六合一對稱鍵盤與 2D 游標觸控板、手機無線 AI 麥克風區網直連，以及雙平台顯卡與高通 NPU 硬體加速純離線全管線。">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:title" content="Typeless TW — 說出口，就是成品｜跨平台 AI 語音輸入、口譯、跟讀與剪片">
-  <meta property="og:description" content="零月費訂閱、零第三方中繼伺服器。整合 Windows 11、Android 原生鍵盤與 Mac/iPhone Web v3.0，支援手機無線 AI 麥克風、常青防過時模型架構與 Breeze-ASR-25 / Qwen3.5 / Breeze 2 顯卡及高通 NPU 硬體加速純離線全管線。">
+  <meta property="og:description" content="零月費訂閱、零第三方中繼伺服器。整合 Windows 11、Android 原生六合一鍵盤與 Mac/iPhone Web v3.0，支援繁體組字純字形簡體輸出、跨裝置區網秒同步、Design System v5 四大場景工作台、手機無線 AI 麥克風與 GPU/NPU 硬體加速純離線全管線。">
   <meta property="og:url" content="https://blue130icelog.github.io/typeless-tw-site/">
   <meta property="og:image" content="https://blue130icelog.github.io/typeless-tw-site/assets/og_cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Typeless TW — 台灣繁體中文跨平台 AI 語音生產力工作台">
-  <meta name="twitter:description" content="自然語音輸入、25 語與台語口譯、0-Token 影片跟讀、刪字剪片、手機無線 AI 麥克風、常青模型架構與 Breeze-ASR-25 / Qwen3.5 顯卡及高通 NPU 純離線加速。">
+  <meta name="twitter:description" content="繁體組字純字形繁簡輸出、四大場景工作台、六合一鍵盤與 2D 游標觸控板、25 語與台語口譯、0-Token 影片跟讀、刪字剪片及 GPU/NPU 純離線加速。">
   <meta name="twitter:image" content="https://blue130icelog.github.io/typeless-tw-site/assets/og_cover.jpg">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="apple-touch-icon" href="./assets/icon-192.png">
   <meta id="metaThemeColor" name="theme-color" content="#ffffff">
   <script>(function(){try{var s=localStorage.getItem('ttw_web_theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content',d?'#111827':'#ffffff');}catch(_){}})();</script>
-  <link rel="stylesheet" href="./landing.css?v=404">
+  <link rel="stylesheet" href="./landing.css?v=405">
 </head>
 <body>
   <header class="topbar">
@@ -53,17 +53,17 @@
       <div class="hero-top">
         <button id="liveStatusTrigger" type="button" class="live-pill" title="點擊查看最新 SHA-256 與 Ed25519 數位簽章">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span id="liveVersionSummary">最新發布 Win v2.43.3 ・ Android v1.54.10 ・ Web v3.0.0 ・ Ed25519 已簽章</span>
+          <span id="liveVersionSummary">最新發布 Win v2.43.4 ・ Android v1.54.11 ・ Web v3.0.0 ・ Ed25519 已簽章</span>
         </button>
 
         <h1>說出口，<span class="grad-text">就是成品。</span></h1>
         <p class="hero-sub">
           一個語音核心，打通<strong>日常寫作、25 語與台語口譯、0-Token 影片跟讀、文字改稿剪片與醫療編碼</strong>。
-          專為台灣繁體中文深度打磨，零月費訂閱、支援純離線顯卡／手機 NPU 硬體加速與永不過時常青模型架構，資料完全留在您手上。
+          全程台灣繁體組字、支援<strong>純字形繁／簡自由輸出與雙端秒同步</strong>，搭載 <strong>Design System v5 四大場景工作台</strong>、Android 六合一對稱鍵盤與 GPU／NPU 純離線硬體加速，資料完全留在您手上。
         </p>
 
         <div class="cta-row">
-          <a id="idxDownloadCta" class="btn btn-primary" href="./downloads.html">前往下載中心（Win v2.43.3 / Android v1.54.10）</a>
+          <a id="idxDownloadCta" class="btn btn-primary" href="./downloads.html">前往下載中心（Win v2.43.4 / Android v1.54.11）</a>
           <a id="idxWebCta" class="btn btn-sec" href="./app.html">免安裝開啟網頁版（Web v3.0.0）</a>
           <button type="button" class="btn btn-ghost" data-open-qr="android">手機掃碼安裝</button>
         </div>
@@ -111,8 +111,8 @@
           <div class="kpi-lbl">零廣告無綁約；自備免費 Gemini Key、0-Token 跟讀或純離線運作</div>
         </div>
         <div class="kpi-item">
-          <div class="kpi-val"><span class="em">440+</span> 次實戰迭代</div>
-          <div class="kpi-lbl">通過 25 道零技術債自動化審查，內建 WCAG 對比守門與離線黑盒子診斷</div>
+          <div class="kpi-val"><span class="em">450+</span> 次實戰迭代</div>
+          <div class="kpi-lbl">通過 30+ 道零技術債、HSV 色相白名單與 465+ 項自動化測試把關</div>
         </div>
         <div class="kpi-item">
           <div class="kpi-val"><span class="em">0</span> 第三方中繼</div>
@@ -122,7 +122,7 @@
 
       <div class="release-banner" aria-label="最新版本動態">
         <div class="release-banner-text">
-          <strong id="liveReleaseLabel">最新動態（Win v2.43.3 / Android v1.54.10）：</strong>
+          <strong id="liveReleaseLabel">最新動態（Win v2.43.4 / Android v1.54.11）：</strong>
           <span id="liveReleaseNote">雙平台打通零外網純離線全管線（AI 剪片、SRT 字幕、影片跟讀與雙向口譯），支援 Windows DXGI 顯存偵測 CUDA 12 / Vulkan 顯卡加速、Android 高通 Snapdragon Hexagon NPU / Adreno GPU 與本機 GGUF 常駐潤飾引擎，並上架 Breeze-ASR-25 台灣繁中模型。</span>
         </div>
         <a class="pill-btn" href="./downloads.html">完整更新日誌 →</a>
@@ -152,6 +152,7 @@
             <button type="button" class="mini-pill" data-sb-preset="email">商務 Email 潤稿</button>
             <button type="button" class="mini-pill" data-sb-preset="taigi">台語口語對照</button>
             <button type="button" id="sbTypeDemoBtn" class="mini-pill">播放即時口述演繹</button>
+            <button type="button" id="sbScriptToggleBtn" class="mini-pill">輸出字形：繁體中文</button>
           </div>
 
           <div class="sb-dual">
@@ -244,8 +245,8 @@
       <div class="tw-grid">
         <article class="tw-card">
           <div class="tw-num">01 / TW MANDARIN</div>
-          <h3>強制台灣繁體中文與慣用語</h3>
-          <p>語音潤飾、摘要與 AI 剪片字幕全面鎖定台灣繁中用語，拒絕混雜簡體殘字或非台灣慣用詞彙，並支援自訂詞庫免填別名同音鎖定。</p>
+          <h3>台灣繁體辨識組字＋純字形繁／簡自由輸出</h3>
+          <p>全程以台灣繁體辨識、潤稿、鎖定詞庫與預測醫療碼，送出瞬間可自由輸出繁體或 OpenCC 純字形簡體且不改台灣慣用詞彙；Windows 右鍵更內建「文字轉簡／繁體」三層智慧互換並跨裝置 &lt; 0.1 秒同步。</p>
         </article>
         <article class="tw-card">
           <div class="tw-num">02 / TAIGI VOICE</div>
@@ -254,8 +255,8 @@
         </article>
         <article class="tw-card">
           <div class="tw-num">03 / ZHUYIN &amp; BOSHIAMY</div>
-          <h3>注音＋嘸蝦米純向量滑行鍵盤</h3>
-          <p>Android 原生內建語音／注音／嘸蝦米／英數全功能鍵盤，頂部滑過秒切換零跳動；Windows 與 Web 更加碼螢幕框選與離線查注音。</p>
+          <h3>六合一純向量滑行鍵盤＋2D 游標觸控板</h3>
+          <p>Android 統一語音／注音／嘸蝦米／ABC／123／符號橫向對稱鍵盤與單一品牌藍紫高對比規範，空白鍵長按支援上下左右全方向移動游標，內嵌分類詞庫氣泡與雙欄四區快捷選單。</p>
         </article>
         <article class="tw-card">
           <div class="tw-num">04 / NHI &amp; ICD-10</div>
@@ -280,7 +281,7 @@
       <div class="sec-head">
         <div class="sec-kicker">All-in-One Workspace</div>
         <h2 class="sec-title">四大旗艦工作台，整合完整語音與影音流程</h2>
-        <p class="sec-desc">內建「日常極簡／專業進階」一鍵切換：想單純極速打字時乾淨無干擾，需要剪片、跟讀或臨床工具時隨時展開。</p>
+        <p class="sec-desc">內建 <strong>Design System v5 四大工作台場景模式</strong>（日常辦公／醫療臨床／影音外語／完整工作台），支援免按儲存即時自動套用與一步復原。</p>
       </div>
 
       <div class="spotlight-stack">
@@ -301,7 +302,7 @@
               <li><strong>雙軌精準體驗</strong>：Android 語音鍵盤「邊講邊直接出字」，懸浮球則於懸浮框即時顯示字幕、說完一次精準貼上。</li>
               <li><strong>專業快捷鍵與雙模觸發</strong>：支援鍵盤、滑鼠側鍵與 Kensington 軌跡球雙鍵同按和弦，具備「按住說話、按一下切換錄音」兩種觸發方式與不同視窗專屬語氣記憶。</li>
               <li><strong>手機化身電腦無線 AI 麥克風</strong>：同 Wi-Fi 區網下採 AES-256-GCM 加密直連，支援 <code>TTW1</code> 離線配對碼、電腦熱鍵反向喚醒手機收音並自動貼入電腦游標，亦支援跨裝置剪貼簿接力。</li>
-              <li><strong>講完快修列與桌面工藝</strong>：錄音結束立即浮現改寫、語氣切換（商務／輕鬆／條列）、雙語順序與發音跟讀；內建 Win11 透霧 Mica 側欄、<code>Ctrl+K</code> 指令面板與雙主題自訂毛玻璃對話框。</li>
+              <li><strong>講完快修列與 Design System v5 桌面工藝</strong>：內建頂部 4 節點互動語音管線列、60fps 即時試音、右鍵「文字轉簡／繁體」三層智慧轉換、<code>Ctrl+K</code> 指令面板與免按儲存一步復原；Android 語音鍵盤更整合單鍵切換雲端／離線語音與潤飾模型。</li>
             </ul>
           </div>
         </article>
@@ -379,7 +380,7 @@
             <p>不被任何單一 AI 廠商綁架——可自由搭配五大雲端頂級模型，或一鍵切換純本機硬體加速離線引擎，就算完全斷網也能流暢工作。</p>
             <ul class="sp-list">
               <li><strong>臨床 ICD-10 與健保防核刪</strong>：語音／剪貼簿雙模預測診斷碼與健保支付碼，主動提醒 Z3A 妊娠週數與 Excludes1 互斥。</li>
-              <li><strong>新一代台灣繁中純離線陣容</strong>：雙平台一鍵下載聯發科 <strong>Breeze-ASR-25</strong> 台灣繁中語音、<strong>Breeze 2 (3B)</strong> 台灣特化潤飾、<strong>Qwen3.5 (0.8B–4B)</strong>、<strong>FireRedASR2-CTC</strong>、<strong>Qwen3-ASR</strong> 與 <strong>SenseVoice</strong>；同 Wi-Fi 多台電腦與手機可直接區網加密秒傳共享數 GB 模型，免重複下載。</li>
+              <li><strong>新一代台灣繁中純離線與四層智慧標點</strong>：雙平台一鍵下載聯發科 <strong>Breeze-ASR-25</strong>、<strong>Breeze 2 (3B)</strong>、<strong>Qwen3.5 (0.8B–4B)</strong>、<strong>FireRedASR2-CTC</strong>、<strong>Qwen3-ASR</strong> 與 <strong>SenseVoice</strong>；內建離線聲學停頓氣口分段、4 層台灣繁中智慧標點補齊與三層防提示詞外洩守門，同 Wi-Fi 可區網加密秒傳共享模型。</li>
               <li><strong>顯卡與高通 NPU 常駐硬體加速</strong>：Windows 內建 DXGI 顯存探測與 <strong>CUDA 12 / OpenBLAS / Vulkan 顯卡防爆顯存加速</strong>；Android 深度支援 <strong>高通 Snapdragon（Hexagon NPU / Adreno GPU / 效能大核調度，並內建非高通機種 OpenCL 保底相容）</strong>；雙端皆採 <code>llama-server</code> 懶啟動常駐守護引擎，連續口述 0.3～0.5 秒極速潤飾、閒置 5 分鐘自動卸載釋放全部記憶體。</li>
               <li><strong>永不過時常青模型架構</strong>：整合 Google Gemini、OpenAI、Claude、DeepSeek 與 Groq 自動備援；線上與離線模型皆透過 <strong>Ed25519 數位簽章型錄</strong> OTA 靜默更新與退役自動接替，新模型問世免重裝主程式。</li>
             </ul>
@@ -414,10 +415,10 @@
               <td class="hl"><span class="tag-yes">軟體 NT$0</span>（免費額度 / 0-Token / 純離線）</td>
             </tr>
             <tr>
-              <td><strong>台灣繁中用語＋台語媠聲</strong></td>
+              <td><strong>繁體組字純字形繁／簡輸出＋台語媠聲</strong></td>
               <td class="tag-no">常混簡體或無台語</td>
               <td class="tag-no">以英文為主、常跑非台灣用語</td>
-              <td class="hl"><span class="tag-yes">✓</span> 強制台灣用語、台語真人發音、注音／嘸蝦米</td>
+              <td class="hl"><span class="tag-yes">✓</span> 台灣繁體組字＋OpenCC 純字形繁簡輸出與雙端秒同步</td>
             </tr>
             <tr>
               <td><strong>跨平台整合（Win / Android / iOS / Mac）</strong></td>
@@ -470,8 +471,9 @@
             <p>為重度辦公、診間 HIS 與創作者打造的全能主力。</p>
             <ul class="sp-list">
               <li>全域鍵盤／滑鼠軌跡球和弦與 UAC 管理員直貼</li>
-              <li>DXGI 顯存偵測 CUDA 12 / Vulkan 加速（Breeze-ASR-25 ＋ Qwen3.5 / Breeze 2 常駐離線）</li>
-              <li>手機無線 AI 麥克風直連、區網模型秒傳與 Win11 Mica 靈動島</li>
+              <li>Design System v5 四大場景工作台、4 節點管線列、60fps 即時試音與右鍵文字轉簡／繁體</li>
+              <li>DXGI 顯存偵測 CUDA 12 / Vulkan 加速（4 層離線智慧標點＋三層防提示詞外洩守門）</li>
+              <li>手機無線 AI 麥克風直連、區網模型秒傳與 &lt; 0.1 秒繁簡跨裝置熱同步</li>
               <li>純離線／雲端雙模 AI 剪片、氣口試聽、影片跟讀與框選查注音</li>
             </ul>
           </div>
@@ -488,8 +490,9 @@
             <ul class="sp-list">
               <li>語音鍵盤邊講邊出字；懸浮球即時字幕、說完精準貼上</li>
               <li>高通 Snapdragon Hexagon NPU / Adreno GPU 加速本機 GGUF AI 潤飾（含非高通保底）</li>
-              <li>Breeze-ASR-25 / SenseVoice / FireRedASR2 離線辨識與純向量注音／嘸蝦米滑行鍵盤</li>
-              <li>一鍵化身電腦無線 AI 麥克風、區網模型秒傳、0-Token 跟讀與 AI 剪片</li>
+              <li>六合一純向量對稱鍵盤、單一品牌藍紫高對比規範與空白鍵 2D 全方向游標觸控板</li>
+              <li>單鍵切換雲端／離線語音與潤飾模型、分類詞庫氣泡與雙欄四區快捷選單</li>
+              <li>一鍵化身電腦無線 AI 麥克風、區網繁簡秒同步、0-Token 跟讀與 AI 剪片</li>
             </ul>
           </div>
           <div class="plat-foot">
@@ -601,7 +604,7 @@
         </details>
         <details class="faq-item">
           <summary>我只是想輕鬆語音打字，功能這麼多會不會很複雜？</summary>
-          <p>完全不會！雙平台與網頁版皆內建「日常極簡／進階醫療」介面切換與場景預設。平常打開只要按住快捷鍵講話即可，只有在需要影片跟讀、AI 剪片或醫療編碼時才點開對應分頁，日常使用非常清爽。</p>
+          <p>完全不會！雙平台與網頁版皆內建四大工作台場景模式（日常辦公／醫療臨床／影音外語／完整工作台），且設定免按儲存即時自動套用並支援一步復原。平常打開只要按住快捷鍵講話即可，需要影片跟讀、AI 剪片或醫療編碼時再切換對應場景。</p>
         </details>
         <details class="faq-item">
           <summary>我的語音、API 金鑰和病歷文字會被開發者看到嗎？</summary>
@@ -613,7 +616,7 @@
         <h2>立即開始高效率語音輸入、翻譯與剪輯體驗</h2>
         <p>立即下載最新版本，或免安裝打開 Web v3.0 親自體驗流體靈動島與 25 語系語音工作流。</p>
         <div class="cta-row" style="margin-bottom:0;">
-          <a id="bottomDownloadCta" class="btn btn-primary" href="./downloads.html">前往下載中心（Win v2.43.3 / Android v1.54.10）</a>
+          <a id="bottomDownloadCta" class="btn btn-primary" href="./downloads.html">前往下載中心（Win v2.43.4 / Android v1.54.11）</a>
           <a class="btn btn-sec" href="./app.html">開啟跨平台網頁版（Web v3.0.0）</a>
           <a class="btn btn-ghost" href="./privacy.html">隱私權與資安白皮書</a>
         </div>
@@ -622,7 +625,7 @@
 
     <footer class="footer">
       <a href="./app.html">跨平台網頁版（Web v3.0.0）</a> ｜
-      <a id="idxFooterDl" href="./downloads.html">最新版本下載中心（Win v2.43.3 / Android v1.54.10）</a> ｜
+      <a id="idxFooterDl" href="./downloads.html">最新版本下載中心（Win v2.43.4 / Android v1.54.11）</a> ｜
       <a href="./privacy.html">隱私權政策</a>
     </footer>
   </main>
@@ -673,6 +676,6 @@
   </div>
 
   <script src="./web-qr-share.js?v=300" defer></script>
-  <script src="./landing.js?v=404" defer></script>
+  <script src="./landing.js?v=405" defer></script>
 </body>
 </html>
