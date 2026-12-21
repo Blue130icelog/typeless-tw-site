@@ -760,3 +760,19 @@ test('web spoken formatter and cloud sync satisfy shared golden_vectors.json', a
     assert.ok(terms.has(tv.readded_term), 'readded term with newer timestamp must survive');
   }
 });
+
+test('evergreen v3.0: min_reader_schema_version blocks overwrite, bot keys & allowlist enforced', () => {
+  const local = { vocab: [], snippets: [], history: [] };
+  assert.throws(
+    () => mergeCloudSyncPayloads(local, { schema_version: 2, min_reader_schema_version: 2 }, { nowMs: 1000 }),
+    /v2/,
+  );
+  const ok = mergeCloudSyncPayloads(local, { schema_version: 1, min_reader_schema_version: 1 }, { nowMs: 1000 });
+  assert.equal(ok.uploadPayload.min_reader_schema_version, 1);
+
+  const mc = require('../web-model-catalog.js');
+  assert.equal(mc.isAllowedAiProviderUrl('https://api.openai.com/v1'), true);
+  assert.equal(mc.isAllowedAiProviderUrl('https://evil.example/v1'), false);
+  const trusted = mc.getTrustedCatalogPublicKeys();
+  assert.ok(trusted.length >= 3, 'Expected Key A + Root + Key B');
+});

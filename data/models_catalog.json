@@ -1,6 +1,15 @@
 {
   "schema_version": 1,
   "catalog_seq": 2026122001,
+  "usd_to_twd_rate": 32.5,
+  "pricing_hints": {
+    "gemini_flash_base_usd": 0.00015,
+    "gemini_flash_per_min_usd": 0.0004,
+    "openai_base_usd": 0.0015,
+    "openai_per_min_usd": 0.003,
+    "claude_base_usd": 0.004,
+    "deepseek_base_usd": 0.0003
+  },
   "catalog_url": "https://blue130icelog.github.io/typeless-tw-site/data/models_catalog.json",
   "catalog_raw_url": "https://raw.githubusercontent.com/Blue130icelog/typeless-tw-site/main/data/models_catalog.json",
   "tiers": [
@@ -489,6 +498,6 @@
     "lyria",
     "rerank"
   ],
-  "updated_at": "2026-12-21T19:26:59+08:00",
+  "updated_at": "2026-12-21T20:08:26+08:00",
   "signature_ed25519": "952d10a610de36e60c71e0908f12fc96b1342d95efaf5757f17163b6a77cd5945128af18eea956badffbe19ad931a8fd3b5bef0ce9d61c569a7fe88ed351fd0d"
 }

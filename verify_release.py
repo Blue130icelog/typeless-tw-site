@@ -58,17 +58,56 @@ def _verify_ed25519_manifest(vj: dict, errors: list[str]) -> None:
         errors.append(f"找不到 shared_spec runtime_defaults.json 無法讀取 Ed25519 公鑰: {WIN_RUNTIME_DEFAULTS}")
         return
     rd = json.loads(WIN_RUNTIME_DEFAULTS.read_text(encoding="utf-8"))
-    pub_hex = str((rd.get("updater") or {}).get("manifest_ed25519_public_key") or "").strip().lower()
-    if not re.fullmatch(r"[0-9a-f]{64}", pub_hex):
-        errors.append(f"runtime_defaults.json manifest_ed25519_public_key 無效: {pub_hex!r}")
+    upd = rd.get("updater") or {}
+    allowed_manifest_keys = [
+        str(upd.get("manifest_ed25519_public_key") or "").strip().lower(),
+        str(upd.get("root_recovery_ed25519_public_key") or "").strip().lower(),
+    ]
+    allowed_manifest_keys = [k for k in allowed_manifest_keys if re.fullmatch(r"[0-9a-f]{64}", k)]
+    if not allowed_manifest_keys:
+        errors.append("runtime_defaults.json 缺少有效 manifest/root Ed25519 公鑰")
         return
     try:
         from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
-        pub = Ed25519PublicKey.from_public_bytes(bytes.fromhex(pub_hex))
-        pub.verify(bytes.fromhex(sig_hex), _build_manifest_signing_payload(vj))
+        msg = _build_manifest_signing_payload(vj)
+        sig_bytes = bytes.fromhex(sig_hex)
+        ok = False
+        for pk in allowed_manifest_keys:
+            try:
+                Ed25519PublicKey.from_public_bytes(bytes.fromhex(pk)).verify(sig_bytes, msg)
+                ok = True
+                break
+            except Exception:
+                continue
+        if not ok:
+            errors.append("version.json Ed25519 簽章未通過 Key A / Root Recovery Key 驗證（嚴禁使用 Key B）")
     except Exception as exc:
         errors.append(f"version.json Ed25519 數位簽章驗證失敗: {exc}")
+
+    # 同時驗證 data/*_catalog.json 簽章完整性（接受 Key A / Root / 未撤銷 Key B）
+    win_root = WIN_RUNTIME_DEFAULTS.parent.parent
+    if str(win_root) not in sys.path:
+        sys.path.insert(0, str(win_root))
+    try:
+        from src.medical_catalog_service import verify_medical_catalog_signature
+        from src.model_catalog_service import verify_models_catalog_signature
+        from src.offline_catalog_service import verify_offline_catalog_signature
+        from src.runtime_endpoints_service import verify_runtime_endpoints_signature
+
+        for fn, vfn in (
+            ("models_catalog.json", verify_models_catalog_signature),
+            ("offline_models_catalog.json", verify_offline_catalog_signature),
+            ("runtime_endpoints_catalog.json", verify_runtime_endpoints_signature),
+            ("medical_coding_catalog.json", verify_medical_catalog_signature),
+        ):
+            p = SITE_DIR / "data" / fn
+            if p.is_file():
+                doc = json.loads(p.read_text(encoding="utf-8"))
+                if not vfn(doc):
+                    errors.append(f"data/{fn} Ed25519 數位簽章驗證失敗")
+    except Exception as exc:
+        errors.append(f"常青型錄簽章批次驗證異常: {exc}")
 
 
 def check_http_200(url: str) -> int:

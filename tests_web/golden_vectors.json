@@ -168,5 +168,13 @@
       "must_contain": ["[PII_DOB]", "[PII_EMAIL]", "兩週後追蹤"],
       "must_not_contain": ["1990-05-12", "doc.test@example.com"]
     }
-  ]
+  ],
+  "evergreen_zero_trust": {
+    "current_sync_schema_version": 1,
+    "min_reader_cases": [
+      {"id": "MRSV-01", "min_reader_schema_version": 1, "expect_blocked": false},
+      {"id": "MRSV-02", "min_reader_schema_version": 2, "expect_blocked": true},
+      {"id": "MRSV-03", "min_reader_schema_version": 99, "expect_blocked": true}
+    ]
+  }
 }

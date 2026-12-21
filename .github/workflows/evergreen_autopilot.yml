@@ -1,0 +1,77 @@
+name: Evergreen Zero-Touch Autopilot
+
+on:
+  schedule:
+    - cron: '17 19 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: evergreen-autopilot
+  cancel-in-progress: false
+
+jobs:
+  autopilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 5
+
+      - name: Keep scheduled workflow enabled (60-day anti-sleep)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api -X PUT "repos/${{ github.repository }}/actions/workflows/evergreen_autopilot.yml/enable" || true
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python dependencies
+        run: pip install --quiet cryptography requests
+
+      - name: Run Evergreen Autopilot probes & Ed25519 signing (Key B)
+        env:
+          EVERGREEN_BOT_ED25519_KEY: ${{ secrets.EVERGREEN_BOT_ED25519_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/evergreen_autopilot.py --heartbeat-if-idle-days 45
+
+      - name: Verify Web PWA quality gates & Node.js tests
+        run: python verify_web_app.py
+
+      - name: Commit and push verified signed catalogs
+        run: |
+          if [ -n "$(git status --porcelain data/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/*_catalog.json data/medical/
+            git commit -m "chore(evergreen): automated catalog refresh [skip ci]"
+            git push origin main
+          else
+            echo "No catalog changes needed."
+          fi
+
+      - name: Open or comment Evergreen Alert issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TITLE="[Evergreen Alert] Automated catalog probe failed"
+          BODY="Workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          if [ -f "$RUNNER_TEMP/evergreen_alerts.json" ]; then
+            BODY="${BODY}"$'\n\n```json\n'"$(cat "$RUNNER_TEMP/evergreen_alerts.json")"$'\n```'
+          fi
+          EXISTING=$(gh issue list --state open --search "$TITLE" --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body "$BODY"
+          else
+            gh issue create --title "$TITLE" --body "$BODY"
+          fi

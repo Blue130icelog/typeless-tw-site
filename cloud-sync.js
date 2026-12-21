@@ -6,7 +6,17 @@
 })(typeof window !== 'undefined' ? window : globalThis, function () {
   'use strict';
 
+  const SYNC_SCHEMA_VERSION = 1;
+  const SYNC_MIN_READER_SCHEMA_VERSION = 1;
   const TOMBSTONE_TTL_MS = 180 * 24 * 3600 * 1000;
+  function _catalogDefaultModel(pid, fallback) {
+    try {
+      const rootObj = typeof window !== 'undefined' ? window : globalThis;
+      const cat = rootObj?.WebModelCatalog?.getActiveModelsCatalog?.() || rootObj?.SHARED_SPEC?.MODELS_CATALOG;
+      if (pid === 'groq_stt') return cat?.special_tracks?.groq_stt_chain?.[0] || fallback;
+      return cat?.providers?.[pid]?.default_model || fallback;
+    } catch { return fallback; }
+  }
   const _normKey = (k) => String(k || '').trim().toLowerCase();
 
   function _hasAnyLocalKey(st) {
@@ -155,6 +165,10 @@
     const syncHistLimitRaw = opts.syncHistoryLimit !== undefined ? Number(opts.syncHistoryLimit) : 100;
     const syncHistLimit = syncHistLimitRaw === 0 ? 500 : Math.max(20, Math.min(500, syncHistLimitRaw || 100));
     const remote = (remotePayload && typeof remotePayload === 'object') ? remotePayload : {};
+    const reqReaderVer = Number(remote.min_reader_schema_version || 0);
+    if (reqReaderVer > SYNC_SCHEMA_VERSION) {
+      throw new Error(`雲端同步資料由較新版 Typeless TW 建立（需支援同步格式 v${reqReaderVer}），請重新整理網頁更新至最新版後再同步。`);
+    }
     const rs = (remote.shared_settings && typeof remote.shared_settings === 'object') ? remote.shared_settings : {};
 
     const vMerged = _mergeListWithTombstones(localState.vocab, localState.vocabTombstones, remote.vocab, remote.vocab_tombstones, 'term', nowMs);
@@ -210,20 +224,21 @@
     // 無損保留 remote 與 shared_settings / providers 下所有跨平台欄位
     const outShared = { ...rs };
     const outProvs = { ...(rs.providers && typeof rs.providers === 'object' ? rs.providers : {}) };
-    const nextOpenaiModel = localState.openaiModel || rs.providers?.openai?.model || 'gpt-4o-mini';
-    const nextClaudeModel = localState.claudeModel || rs.providers?.claude?.model || 'claude-sonnet-4-5';
-    const nextOpenrouterModel = localState.openrouterModel || rs.providers?.openrouter?.model || 'deepseek/deepseek-chat-v3-0324:free';
-    const nextDeepseekModel = localState.deepseekModel || rs.providers?.deepseek?.model || 'deepseek-chat';
+    const nextOpenaiModel = localState.openaiModel || rs.providers?.openai?.model || _catalogDefaultModel('openai', 'gpt-4o-mini');
+    const nextClaudeModel = localState.claudeModel || rs.providers?.claude?.model || _catalogDefaultModel('claude', 'claude-sonnet-4-5');
+    const nextOpenrouterModel = localState.openrouterModel || rs.providers?.openrouter?.model || _catalogDefaultModel('openrouter', 'openrouter/auto');
+    const nextDeepseekModel = localState.deepseekModel || rs.providers?.deepseek?.model || _catalogDefaultModel('deepseek', 'deepseek-chat');
     const nextOpenaiBase = localState.openaiBaseUrl || rs.providers?.openai?.base_url || '';
     const nextDeepseekBase = localState.deepseekBaseUrl || rs.providers?.deepseek?.base_url || '';
-    const nextGroqSttModel = localState.groqSttModel || rs.custom_stt_model || 'whisper-large-v3-turbo';
+    const nextGroqSttModel = localState.groqSttModel || rs.custom_stt_model || _catalogDefaultModel('groq_stt', 'whisper-large-v3-turbo');
+    const gemDef = _catalogDefaultModel('gemini', 'gemini-flash-latest');
     if (syncKeysEnabled) {
       outShared.sync_api_keys_enabled = true;
       outShared.api_keys_updated_at = nextKeyTs || (_hasAnyLocalKey({ apiKey: nextApiKey, groqKey: nextGroqKey, deepgramKey: nextDgKey, openaiKey: nextOpenaiKey, claudeKey: nextClaudeKey, openrouterKey: nextOpenrouterKey, deepseekKey: nextDeepseekKey }) ? nowMs : 0);
       outShared.custom_stt_api_key = nextGroqKey;
       outShared.custom_stt_model = nextGroqSttModel;
       outShared.deepgram_api_key = nextDgKey;
-      outProvs.gemini = { ...(outProvs.gemini || {}), api_key: nextApiKey, model: localState.model || outProvs.gemini?.model || 'gemini-flash-latest' };
+      outProvs.gemini = { ...(outProvs.gemini || {}), api_key: nextApiKey, model: localState.model || outProvs.gemini?.model || gemDef };
       outProvs.openai = { ...(outProvs.openai || {}), api_key: nextOpenaiKey, model: nextOpenaiModel, base_url: nextOpenaiBase };
       outProvs.claude = { ...(outProvs.claude || {}), api_key: nextClaudeKey, model: nextClaudeModel };
       if (nextOpenrouterKey || outProvs.openrouter) outProvs.openrouter = { ...(outProvs.openrouter || {}), api_key: nextOpenrouterKey, model: nextOpenrouterModel };
@@ -232,7 +247,7 @@
       // 公用電腦／關閉金鑰同步：原封不動保留雲端既有金鑰與時間戳
       outShared.sync_api_keys_enabled = rs.sync_api_keys_enabled !== undefined ? Boolean(rs.sync_api_keys_enabled) : true;
       outShared.api_keys_updated_at = Number(rs.api_keys_updated_at || 0);
-      outProvs.gemini = { ...(outProvs.gemini || {}), model: localState.model || outProvs.gemini?.model || 'gemini-flash-latest' };
+      outProvs.gemini = { ...(outProvs.gemini || {}), model: localState.model || outProvs.gemini?.model || gemDef };
       if (outProvs.openai) outProvs.openai = { ...outProvs.openai };
       if (outProvs.claude) outProvs.claude = { ...outProvs.claude };
       if (outProvs.deepseek) outProvs.deepseek = { ...outProvs.deepseek };
@@ -303,7 +318,8 @@
 
     const uploadPayload = {
       ...remote,
-      schema_version: 1,
+      schema_version: SYNC_SCHEMA_VERSION,
+      min_reader_schema_version: Math.max(SYNC_MIN_READER_SCHEMA_VERSION, Number(remote.min_reader_schema_version || 1)),
       settings_updated_at: Math.max(Number(localState.settingsUpdatedAt || 0), Number(remote.settings_updated_at || 0), nowMs),
       updated_at: nowMs,
       updated_by_device: localState.deviceId || 'WebApp',

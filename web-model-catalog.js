@@ -248,16 +248,51 @@
     }
   }
 
+  const ALLOWED_AI_HOSTS = new Set([
+    'generativelanguage.googleapis.com', 'api.openai.com', 'api.anthropic.com',
+    'api.deepseek.com', 'api.groq.com', 'openrouter.ai', 'api.together.xyz',
+    'api.fireworks.ai', 'api.mistral.ai', 'api.x.ai', 'dashscope.aliyuncs.com', 'api.deepgram.com',
+  ]);
+  function getTrustedCatalogPublicKeys(explicitKeyHex) {
+    if (explicitKeyHex !== undefined && explicitKeyHex !== null && String(explicitKeyHex).trim() !== '') {
+      const k = String(explicitKeyHex).trim().toLowerCase();
+      return HEX64_RE.test(k) ? [k] : [];
+    }
+    const spec = _getSpec();
+    const rev = new Set((Array.isArray(spec.REVOKED_BOT_ED25519_PUBLIC_KEYS) ? spec.REVOKED_BOT_ED25519_PUBLIC_KEYS : []).map(x => String(x || '').trim().toLowerCase()));
+    const out = [];
+    const add = (raw) => { const k = String(raw || '').trim().toLowerCase(); if (HEX64_RE.test(k) && !out.includes(k)) out.push(k); };
+    add(spec.MANIFEST_ED25519_PUBLIC_KEY);
+    add(spec.ROOT_RECOVERY_ED25519_PUBLIC_KEY);
+    (Array.isArray(spec.CATALOG_BOT_ED25519_PUBLIC_KEYS) ? spec.CATALOG_BOT_ED25519_PUBLIC_KEYS : []).forEach(k => {
+      const norm = String(k || '').trim().toLowerCase();
+      if (norm && !rev.has(norm)) add(norm);
+    });
+    return out;
+  }
+  function isAllowedAiProviderUrl(url) {
+    const clean = String(url || '').trim();
+    if (!clean) return false;
+    try {
+      const u = new URL(clean);
+      const h = (u.hostname || '').toLowerCase();
+      if ((h === 'localhost' || h === '127.0.0.1' || h === '::1') && (u.protocol === 'http:' || u.protocol === 'https:')) return true;
+      return u.protocol === 'https:' && ALLOWED_AI_HOSTS.has(h);
+    } catch { return false; }
+  }
   async function verifyModelsCatalogSignature(doc, publicKeyHex) {
-    const pubNorm = String(publicKeyHex !== undefined ? publicKeyHex : getBuiltinPublicKeyHex()).trim().toLowerCase();
     const sigNorm = String(_isPlainObj(doc) ? (doc.signature_ed25519 || '') : '').trim().toLowerCase();
-    if (!HEX64_RE.test(pubNorm) || !HEX128_RE.test(sigNorm)) return false;
+    if (!HEX128_RE.test(sigNorm)) return false;
     const subtle = (root && root.crypto && root.crypto.subtle) || (typeof crypto !== 'undefined' && crypto && crypto.subtle);
     if (!subtle || typeof subtle.verify !== 'function') return false;
-    try {
-      const key = await _importEd25519PublicKey(subtle, _hexToBytes(pubNorm));
-      return Boolean(await subtle.verify({ name: 'Ed25519' }, key, _hexToBytes(sigNorm), buildModelsCatalogSigningPayload(doc)));
-    } catch { return false; }
+    const payload = buildModelsCatalogSigningPayload(doc), sigBytes = _hexToBytes(sigNorm);
+    for (const pubNorm of getTrustedCatalogPublicKeys(publicKeyHex)) {
+      try {
+        const key = await _importEd25519PublicKey(subtle, _hexToBytes(pubNorm));
+        if (await subtle.verify({ name: 'Ed25519' }, key, sigBytes, payload)) return true;
+      } catch {}
+    }
+    return false;
   }
 
   function _readOtaCacheWrapper() {
@@ -285,6 +320,14 @@
     const minSeq = Math.max(builtinSeq, cachedSeq, _toIntOrZero(opts.minSeq));
     if (seq <= 0 || seq < minSeq) return null;
     if (!_isPlainObj(remoteDoc.providers) || !_isPlainObj(remoteDoc.providers.gemini) || !_isPlainObj(remoteDoc.providers.openai)) return null;
+    for (const pObj of Object.values(remoteDoc.providers)) {
+      if (_isPlainObj(pObj) && pObj.default_base_url && !isAllowedAiProviderUrl(pObj.default_base_url)) return null;
+    }
+    if (Array.isArray(remoteDoc.endpoint_presets)) {
+      for (const ep of remoteDoc.endpoint_presets) {
+        if (_isPlainObj(ep) && ep.base_url && !isAllowedAiProviderUrl(ep.base_url)) return null;
+      }
+    }
     if (!(await verifyModelsCatalogSignature(remoteDoc, opts.publicKeyHex))) return null;
     return JSON.parse(JSON.stringify(remoteDoc));
   }
@@ -292,7 +335,7 @@
   async function hydrateCachedModelsCatalog() {
     const w = _readOtaCacheWrapper();
     if (!_isPlainObj(w?.catalog)) return false;
-    const accepted = await validateAndAcceptRemoteCatalog(w.catalog, { cachedSeq: 0, publicKeyHex: getBuiltinPublicKeyHex() });
+    const accepted = await validateAndAcceptRemoteCatalog(w.catalog, { cachedSeq: 0 });
     if (accepted) { _setActiveCatalog(accepted); return true; }
     return false;
   }
@@ -448,6 +491,7 @@
     onModelsCatalogUpdated, syncProvidersFromCatalog, sanitizeModelId,
     isDatedSnapshotModelId, sortModelsNonSnapshotFirst, buildModelsCatalogSigningString,
     buildModelsCatalogSigningPayload, verifyModelsCatalogSignature, validateAndAcceptRemoteCatalog,
+    getTrustedCatalogPublicKeys, isAllowedAiProviderUrl,
     hydrateCachedModelsCatalog, refreshRemoteModelsCatalog, inferEffectiveCatalogProvider,
     resolveTierTargetModel, resolveEffectiveProviderModel, getSpecialTrackModels,
     isDeprecatedModelError, resolveSuccessorModel, adaptOpenAiPayloadForReasoning,

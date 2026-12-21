@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "catalog_seq": 2026122101,
+  "icd10_edition": "2023.1",
+  "nhi_edition": "2026.12",
+  "catalog_url": "https://blue130icelog.github.io/typeless-tw-site/data/medical_coding_catalog.json",
+  "catalog_raw_url": "https://raw.githubusercontent.com/Blue130icelog/typeless-tw-site/main/data/medical_coding_catalog.json",
+  "assets": {
+    "icd10_2023_tw.tsv.gz": {
+      "url": "https://blue130icelog.github.io/typeless-tw-site/data/medical/icd10_2023_tw.tsv.gz",
+      "sha256": "3d219bc03c579350e3a37b922d0da304e8d90b2888e1a604548347a480ecb395",
+      "bytes": 1017354,
+      "row_count": 73681
+    },
+    "icd10_parents_tw.tsv.gz": {
+      "url": "https://blue130icelog.github.io/typeless-tw-site/data/medical/icd10_parents_tw.tsv.gz",
+      "sha256": "5b890f0cf179205595ae4d22074e2a8617796d3f28b0919f22a8039c4ba21310",
+      "bytes": 211082,
+      "row_count": 13597
+    },
+    "icd10_excludes1_tw.tsv.gz": {
+      "url": "https://blue130icelog.github.io/typeless-tw-site/data/medical/icd10_excludes1_tw.tsv.gz",
+      "sha256": "f40b967de4648cdf633624f34f8e5c8aff6e6e2d060de8ebe0e3b90bae58a7af",
+      "bytes": 19131,
+      "row_count": 2530
+    },
+    "icd10_paired_tw.tsv.gz": {
+      "url": "https://blue130icelog.github.io/typeless-tw-site/data/medical/icd10_paired_tw.tsv.gz",
+      "sha256": "6741d24a5b5c18fd7c809de336c857364b738f1981b6e9724c17f9256493e2fd",
+      "bytes": 16044,
+      "row_count": 1025
+    },
+    "nhi_codes_tw.tsv.gz": {
+      "url": "https://blue130icelog.github.io/typeless-tw-site/data/medical/nhi_codes_tw.tsv.gz",
+      "sha256": "f5cdc3f7e81851c4cb8d3c80fd7a477d2ec7420834f5fd2a1b08da8142307738",
+      "bytes": 221043,
+      "row_count": 5158
+    }
+  },
+  "deprecated_code_map": {
+    "icd10": {},
+    "nhi": {}
+  },
+  "updated_at": "2026-12-21T20:08:26+08:00",
+  "signature_ed25519": "9e42367443b99e117264e9c33a72e172fc5735b996934de62096be0e0521b9c0de98690d6858ded36ac7b031bd2150f087c694b10647e204cc11b187c4cae703"
+}

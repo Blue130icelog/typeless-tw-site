@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "catalog_seq": 2026122101,
+  "catalog_url": "https://blue130icelog.github.io/typeless-tw-site/data/runtime_endpoints_catalog.json",
+  "catalog_raw_url": "https://raw.githubusercontent.com/Blue130icelog/typeless-tw-site/main/data/runtime_endpoints_catalog.json",
+  "youtube": {
+    "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36",
+    "consent_cookie": "YES+cb.20210328-17-p0.en+FX+999",
+    "innertube_clients": [
+      {
+        "clientName": "ANDROID",
+        "clientVersion": "20.10.38",
+        "androidSdkVersion": 34,
+        "ua": "com.google.android.youtube/20.10.38 (Linux; U; Android 14) gzip"
+      },
+      {
+        "clientName": "IOS",
+        "clientVersion": "20.10.4",
+        "ua": "com.google.ios.youtube/20.10.4 (iPhone16,2; U; CPU iOS 18_3_2 like Mac OS X;)"
+      }
+    ]
+  },
+  "free_nmt": {
+    "chrome_json_url": "https://translate.googleapis.com/translate_a/t",
+    "gtx_url": "https://translate.googleapis.com/translate_a/single",
+    "engine_order": [
+      "chrome_json",
+      "gtx"
+    ],
+    "extra_tw_glossary": []
+  },
+  "tts": {
+    "suisiann_url_template": "https://hapsing.ithuan.tw/bangtsam?taibun={taibun}",
+    "edge_neural_voices": {
+      "zh_tw": "zh-TW-HsiaoChenNeural",
+      "zh_cn": "zh-CN-XiaoxiaoNeural",
+      "cantonese": "zh-HK-HiuGaaiNeural",
+      "en": "en-US-JennyNeural",
+      "ja": "ja-JP-NanamiNeural",
+      "ko": "ko-KR-SunHiNeural",
+      "vi": "vi-VN-HoaiMyNeural",
+      "id": "id-ID-GadisNeural",
+      "th": "th-TH-PremwadeeNeural",
+      "fil": "fil-PH-BlessicaNeural",
+      "ms": "ms-MY-YasminNeural",
+      "fr": "fr-FR-DeniseNeural",
+      "de": "de-DE-KatjaNeural",
+      "es": "es-ES-ElviraNeural",
+      "it": "it-IT-ElsaNeural",
+      "pt": "pt-BR-FranciscaNeural",
+      "ru": "ru-RU-SvetlanaNeural",
+      "ar": "ar-SA-ZariyahNeural",
+      "hi": "hi-IN-SwaraNeural",
+      "nl": "nl-NL-ColetteNeural",
+      "tr": "tr-TR-EmelNeural",
+      "pl": "pl-PL-ZofiaNeural",
+      "sv": "sv-SE-SofieNeural",
+      "uk": "uk-UA-PolinaNeural"
+    }
+  },
+  "external_tools": {
+    "ytdlp": {
+      "win_x64": {
+        "version": "2026.12.12",
+        "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp.exe",
+        "sha256": "4ecf269cf8d492df9a1e5c8b52658a2b531bb18cb7739045229707fa3d8c76b6"
+      },
+      "win_arm64": {
+        "version": "2026.12.12",
+        "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp_arm64.exe",
+        "sha256": "3d672ebda85418e572033f6239c9f93f1c93b0db4f85460a84e62333e3e2a229"
+      }
+    },
+    "deno": {
+      "win_x64": {
+        "version": "v2.9.9",
+        "url": "https://github.com/denoland/deno/releases/download/v2.9.9/deno-x86_64-pc-windows-msvc.zip",
+        "sha256": "efdeb5d780faba02b4af2dddaaae6b360c188f97f0e43774df56e0240b7aeade"
+      },
+      "win_arm64": {
+        "version": "v2.9.9",
+        "url": "https://github.com/denoland/deno/releases/download/v2.9.9/deno-aarch64-pc-windows-msvc.zip",
+        "sha256": "ff26a561821d20dde72a982a69d5db2dfc70cec75abdfdf620666f4f076d9d41"
+      }
+    },
+    "ffmpeg": {
+      "win_x64": {
+        "version": "latest",
+        "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip",
+        "sha256": "b3b735c3530d2e05c5bdfca88afe2202a1f55b5df0380950ddec19c14f2353fc"
+      },
+      "win_arm64": {
+        "version": "latest",
+        "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-winarm64-gpl.zip",
+        "sha256": "cc0a8d9f96050b67c16ae8b1e81297b9d8caeeccc708f213d0ffd3bee554c687"
+      }
+    }
+  },
+  "updated_at": "2026-12-21T20:08:26+08:00",
+  "signature_ed25519": "790dc785fe5f72dfafcaa7cc307f5be8bade3fef86cb9266cc116999b5361e36dd81c440e3a129d2a510d2bd1d1867fdb049fe8fea4e30937131cee311d2c404"
+}
