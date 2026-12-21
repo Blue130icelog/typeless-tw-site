@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T09:27:12+08:00",
+  "updated_at": "2026-12-21T10:16:34+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,12 +11,12 @@
     "installer_sha256": "e591bf641c182e50d2e061e67c992f4ce390fa5243ed6c850bf15bcd17088452"
   },
   "android": {
-    "version": "1.54.3",
-    "notes": "徹底升級 Android 手機懸浮球、語音鍵盤與測試台離線標點品質：於 SherpaStreamingSession 內建 0.42s／0.62s 聲學氣口分段與自動「，／。／？」斷句，大幅擴充台灣口語連接詞與句中停頓標點規則，並打通逐字稿離線 AI 預熱。",
+    "version": "1.54.4",
+    "notes": "Android 語音鍵盤頂部 AI 模型按鈕整合「雲端在線 AI／本機離線 AI」雙分頁：同一顆按鈕即可一鍵切換雲端供應商或各款本機離線語音／離線潤飾模型，並自動同步開關離線模式與懸浮球狀態，點選模型即生效並自動收合。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.54.3/TypelessTW_Android_v1.54.3.apk",
-    "apk_size": 39819895,
-    "apk_sha256": "e7616dc3a27228680b00597a7010819b442b6af7334b3507d8c757771b303283"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.54.4/TypelessTW_Android_v1.54.4.apk",
+    "apk_size": 39822799,
+    "apk_sha256": "f773cbd903cebb18ac4bd1ed2f8e276e6b6c6d90dbc7aabc4f4c07d1e3957c97"
   },
-  "signature_ed25519": "a12636acc5bf1d36949668e117a528b9d51d4b959f5ae6d5f5b49c53fc32f5f038a0b30efd1e94e6ba3984c30d19496e3b5e7f7400afb96ad3585c6ce5d8c804"
+  "signature_ed25519": "9fefbf5e5f24e165653da835278163177f0239d728682796918e6e5cd46cdadb296b07e991b51912b8291c946f6c3a7d27165cf32dc7ff21d664f4a05ce19d05"
 }
