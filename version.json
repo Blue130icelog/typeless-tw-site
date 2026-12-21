@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-21T18:05:12+08:00",
+  "updated_at": "2026-12-21T19:26:59+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.43.5",
-    "notes": "• 強化音訊管線、雲端同步合併、離線模型路由與輸入法詞庫演算法四大核心路徑穩定度，建立 29 模組高水位覆蓋門禁（85.1% Line）與跨平台黃金向量校驗\n• 優化 Windows UIA 持久背景執行緒冷啟動等待容錯，並保留繁體辨識純字形簡體輸出、右鍵智慧繁簡轉換及長時間背景待機零輪詢保護",
+    "version": "2.43.6",
+    "notes": "• 徹底重構系統匣與懸浮球右鍵選單為「語音與輸出／常用工具／資料與跨裝置／系統」4 大純粹分區：輸出字形併入「輸出模式」、所有進階開關就地歸位、右側對齊顯示快捷鍵提示，並將繁簡轉換精簡為「簡／繁體」\n• 新增懸浮球底部標籤左鍵 6 列極速快切選單、歷史紀錄表格右鍵選單與全專案 QMenu 透明圓角畫布統一，並修復靈動島快修翻譯雙語順序同步與選單物件生命週期釋放",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.43.5/TypelessTW_Setup_v2.43.5.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.43.5/TypelessTW.exe",
-    "installer_sha256": "650a35ea1c69101a1e224aab951e6b16bfc7ec6ad46de0b9df5b95eadad70a85"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.43.6/TypelessTW_Setup_v2.43.6.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.43.6/TypelessTW.exe",
+    "installer_sha256": "1d0af2c917be45accf5f20d2036bccfa5fad42c9d417481315f0364ae4bf92b6"
   },
   "android": {
     "version": "1.54.12",
@@ -18,5 +18,5 @@
     "apk_size": 39889279,
     "apk_sha256": "a1f9b289d5d4bdf67bbe6c03c7d1ec96eba56d6ec2c1ca049e77aace806c1f23"
   },
-  "signature_ed25519": "362610f6324a22583adbe386f3b7da39fb2a9dd52e48886ad29ceda61f57644cbc1835f0f02d59e66ef00dfd2fdf1097f827d59ad3a043d292c3ed5063e94807"
+  "signature_ed25519": "b2d6a6131f6ccf0e7a901d5cac11a14541df3e31df55af2b6684c548211754a2b1b29efa5db00a6bd04c9a538408b9fc35fb5d3e712de78fb1f59d83bc882e00"
 }
