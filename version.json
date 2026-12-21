@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-22T01:32:34+08:00",
+  "updated_at": "2026-12-22T02:30:02+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.43.9",
-    "notes": "新增 Alt+T 全域選取文字智慧雙向繁簡轉換快捷鍵，重組系統匣右鍵選單為語言學習與影音製作並新增本機加密剪貼簿歷史視窗，移除條件跳動項目與重複開關並預設常駐懸浮語音按鈕，且於語音輸入時自動暫停 YouTube 等媒體播放並靜音系統聲音、結束後自動恢復。",
+    "version": "2.43.10",
+    "notes": "1. 設定頁「歷史紀錄」正式納入「剪貼簿歷史」子分頁：頂部新增「語音輸入歷史｜剪貼簿歷史」膠囊切換列（支援 Ctrl+1 / Ctrl+2 與 Ctrl+K 直達），採用 100% 統一的 3 欄 KPI 統計卡、圓角時間軸卡片、懸停全文預覽、單擊星號收藏、傳手機、匯出 .md、加入詞庫與鍵盤快捷操控。\n2. 來源軟體友善名稱與跨裝置分色：自動將 chrome.exe / explorer.exe / winword.exe 等轉為 Chrome / 檔案總管 / Word，並以靛藍／青綠微膠囊一眼區分本機與手機來源。\n3. 單一歷史獨立視窗與全專案小視窗風格統一：右鍵選單「語音輸入歷史」與「剪貼簿歷史」統一導流至同一扇歷史視窗自動切換子分頁；同步統一醫療編碼歷史、常用編碼管理、更新下載與跟讀練習等 5 個視窗之全域深淺色樣式與標題列，並加入永久 AST 自動審查守衛。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.43.9/TypelessTW_Setup_v2.43.9.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.43.9/TypelessTW.exe",
-    "installer_sha256": "3241f3fe8fa8a3f9114f2e74f41ad70aa16f386bd66c110d7aa35d4ce99307dd"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.43.10/TypelessTW_Setup_v2.43.10.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.43.10/TypelessTW.exe",
+    "installer_sha256": "fb895444e29aae5639eb0588ca409d6d58f775bfda275549a838d0686418e6d0"
   },
   "android": {
     "version": "1.54.13",
@@ -18,11 +18,11 @@
     "apk_size": 39898427,
     "apk_sha256": "2345046d438f6945b8030c64bdbc10d35db7f1d80ec35f59311335fa8253aae9"
   },
-  "signature_ed25519": "f543d0492ee36a17aeb50cc94bbd66913063d35573b073f3ab936372c1d9f62ee03d0fb75d7ce3790977254ff3a9ce64f51a2c4db48c91a03f897175e244d80d",
+  "signature_ed25519": "e4e518b15d4106cc5899f922610c2f6dc62fbe2a0e50fb69debe663bad50aa5680db2ecbe247d167c4bff3c8dda1ca838e410a414f10f40e081b1c87fc8ec303",
   "security_envelope": {
-    "manifest_seq": 2026122202,
+    "manifest_seq": 2026122203,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "16ce034fda1c402829e1a2ad5d8f4fb492dc8aad5e8e054398355b8bb1fb764ba0e95d1ee91453cfc6d4569c7489e01bfa878e217a1180aebc97282c557f4001"
+    "signature_ed25519": "4833b8ac2178f22bb310ecf75be231346e41aa974ce2eb181f7613b998cabc49eca0d5453b8a0cebaa76bda852cb9724f9420e3689abe234028888522990fb01"
   }
 }
