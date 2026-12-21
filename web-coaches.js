@@ -83,18 +83,28 @@
       const mime = (blob.type || 'audio/webm').split(';')[0];
       const langObj = LANGUAGES.find(l => l.id === _shadowLang) || LANGUAGES[0];
       const sys = '你是母語級外語發音教練，擅長教台灣學習者改善口音與語調。請直接聆聽原始錄音並只回傳 JSON：{"score":0到100,"accuracy":0到100,"fluency":0到100,"intonation":0到100,"heard":"實際聽到內容","words":[{"text":"單字","status":"good|warn|bad","note":"10字內繁中提示"}],"tips":["嘴型/重音建議"],"summary":"簡短總評"}。';
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(state.model || 'gemini-flash-latest')}:generateContent`;
-      const resp = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': state.apiKey },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: sys }] },
-          contents: [{ role: 'user', parts: [{ text: `目標語言：${langObj.label}\n目標句子：\n${_shadowTarget}` }, { inlineData: { mimeType: mime, data: b64 } }] }],
-          generationConfig: { temperature: 0.15, responseMimeType: 'application/json' },
-        }),
-      });
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      const data = await resp.json();
+      const track = (typeof WebModelCatalog !== 'undefined' && WebModelCatalog.getSpecialTrackModels)
+        ? WebModelCatalog.getSpecialTrackModels('gemini_audio_scoring')
+        : [];
+      const curSafe = (state.model && !/^gemini-transcribe/i.test(state.model) && state.model.includes('gemini')) ? [state.model] : [];
+      const candidates = Array.from(new Set([...track, ...curSafe, 'gemini-flash-latest']));
+      let data = null, lastErr = '';
+      for (const mdl of candidates) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mdl)}:generateContent`;
+        const resp = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': state.apiKey },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: sys }] },
+            contents: [{ role: 'user', parts: [{ text: `目標語言：${langObj.label}\n目標句子：\n${_shadowTarget}` }, { inlineData: { mimeType: mime, data: b64 } }] }],
+            generationConfig: { temperature: 0.15, responseMimeType: 'application/json' },
+          }),
+        });
+        if (resp.ok) { data = await resp.json(); break; }
+        lastErr = `HTTP ${resp.status}`;
+        if (resp.status !== 404 && resp.status !== 400) break;
+      }
+      if (!data) throw new Error(lastErr || '無法連線評分模型');
       const raw = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
       const s = raw.indexOf('{'), e = raw.lastIndexOf('}');
       const obj = JSON.parse(s >= 0 && e > s ? raw.slice(s, e + 1) : raw);
@@ -108,7 +118,7 @@
         return `<span class="shadow-word ${cls}">${esc(w.text)}</span>`;
       }).join('');
       resEl.innerHTML = `<div style="margin-bottom:8px;"><span style="font-size:26px;font-weight:800;color:${scColor};">${score}</span> <span class="hint">/ 100 · 準確 ${Math.round(Number(obj.accuracy ?? score))} · 流暢 ${Math.round(Number(obj.fluency ?? score))} · 語調 ${Math.round(Number(obj.intonation ?? score))}</span></div><div style="margin:6px 0;line-height:1.9;">${wordsHtml}</div>${obj.summary ? `<div style="margin-top:8px;font-weight:700;">${esc(obj.summary)}</div>` : ''}${notes.length ? `<ul style="margin:6px 0 0 18px;">${notes.join('')}</ul>` : ''}${(obj.tips || []).length ? `<ul style="margin:6px 0 0 18px;">${obj.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}`;
-      statusEl.textContent = `評分完成！總分 ${score} 分`;
+      statusEl.textContent = `評分完成，總分 ${score} 分`;
     } catch (err) { statusEl.textContent = 'AI 評分失敗：' + (err.message || err); }
     finally { recBtn.disabled = false; }
   }
@@ -146,9 +156,11 @@
         const map = { formal: '禮貌得體的商務正式台灣繁體中文', casual: '親切自然的日常口語', bullets: '條理分明的重點條列', concise: '大幅精簡保留核心重點' };
         sys = `你是台灣繁體中文潤飾助手，請改寫為${map[act] || map.formal}，只輸出最終文字。${buildVocabPrompt()}`;
       }
-      const res = (typeof callActiveTextStream === 'function')
-        ? await callActiveTextStream(src, sys, p => { outEl.value = p; })
-        : (state.apiKey ? await callGeminiStream([{ text: src }], sys, p => { outEl.value = p; }) : await callGroqChatStream(src, sys, p => { outEl.value = p; }));
+      const safeSrc = (typeof applyClinicalPiiShield === 'function') ? applyClinicalPiiShield(src).text : src;
+      const resRaw = (typeof callActiveTextStream === 'function')
+        ? await callActiveTextStream(safeSrc, sys, p => { outEl.value = p; })
+        : (state.apiKey ? await callGeminiStream([{ text: safeSrc }], sys, p => { outEl.value = p; }) : await callGroqChatStream(safeSrc, sys, p => { outEl.value = p; }));
+      const res = (act !== 'translate' && typeof formatByOutputChineseScript === 'function') ? formatByOutputChineseScript(resRaw) : resRaw;
       outEl.value = res;
       if (res) { addHistory('rewrite', res); stEl.textContent = '改寫完成並已存入歷史紀錄。'; }
     } catch (err) { stEl.textContent = '改寫失敗：' + (err.message || err); }

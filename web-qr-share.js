@@ -324,7 +324,21 @@
   }
 
   // ---------- Browser UI ----------
-  let _qrPages = [], _qrPageIdx = 0;
+  let _qrPages = [], _qrPageIdx = 0, _qrExpireTimer = 0;
+  const QR_SESSION_TTL_MS = 10 * 60 * 1000;
+  const QR_SESSION_DISPLAY_SEC = 60;
+  const QR_SESSION_KEY_MAP = [
+    ['g', 'apiKey', 'ttw_api_key_session'],
+    ['q', 'groqKey', 'ttw_groq_key_session'],
+    ['d', 'deepgramKey', 'ttw_deepgram_key_session'],
+    ['o', 'openaiKey', 'ttw_openai_key_session'],
+    ['c', 'claudeKey', 'ttw_claude_key_session'],
+    ['r', 'openrouterKey', 'ttw_openrouter_key_session'],
+    ['s', 'deepseekKey', 'ttw_deepseek_key_session'],
+  ];
+  function _clearQrExpireTimer() {
+    if (_qrExpireTimer) { clearInterval(_qrExpireTimer); _qrExpireTimer = 0; }
+  }
   function _ensureQrModal() {
     let m = document.getElementById('ttwQrModal');
     if (m) return m;
@@ -348,7 +362,7 @@
         <button type="button" class="btn btn-sm btn-primary" style="width:100%;" id="ttwQrDone">完成</button>
       </div>`;
     document.body.appendChild(m);
-    const close = () => m.classList.remove('show');
+    const close = () => { _clearQrExpireTimer(); m.classList.remove('show'); };
     m.onclick = (e) => { if (e.target === m) close(); };
     document.getElementById('ttwQrClose').onclick = close;
     document.getElementById('ttwQrDone').onclick = close;
@@ -368,25 +382,51 @@
     if (prev) prev.textContent = txt.length > 90 ? `${txt.slice(0, 90)}…` : txt;
   }
 
-  function openQrShareModal(text, title, hint) {
+  function openQrShareModal(text, title, hint, opts = {}) {
     const clean = String(text || '').trim();
     if (!clean) { if (typeof showToast === 'function') showToast('目前沒有可產生 QR Code 的文字', 'warn'); return; }
+    _clearQrExpireTimer();
     _ensureQrModal();
-    document.getElementById('ttwQrTitle').textContent = title || '手機掃碼帶走（離線）';
-    document.getElementById('ttwQrHint').textContent = hint || '純離線本機產生，零網路傳輸。手機相機掃描即可直接複製或開啟。';
+    document.getElementById('ttwQrTitle').textContent = title || '手機掃碼帶走';
+    const baseHint = hint || '純離線本機產生，零網路傳輸。手機相機掃描即可直接複製或開啟。';
+    const hintEl = document.getElementById('ttwQrHint');
+    if (hintEl) hintEl.textContent = baseHint;
     _qrPages = splitTextForQr(clean, 460);
     _qrPageIdx = 0;
     _renderQrPage();
-    document.getElementById('ttwQrModal').classList.add('show');
+    const modal = document.getElementById('ttwQrModal');
+    modal.classList.add('show');
+    if (opts.autoCloseSec > 0) {
+      let rem = Math.round(opts.autoCloseSec);
+      const tick = () => {
+        if (hintEl) hintEl.textContent = `${baseHint}（防窺保護：${rem} 秒後自動關閉）`;
+      };
+      tick();
+      _qrExpireTimer = setInterval(() => {
+        rem--;
+        if (rem <= 0) { _clearQrExpireTimer(); modal.classList.remove('show'); }
+        else tick();
+      }, 1000);
+    }
+  }
+
+  function buildSessionKeyPayload(stObj, nowMs = Date.now()) {
+    const st = stObj || {};
+    const payload = {};
+    for (const [shortK, stateField] of QR_SESSION_KEY_MAP) {
+      const val = String(st[stateField] || '').trim();
+      if (val) payload[shortK] = val;
+    }
+    if (!Object.keys(payload).length) return null;
+    if (st.aiEngine) payload.e = String(st.aiEngine).trim();
+    payload.exp = Number(nowMs) + QR_SESSION_TTL_MS;
+    return payload;
   }
 
   function openQrSessionKeyModal() {
     const st = typeof state !== 'undefined' ? state : {};
-    const payload = {};
-    if (st.apiKey) payload.g = st.apiKey;
-    if (st.groqKey) payload.q = st.groqKey;
-    if (st.deepgramKey) payload.d = st.deepgramKey;
-    if (!Object.keys(payload).length) {
+    const payload = buildSessionKeyPayload(st);
+    if (!payload) {
       if (typeof showToast === 'function') showToast('請先填入至少一組 API Key', 'warn');
       return;
     }
@@ -394,29 +434,39 @@
     const url = `${base}#${encodeSessionKeyHash(payload)}`;
     openQrShareModal(
       url,
-      '一次性金鑰 QR（僅限本人裝置）',
-      '掃描後將以「公用電腦記憶體模式」載入並立即抹除網址列痕跡，關閉分頁即自動銷毀。'
+      '一次性金鑰 QR',
+      '10 分鐘內掃描有效，將以公用電腦記憶體模式載入並立即抹除網址列痕跡。',
+      { autoCloseSec: QR_SESSION_DISPLAY_SEC }
     );
   }
 
-  function consumeSessionHashOnBoot() {
+  function consumeSessionHashOnBoot(nowMs = Date.now()) {
     if (typeof location === 'undefined' || !location.hash) return false;
     const decoded = decodeSessionKeyHash(location.hash);
     if (!decoded) return false;
     try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+    if (decoded.exp && Number(nowMs) > Number(decoded.exp)) {
+      if (typeof window !== 'undefined') window._qrExpiredOnBoot = true;
+      return false;
+    }
     sessionStorage.setItem('ttw_public_pc', '1');
-    if (decoded.g) sessionStorage.setItem('ttw_api_key_session', String(decoded.g).trim());
-    if (decoded.q) sessionStorage.setItem('ttw_groq_key_session', String(decoded.q).trim());
-    if (decoded.d) sessionStorage.setItem('ttw_deepgram_key_session', String(decoded.d).trim());
+    for (const [shortK, , sessKey] of QR_SESSION_KEY_MAP) {
+      if (decoded[shortK]) sessionStorage.setItem(sessKey, String(decoded[shortK]).trim());
+    }
+    if (decoded.e && typeof localStorage !== 'undefined') {
+      try { localStorage.setItem('ttw_ai_engine', String(decoded.e).trim()); } catch {}
+    }
     return true;
   }
 
   return {
+    QR_SESSION_TTL_MS,
     createQrMatrix,
     splitTextForQr,
     drawQrToCanvas,
     encodeSessionKeyHash,
     decodeSessionKeyHash,
+    buildSessionKeyPayload,
     openQrShareModal,
     openQrSessionKeyModal,
     consumeSessionHashOnBoot,

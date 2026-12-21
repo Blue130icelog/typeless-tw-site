@@ -194,18 +194,28 @@
     try {
       if (st) { st.className = 'status'; st.textContent = '正在辨識圖片中的全部中文字...'; }
       const b64 = await resizeImgB64(file, 2048);
-      const model = (window.state?.model && window.state.model.includes('gemini')) ? window.state.model : 'gemini-flash-latest';
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-      const resp = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: '請精準辨識圖片中的所有中文字，只輸出原始文字並保留換行。' }, { inline_data: { mime_type: 'image/jpeg', data: b64 } }] }],
-          generationConfig: { temperature: 0.0, maxOutputTokens: 4096 },
-        }),
-      });
-      if (!resp.ok) throw new Error(`Gemini API ${resp.status}`);
-      const data = await resp.json();
+      const track = (typeof WebModelCatalog !== 'undefined' && WebModelCatalog.getSpecialTrackModels)
+        ? WebModelCatalog.getSpecialTrackModels('gemini_vision_ocr')
+        : [];
+      const curSafe = (window.state?.model && window.state.model.includes('gemini') && !/^gemini-transcribe/i.test(window.state.model))
+        ? [window.state.model] : [];
+      const candidates = Array.from(new Set([...track, ...curSafe, 'gemini-flash-latest']));
+      let data = null, lastErr = '';
+      for (const model of candidates) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+        const resp = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: '請精準辨識圖片中的所有中文字，只輸出原始文字並保留換行。' }, { inline_data: { mime_type: 'image/jpeg', data: b64 } }] }],
+            generationConfig: { temperature: 0.0, maxOutputTokens: 4096 },
+          }),
+        });
+        if (resp.ok) { data = await resp.json(); break; }
+        lastErr = `Gemini API ${resp.status}`;
+        if (resp.status !== 404 && resp.status !== 400) break;
+      }
+      if (!data) throw new Error(lastErr || '圖片 OCR 模型無法回應');
       const extracted = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
       if (!extracted) throw new Error('圖片中未偵測到文字');
       const inp = document.getElementById('zhuyinInput'); if (inp) inp.value = extracted;
@@ -240,19 +250,54 @@
     if (typeof renderMedFavorites === 'function') renderMedFavorites();
     renderOfflineMedQuickHits();
   };
-  window.renderOfflineMedQuickHits = function renderOfflineMedQuickHits() {
+  let _medSearchTimer = 0;
+  window.onMedTabOpened = function onMedTabOpened() {
+    window.renderWebMedHistory();
+    if (typeof renderMedFavorites === 'function') renderMedFavorites();
+    const st = document.getElementById('medIndexBadge');
+    if (typeof WebMedFullIndex !== 'undefined' && WebMedFullIndex.ensureFullMedIndexLoaded) {
+      if (st) st.textContent = '載入完整 78,839 筆官方詞表與防核刪規則中...';
+      WebMedFullIndex.ensureFullMedIndexLoaded().then((info) => {
+        if (st) {
+          const ed = (typeof WebEvergreenRuntime !== 'undefined' && WebEvergreenRuntime.getMedicalEditionLabel) ? WebEvergreenRuntime.getMedicalEditionLabel() : 'ICD-10-CM 2023.1';
+          st.textContent = info.loaded
+            ? `離線完整庫已就緒（${(info.icdCount + info.nhiCount).toLocaleString()} 筆 · 防核刪規則 ${(info.excludes1Count + info.pairedCount).toLocaleString()} 條 · ${ed}）`
+            : `高頻離線索引就緒（${ed}）`;
+        }
+        window.renderOfflineMedQuickHits();
+      }).catch(() => {});
+    }
+  };
+  function _renderOfflineHitsNow() {
     const box = document.getElementById('medOfflineQuickBox');
     const inp = document.getElementById('medPredictInput');
-    if (!box || !inp || typeof searchOfflineMedCodes !== 'function') return;
-    const hits = searchOfflineMedCodes(inp.value, 10);
-    if (!hits.length) { box.innerHTML = ''; box.style.display = 'none'; return; }
+    if (!box || !inp) return;
+    const rawVal = inp.value || '';
+    const hits = (typeof WebMedFullIndex !== 'undefined' && WebMedFullIndex.searchFullMedCodes)
+      ? WebMedFullIndex.searchFullMedCodes(rawVal, 14)
+      : (typeof searchOfflineMedCodes === 'function' ? searchOfflineMedCodes(rawVal, 10) : []);
+    const typedIcds = rawVal.toUpperCase().match(/\b[A-TV-Z][0-9][0-9A-Z](?:\.[0-9A-Z]{1,4})?\b/g) || [];
+    const auditHtml = (typedIcds.length && typeof WebMedFullIndex !== 'undefined' && WebMedFullIndex.auditClinicalMedCodes)
+      ? WebMedFullIndex.renderMedAuditHtml(WebMedFullIndex.auditClinicalMedCodes(typedIcds), escapeHtml)
+      : '';
+    if (!hits.length && !auditHtml) { box.innerHTML = ''; box.style.display = 'none'; return; }
     const noDot = localStorage.getItem(NO_DOT_KEY) === '1';
+    const fullLoaded = typeof WebMedFullIndex !== 'undefined' && WebMedFullIndex.getFullMedIndexStats?.().loaded;
     box.style.display = 'block';
-    box.innerHTML = '<div class="vocab-group-hdr">離線快速匹配（免金鑰 · &lt;10ms 點擊複製／＋收藏）</div><div class="med-pill-row">' +
-      hits.map(x => {
-        const code = (x.type === 'icd' && noDot) ? x.code.replace(/\./g, '') : x.code;
-        return `<span class="med-pill ${x.type === 'nhi' ? 'med-nhi' : 'med-icd'}" data-copy-text="${escapeHtml(code)}"><b>${escapeHtml(code)}</b> ${escapeHtml(x.name)}<button class="chip-x" type="button" data-med-fav-type="${escapeHtml(x.type)}" data-med-code="${escapeHtml(x.code)}" data-med-name="${escapeHtml(x.name)}" title="加入常用">＋</button></span>`;
-      }).join('') + '</div>';
+    box.innerHTML = (hits.length
+      ? `<div class="vocab-group-hdr">${fullLoaded ? '離線 78,839 筆完整比對（點擊複製／＋收藏）' : '離線高頻快速匹配（點擊複製／＋收藏）'}</div><div class="med-pill-row">` +
+        hits.map(x => {
+          const code = (x.type === 'icd' && noDot) ? x.code.replace(/\./g, '') : x.code;
+          const pts = x.points ? ` · ${x.points}點` : '';
+          return `<span class="med-pill ${x.type === 'nhi' ? 'med-nhi' : 'med-icd'}" data-copy-text="${escapeHtml(code)}"><b>${escapeHtml(code)}</b> ${escapeHtml(x.name)}${escapeHtml(pts)}<button class="chip-x" type="button" data-med-fav-type="${escapeHtml(x.type)}" data-med-code="${escapeHtml(x.code)}" data-med-name="${escapeHtml(x.name)}" title="加入常用">＋</button></span>`;
+        }).join('') + '</div>'
+      : '') + auditHtml;
+  }
+  window.renderOfflineMedQuickHits = function renderOfflineMedQuickHits() {
+    clearTimeout(_medSearchTimer);
+    const fullLoaded = typeof WebMedFullIndex !== 'undefined' && WebMedFullIndex.getFullMedIndexStats?.().loaded;
+    if (!fullLoaded) { _renderOfflineHitsNow(); return; }
+    _medSearchTimer = setTimeout(_renderOfflineHitsNow, 80);
   };
   window.renderWebMedHistory = function renderWebMedHistory() {
     const box = document.getElementById('medHistoryList'), cntEl = document.getElementById('medHistCount'), chk = document.getElementById('chkWebIcdNoDot');

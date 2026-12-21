@@ -56,6 +56,7 @@ function makeEl(tag = 'div', id = '', cls = '') {
     style: { setProperty() {}, removeProperty() {} },
     dataset: {},
     children: [],
+    get options() { return el.children; },
     files: [],
     scrollTop: 0,
     scrollHeight: 100,
@@ -92,15 +93,8 @@ function makeEl(tag = 'div', id = '', cls = '') {
   return el;
 }
 
-test('app.html sequential VM boot loads all local scripts with zero errors and exposes every inline handler', () => {
-  const html = fs.readFileSync(path.join(SITE_DIR, 'app.html'), 'utf8');
-  const scriptSrcs = [...html.matchAll(/<script\s+src="([^"?]+)(?:\?[^"]*)?"/g)]
-    .map(m => m[1])
-    .filter(s => !/^https?:\/\//.test(s));
-  assert.ok(scriptSrcs.length >= 10, `Expected >= 10 local scripts, found ${scriptSrcs.length}`);
-
-  const byId = new Map();
-  for (const m of html.matchAll(/<([a-zA-Z0-9-]+)\b[^>]*\bid="([^"]+)"([^>]*)>/g)) {
+function registerElementsFromHtml(markup, byId) {
+  for (const m of String(markup || '').matchAll(/<([a-zA-Z0-9-]+)\b[^>]*\bid="([^"]+)"([^>]*)>/g)) {
     const tag = m[1];
     const id = m[2];
     const full = m[0];
@@ -111,10 +105,29 @@ test('app.html sequential VM boot loads all local scripts with zero errors and e
     if (valM) el.value = valM[1];
     byId.set(id, el);
   }
+}
+
+test('app.html sequential VM boot loads all local scripts with zero errors and exposes every inline handler', async () => {
+  const html = fs.readFileSync(path.join(SITE_DIR, 'app.html'), 'utf8');
+  const scriptSrcs = [...html.matchAll(/<script\s+src="([^"?]+)(?:\?[^"]*)?"/g)]
+    .map(m => m[1])
+    .filter(s => !/^https?:\/\//.test(s));
+  assert.ok(scriptSrcs.length >= 10, `Expected >= 10 local scripts, found ${scriptSrcs.length}`);
+
+  const byId = new Map();
+  registerElementsFromHtml(html, byId);
 
   const docEl = makeEl('html', '', '');
   const head = makeEl('head', '', '');
   const body = makeEl('body', '', '');
+  const origBodyAppend = body.appendChild.bind(body);
+  body.appendChild = (c) => {
+    if (c && c.id) byId.set(c.id, c);
+    if (c && typeof c.innerHTML === 'string' && c.innerHTML.includes('id="')) {
+      registerElementsFromHtml(c.innerHTML, byId);
+    }
+    return origBodyAppend(c);
+  };
   const doc = {
     documentElement: docEl,
     head,
@@ -192,18 +205,83 @@ test('app.html sequential VM boot loads all local scripts with zero errors and e
     vm.runInContext(code, ctx, { filename: rel });
   }
 
-  // Every inline handler function referenced by app.html must be callable on window
+  // Every inline handler function referenced by app.html & web-modals-init.js must be callable on window
+  const modalsJs = fs.readFileSync(path.join(SITE_DIR, 'web-modals-init.js'), 'utf8');
   const missing = [];
-  for (const m of html.matchAll(/\b(on(?:click|change|input|keydown|keyup|submit))="([^"]+)"/g)) {
-    const attr = m[1];
-    const expr = m[2].replace(/'[^']*'/g, "''");
-    for (const callM of expr.matchAll(/(?<![.\w$])([A-Za-z_$][A-Za-z0-9_$]*)\s*\(/g)) {
-      const fn = callM[1];
-      if (BUILTIN_ALLOW.has(fn)) continue;
-      if (typeof ctx[fn] !== 'function') missing.push(`${attr}: ${fn}`);
+  for (const [srcLabel, markup] of [['app.html', html], ['web-modals-init.js', modalsJs]]) {
+    for (const m of markup.matchAll(/\b(on(?:click|change|input|keydown|keyup|submit))="([^"]+)"/g)) {
+      const attr = m[1];
+      const expr = m[2].replace(/'[^']*'/g, "''");
+      for (const callM of expr.matchAll(/(?<![.\w$])([A-Za-z_$][A-Za-z0-9_$]*)\s*\(/g)) {
+        const fn = callM[1];
+        if (BUILTIN_ALLOW.has(fn)) continue;
+        if (typeof ctx[fn] !== 'function') missing.push(`${srcLabel} ${attr}: ${fn}`);
+      }
     }
   }
   assert.deepEqual(missing, [], `Missing global inline handlers: ${missing.join(', ')}`);
+  assert.equal(ctx.toggleOutputChineseScript(), 'simplified');
+  assert.equal(byId.get('btnToggleChineseScript').textContent, '繁／簡：簡體');
+  assert.equal(ctx.toggleOutputChineseScript(), 'traditional');
+  assert.equal(byId.get('btnToggleChineseScript').textContent, '繁／簡：繁體');
+
+  // Verify all 7 dynamically mounted modals from web-modals-init.js exist and open/close cleanly
+  for (const modalId of ['onboardModal', 'rewriteModal', 'shadowModal', 'spotlightModal', 'batchVocabModal', 'aiVocabModal', 'healthModal']) {
+    assert.ok(byId.get(modalId), `Dynamic modal #${modalId} was not mounted by web-modals-init.js`);
+  }
+  ctx.openWebOnboarding();
+  assert.equal(byId.get('onboardModal').classList.contains('show'), true);
+  ctx.closeWebOnboarding(false);
+  assert.equal(byId.get('onboardModal').classList.contains('show'), false);
+
+  ctx.openSpotlightSearch();
+  assert.equal(byId.get('spotlightModal').classList.contains('show'), true);
+  ctx.closeSpotlightSearch();
+  assert.equal(byId.get('spotlightModal').classList.contains('show'), false);
+
+  await ctx.runWebHealthCheck();
+  assert.equal(byId.get('healthModal').classList.contains('show'), true);
+  assert.ok(byId.get('healthList').innerHTML.includes('Ed25519'));
+  ctx.closeHealthModal();
+  assert.equal(byId.get('healthModal').classList.contains('show'), false);
+
+  ctx.openBatchVocabModal();
+  assert.equal(byId.get('batchVocabModal').classList.contains('show'), true);
+  ctx.closeBatchVocabModal();
+  assert.equal(byId.get('batchVocabModal').classList.contains('show'), false);
+
+  ctx.state.apiKey = 'AIzaTestModalKey';
+  ctx.state.history.unshift({
+    id: 'h_modal_test',
+    output_text: '病患王小明，身分證 A123456789，手機 0912-345-678',
+    mode: 'dictate',
+    starred: true,
+    created_at: '2026-12-22 10:00',
+  });
+  ctx.openRewriteFromHistory(0);
+  assert.equal(byId.get('rewriteModal').classList.contains('show'), true);
+  assert.ok(byId.get('rwOrigText').value.includes('王小明'));
+  ctx.closeRewriteModal();
+  assert.equal(byId.get('rewriteModal').classList.contains('show'), false);
+
+  ctx.openShadowCoach('Hello clinical shadowing test', 'en');
+  assert.equal(byId.get('shadowModal').classList.contains('show'), true);
+  ctx.closeShadowCoach();
+  assert.equal(byId.get('shadowModal').classList.contains('show'), false);
+
+  // Verify PII Shield protects both buildContextPrompt() and Speak-to-Edit _buildVoiceModePrompt('edit')
+  ctx.toggleClinicalPiiShield(true);
+  byId.get('chkCtxMemory').checked = true;
+  byId.get('chkIncognito').checked = false;
+  const ctxPrompt = ctx.buildContextPrompt();
+  assert.ok(ctxPrompt.includes('<previous_context>'), 'Context memory should build prompt when enabled');
+  assert.ok(!ctxPrompt.includes('A123456789') && !ctxPrompt.includes('0912-345-678'), `Context prompt leaked PII: ${ctxPrompt}`);
+  vm.runInContext("editSourceText = '病人身分證 A123456789 聯絡 0912-345-678';", ctx);
+  const editBuilt = ctx._buildVoiceModePrompt('edit');
+  assert.ok(!editBuilt.userTxt.includes('A123456789') && !editBuilt.userTxt.includes('0912-345-678'), `Speak-to-Edit leaked PII: ${editBuilt.userTxt}`);
+  ctx.toggleClinicalPiiShield(false);
+  ctx.state.apiKey = '';
+  ctx.state.history.length = 0;
 
   // Basic interactive smoke assertions across tabs
   const srtSel = byId.get('srtBiLangSelect');

@@ -352,4 +352,21 @@ textarea { min-height: 155px; resize: vertical; line-height: 1.65; }
 .tier-snap-btn.active {
   background: var(--tier-active-bg); color: var(--tier-active-fg); border-color: var(--tier-active-border); font-weight: 700;
 }
+.nav-group-lbl {
+  font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .04em;
+  padding: 8px 10px 3px; text-transform: none;
+}
+.nav-group-lbl:first-child { padding-top: 2px; }
+.hist-body { white-space: pre-wrap; font-size: 13.5px; word-break: break-word; }
+.med-audit-box { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.med-audit-item { font-size: 12.5px; line-height: 1.5; padding: 7px 10px; border-radius: 9px; border: 1px solid var(--border); }
+.med-audit-err { background: var(--danger-soft-bg); border-color: var(--danger-soft-border); color: var(--danger-soft-fg); }
+.med-audit-warn { background: rgba(245, 158, 11, .12); border-color: rgba(245, 158, 11, .38); color: var(--warn); }
+.med-audit-info { background: var(--nav-soft-bg); border-color: var(--tier-active-border); color: var(--primary); }
+.ttw-update-banner {
+  position: fixed; right: 16px; bottom: 76px; z-index: 1550; display: flex; align-items: center; gap: 10px;
+  background: var(--card); color: var(--text); border: 1px solid var(--primary); border-radius: 14px;
+  padding: 9px 12px; font-size: 13px; font-weight: 600; box-shadow: 0 14px 36px rgba(0, 0, 0, .28);
+}
+@media (min-width: 960px) { .ttw-update-banner { bottom: 20px; } }
 @keyframes ttwFadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }

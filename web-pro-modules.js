@@ -134,8 +134,11 @@
     if (!_hasAi()) return showToast('請先填入任一 AI API Key', 'warn');
     const modal = document.getElementById('aiVocabModal'), box = document.getElementById('aiVocabList'), st = document.getElementById('aiVocabStatus');
     modal?.classList.add('show'); box.innerHTML = ''; st.textContent = 'AI 正在分析近期歷史紀錄...';
-    const sample = (state.history || []).slice(0, 30).map(h => h.output_text || '').join('\n').slice(0, 3500);
-    if (!sample.trim()) { st.textContent = '尚無歷史紀錄可供分析。'; return; }
+    const sampleRaw = (state.history || []).slice(0, 30).map(h => h.output_text || '').join('\n').slice(0, 3500);
+    if (!sampleRaw.trim()) { st.textContent = '尚無歷史紀錄可供分析。'; return; }
+    const sample = (typeof applyClinicalPiiShield === 'function')
+      ? applyClinicalPiiShield(sampleRaw, { force: true, silent: true }).text
+      : ((typeof window.redactClinicalPii === 'function') ? window.redactClinicalPii(sampleRaw).text : sampleRaw);
     try {
       const existing = new Set((state.vocab || []).map(v => (v.term || '').toLowerCase()));
       const sys = '你是台灣繁體中文語音辨識詞庫專家。從近期紀錄挑選 6~12 個最容易誤認的專有名詞，嚴格回傳 JSON 陣列：[{"term":"正確詞","aliases":"誤認","category":"分類"}]。';
@@ -185,10 +188,15 @@
   };
   document.addEventListener('click', () => document.querySelectorAll('.quick-pop-menu.show').forEach(el => el.classList.remove('show')));
 
-  async function _runQuickAi(sys, txt, modeTag, stDone) {
+  async function _runQuickAi(sys, txt, modeTag, stDone, applyScript = true) {
     const out = document.getElementById('voiceOutput'), st = document.getElementById('voiceStatus');
     st.textContent = 'AI 處理中...';
-    const res = await _runText(txt, sys, p => { out.value = p; });
+    const wantS = applyScript && typeof getOutputChineseScript === 'function' && getOutputChineseScript() === 'simplified';
+    if (wantS && typeof ensureOpenccTsLoaded === 'function') await ensureOpenccTsLoaded();
+    const fmt = (s) => (wantS && typeof formatByOutputChineseScript === 'function') ? formatByOutputChineseScript(s) : s;
+    const safeTxt = (typeof applyClinicalPiiShield === 'function') ? applyClinicalPiiShield(txt).text : txt;
+    const resRaw = await _runText(safeTxt, sys, p => { out.value = fmt(p); });
+    const res = fmt(resRaw);
     out.value = res;
     if (res) addHistory(modeTag, res);
     st.textContent = stDone;
@@ -223,7 +231,7 @@
     const info = LANGUAGES.find(l => l.id === langId) || LANGUAGES[2];
     const sel = document.getElementById('targetLang'); if (sel) sel.value = langId;
     try {
-      await _runQuickAi(`Translate directly into ${info.prompt}.${_biRule()} Output ONLY the final text.${buildVocabPrompt()}`, txt, 'translate:' + langId, `已完成翻譯（${info.label}）。`);
+      await _runQuickAi(`Translate directly into ${info.prompt}.${_biRule()} Output ONLY the final text.${buildVocabPrompt()}`, txt, 'translate:' + langId, `已完成翻譯（${info.label}）。`, false);
       const vm = document.getElementById('voiceMode'); if (vm && vm.value !== 'translate') { vm.value = 'translate'; window.syncVoiceQuickBarMode(); }
     } catch (e) { document.getElementById('voiceStatus').textContent = '翻譯失敗：' + e.message; }
   };
@@ -233,7 +241,7 @@
     if (!custom || !custom.trim()) return;
     const txt = (document.getElementById('voiceOutput')?.value || '').trim();
     if (!txt) return showToast('目前沒有可翻譯的文字', 'warn');
-    try { await _runQuickAi(`Translate directly into ${custom.trim()}.${_biRule()} Output ONLY the final text.${buildVocabPrompt()}`, txt, 'translate:custom', `已完成翻譯（${custom.trim()}）。`); }
+    try { await _runQuickAi(`Translate directly into ${custom.trim()}.${_biRule()} Output ONLY the final text.${buildVocabPrompt()}`, txt, 'translate:custom', `已完成翻譯（${custom.trim()}）。`, false); }
     catch (e) { document.getElementById('voiceStatus').textContent = '翻譯失敗：' + e.message; }
   };
 
@@ -272,25 +280,36 @@
     else if (e.key === 'Escape') closeSpotlightSearch();
   });
 
-  // ---------- 4. Clipboard History ----------
+  // ---------- 4. Clipboard History (Unified History Card Format + Pinned Filter) ----------
   let _clipItems = [], _clipUndoSnap = null;
+  window._clipPinOnly = false;
   try { _clipItems = JSON.parse(localStorage.getItem(CLIP_KEY) || '[]'); if (!Array.isArray(_clipItems)) _clipItems = []; } catch { _clipItems = []; }
   const saveClip = () => { try { localStorage.setItem(CLIP_KEY, JSON.stringify(_clipItems.slice(0, 80))); } catch {} };
+  window.clearAllWebClipboard = () => { _clipItems = []; _clipUndoSnap = null; try { localStorage.removeItem(CLIP_KEY); } catch {} window.renderWebClipboard(); };
+  window.toggleClipPinFilter = () => {
+    window._clipPinOnly = !window._clipPinOnly;
+    document.getElementById('btnClipPinFilter')?.classList.toggle('active', window._clipPinOnly);
+    window.renderWebClipboard();
+  };
   window.recordWebClipboard = (text) => {
     const clean = String(text || '').trim();
     if (!clean || document.getElementById('chkIncognito')?.checked) return;
     const ex = _clipItems.findIndex(c => c.text === clean);
     let pinned = false; if (ex >= 0) { pinned = Boolean(_clipItems[ex].pinned); _clipItems.splice(ex, 1); }
-    _clipItems.unshift({ text: clean, pinned, ts: new Date().toLocaleTimeString('zh-TW', { hour12: false }) });
+    _clipItems.unshift({ text: clean, pinned, ts: new Date().toLocaleString('zh-TW', { hour12: false }) });
     saveClip(); renderWebClipboard();
   };
   window.renderWebClipboard = () => {
     const box = document.getElementById('clipHistoryList'); if (!box) return;
+    const cntEl = document.getElementById('clipTotalCount');
+    if (cntEl) cntEl.textContent = `共 ${_clipItems.length} 筆`;
     const q = (document.getElementById('clipSearchInput')?.value || '').trim().toLowerCase();
-    const sorted = _clipItems.map((c, i) => ({ c, i })).filter(({ c }) => !q || c.text.toLowerCase().includes(q)).sort((a, b) => Number(!!b.c.pinned) - Number(!!a.c.pinned));
+    const sorted = _clipItems.map((c, i) => ({ c, i }))
+      .filter(({ c }) => (!window._clipPinOnly || c.pinned) && (!q || c.text.toLowerCase().includes(q)))
+      .sort((a, b) => Number(!!b.c.pinned) - Number(!!a.c.pinned));
     box.innerHTML = sorted.length ? sorted.map(({ c, i }) =>
-      `<div class="clip-card"><div class="clip-text">${esc(c.text)}<div class="hint" style="margin-top:3px;">${c.pinned ? '已釘選 · ' : ''}${esc(c.ts || '')}</div></div><div class="snippet-actions"><button type="button" class="btn btn-sm btn-outline" data-clip-act="copy" data-idx="${i}">複製</button><button type="button" class="btn btn-sm btn-outline" data-clip-act="qr" data-idx="${i}">QR</button><button type="button" class="icon-btn ${c.pinned ? 'starred' : ''}" data-clip-act="pin" data-idx="${i}">${c.pinned ? SVG_STAR_FILLED : SVG_STAR_OUTLINE}</button><button type="button" class="icon-btn trash" data-clip-act="del" data-idx="${i}">${SVG_TRASH}</button></div></div>`
-    ).join('') : '<p class="hint">尚無剪貼簿歷史。</p>';
+      `<div class="hist-item"><div class="hist-meta"><span>${c.pinned ? '已收藏 · ' : ''}${esc(c.ts || '')} · ${c.text.length} 字</span><div class="hist-actions"><button type="button" class="btn btn-sm btn-outline" data-clip-act="copy" data-idx="${i}">複製</button><button type="button" class="btn btn-sm btn-outline" data-clip-act="relay" data-idx="${i}">傳送</button><button type="button" class="btn btn-sm btn-outline" data-clip-act="qr" data-idx="${i}">QR</button><button type="button" class="icon-btn trash" data-clip-act="del" data-idx="${i}" aria-label="刪除">${SVG_TRASH}</button><button type="button" class="icon-btn ${c.pinned ? 'starred' : ''}" data-clip-act="pin" data-idx="${i}" aria-label="收藏">${c.pinned ? SVG_STAR_FILLED : SVG_STAR_OUTLINE}</button></div></div><div class="hist-body">${esc(c.text)}</div></div>`
+    ).join('') : '<p class="hint">尚無符合條件的剪貼簿歷史。</p>';
   };
   window.clearUnpinnedClips = () => {
     const cnt = _clipItems.filter(c => !c.pinned).length;
@@ -339,7 +358,9 @@
       showToast('AI 正在整合成完整文章...');
       try {
         const sys = '你是台灣繁體中文編輯，將多段紀錄順暢整合成結構清晰的繁體中文文章，只輸出最終文字。' + buildVocabPrompt();
-        finalTxt = await _runText(joined, sys, () => {});
+        const safeJoined = (typeof applyClinicalPiiShield === 'function') ? applyClinicalPiiShield(joined).text : joined;
+        const mergedRaw = await _runText(safeJoined, sys, () => {});
+        finalTxt = (typeof formatByOutputChineseScript === 'function') ? formatByOutputChineseScript(mergedRaw) : mergedRaw;
       } catch (e) { showToast('AI 整合失敗，改以純拼接：' + e.message, 'warn'); }
     }
     if (finalTxt) {
@@ -379,10 +400,15 @@
     const outBox = document.getElementById('medPredictResult'), st = document.getElementById('medPredictStatus');
     if (!inp) return showToast('請先輸入或貼上病歷摘要／主訴', 'warn');
     if (!_hasAi()) { st.textContent = '請先填入 API Key 以啟用深度 AI 編碼預測（上方已提供免金鑰離線快速匹配）。'; return; }
-    st.textContent = 'AI 正在依據 2023 ICD-10-CM 與台灣健保碼進行預測...'; outBox.innerHTML = '';
+    const edLabel = (typeof WebEvergreenRuntime !== 'undefined' && WebEvergreenRuntime.getMedicalEditionLabel)
+      ? WebEvergreenRuntime.getMedicalEditionLabel() : 'ICD-10-CM 2023.1 · 健保碼 2026.12';
+    st.textContent = `AI 正在依據 ${edLabel} 進行分析與防核刪檢查...`; outBox.innerHTML = '';
     try {
-      const safeInp = (typeof window.redactClinicalPii === 'function') ? window.redactClinicalPii(inp).text : inp;
-      const sys = '你是台灣資深臨床醫療編碼師，熟悉 2023 ICD-10-CM 與健保碼。嚴格只回傳 JSON：{"icd10":[{"code":"代碼","name":"繁中名稱"}],"nhi":[{"code":"代碼","name":"繁中項目"}]}。';
+      const piiRes = (typeof applyClinicalPiiShield === 'function')
+        ? applyClinicalPiiShield(inp, { force: true })
+        : ((typeof window.redactClinicalPii === 'function') ? window.redactClinicalPii(inp) : { text: inp });
+      const safeInp = piiRes.text;
+      const sys = `你是台灣資深臨床醫療編碼師，熟悉 ${edLabel}。嚴格只回傳 JSON：{"icd10":[{"code":"代碼","name":"繁中名稱"}],"nhi":[{"code":"代碼","name":"繁中項目"}]}。`;
       const raw = await _runText(safeInp, sys, () => {});
       const s = raw.indexOf('{'), e = raw.lastIndexOf('}');
       const obj = JSON.parse(s >= 0 && e > s ? raw.slice(s, e + 1) : raw);
@@ -391,6 +417,10 @@
       let html = '';
       if (icds.length) html += '<div class="vocab-group-hdr">ICD-10-CM 診斷碼</div><div class="med-pill-row">' + icds.map(x => { const rc = String(x.code || ''), cc = noDot ? rc.replace(/\./g, '') : rc; return `<span class="med-pill med-icd" data-copy-text="${esc(cc)}"><b>${esc(cc)}</b> ${esc(x.name || '')}<button class="chip-x" type="button" data-med-fav-type="icd" data-med-code="${esc(rc)}" data-med-name="${esc(x.name || '')}">＋</button></span>`; }).join('') + '</div>';
       if (nhis.length) html += '<div class="vocab-group-hdr" style="margin-top:8px;">健保代碼</div><div class="med-pill-row">' + nhis.map(x => `<span class="med-pill med-nhi" data-copy-text="${esc(x.code || '')}"><b>${esc(x.code || '')}</b> ${esc(x.name || '')}<button class="chip-x" type="button" data-med-fav-type="nhi" data-med-code="${esc(x.code || '')}" data-med-name="${esc(x.name || '')}">＋</button></span>`).join('') + '</div>';
+      if (typeof WebMedFullIndex !== 'undefined' && WebMedFullIndex.auditClinicalMedCodes) {
+        const audit = WebMedFullIndex.auditClinicalMedCodes(icds.map(x => x.code), nhis.map(x => x.code));
+        html += WebMedFullIndex.renderMedAuditHtml(audit, esc);
+      }
       outBox.innerHTML = html || '<span class="hint">未能識別明確代碼，請補充診斷描述。</span>';
       st.textContent = '預測完成（僅供臨床編碼輔助參考，請由醫師最終確認）。';
       if ((icds.length || nhis.length) && typeof setWebMedCodeHistory === 'function') {
@@ -424,14 +454,33 @@
     const box = document.getElementById('healthList'); document.getElementById('healthModal')?.classList.add('show');
     const row = (ok, t, d) => `<div class="health-row"><div style="display:flex;align-items:center;gap:10px;"><span class="health-dot ${ok === true ? 'health-ok' : (ok === 'warn' ? 'health-warn' : 'health-err')}"></span><div><div style="font-size:13.5px;font-weight:600;">${esc(t)}</div><div class="hint" style="margin:0;">${esc(d)}</div></div></div></div>`;
     let usedKb = 0; try { for (const k in localStorage) if (Object.prototype.hasOwnProperty.call(localStorage, k)) usedKb += (localStorage[k].length * 2) / 1024; } catch {}
+    const configured = [
+      state.apiKey && 'Gemini', state.groqKey && 'Groq', state.openaiKey && 'OpenAI',
+      state.claudeKey && 'Claude', state.openrouterKey && 'OpenRouter', state.deepseekKey && 'DeepSeek', state.deepgramKey && 'Deepgram',
+    ].filter(Boolean);
+    const ev = (typeof WebEvergreenRuntime !== 'undefined' && WebEvergreenRuntime.getEvergreenCatalogStatus)
+      ? WebEvergreenRuntime.getEvergreenCatalogStatus() : null;
+    const medStats = (typeof WebMedFullIndex !== 'undefined' && WebMedFullIndex.getFullMedIndexStats)
+      ? WebMedFullIndex.getFullMedIndexStats() : null;
+    const piiOn = typeof isClinicalPiiShieldEnabled === 'function' && isClinicalPiiShieldEnabled();
+    const lockMin = Number(localStorage.getItem('ttw_auto_lock_min') || '0');
     box.innerHTML = [
-      row(state.apiKey?.startsWith('AIza') ? true : 'warn', 'Gemini API Key', state.apiKey?.startsWith('AIza') ? '格式正確' : '尚未設定'),
-      row(state.groqKey?.startsWith('gsk_') ? true : 'warn', 'Groq 極速備援 Key', state.groqKey?.startsWith('gsk_') ? '已就緒（429 自動接手＋SRT 時間軸）' : '選填（可免費申請）'),
-      row(Boolean(navigator.mediaDevices?.getUserMedia), '麥克風錄音 API', navigator.mediaDevices?.getUserMedia ? '支援' : '不支援（需 HTTPS）'),
-      row(Boolean(window.documentPictureInPicture), 'Document PiP 置頂靈動島', window.documentPictureInPicture ? '支援跨視窗永遠置頂' : '將自動使用頁內迷你靈動島'),
-      row('serviceWorker' in navigator, '離線 PWA Service Worker', 'serviceWorker' in navigator ? '支援離線查注音與秒開' : '不支援'),
-      row(usedKb < 4000 ? true : 'warn', '本機儲存空間（含 IndexedDB 防爆倉）', `localStorage 已使用約 ${Math.round(usedKb)} KB / 5,120 KB`),
+      row(configured.length > 0 ? true : 'warn', 'AI 供應商金鑰', configured.length ? `已設定 ${configured.length} 家：${configured.join('、')}` : '尚未設定任何金鑰'),
+      row(Boolean(ev?.modelsSeq), '常青目錄 Ed25519 信任鏈', ev ? `模型 #${ev.modelsSeq} · 端點 #${ev.runtimeSeq} · 醫療 #${ev.medicalSeq}` : '內建預設規格'),
+      row(medStats?.loaded ? true : 'warn', 'ICD 碼／健保碼離線完整庫', medStats?.loaded ? `${(medStats.icdCount + medStats.nhiCount).toLocaleString()} 筆＋${(medStats.excludes1Count + medStats.pairedCount).toLocaleString()} 條防核刪規則` : '待開啟分頁自動懶載入（78,839 筆）'),
+      row(Boolean(piiOn || lockMin > 0 || (typeof isPublicPcMode !== 'undefined' && isPublicPcMode)), '診間隱私與自動上鎖', `PII 去識別化：${piiOn ? '開啟' : '僅醫療編碼'} · 閒置上鎖：${lockMin > 0 ? lockMin + ' 分鐘' : '關閉'}`),
+      row(Boolean(navigator.mediaDevices?.getUserMedia), '麥克風與置頂靈動島', `${navigator.mediaDevices?.getUserMedia ? '支援錄音' : '需 HTTPS'} · ${window.documentPictureInPicture ? '支援跨視窗置頂' : '頁內迷你靈動島'}`),
+      row('serviceWorker' in navigator, '離線 PWA 與本機儲存', `${'serviceWorker' in navigator ? 'Service Worker 就緒' : '無 SW'} · 已用約 ${Math.round(usedKb)} KB / 5,120 KB`),
     ].join('');
+  };
+  window.refreshEvergreenFromHealthCheck = async () => {
+    if (typeof WebEvergreenRuntime === 'undefined' || !WebEvergreenRuntime.refreshAllEvergreenCatalogs) return;
+    showToast('正在驗證並檢查三座常青目錄更新...');
+    try {
+      await WebEvergreenRuntime.refreshAllEvergreenCatalogs({ force: true });
+      await window.runWebHealthCheck();
+      showToast('常青目錄 Ed25519 驗證與刷新完成', 'success');
+    } catch { showToast('常青目錄刷新失敗，保留本機已簽章版本', 'warn'); }
   };
   window.closeHealthModal = () => document.getElementById('healthModal')?.classList.remove('show');
   window.onSyncLimitChanged = (val) => { localStorage.setItem(SYNC_LIMIT_KEY, String(val || '100')); showToast(`每次同步上限：${val === '0' ? '全部' : val + ' 組'}`); };
@@ -463,6 +512,7 @@
     if (cAct) {
       const idx = Number(cAct.dataset.idx), it = _clipItems[idx]; if (!it) return;
       if (cAct.dataset.clipAct === 'copy') navigator.clipboard.writeText(it.text).then(() => { flashCopyButton(cAct); showToast('已複製剪貼簿項目', 'success'); });
+      else if (cAct.dataset.clipAct === 'relay') sendRelayText(it.text);
       else if (cAct.dataset.clipAct === 'qr') openQrShareModal(it.text, '剪貼簿 QR 閃傳');
       else if (cAct.dataset.clipAct === 'pin') { it.pinned = !it.pinned; saveClip(); renderWebClipboard(); }
       else if (cAct.dataset.clipAct === 'del') { _clipUndoSnap = _clipItems.slice(); _clipItems.splice(idx, 1); saveClip(); renderWebClipboard(); document.getElementById('clipUndoText').textContent = '已刪除 1 筆紀錄'; document.getElementById('clipUndoBanner')?.classList.add('show'); }

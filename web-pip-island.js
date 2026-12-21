@@ -4,7 +4,7 @@
 
   let _pipWin = null;
   let _fallbackEl = null;
-  let _lastState = { recording: false, paused: false, timer: '00:00', liveText: '', statusText: '就緒 · Alt+Space 開始錄音' };
+  let _lastState = { recording: false, paused: false, timer: '00:00', liveText: '', statusText: '就緒 · Alt+Space 開始錄音', chineseScript: 'traditional' };
 
   function _pipStyles() {
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
@@ -48,6 +48,7 @@
         <div class="btns">
           <button type="button" class="pri" id="pipBtnRec">開始說話</button>
           <button type="button" id="pipBtnPause" style="display:none;">暫停</button>
+          <button type="button" id="pipBtnScript">繁／簡：繁體</button>
           <button type="button" id="pipBtnCopy">複製</button>
         </div>
       </div>`;
@@ -62,14 +63,16 @@
     const q = (id) => (isPip ? root.getElementById(id) : root.querySelector('#' + id));
     const btnRec = q('pipBtnRec');
     const btnPause = q('pipBtnPause');
+    const btnScript = q('pipBtnScript');
     const btnCopy = q('pipBtnCopy');
     if (btnRec) btnRec.onclick = () => { if (typeof toggleVoiceRecord === 'function') toggleVoiceRecord(); };
     if (btnPause) btnPause.onclick = () => { if (typeof toggleVoicePause === 'function') toggleVoicePause(); };
+    if (btnScript) btnScript.onclick = () => { if (typeof toggleOutputChineseScript === 'function') toggleOutputChineseScript(); };
     if (btnCopy) btnCopy.onclick = () => {
       const txt = (document.getElementById('voiceOutput')?.value || _lastState.liveText || '').trim();
       if (!txt) return;
       navigator.clipboard.writeText(txt).then(() => {
-        btnCopy.classList.add('ok'); btnCopy.textContent = '✓ 已複製';
+        btnCopy.classList.add('ok'); btnCopy.textContent = '已複製';
         setTimeout(() => { btnCopy.classList.remove('ok'); btnCopy.textContent = '複製'; }, 1200);
       }).catch(() => {});
     };
@@ -82,7 +85,7 @@
     if (!root) return;
     const q = (id) => (isPip ? root.getElementById(id) : root.querySelector('#' + id));
     const dot = q('pipDot'), title = q('pipTitle'), timer = q('pipTimer'), sub = q('pipSub');
-    const btnRec = q('pipBtnRec'), btnPause = q('pipBtnPause'), btnCopy = q('pipBtnCopy'), cvs = q('pipWaveCanvas');
+    const btnRec = q('pipBtnRec'), btnPause = q('pipBtnPause'), btnScript = q('pipBtnScript'), btnCopy = q('pipBtnCopy'), cvs = q('pipWaveCanvas');
     if (dot) dot.className = 'dot' + (_lastState.paused ? ' pause' : (_lastState.recording ? ' rec' : (patch.copied ? ' ok' : '')));
     if (title) title.textContent = _lastState.paused ? '已暫停' : (_lastState.recording ? '聆聽中' : (_lastState.statusText || 'Typeless TW 靈動島'));
     if (timer && _lastState.timer) timer.textContent = _lastState.timer;
@@ -95,8 +98,12 @@
       btnPause.style.display = _lastState.recording ? '' : 'none';
       btnPause.textContent = _lastState.paused ? '繼續' : '暫停';
     }
+    if (btnScript) {
+      const eff = _lastState.chineseScript || (typeof getOutputChineseScript === 'function' ? getOutputChineseScript() : 'traditional');
+      btnScript.textContent = eff === 'simplified' ? '繁／簡：簡體' : '繁／簡：繁體';
+    }
     if (patch.copied && btnCopy) {
-      btnCopy.classList.add('ok'); btnCopy.textContent = '✓ 已複製';
+      btnCopy.classList.add('ok'); btnCopy.textContent = '已複製';
       setTimeout(() => { btnCopy.classList.remove('ok'); btnCopy.textContent = '複製'; }, 1400);
     }
     if (typeof patch.waveCanvasFn === 'function' && cvs) {

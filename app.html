@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://accounts.google.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; connect-src 'self' blob: data: https: wss://generativelanguage.googleapis.com wss://api.deepgram.com; img-src 'self' data: blob: https://*.googleusercontent.com; media-src 'self' data: blob: https://hapsing.ithuan.tw; frame-src https://accounts.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self';" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
-  <title>Typeless TW Web v3.1.1 — 跨平台 6 大 AI 供應商語音輸入、置頂靈動島、口譯與雲端提詞機</title>
+  <title>Typeless TW Web v3.2.0 — 跨平台 6 大 AI 供應商語音輸入、置頂靈動島、口譯與雲端提詞機</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="apple-touch-icon" href="./assets/icon-192.png" />
@@ -12,11 +12,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <script>(function(){try{var s=localStorage.getItem('ttw_web_theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content',d?'#0b0e14':'#f5f7fb');}catch(_){}})();</script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <link rel="stylesheet" href="app.css?v=312">
+  <link rel="stylesheet" href="app.css?v=346">
 </head>
 <body>
   <header class="header">
-    <h1>Typeless TW <span class="ver-pill">Web v3.1.1</span></h1>
+    <h1>Typeless TW <span class="ver-pill">Web v3.2.0</span></h1>
     <div class="header-actions">
       <button type="button" class="header-btn" onclick="openSpotlightSearch()">搜尋 <span class="kbd">Ctrl+K</span></button>
       <button type="button" class="header-btn" onclick="toggleWebPipIsland()" title="浮在 Word / HIS / LINE 最上層">置頂懸浮窗</button>
@@ -28,33 +28,19 @@
     </div>
   </header>
 
-  <div id="onboardModal" class="modal-backdrop">
-    <div class="modal-card">
-      <div style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:4px;">Typeless TW 快速設定</div>
-      <h3>1. 貼上免費 Google Gemini 金鑰</h3>
-      <p class="hint" style="margin-bottom:10px;">填寫 Google AI Studio 免費金鑰即可啟用中英雙語語音輸入與 <span data-lang-count>25</span> 語系翻譯（僅存瀏覽器本機，零中繼伺服器）。</p>
-      <input id="onboardKeyInput" type="password" placeholder="貼上 Gemini API Key（AIza...）" style="margin-bottom:8px;" />
-      <div class="row" style="margin-bottom:12px;"><a class="btn btn-sm btn-outline" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">前往取得免費金鑰</a></div>
-      <div style="background:var(--sub-bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:12.5px;margin-bottom:12px;">
-        <strong>2. 開始說話：</strong>按「開始語音輸入」或 <span class="kbd">Alt</span>+<span class="kbd">Space</span>，亦可點上方「置頂懸浮窗」在 Word／HIS 旁隨開隨講。
-      </div>
-      <div class="row" style="justify-content:flex-end;margin-bottom:0;">
-        <button type="button" class="btn btn-sm btn-outline" onclick="closeWebOnboarding(false)">略過</button>
-        <button type="button" class="btn btn-sm btn-primary" onclick="closeWebOnboarding(true)">儲存並開始使用</button>
-      </div>
-    </div>
-  </div>
-
   <div class="wrap">
     <div class="app-shell">
       <nav class="tabs" aria-label="主要導覽">
+        <div class="nav-group-lbl">語音與語言</div>
         <button type="button" class="tab-btn active" data-tab-id="voice" onclick="switchTab('voice', this)">語音輸入</button>
         <button type="button" class="tab-btn" data-tab-id="interp" onclick="switchTab('interp', this)">雙向口譯</button>
         <button type="button" class="tab-btn" data-tab-id="zhuyin" onclick="switchTab('zhuyin', this)">查注音</button>
+        <div class="nav-group-lbl">影音與專業</div>
         <button type="button" class="tab-btn" data-tab-id="file" onclick="switchTab('file', this)">錄音檔／SRT</button>
         <button type="button" class="tab-btn" data-tab-id="prompter" onclick="switchTab('prompter', this)">雲端提詞機</button>
+        <button type="button" id="tabBtnMed" class="tab-btn" data-tab-id="med" onclick="switchTab('med', this)">ICD 碼／健保碼</button>
+        <div class="nav-group-lbl">資料與系統</div>
         <button type="button" class="tab-btn" data-tab-id="clip" onclick="switchTab('clip', this)">剪貼簿歷史</button>
-        <button type="button" id="tabBtnMed" class="tab-btn" data-tab-id="med" onclick="switchTab('med', this)">醫療編碼</button>
         <button type="button" class="tab-btn" data-tab-id="vocab" onclick="switchTab('vocab', this)">詞庫與片語</button>
         <button type="button" id="tabBtnSync" class="tab-btn" data-tab-id="sync" onclick="switchTab('sync', this)">同步／設定／紀錄</button>
         <button type="button" class="tab-btn tab-btn-danger" onclick="wipeWebKeysAndData()">離開清除金鑰</button>
@@ -100,6 +86,7 @@
               <label class="check-lbl"><input type="checkbox" id="chkCtxMemory" checked> 延續前文上下文</label>
               <label class="check-lbl"><input type="checkbox" id="chkIncognito"> 無痕模式</label>
               <label class="check-lbl"><input type="checkbox" id="chkWhisperMode" onchange="localStorage.setItem('ttw_whisper_mode', this.checked ? '1' : '0')"> 耳語模式</label>
+              <button type="button" id="btnToggleChineseScript" class="btn btn-sm btn-outline" onclick="toggleOutputChineseScript()">繁／簡：繁體</button>
             </div>
             <div class="row">
               <button type="button" id="btnVoiceRec" class="btn btn-primary btn-big" onclick="toggleVoiceRecord()">開始語音輸入</button>
@@ -291,11 +278,12 @@
         <!-- 5. 剪貼簿歷史 -->
         <div id="tab-clip" class="section">
           <div class="card">
-            <h2>剪貼簿歷史</h2>
+            <h2>剪貼簿歷史 <span id="clipTotalCount" class="ver-pill">共 0 筆</span></h2>
             <div class="row">
               <input type="text" id="clipSearchInput" placeholder="搜尋剪貼簿歷史..." style="flex:1;min-width:180px;" oninput="renderWebClipboard()" />
+              <button type="button" id="btnClipPinFilter" class="filter-pill" onclick="toggleClipPinFilter()">僅顯示已收藏</button>
               <button type="button" class="btn btn-sm btn-primary" onclick="captureSystemClipboard()">收錄目前剪貼簿</button>
-              <button type="button" class="btn btn-sm btn-outline" onclick="clearUnpinnedClips()">清除未釘選</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="clearUnpinnedClips()">清除未收藏</button>
             </div>
             <div id="clipUndoBanner" class="undo-banner"><span id="clipUndoText"></span><div class="row" style="margin:0;"><button type="button" class="btn btn-sm btn-primary" onclick="undoClipAction()">復原</button><button type="button" class="chip-x" onclick="dismissClipUndo()">×</button></div></div>
             <div id="clipHistoryList"></div>
@@ -365,11 +353,12 @@
           </div>
         </div>
 
-        <!-- 8. 醫療編碼 -->
+        <!-- 8. ICD 碼／健保碼 -->
         <div id="tab-med" class="section">
           <div class="card">
-            <h2>讀取 ICD-10 診斷碼與健保碼（含離線高頻秒搜）</h2>
-            <textarea id="medPredictInput" style="min-height:80px;margin-bottom:8px;" placeholder="輸入症狀、診斷或病歷摘要（免金鑰即時匹配高頻碼，點分析執行 AI 深度推理）..."></textarea>
+            <h2>ICD 碼／健保碼查詢與防核刪輔助</h2>
+            <div id="medIndexBadge" class="hint" style="margin:-4px 0 8px;">離線高頻索引就緒（開啟分頁自動載入 78,839 筆完整官版詞表與防核刪規則）</div>
+            <textarea id="medPredictInput" style="min-height:80px;margin-bottom:8px;" placeholder="輸入症狀、診斷、代碼或病歷摘要（免金鑰離線比對與防核刪，點分析執行 AI 深度推理）..."></textarea>
             <div id="medOfflineQuickBox" style="display:none;margin-bottom:10px;"></div>
             <div class="row">
               <button type="button" class="btn btn-primary" onclick="runWebMedPredict()">AI 深度分析</button>
@@ -439,7 +428,7 @@
                 <select id="aiEngineSelect" onchange="onWebProviderChanged(this.value)"><option value="gemini">Google Gemini</option></select>
                 <label id="modelSelectLabel" class="hint" style="font-weight:700;display:block;margin:8px 0 4px;">Gemini 模型與常青檔位</label>
                 <div id="modelTierBar" class="tier-capsule-bar" role="tablist" aria-label="AI 模型常青檔位">
-                  <button type="button" id="btnTierFast" class="tier-pill" role="tab" aria-selected="false" onclick="onWebModelTierSelected('fast')" title="最低延遲、最省額度，自動對應最新輕量模型"><svg class="tier-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5h6.5L10 22l9.5-11.5h-6.5L13 2z"/></svg><span>極速省額度</span></button>
+                  <button type="button" id="btnTierFast" class="tier-pill" role="tab" aria-selected="false" onclick="onWebModelTierSelected('fast')" title="最低延遲、最省額度，自動對應最新輕量模型"><svg class="tier-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5h6.5L10 22l9.5-11.5h-6.5L13 2z"/></svg><span>極速省額</span></button>
                   <button type="button" id="btnTierBalanced" class="tier-pill active" role="tab" aria-selected="true" onclick="onWebModelTierSelected('balanced')" title="推薦預設：速度與繁中潤飾最佳平衡，永不過時"><svg class="tier-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg><span>均衡主力</span></button>
                   <button type="button" id="btnTierPro" class="tier-pill" role="tab" aria-selected="false" onclick="onWebModelTierSelected('pro')" title="最高推理與專業術語精準度"><svg class="tier-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg><span>旗艦精準</span></button>
                   <button type="button" id="btnTierAudioLong" class="tier-pill" role="tab" aria-selected="false" onclick="onWebModelTierSelected('audio_long')" title="Gemini Transcribe 1 專用長音訊與詞級時間軸聽打"><svg class="tier-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M8 7v10"/><path d="M16 7v10"/><path d="M4 10v4"/><path d="M20 10v4"/></svg><span>專用聽打</span></button>
@@ -468,6 +457,7 @@
             </div>
             <div class="row">
               <label class="check-lbl"><input type="checkbox" id="chkPublicPcMode" onchange="togglePublicPcMode()"> 公用電腦模式（關分頁銷毀金鑰）</label>
+              <label class="check-lbl"><input type="checkbox" id="chkPiiShield" onchange="toggleClinicalPiiShield(this.checked)"> 送雲端前自動遮蔽臨床個資</label>
               <button type="button" class="btn btn-sm btn-outline" onclick="encryptWebApiKeyWithPassword()">密碼加密金鑰</button>
               <button type="button" id="btnUnlockEncKey" class="btn btn-sm btn-outline" style="display:none;" onclick="unlockEncryptedWebKey()">解鎖金鑰</button>
               <button type="button" class="btn btn-sm btn-outline" onclick="openQrSessionKeyModal()">產生一次性金鑰 QR</button>
@@ -519,7 +509,7 @@
     <button type="button" class="mob-tool-btn" onclick="switchTab('file')">錄音檔／SRT</button>
     <button type="button" class="mob-tool-btn" onclick="switchTab('prompter')">雲端提詞機</button>
     <button type="button" class="mob-tool-btn" onclick="switchTab('clip')">剪貼簿歷史</button>
-    <button type="button" id="mobToolMedBtn" class="mob-tool-btn" onclick="switchTab('med')">醫療編碼</button>
+    <button type="button" id="mobToolMedBtn" class="mob-tool-btn" onclick="switchTab('med')">ICD 碼／健保碼</button>
     <button type="button" class="mob-tool-btn" onclick="closeMobileToolbox()">關閉</button>
   </div>
   <nav class="mobile-bottom-nav" aria-label="行動導覽列">
@@ -531,78 +521,34 @@
   </nav>
 
   <div id="toast" class="toast"></div>
-  <div id="rewriteModal" class="modal-backdrop" onclick="if(event.target===this)closeRewriteModal()">
-    <div class="modal-card" style="max-width:560px;"><div class="ttw-modal-hdr"><h3>AI 再潤飾／自訂翻譯</h3><button type="button" class="chip-x" onclick="closeRewriteModal()">×</button></div>
-      <textarea id="rwOrigText" style="min-height:76px;margin-bottom:10px;"></textarea>
-      <div class="row"><select id="rwActionSelect" style="flex:1;" onchange="syncRewriteLangRow()"><option value="translate">翻譯成指定語言</option><option value="formal">更正式禮貌</option><option value="casual">更親切自然</option><option value="bullets">重點條列</option><option value="concise">精簡濃縮</option></select><button type="button" id="btnRwRun" class="btn btn-primary" onclick="runHistoryRewrite()">開始 AI 改寫</button></div>
-      <div id="rwLangRow" class="row"><select id="rwLangSelect" style="flex:1;"></select><input type="text" id="rwCustomLangInput" style="flex:1;" placeholder="或輸入任意語言" /></div>
-      <div id="rwStatus" class="hint" style="margin-bottom:6px;"></div>
-      <textarea id="rwResultText" style="min-height:110px;margin-bottom:10px;"></textarea>
-      <div class="row" style="justify-content:flex-end;margin:0;"><button type="button" class="btn btn-sm btn-outline" onclick="closeRewriteModal()">關閉</button><button type="button" class="btn btn-sm btn-primary" onclick="copyEl('rwResultText', this)">複製結果</button></div>
-    </div>
-  </div>
-  <div id="shadowModal" class="modal-backdrop" onclick="if(event.target===this)closeShadowCoach()">
-    <div class="modal-card" style="max-width:540px;"><div class="ttw-modal-hdr"><h3>跟讀練習</h3><button type="button" class="chip-x" onclick="closeShadowCoach()">×</button></div>
-      <div id="shadowTargetText" style="padding:12px;border-radius:12px;background:var(--sub-bg);border:1px solid var(--border);font-weight:600;margin-bottom:10px;"></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px;">
-        <button type="button" class="btn btn-sm btn-outline" onclick="playShadowRef(1.0)">1.0x 標準</button>
-        <button type="button" class="btn btn-sm btn-outline" onclick="playShadowRef(0.75)">0.75x 慢速</button>
-        <button type="button" id="btnShadowMine" class="btn btn-sm btn-outline" onclick="playShadowMine()" disabled>我的錄音</button>
-      </div>
-      <button type="button" id="btnShadowRec" class="btn btn-primary" style="width:100%;margin-bottom:8px;" onclick="toggleShadowRecord()">開始跟讀錄音</button>
-      <div id="shadowStatus" class="hint" style="margin-bottom:6px;"></div>
-      <div id="shadowResult" style="max-height:220px;overflow-y:auto;padding:12px;border-radius:12px;background:var(--sub-bg);border:1px solid var(--border);font-size:13.5px;"></div>
-    </div>
-  </div>
-  <div id="spotlightModal" class="modal-backdrop" onclick="if(event.target===this)closeSpotlightSearch()">
-    <div class="modal-card spotlight-card">
-      <input id="spotlightInput" type="text" placeholder="搜尋歷史紀錄、常用片語或詞庫（Enter 複製、Esc 關閉）..." oninput="renderSpotlightResults()" onkeydown="onSpotlightKeydown(event)" />
-      <div id="spotlightList" class="spotlight-list"></div>
-    </div>
-  </div>
-  <div id="batchVocabModal" class="modal-backdrop" onclick="if(event.target===this)closeBatchVocabModal()">
-    <div class="modal-card"><div class="ttw-modal-hdr"><h3>批次貼上詞彙</h3><button type="button" class="chip-x" onclick="closeBatchVocabModal()">×</button></div>
-      <input id="batchVocabCat" type="text" placeholder="統一分類（選填）" style="margin-bottom:8px;" />
-      <textarea id="batchVocabText" style="min-height:130px;margin-bottom:10px;" placeholder="每行一筆：正確詞=別名1,別名2"></textarea>
-      <div class="row" style="justify-content:flex-end;margin:0;"><button type="button" class="btn btn-sm btn-outline" onclick="closeBatchVocabModal()">取消</button><button type="button" class="btn btn-sm btn-primary" onclick="applyBatchVocab()">批次加入</button></div>
-    </div>
-  </div>
-  <div id="aiVocabModal" class="modal-backdrop" onclick="if(event.target===this)closeAiVocabModal()">
-    <div class="modal-card"><div class="ttw-modal-hdr"><h3>AI 智慧推薦詞彙</h3><button type="button" class="chip-x" onclick="closeAiVocabModal()">×</button></div>
-      <div id="aiVocabStatus" class="hint" style="margin-bottom:8px;"></div>
-      <div id="aiVocabList" style="max-height:260px;overflow-y:auto;margin-bottom:10px;"></div>
-      <div class="row" style="justify-content:flex-end;margin:0;"><button type="button" class="btn btn-sm btn-outline" onclick="closeAiVocabModal()">關閉</button><button type="button" class="btn btn-sm btn-primary" onclick="acceptAiVocabSelected()">加入所選</button></div>
-    </div>
-  </div>
-  <div id="healthModal" class="modal-backdrop" onclick="if(event.target===this)closeHealthModal()">
-    <div class="modal-card"><div class="ttw-modal-hdr"><h3>一鍵系統健檢</h3><button type="button" class="chip-x" onclick="closeHealthModal()">×</button></div>
-      <div id="healthList" style="margin-bottom:10px;"></div>
-      <div class="row" style="justify-content:flex-end;margin:0;"><button type="button" class="btn btn-sm btn-primary" onclick="closeHealthModal()">完成</button></div>
-    </div>
-  </div>
 
-  <script src="shared-spec-data.js?v=312"></script>
-  <script src="web-pii-redactor.js?v=312"></script>
-  <script src="web-modal-toast.js?v=300"></script>
-  <script src="web-qr-share.js?v=300"></script>
-  <script src="spoken-formatter.js?v=300"></script>
-  <script src="audio-compressor-web.js?v=300"></script>
-  <script src="app-vault-utils.js?v=310"></script>
-  <script src="app-core.js?v=310"></script>
-  <script src="web-model-catalog.js?v=312"></script>
-  <script src="web-ai-providers.js?v=312"></script>
-  <script src="web-coaches.js?v=310"></script>
-  <script src="web-pip-island.js?v=300"></script>
-  <script src="voice-engine.js?v=311"></script>
-  <script src="web-interpreter.js?v=300"></script>
-  <script src="srt-engine.js?v=310"></script>
-  <script src="cloud-sync.js?v=310"></script>
-  <script src="web-teleprompter-aligner.js?v=302"></script>
-  <script src="web-teleprompter-voice.js?v=310"></script>
-  <script src="web-teleprompter.js?v=310"></script>
-  <script src="web-med-catalog.js?v=300"></script>
-  <script src="zhuyin-med-web.js?v=302"></script>
-  <script src="web-pro-modules.js?v=310"></script>
-  <script>if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=313').then(function(r){if(r&&r.update)r.update();}).catch(function(){});});}</script>
+  <script src="web-modals-init.js?v=346"></script>
+  <script src="shared-spec-data.js?v=346"></script>
+  <script src="web-pii-redactor.js?v=346"></script>
+  <script src="web-modal-toast.js?v=346"></script>
+  <script src="web-qr-share.js?v=346"></script>
+  <script src="spoken-formatter.js?v=346"></script>
+  <script src="audio-compressor-web.js?v=346"></script>
+  <script src="app-vault-utils.js?v=346"></script>
+  <script src="web-chinese-script.js?v=346"></script>
+  <script src="app-core.js?v=346"></script>
+  <script src="web-model-catalog.js?v=346"></script>
+  <script src="web-evergreen-runtime.js?v=346"></script>
+  <script src="web-ai-providers.js?v=346"></script>
+  <script src="web-provider-ui.js?v=346"></script>
+  <script src="web-coaches.js?v=346"></script>
+  <script src="web-pip-island.js?v=346"></script>
+  <script src="voice-engine.js?v=346"></script>
+  <script src="web-interpreter.js?v=346"></script>
+  <script src="srt-engine.js?v=346"></script>
+  <script src="cloud-sync.js?v=346"></script>
+  <script src="web-teleprompter-aligner.js?v=346"></script>
+  <script src="web-teleprompter-voice.js?v=346"></script>
+  <script src="web-teleprompter.js?v=346"></script>
+  <script src="web-med-catalog.js?v=346"></script>
+  <script src="web-med-full-index.js?v=346"></script>
+  <script src="zhuyin-med-web.js?v=346"></script>
+  <script src="web-pro-modules.js?v=346"></script>
+  <script>if('serviceWorker' in navigator && location.protocol.startsWith('http')){var _hadSw=Boolean(navigator.serviceWorker.controller);navigator.serviceWorker.addEventListener('controllerchange',function(){if(_hadSw && typeof showWebUpdateBanner==='function'){showWebUpdateBanner(function(){if(typeof isVoiceRec==='undefined'||!isVoiceRec)location.reload();});}});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=346').then(function(r){if(r&&r.update)r.update();}).catch(function(){});});}</script>
 </body>
 </html>

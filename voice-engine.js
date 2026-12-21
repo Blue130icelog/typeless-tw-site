@@ -1,4 +1,4 @@
-// Typeless TW Web v3.0.0 — Gemini + Groq Dual Engine, Pause-Aware Timer, AudioWorklet, Safari Copy Rescue & Bidirectional Free-Lang Interpreter
+// Typeless TW Web v3.2.0 — Multi-Provider Streaming Voice Engine, Pause-Aware Timer, AudioWorklet & Clinical PII Shield
 function buildVocabPrompt() {
   if (!state.vocab.length) return '';
   const items = state.vocab.slice(0, 80).map(v => v.aliases ? `${v.term}（常見誤認：${v.aliases}）` : v.term);
@@ -8,16 +8,17 @@ let lastSameSessionText = '', lastSameSessionTs = 0;
 
 function buildContextPrompt() {
   if (!document.getElementById('chkCtxMemory')?.checked || document.getElementById('chkIncognito')?.checked) return '';
+  const shield = (s) => (typeof applyClinicalPiiShield === 'function') ? applyClinicalPiiShield(s, { silent: true }).text : s;
   const blocks = [];
   const samePrev = (Date.now() - lastSameSessionTs <= 300000 && lastSameSessionText) ? lastSameSessionText : '';
-  if (samePrev) blocks.push(`[同一對話剛說完的前一句（請自然銜接人稱與語境）]\n${samePrev.slice(0, 240)}`);
+  if (samePrev) blocks.push(`[同一對話剛說完的前一句（請自然銜接人稱與語境）]\n${shield(samePrev).slice(0, 240)}`);
   const recent = state.history.slice(0, 2).map(h => (h.output_text || '').trim()).filter(t => t && t !== samePrev).join('\n');
-  if (recent) blocks.push(`[近期剛輸入的內容]\n${recent.slice(0, 220)}`);
+  if (recent) blocks.push(`[近期剛輸入的內容]\n${shield(recent).slice(0, 220)}`);
   const styles = [];
   const seen = new Set();
   for (const h of state.history) {
     if (!h.starred || (h.mode || '').startsWith('translate') || (h.mode || '').startsWith('interpret')) continue;
-    const norm = (h.output_text || '').trim().replace(/\s+/g, ' ');
+    const norm = shield((h.output_text || '').trim().replace(/\s+/g, ' '));
     if (norm.length < 8 || seen.has(norm)) continue;
     seen.add(norm); styles.push(norm.slice(0, 120));
     if (styles.length >= 4) break;
@@ -35,7 +36,7 @@ function _formatDictateResult(text, mode, polishLevel, isFinal) {
 }
 
 async function callGeminiStream(parts, systemPrompt, onDelta, disableThinking = false) {
-  if (!state.apiKey) throw new Error('請先至「同步／設定／紀錄」填入 Gemini API Key！');
+  if (!state.apiKey) throw new Error('請先至「同步／設定／紀錄」填入 Gemini API Key。');
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${state.model}:streamGenerateContent?alt=sse`;
   const useNoThink = disableThinking && String(state.model || '').toLowerCase().includes('flash');
   const doFetch = (noThink) => {
@@ -358,10 +359,13 @@ function _buildVoiceModePrompt(mode) {
     sys = `Translate spoken input directly into ${lang.prompt}. Strip fillers and discarded self-corrections. Apply tone: ${styleDesc} ${PM[polishId] || PM.medium} ${bi ? 'Output cleaned Traditional Chinese (Taiwan) first, then a newline, then the translation.' : 'Output ONLY the translation.'}${buildVocabPrompt()}${buildCustomInst()}`;
     userTxt = 'Translate and polish this speech.';
   } else if (mode === 'edit') {
-    sys = editSourceText
+    const safeEditSrc = (editSourceText && typeof applyClinicalPiiShield === 'function')
+      ? applyClinicalPiiShield(editSourceText).text
+      : editSourceText;
+    sys = safeEditSrc
       ? `你是台灣繁體中文語音改寫助手（Speak-to-Edit），依指令最小改動或整段重寫，只輸出最終文字。${buildVocabPrompt()}${buildCustomInst()}`
       : `你是語音指令即時撰寫助手（Ask Anything），語氣偏好：${styleDesc} ${antiAi} 直接輸出成品文字。${buildVocabPrompt()}${buildCustomInst()}`;
-    userTxt = editSourceText ? `原文：\n${editSourceText}\n\n請依語音指令改寫。` : '請直接執行語音指令。';
+    userTxt = safeEditSrc ? `原文：\n${safeEditSrc}\n\n請依語音指令改寫。` : '請直接執行語音指令。';
   } else if (mode === 'summary') {
     sys = `你是台灣繁體中文重點摘要專家，輸出【核心結論】【重點條列】【待辦事項】，只輸出結果。${buildVocabPrompt()}${buildCustomInst()}`;
     userTxt = '請將這段語音整理為重點摘要。';
@@ -474,6 +478,11 @@ async function toggleVoiceRecord() {
       const actualMime = (recInstance.mimeType || 'audio/webm').split(';')[0] || 'audio/webm';
       const blob = new Blob(chunks, { type: actualMime });
       const { lang, bi, polishId, sys, userTxt } = _buildVoiceModePrompt(mode);
+      const wantSimplified = mode !== 'translate' && typeof getOutputChineseScript === 'function' && getOutputChineseScript() === 'simplified';
+      if (wantSimplified && typeof ensureOpenccTsLoaded === 'function') {
+        await ensureOpenccTsLoaded();
+      }
+      const fmtStream = (txt) => (wantSimplified && typeof formatByOutputChineseScript === 'function') ? formatByOutputChineseScript(txt) : txt;
       if (typeof hasAnyConfiguredAiKey === 'function' ? !hasAnyConfiguredAiKey() : (!state.apiKey && !state.groqKey)) {
         if (liveTranscript) {
           const fmt = _formatDictateResult(normalizeCjkSpacing(liveTranscript), mode, polishId, true);
@@ -500,7 +509,8 @@ async function toggleVoiceRecord() {
             const prev = parts.length ? joinPolishedWebSegments(parts, mode, lang.id, bi) : '';
             const cSys = prev ? `${sys}\n[前段結尾供銜接，勿重複]\n${prev.slice(-240)}` : sys;
             const part = await callAudioAiWithFallback(sliceBlob, 'audio/wav', cSys, userTxt, (p) => {
-              out.value = joinPolishedWebSegments([...parts, p], mode, lang.id, bi);
+              const live = fmtStream(joinPolishedWebSegments([...parts, p], mode, lang.id, bi));
+              out.value = live;
               syncVoiceOutputView(out, true);
             }, fastNoThink);
             if (part?.trim()) parts.push(part.trim());
@@ -508,7 +518,8 @@ async function toggleVoiceRecord() {
           finalTxt = joinPolishedWebSegments(parts, mode, lang.id, bi);
         } else {
           finalTxt = await callAudioAiWithFallback(blob, actualMime, sys, userTxt, (p) => {
-            out.value = p; syncVoiceOutputView(out, true); _notifyPip({ liveText: p });
+            const live = fmtStream(p);
+            out.value = live; syncVoiceOutputView(out, true); _notifyPip({ liveText: live });
           }, fastNoThink);
         }
         if (!finalTxt) { st.className = 'status err'; st.textContent = '未辨識出有效語音，請再試一次。'; return; }
@@ -634,6 +645,9 @@ function applyFinalVoiceOutput(text, mode, durSec) {
   const normSpeech = text.trim().replace(/[。？！，、.!?,]+$/g, '').trim();
   const trig = state.snippets.find(s => s.trigger && s.trigger.trim().replace(/[。？！，、.!?,]+$/g, '').trim() === normSpeech);
   if (trig) { finalOut = expandSnippetVariables(trig.content); showToast(`已展開片語「${trig.trigger}」`, 'success'); }
+  if (mode !== 'translate' && typeof formatByOutputChineseScript === 'function') {
+    finalOut = formatByOutputChineseScript(finalOut);
+  }
   state.prevOutput = state.lastOutput; state.lastOutput = finalOut;
   if (out) { out.value = finalOut; syncVoiceOutputView(out, true); }
   if (finalOut.trim()) {

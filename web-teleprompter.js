@@ -17,7 +17,7 @@
   const CJK_RE = /[\u4e00-\u9fff\u3400-\u4dbf]/g;
   const WORD_RE = /[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g;
   const TRAILING_PUNCT_RE = /[\s，。！？、；：,.!?;:」』）》”’—…]/;
-  const DEFAULT_CONTENT = '大家好，歡迎體驗 Typeless TW 跨平台提詞機。\n\n現在您可以直接照著畫面【自然朗讀】，不必死背台詞。\n開啟「AI 語音跟讀」，就會【你快它快、你停它停】，臨時即興補充兩句也會安靜等您。\n\n講稿與電腦版、手機版透過 Google Drive 雲端雙向互通！';
+  const DEFAULT_CONTENT = '大家好，歡迎體驗 Typeless TW 跨平台提詞機。\n\n現在您可以直接照著畫面【自然朗讀】，不必死背台詞。\n開啟「AI 語音跟讀」，就會【你快它快、你停它停】，臨時即興補充兩句也會安靜等您。\n\n講稿與電腦版、手機版透過 Google Drive 雲端雙向互通。';
 
   function parseTeleprompterHighlights(text) {
     const src = String(text || '');
@@ -181,6 +181,14 @@
   }
 
   function exportWebTeleprompterStore() { return _loadStore(); }
+  function resetWebTeleprompterStore() {
+    _tpState = _defaultState();
+    _tpCursor = 0;
+    try { localStorage.removeItem(STORE_KEY); } catch {}
+    _ensureAligner(true);
+    _renderPrompterSelect();
+    _renderPrompterStage(true);
+  }
   function applyMergedTeleprompterStore(merged) {
     if (!merged || !Array.isArray(merged.scripts)) return;
     _tpState = merged;
@@ -640,6 +648,7 @@
     formatReadingDuration,
     advanceTeleprompterCursor,
     exportWebTeleprompterStore,
+    resetWebTeleprompterStore,
     applyMergedTeleprompterStore,
     onPrompterTabOpened,
     onPrompterScriptSelected,

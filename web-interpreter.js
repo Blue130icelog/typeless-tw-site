@@ -70,7 +70,7 @@ async function toggleInterp(side) {
         if (outEl) outEl.dataset.trans = trans;
         interpLog.push({ ts: new Date().toLocaleTimeString('zh-TW', { hour12: false }), side, target: target.label, text: res });
         if (document.getElementById('chkInterpAutoSpeak')?.checked) speakText(trans, target.id);
-        st.className = 'status ok'; st.textContent = '口譯完成！';
+        st.className = 'status ok'; st.textContent = '口譯完成。';
       } catch (err) { st.className = 'status err'; st.textContent = err.message; }
     };
     interpAudioCtx = new (window.AudioContext || window.webkitAudioContext)();

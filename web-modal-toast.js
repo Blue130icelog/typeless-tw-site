@@ -27,6 +27,7 @@
   }
 
   function showToast(msg, kind) {
+    if (typeof document === 'undefined') return;
     const el = document.getElementById('toast');
     if (!el) return;
     const eff = kind || inferToastKind(msg);
@@ -319,7 +320,7 @@
   // ---------- 5. BroadcastChannel Cross-Tab & PiP Real-Time Sync ----------
   let _bus = null;
   const _busListeners = new Set();
-  if (typeof BroadcastChannel !== 'undefined') {
+  if (typeof window !== 'undefined' && typeof BroadcastChannel !== 'undefined') {
     try {
       _bus = new BroadcastChannel(BUS_NAME);
       _bus.onmessage = (ev) => {
@@ -340,34 +341,41 @@
     },
   };
 
-  // ---------- 6. Idle Auto-Relock for Encrypted API Keys ----------
+  // ---------- 6. Idle Auto-Relock for Encrypted API Keys (All 7 Providers) ----------
   let _idleTimer = null;
+  const _AUTO_LOCK_SLOTS = [
+    ['apiKey', 'apiKeyInput', 'ttw_api_key_session'],
+    ['groqKey', 'webGroqKeyInput', 'ttw_groq_key_session'],
+    ['deepgramKey', 'webDeepgramKeyInput', 'ttw_deepgram_key_session'],
+    ['openaiKey', 'webOpenaiKeyInput', 'ttw_openai_key_session'],
+    ['claudeKey', 'webClaudeKeyInput', 'ttw_claude_key_session'],
+    ['openrouterKey', 'webOpenrouterKeyInput', 'ttw_openrouter_key_session'],
+    ['deepseekKey', 'webDeepseekKeyInput', 'ttw_deepseek_key_session'],
+  ];
   function _getAutoLockMinutes() {
     const raw = Number(localStorage.getItem(AUTO_LOCK_KEY) || '0');
     return Number.isFinite(raw) && raw > 0 ? raw : 0;
   }
-  function _relockNow() {
-    if (!localStorage.getItem('ttw_api_key_enc')) return;
-    if (!sessionStorage.getItem('ttw_api_key_session') && !sessionStorage.getItem('ttw_groq_key_session')) return;
-    sessionStorage.removeItem('ttw_api_key_session');
-    sessionStorage.removeItem('ttw_groq_key_session');
-    sessionStorage.removeItem('ttw_deepgram_key_session');
-    if (global.state) {
-      global.state.apiKey = '';
-      global.state.groqKey = '';
-      global.state.deepgramKey = '';
+  function relockEncryptedWebKeysNow() {
+    if (!localStorage.getItem('ttw_api_key_enc')) return false;
+    const hasUnlocked = _AUTO_LOCK_SLOTS.some(([field, , sk]) => Boolean(sessionStorage.getItem(sk) || (global.state && global.state[field])));
+    if (!hasUnlocked) return false;
+    for (const [field, inpId, sk] of _AUTO_LOCK_SLOTS) {
+      sessionStorage.removeItem(sk);
+      if (global.state) global.state[field] = '';
+      if (typeof document !== 'undefined') {
+        const el = document.getElementById(inpId);
+        if (el) el.value = '';
+      }
     }
-    ['apiKeyInput', 'webGroqKeyInput', 'webDeepgramKeyInput'].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) el.value = '';
-    });
-    showToast('已因閒置逾時自動上鎖加密金鑰', 'warn');
+    showToast('已因閒置逾時自動上鎖全部加密金鑰', 'warn');
+    return true;
   }
   function resetAutoLockTimer() {
     clearTimeout(_idleTimer);
     const mins = _getAutoLockMinutes();
     if (mins > 0 && localStorage.getItem('ttw_api_key_enc')) {
-      _idleTimer = setTimeout(_relockNow, mins * 60 * 1000);
+      _idleTimer = setTimeout(relockEncryptedWebKeysNow, mins * 60 * 1000);
     }
   }
   function onAutoLockMinutesChanged(val) {
@@ -375,6 +383,21 @@
     resetAutoLockTimer();
     const m = Number(val) || 0;
     showToast(m > 0 ? `已設定閒置 ${m} 分鐘自動上鎖金鑰` : '已關閉閒置自動上鎖');
+  }
+
+  // ---------- 7. Non-intrusive PWA Update Banner ----------
+  function showWebUpdateBanner(onReload) {
+    if (typeof document === 'undefined' || !document.body) return;
+    if (document.getElementById('ttwSwUpdateBanner')) return;
+    const bar = document.createElement('div');
+    bar.id = 'ttwSwUpdateBanner';
+    bar.className = 'ttw-update-banner';
+    bar.innerHTML = '<span>新版網頁版已就緒</span><button type="button" class="btn btn-sm btn-primary" id="ttwSwReloadBtn">重新載入</button><button type="button" class="chip-x" id="ttwSwDismissBtn" aria-label="關閉">×</button>';
+    document.body.appendChild(bar);
+    const reloadBtn = document.getElementById('ttwSwReloadBtn');
+    const dismissBtn = document.getElementById('ttwSwDismissBtn');
+    if (reloadBtn) reloadBtn.onclick = () => { if (typeof onReload === 'function') onReload(); else location.reload(); };
+    if (dismissBtn) dismissBtn.onclick = () => bar.remove();
   }
 
   // Expose globally
@@ -385,6 +408,14 @@
   global.flashCopyButton = flashCopyButton;
   global.enhanceWebSearchInputs = enhanceWebSearchInputs;
   global.onAutoLockMinutesChanged = onAutoLockMinutesChanged;
+  global.relockEncryptedWebKeysNow = relockEncryptedWebKeysNow;
+  global.showWebUpdateBanner = showWebUpdateBanner;
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = {
+      TypelessWebModal, WebStorageVault, WebBus, showToast, flashCopyButton,
+      enhanceWebSearchInputs, onAutoLockMinutesChanged, relockEncryptedWebKeysNow, showWebUpdateBanner,
+    };
+  }
 
   if (typeof document !== 'undefined') {
     const boot = () => {

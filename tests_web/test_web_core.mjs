@@ -776,3 +776,152 @@ test('evergreen v3.0: min_reader_schema_version blocks overwrite, bot keys & all
   const trusted = mc.getTrustedCatalogPublicKeys();
   assert.ok(trusted.length >= 3, 'Expected Key A + Root + Key B');
 });
+
+// 7. Web v3.2.0 Security, Zero-Residue Clinic Wipe, Expiring 7-Key QR, OpenCC Pure-Glyph, Evergreen Runtime/Medical & NHIA Denial Guard
+test('v3.2.0 security: idle auto-lock relocks ALL 7 provider keys and zero-residue wipe clears clinic data', () => {
+  const { relockEncryptedWebKeysNow } = require('../web-modal-toast.js');
+  const { performZeroResidueWebWipe, filterHallucination, _VAULT_KEY_SLOTS, _WIPE_SENSITIVE_LS_KEYS } = require('../app-vault-utils.js');
+  const { buildSessionKeyPayload, encodeSessionKeyHash, consumeSessionHashOnBoot } = require('../web-qr-share.js');
+
+  const prevLS = globalThis.localStorage, prevSS = globalThis.sessionStorage, prevSt = globalThis.state;
+  const prevLoc = globalThis.location, prevHist = globalThis.history;
+  const lsMap = new Map(), ssMap = new Map();
+  globalThis.localStorage = {
+    getItem: (k) => (lsMap.has(k) ? lsMap.get(k) : null),
+    setItem: (k, v) => lsMap.set(k, String(v)),
+    removeItem: (k) => lsMap.delete(k),
+  };
+  globalThis.sessionStorage = {
+    getItem: (k) => (ssMap.has(k) ? ssMap.get(k) : null),
+    setItem: (k, v) => ssMap.set(k, String(v)),
+    removeItem: (k) => ssMap.delete(k),
+    clear: () => ssMap.clear(),
+  };
+
+  try {
+    // A) Only OpenAI + Claude unlocked (no Gemini/Groq) -> auto-lock MUST trigger and clear ALL 7 slots
+    lsMap.set('ttw_api_key_enc', '{"salt":"a","iv":"b","ct":"c"}');
+    ssMap.set('ttw_openai_key_session', 'sk-oai-secret');
+    ssMap.set('ttw_claude_key_session', 'sk-ant-secret');
+    ssMap.set('ttw_deepseek_key_session', 'sk-ds-secret');
+    globalThis.state = {
+      apiKey: '', groqKey: '', deepgramKey: '',
+      openaiKey: 'sk-oai-secret', claudeKey: 'sk-ant-secret', openrouterKey: 'sk-or-secret', deepseekKey: 'sk-ds-secret',
+      googleEmail: 'dr@clinic.tw', googleToken: 'tok',
+      history: [{ output_text: '病人病歷' }], vocab: [{ term: '子癇前症' }], snippets: [{ trigger: 't', content: 'c' }],
+    };
+    assert.equal(relockEncryptedWebKeysNow(), true);
+    for (const [f, , , sk] of _VAULT_KEY_SLOTS) {
+      assert.equal(globalThis.state[f], '', `${f} must be cleared on auto-lock`);
+      assert.equal(ssMap.get(sk), undefined, `${sk} must be removed on auto-lock`);
+    }
+
+    // B) Zero-residue clinic wipe clears med history, clipboard, snapshots, teleprompter, relay & email
+    for (const k of _WIPE_SENSITIVE_LS_KEYS) lsMap.set(k, 'sensitive');
+    lsMap.set('ttw_openai_key', 'sk-leak');
+    performZeroResidueWebWipe();
+    for (const k of _WIPE_SENSITIVE_LS_KEYS) assert.equal(lsMap.has(k), false, `${k} must be wiped`);
+    assert.equal(lsMap.has('ttw_openai_key'), false);
+    assert.equal(globalThis.state.googleEmail, '');
+    assert.equal(globalThis.state.history.length, 0);
+
+    // C) 7-key expiring QR payload + expiry enforcement
+    const qrPayload = buildSessionKeyPayload({ apiKey: 'AIza1', openaiKey: 'sk-2', claudeKey: 'sk-ant-3', aiEngine: 'claude' }, 100000);
+    assert.equal(qrPayload.o, 'sk-2');
+    assert.equal(qrPayload.c, 'sk-ant-3');
+    assert.equal(qrPayload.e, 'claude');
+    const hashStr = '#' + encodeSessionKeyHash(qrPayload);
+    globalThis.history = { replaceState() {} };
+    globalThis.location = { hash: hashStr, pathname: '/app.html', search: '' };
+    assert.equal(consumeSessionHashOnBoot(100000 + 20 * 60 * 1000), false, 'Expired QR must be rejected');
+    globalThis.location = { hash: hashStr, pathname: '/app.html', search: '' };
+    assert.equal(consumeSessionHashOnBoot(100000 + 5000), true, 'Fresh QR within 10min must succeed');
+    assert.equal(ssMap.get('ttw_claude_key_session'), 'sk-ant-3');
+
+    // D) NO_SPEECH_TOKEN & HALLUCINATION_SUBSTRINGS filtering
+    assert.equal(filterHallucination('[[NO_SPEECH]]'), '');
+    assert.equal(filterHallucination('謝謝觀看'), '');
+    assert.equal(filterHallucination('正常門診病歷紀錄'), '正常門診病歷紀錄');
+  } finally {
+    if (prevLS === undefined) delete globalThis.localStorage; else globalThis.localStorage = prevLS;
+    if (prevSS === undefined) delete globalThis.sessionStorage; else globalThis.sessionStorage = prevSS;
+    if (prevSt === undefined) delete globalThis.state; else globalThis.state = prevSt;
+    if (prevLoc === undefined) delete globalThis.location; else globalThis.location = prevLoc;
+    if (prevHist === undefined) delete globalThis.history; else globalThis.history = prevHist;
+  }
+});
+
+test('v3.2.0 OpenCC pure-glyph T->S, Evergreen Runtime/Medical Ed25519 verify, real 78,839-row NHIA denial audit & Cloud Sync v2', async () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const zlib = require('node:zlib');
+  const { fileURLToPath } = require('node:url');
+  const siteDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+  // 1) Pure-glyph OpenCC T->S matches Taiwan terminology (no mainland lexical rewrite)
+  const { parseOpenccPureTsv, convertToSimplifiedPure } = require('../web-chinese-script.js');
+  const dict = parseOpenccPureTsv(fs.readFileSync(path.join(siteDir, 'data', 'opencc_ts_pure.tsv'), 'utf8'));
+  assert.ok(dict.size > 2000, `Expected >2000 OpenCC entries, got ${dict.size}`);
+  assert.equal(convertToSimplifiedPure('軟體系統追蹤', dict), '软体系统追踪');
+  assert.equal(convertToSimplifiedPure('臺灣子癇前症產檢', dict), '台湾子痫前症产检');
+
+  // 2) Runtime Endpoints + Medical Coding Catalog Ed25519 signature verification & anti-rollback
+  const ev = require('../web-evergreen-runtime.js');
+  const rtDoc = JSON.parse(fs.readFileSync(path.join(siteDir, 'data', 'runtime_endpoints_catalog.json'), 'utf8'));
+  const medDoc = JSON.parse(fs.readFileSync(path.join(siteDir, 'data', 'medical_coding_catalog.json'), 'utf8'));
+  assert.equal(await ev.verifyRuntimeEndpointsSignature(rtDoc), true, 'Signed runtime_endpoints_catalog.json must verify');
+  assert.equal(await ev.verifyMedicalCatalogSignature(medDoc), true, 'Signed medical_coding_catalog.json must verify');
+  const badRt = JSON.parse(JSON.stringify(rtDoc));
+  badRt.tts.suisiann_url_template = 'https://evil.example/?q={taibun}';
+  assert.equal(await ev.verifyRuntimeEndpointsSignature(badRt), false, 'Tampered runtime endpoints must fail Ed25519');
+  assert.equal(await ev.validateAndAcceptRuntimeEndpoints(badRt), null, 'Non-allowlisted TTS URL must be rejected');
+
+  // 3) Real 78,839-entry medical TSV.gz hydration + NHIA denial-prevention audit
+  const medIdx = require('../web-med-full-index.js');
+  const readGz = (name) => zlib.gunzipSync(fs.readFileSync(path.join(siteDir, 'data', 'medical', name))).toString('utf8');
+  const stats = medIdx.hydrateMedIndexFromTexts({
+    icd: readGz('icd10_2023_tw.tsv.gz'),
+    nhi: readGz('nhi_codes_tw.tsv.gz'),
+    parents: readGz('icd10_parents_tw.tsv.gz'),
+    excludes1: readGz('icd10_excludes1_tw.tsv.gz'),
+    paired: readGz('icd10_paired_tw.tsv.gz'),
+  });
+  assert.ok(stats.loaded && stats.icdCount > 70000 && stats.nhiCount > 5000, `Unexpected med stats: ${JSON.stringify(stats)}`);
+  const hitsIcd = medIdx.searchFullMedCodes('O14.90', 5);
+  assert.ok(hitsIcd.some(x => x.code === 'O14.90'), 'Must find O14.90 in full index');
+  const hitsNhi = medIdx.searchFullMedCodes('19009C', 5);
+  assert.ok(hitsNhi.some(x => x.code === '19009C'), 'Must find 19009C in full index');
+  const audit = medIdx.auditClinicalMedCodes(['A00', 'A04.0', 'A05.0', 'A48.3']);
+  assert.ok(audit.nonBillable.some(x => x.code === 'A00'), 'Must flag non-billable parent code A00');
+  assert.ok(audit.excludes1Conflicts.length >= 1, 'Must flag Excludes1 conflict A04.0 vs A05.0');
+  assert.ok(audit.pairedReminders.some(x => x.code === 'A48.3'), 'Must flag paired coding rule for A48.3');
+
+  // 4) Cloud Sync V2 bidirectional shared settings + taiwanese<->nan_tw normalization + remote_wins
+  const syncRes = mergeCloudSyncPayloads(
+    {
+      apiKey: 'AIza1', settingsUpdatedAt: 100, outputChineseScript: 'traditional',
+      targetLang: 'en', style: 'natural', polishLevel: 'medium', vocab: [], snippets: [], history: [],
+    },
+    {
+      settings_updated_at: 500,
+      shared_settings: {
+        output_chinese_script: 'simplified',
+        translate_target_lang: 'taiwanese',
+        style_preset: 'medical_formal',
+        polish_level: 'light',
+        whisper_mode: true,
+        translate_bilingual: true,
+        translate_bilingual_order: 'target_first',
+      },
+    },
+    { nowMs: 1000 },
+  );
+  assert.equal(syncRes.remoteWins, true);
+  assert.equal(syncRes.nextLocalState.outputChineseScript, 'simplified');
+  assert.equal(syncRes.nextLocalState.targetLang, 'nan_tw');
+  assert.equal(syncRes.nextLocalState.style, 'medical_formal');
+  assert.equal(syncRes.nextLocalState.polishLevel, 'light');
+  assert.equal(syncRes.nextLocalState.whisperMode, true);
+  assert.equal(syncRes.uploadPayload.shared_settings.translate_target_lang, 'taiwanese');
+  assert.equal(syncRes.uploadPayload.shared_settings.output_chinese_script, 'simplified');
+});

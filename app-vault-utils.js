@@ -1,4 +1,37 @@
-// Typeless TW Web v3.0.0 — AES-GCM Key Encryption Vault, Public PC Mode & CJK Text Utilities
+// Typeless TW Web v3.2.0 — AES-GCM Key Encryption Vault, Zero-Residue Clinic Wipe, PII Shield & Shared-Spec CJK Filters
+const _WIPE_SENSITIVE_LS_KEYS = [
+  'ttw_api_key_enc', 'ttw_history_v2', 'ttw_web_clip_history_v1',
+  'ttw_med_code_history_v1', 'ttw_web_med_code_history', 'ttw_web_med_favs_v1', 'ttw_web_med_fav_tombs_v1',
+  'ttw_web_snapshots_v1', 'ttw_teleprompter_store_v1',
+  'ttw_last_sent_relay_txt', 'ttw_last_sent_relay_ts',
+  'ttw_last_recv_relay_txt', 'ttw_last_recv_relay_ts', 'ttw_seen_relay_ids',
+  'ttw_custom_inst', 'ttw_vocab_v2', 'ttw_snippets_v2',
+];
+const PII_SHIELD_STORAGE_KEY = 'ttw_web_pii_shield';
+
+function isClinicalPiiShieldEnabled() {
+  try { return localStorage.getItem(PII_SHIELD_STORAGE_KEY) === '1'; } catch { return false; }
+}
+function toggleClinicalPiiShield(checked) {
+  const on = Boolean(checked);
+  try { localStorage.setItem(PII_SHIELD_STORAGE_KEY, on ? '1' : '0'); } catch {}
+  if (typeof showToast === 'function') {
+    showToast(on ? '已啟用雲端送出前臨床個資去識別化' : '已關閉雲端送出前自動去識別化');
+  }
+}
+function applyClinicalPiiShield(text, opts = {}) {
+  const src = String(text == null ? '' : text);
+  if (!src) return { text: '', redactedCount: 0, categories: [] };
+  const shouldRun = Boolean(opts.force) || isClinicalPiiShieldEnabled();
+  if (!shouldRun || typeof redactClinicalPii !== 'function') {
+    return { text: src, redactedCount: 0, categories: [] };
+  }
+  const res = redactClinicalPii(src);
+  if (res.redactedCount > 0 && !opts.silent && typeof showToast === 'function') {
+    showToast(`已自動遮蔽 ${res.redactedCount} 筆臨床個資`, 'info');
+  }
+  return res;
+}
 async function _deriveAesKey(password, saltBytes) {
   const baseKey = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
   return crypto.subtle.deriveKey(
@@ -107,22 +140,68 @@ function togglePublicPcMode() {
     showToast('已關閉公用電腦模式');
   }
 }
+function performZeroResidueWebWipe() {
+  const st = (typeof state !== 'undefined' && state) ? state : ((typeof window !== 'undefined' && window.state) ? window.state : null);
+  for (const [f, , lk, sk] of _VAULT_KEY_SLOTS) {
+    if (st) st[f] = '';
+    try { localStorage.removeItem(lk); } catch {}
+    try { sessionStorage.removeItem(sk); } catch {}
+  }
+  if (st) {
+    st.history = [];
+    st.vocab = [];
+    st.snippets = [];
+    st.customInst = '';
+    st.lastOutput = '';
+    st.prevOutput = '';
+    st.pendingLearn = null;
+    st.googleToken = '';
+    st.googleEmail = '';
+    st.tokenExpiresAt = 0;
+  }
+  for (const k of _WIPE_SENSITIVE_LS_KEYS) {
+    try { localStorage.removeItem(k); } catch {}
+  }
+  try { sessionStorage.clear(); } catch {}
+  if (typeof WebStorageVault !== 'undefined' && WebStorageVault.idbDel) {
+    ['ttw_history_v2', 'ttw_vocab_v2', 'ttw_snippets_v2'].forEach((k) => {
+      try { WebStorageVault.idbDel(k).catch(() => {}); } catch {}
+    });
+  }
+  if (typeof window !== 'undefined') {
+    if (typeof window.setWebMedFavorites === 'function') window.setWebMedFavorites([]);
+    if (typeof window.setWebMedFavTombstones === 'function') window.setWebMedFavTombstones({});
+    if (typeof window.setWebMedCodeHistory === 'function') window.setWebMedCodeHistory([]);
+    if (typeof window.clearAllWebClipboard === 'function') window.clearAllWebClipboard();
+    if (typeof window.resetWebTeleprompterStore === 'function') window.resetWebTeleprompterStore();
+  }
+  if (typeof document !== 'undefined') {
+    ['voiceOutput', 'medPredictInput', 'interpOutA', 'interpOutB', 'fileOutput', 'zhuyinInput', 'prompterEditor', 'customInstInput'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    const medRes = document.getElementById('medPredictResult');
+    if (medRes) medRes.innerHTML = '';
+    const medQuick = document.getElementById('medOfflineQuickBox');
+    if (medQuick) { medQuick.innerHTML = ''; medQuick.style.display = 'none'; }
+  }
+  if (typeof syncUiFromState === 'function') try { syncUiFromState(); } catch {}
+  if (typeof updateGoogleUi === 'function') try { updateGoogleUi(); } catch {}
+  if (typeof renderVocabAndSnippets === 'function') try { renderVocabAndSnippets(); } catch {}
+  if (typeof renderHistory === 'function') try { renderHistory(); } catch {}
+  if (typeof renderWebClipboard === 'function') try { renderWebClipboard(); } catch {}
+  if (typeof renderLocalSnapshots === 'function') try { renderLocalSnapshots(); } catch {}
+}
+
 async function wipeWebKeysAndData() {
   const ok = await TypelessWebModal.confirm(
-    '立即清除金鑰與紀錄',
-    '確定要立即清除此瀏覽器中的所有 API Key、加密金鑰、登入狀態與歷史紀錄嗎？（離開診間或公用電腦前執行最安全）',
+    '立即清除金鑰與所有敏感紀錄',
+    '確定要抹除此瀏覽器中的所有 API 金鑰、登入狀態、語音與剪貼簿歷史、50 診醫療紀錄、提詞講稿與本機快照嗎？',
     { confirmText: '立即抹除', cancelText: '取消', danger: true }
   );
   if (!ok) return;
-  for (const [f, , lk] of _VAULT_KEY_SLOTS) { state[f] = ''; localStorage.removeItem(lk); }
-  state.history = []; state.googleToken = ''; state.tokenExpiresAt = 0;
-  ['ttw_api_key_enc', 'ttw_history_v2'].forEach(k => localStorage.removeItem(k));
-  sessionStorage.clear();
-  if (typeof WebStorageVault !== 'undefined' && WebStorageVault.idbDel) WebStorageVault.idbDel('ttw_history_v2').catch(() => {});
-  syncUiFromState();
-  if (document.getElementById('voiceOutput')) document.getElementById('voiceOutput').value = '';
-  try { renderHistory(); } catch {}
-  showToast('已安全抹除本瀏覽器所有 API Key 與紀錄', 'success');
+  performZeroResidueWebWipe();
+  showToast('已安全抹除本瀏覽器全部金鑰與敏感紀錄', 'success');
 }
 
 function normalizeCjkSpacing(text) {
@@ -140,8 +219,28 @@ function normalizeCjkSpacing(text) {
 function filterHallucination(text) {
   const clean = normalizeCjkSpacing(text);
   if (!clean) return '';
+  const spec = (typeof window !== 'undefined' && window.SHARED_SPEC)
+    || (typeof globalThis !== 'undefined' && globalThis.SHARED_SPEC)
+    || (typeof require === 'function' ? require('./shared-spec-data.js') : null);
+  const noSpeech = String(spec?.NO_SPEECH_TOKEN || '[[NO_SPEECH]]');
+  if (clean.includes(noSpeech)) return '';
   const flat = clean.toLowerCase().replace(/[\s，。？！、：；,.?!'"()（）【】\-_]/g, '');
-  return HALLUCINATIONS.has(flat) ? '' : clean;
+  if (!flat) return '';
+  if (typeof HALLUCINATIONS !== 'undefined' && HALLUCINATIONS.has(flat)) return '';
+  if (Array.isArray(spec?.HALLUCINATION_EXACT)) {
+    for (const item of spec.HALLUCINATION_EXACT) {
+      const f = String(item || '').toLowerCase().replace(/[\s，。？！、：；,.?!'"()（）【】\-_]/g, '');
+      if (f && flat === f) return '';
+    }
+  }
+  if (Array.isArray(spec?.HALLUCINATION_SUBSTRINGS)) {
+    const low = clean.toLowerCase();
+    for (const sub of spec.HALLUCINATION_SUBSTRINGS) {
+      const s = String(sub || '').trim().toLowerCase();
+      if (s && low.includes(s)) return '';
+    }
+  }
+  return clean;
 }
 function joinTranscriptSegments(parts) {
   let out = '';
@@ -172,4 +271,122 @@ function extractVocabCorrections(original, edited) {
     else if (leftCtx && /[\u4e00-\u9fff]/.test(leftCtx)) { wrong = leftCtx + wrong; right = leftCtx + right; }
   }
   return (wrong.length > 14 || right.length > 14) ? [] : [[wrong, right]];
+}
+
+// ---------- Full 6-Provider Backup JSON Export / Import ----------
+function buildWebBackupPayload() {
+  let tiers = {};
+  try { tiers = JSON.parse(localStorage.getItem('ttw_model_tiers_v1') || '{}'); } catch {}
+  return {
+    schema_version: 1,
+    exported_at: Date.now(),
+    provider: state.aiEngine || 'gemini',
+    providers: {
+      gemini: { api_key: state.apiKey || '', model: state.model || 'gemini-flash-latest', base_url: '' },
+      groq: { api_key: state.groqKey || '', model: state.groqModel || 'llama-3.3-70b-versatile', base_url: '' },
+      openai: { api_key: state.openaiKey || '', model: state.openaiModel || 'gpt-4o-mini', base_url: state.openaiBaseUrl || '' },
+      claude: { api_key: state.claudeKey || '', model: state.claudeModel || 'claude-sonnet-4-5', base_url: '' },
+      openrouter: { api_key: state.openrouterKey || '', model: state.openrouterModel || 'deepseek/deepseek-chat-v3-0324:free', base_url: '' },
+      deepseek: { api_key: state.deepseekKey || '', model: state.deepseekModel || 'deepseek-chat', base_url: state.deepseekBaseUrl || '' },
+    },
+    custom_stt_api_key: state.groqKey || '',
+    custom_stt_model: state.groqSttModel || 'whisper-large-v3-turbo',
+    deepgram_api_key: state.deepgramKey || '',
+    model_tiers: tiers,
+    style_preset: state.style,
+    polish_level: state.polishLevel || 'medium',
+    output_chinese_script: state.outputChineseScript === 'simplified' ? 'simplified' : 'traditional',
+    translate_target_lang: state.targetLang === 'nan_tw' ? 'taiwanese' : state.targetLang,
+    custom_instruction: state.customInst,
+    vocab: state.vocab,
+    snippets: state.snippets,
+    med_code_pinned: typeof window.getWebMedFavorites === 'function' ? window.getWebMedFavorites() : [],
+    teleprompter_store: typeof window.exportWebTeleprompterStore === 'function' ? window.exportWebTeleprompterStore() : null,
+  };
+}
+function applyWebBackupObject(obj) {
+  const ss = obj.shared_settings || obj;
+  const provs = ss.providers || {};
+  let keysUpdated = false;
+  const adoptKey = (field, val) => {
+    const clean = String(val || '').trim();
+    if (clean && clean !== state[field]) { state[field] = clean; keysUpdated = true; }
+  };
+  adoptKey('apiKey', provs.gemini?.api_key || obj.api_key);
+  adoptKey('groqKey', provs.groq?.api_key || ss.custom_stt_api_key);
+  adoptKey('deepgramKey', ss.deepgram_api_key);
+  adoptKey('openaiKey', provs.openai?.api_key);
+  adoptKey('claudeKey', provs.claude?.api_key);
+  adoptKey('openrouterKey', provs.openrouter?.api_key);
+  adoptKey('deepseekKey', provs.deepseek?.api_key);
+  if (keysUpdated) { state.apiKeysUpdatedAt = Date.now(); state.apiKeysExplicitlyCleared = false; }
+  if (ss.provider && ['gemini', 'groq', 'openai', 'claude', 'openrouter', 'deepseek'].includes(ss.provider)) state.aiEngine = ss.provider;
+  if (provs.gemini?.model) state.model = normalizeWebModel(provs.gemini.model);
+  if (provs.groq?.model) state.groqModel = provs.groq.model;
+  if (provs.openai?.model) state.openaiModel = provs.openai.model;
+  if (provs.openai?.base_url) state.openaiBaseUrl = provs.openai.base_url;
+  if (provs.claude?.model) state.claudeModel = provs.claude.model;
+  if (provs.openrouter?.model) state.openrouterModel = provs.openrouter.model;
+  if (provs.deepseek?.model) state.deepseekModel = provs.deepseek.model;
+  if (provs.deepseek?.base_url) state.deepseekBaseUrl = provs.deepseek.base_url;
+  if (ss.custom_stt_model) state.groqSttModel = ss.custom_stt_model;
+  if (ss.model_tiers && typeof ss.model_tiers === 'object') {
+    try { localStorage.setItem('ttw_model_tiers_v1', JSON.stringify(ss.model_tiers)); } catch {}
+  }
+  if (ss.style_preset) state.style = ss.style_preset;
+  if (ss.polish_level && ['verbatim', 'light', 'medium', 'heavy'].includes(ss.polish_level)) state.polishLevel = ss.polish_level;
+  if (ss.output_chinese_script === 'simplified' || ss.output_chinese_script === 'traditional') {
+    state.outputChineseScript = ss.output_chinese_script;
+    if (typeof setOutputChineseScript === 'function') setOutputChineseScript(ss.output_chinese_script, { fromSync: true, silent: true });
+  }
+  if (ss.translate_target_lang) state.targetLang = ss.translate_target_lang === 'taiwanese' ? 'nan_tw' : ss.translate_target_lang;
+  if (typeof ss.custom_instruction === 'string') state.customInst = ss.custom_instruction;
+  if (Array.isArray(obj.vocab)) obj.vocab.forEach(v => upsertVocab(v.term || '', v.aliases || '', v.category || ''));
+  if (Array.isArray(obj.snippets)) {
+    const ex = new Set(state.snippets.map(s => s.trigger));
+    obj.snippets.forEach(s => { if (s.trigger && !ex.has(s.trigger)) state.snippets.push(s); });
+  }
+  if (Array.isArray(obj.med_code_pinned) && typeof window.setWebMedFavorites === 'function') {
+    const curFavs = typeof window.getWebMedFavorites === 'function' ? window.getWebMedFavorites() : [];
+    const seen = new Set(curFavs.map(x => `${x.type}:${x.code}`));
+    const merged = [...curFavs];
+    obj.med_code_pinned.forEach(x => { if (x?.code && !seen.has(`${x.type || 'icd'}:${x.code}`)) merged.push(x); });
+    window.setWebMedFavorites(merged);
+  }
+  if (obj.teleprompter_store && typeof window.applyMergedTeleprompterStore === 'function') {
+    window.applyMergedTeleprompterStore(obj.teleprompter_store);
+  }
+}
+function exportBackupJson() {
+  downloadTextFile('typeless_tw_backup.json', JSON.stringify(buildWebBackupPayload(), null, 2));
+}
+function importBackupJsonFile(f) {
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      applyWebBackupObject(JSON.parse(r.result));
+      saveState(); syncUiFromState(); renderVocabAndSnippets();
+      showToast(`匯入成功，目前詞庫共 ${state.vocab.length} 筆`, 'success');
+    } catch (e) { showToast('備份檔格式錯誤：' + e.message, 'error'); }
+  };
+  r.readAsText(f);
+}
+function importBackupJson(ev) { importBackupJsonFile(ev?.target?.files?.[0]); }
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    _VAULT_KEY_SLOTS,
+    _WIPE_SENSITIVE_LS_KEYS,
+    isClinicalPiiShieldEnabled,
+    toggleClinicalPiiShield,
+    applyClinicalPiiShield,
+    performZeroResidueWebWipe,
+    normalizeCjkSpacing,
+    filterHallucination,
+    joinTranscriptSegments,
+    extractVocabCorrections,
+    buildWebBackupPayload,
+    applyWebBackupObject,
+  };
 }

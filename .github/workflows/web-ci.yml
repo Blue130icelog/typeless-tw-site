@@ -1,0 +1,67 @@
+name: Web PWA CI Guard
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app.html'
+      - 'app.css'
+      - '*.js'
+      - 'manifest.webmanifest'
+      - 'index.html'
+      - 'downloads.html'
+      - 'verify_web_app.py'
+      - 'tests_web/**'
+      - 'data/**'
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-web-pwa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run Web PWA static audit, call-graph, security & Node.js test suite
+        run: python verify_web_app.py
+
+  e2e-playwright:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    needs: verify-web-pwa
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Playwright (${{ matrix.browser }}) in isolated runner directory
+        run: |
+          mkdir -p /tmp/pw-runner
+          npm --prefix /tmp/pw-runner install --no-save playwright
+          npx --prefix /tmp/pw-runner playwright install --with-deps ${{ matrix.browser }}
+
+      - name: Run real-browser E2E guard (${{ matrix.browser }})
+        env:
+          NODE_PATH: /tmp/pw-runner/node_modules
+          E2E_BROWSER: ${{ matrix.browser }}
+        run: node tests_web/e2e_playwright.mjs

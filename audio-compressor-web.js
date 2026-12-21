@@ -151,12 +151,15 @@
   `;
 
   function _downsampleInt16(float32, srcRate) {
-    const ratio = srcRate / 16000;
-    const newLen = Math.max(1, Math.round(float32.length / ratio));
+    const ratio = Math.max(1, (Number(srcRate) || 48000) / 16000);
+    const newLen = Math.max(1, Math.floor(float32.length / ratio));
     const out = new Int16Array(newLen);
     for (let i = 0; i < newLen; i++) {
-      const idx = Math.min(float32.length - 1, Math.round(i * ratio));
-      const v = Math.max(-1, Math.min(1, float32[idx]));
+      const start = Math.floor(i * ratio);
+      const end = Math.min(float32.length, Math.max(start + 1, Math.floor((i + 1) * ratio)));
+      let sum = 0;
+      for (let j = start; j < end; j++) sum += float32[j];
+      const v = Math.max(-1, Math.min(1, sum / (end - start)));
       out[i] = v < 0 ? v * 0x8000 : v * 0x7fff;
     }
     return out;

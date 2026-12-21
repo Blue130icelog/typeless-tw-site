@@ -149,8 +149,8 @@ function downloadWebVttFile() {
 
 async function processAudioFile(mode) {
   const f = document.getElementById('audioFileInput')?.files?.[0];
-  const st = document.getElementById('fileStatus'), out = document.getElementById('fileOutput');
-  if (!f) { st.className = 'status err'; st.textContent = '請先選擇一個錄音檔或影片檔！'; return; }
+    const st = document.getElementById('fileStatus'), out = document.getElementById('fileOutput');
+  if (!f) { st.className = 'status err'; st.textContent = '請先選擇一個錄音檔或影片檔。'; return; }
   if (typeof hasAnyConfiguredAiKey === 'function' ? !hasAnyConfiguredAiKey() : (!state.apiKey && !state.groqKey)) { await TypelessWebModal.alert('尚未填入 API Key', '請先至「同步／設定／紀錄」填入任一 AI API Key。'); return; }
   const ckKey = AudioCompressorWeb.ChunkCheckpointStore.makeKey(f, `file_${mode}`);
   try {
@@ -177,12 +177,13 @@ async function processAudioFile(mode) {
       partsOut.push((partRes || '').trim());
       await AudioCompressorWeb.ChunkCheckpointStore.save(ckKey, { total: prep.chunks.length, parts: partsOut });
     }
-    const res = partsOut.filter(Boolean).join('\n\n');
+    const resRaw = partsOut.filter(Boolean).join('\n\n');
+    const res = (typeof formatByOutputChineseScript === 'function') ? formatByOutputChineseScript(resRaw) : resRaw;
     if (out) out.value = res;
     await AudioCompressorWeb.ChunkCheckpointStore.clear(ckKey);
     if (res) addHistory('audio_file', res);
     st.className = 'status ok';
-    st.textContent = `處理完成（${prep.chunks.length > 1 ? `共 ${prep.chunks.length} 段` : (prep.direct ? '原檔直傳零膨脹' : '已抽音完成')}）！`;
+    st.textContent = `處理完成（${prep.chunks.length > 1 ? `共 ${prep.chunks.length} 段` : (prep.direct ? '原檔直傳零膨脹' : '已抽音完成')}）。`;
   } catch (err) {
     st.className = 'status err';
     st.textContent = `${err.message}（已完成段落已自動暫存，重按可斷點續跑）`;
@@ -191,9 +192,9 @@ async function processAudioFile(mode) {
 
 async function processAudioFileSrt() {
   const f = document.getElementById('audioFileInput')?.files?.[0];
-  if (!f) { await TypelessWebModal.alert('尚未選取檔案', '請先選擇音檔或影片檔！'); return; }
+  if (!f) { await TypelessWebModal.alert('尚未選取檔案', '請先選擇音檔或影片檔。'); return; }
   const hasAny = (typeof hasAnyConfiguredAiKey === 'function') ? hasAnyConfiguredAiKey() : Boolean(state.apiKey || state.groqKey);
-  if (!hasAny) { await TypelessWebModal.alert('需要 API Key', '請先至「同步／設定／紀錄」填入任一 AI API Key！'); return; }
+  if (!hasAny) { await TypelessWebModal.alert('需要 API Key', '請先至「同步／設定／紀錄」填入任一 AI API Key。'); return; }
   const groqKey = (document.getElementById('webGroqKeyInput')?.value || state.groqKey || '').trim();
   const dgKey = (document.getElementById('webDeepgramKeyInput')?.value || state.deepgramKey || '').trim();
   const oaiKey = (document.getElementById('webOpenaiKeyInput')?.value || state.openaiKey || '').trim();
@@ -231,49 +232,67 @@ async function processAudioFileSrt() {
         let acc = 0;
         for (const t of toks) { const wt = Math.max(1, t.length); wToks.push({ tok: t, st: stS + dur * (acc / totW), en: stS + dur * ((acc + wt) / totW) }); acc += wt; }
       };
+      const _track = (tid, fb) => {
+        const arr = typeof WebModelCatalog !== 'undefined' && WebModelCatalog.getSpecialTrackModels
+          ? WebModelCatalog.getSpecialTrackModels(tid) : [];
+        return arr.length ? arr : fb;
+      };
       if (dgKey) {
-        try {
-          st.textContent = `步驟 1/2${tag}：Deepgram 毫秒時間軸擷取中...`;
-          const dr = await fetch('https://api.deepgram.com/v1/listen?model=nova-2&detect_language=true&punctuate=true&smart_format=true', { method: 'POST', headers: { Authorization: `Token ${dgKey}`, 'Content-Type': ck.mime }, body: ck.blob });
-          if (!dr.ok) throw new Error(`HTTP ${dr.status}`);
-          const dj = await dr.json();
-          rawTranscript = String(dj?.results?.channels?.[0]?.alternatives?.[0]?.transcript || '').trim();
-          for (const w of (dj?.results?.channels?.[0]?.alternatives?.[0]?.words || [])) pushTokens(w.punctuated_word || w.word, Number(w.start || 0) + ck.offsetSec, Math.max(Number(w.start || 0) + 0.05, Number(w.end || 0)) + ck.offsetSec);
-          if (wToks.length) srcLabel = 'Deepgram Nova-2';
-        } catch { if (!groqKey) throw new Error('Deepgram 失敗且未設定 Groq 備援 Key'); }
+        for (const dgMdl of _track('deepgram_stt_chain', ['nova-3', 'nova-2'])) {
+          try {
+            st.textContent = `步驟 1/2${tag}：Deepgram 時間軸擷取中...`;
+            const dr = await fetch(`https://api.deepgram.com/v1/listen?model=${encodeURIComponent(dgMdl)}&detect_language=true&punctuate=true&smart_format=true`, { method: 'POST', headers: { Authorization: `Token ${dgKey}`, 'Content-Type': ck.mime }, body: ck.blob });
+            if (!dr.ok) continue;
+            const dj = await dr.json();
+            rawTranscript = String(dj?.results?.channels?.[0]?.alternatives?.[0]?.transcript || '').trim();
+            for (const w of (dj?.results?.channels?.[0]?.alternatives?.[0]?.words || [])) pushTokens(w.punctuated_word || w.word, Number(w.start || 0) + ck.offsetSec, Math.max(Number(w.start || 0) + 0.05, Number(w.end || 0)) + ck.offsetSec);
+            if (wToks.length) { srcLabel = `Deepgram ${dgMdl}`; break; }
+          } catch {}
+        }
+        if (!wToks.length && !groqKey && !oaiKey) throw new Error('Deepgram 失敗且未設定 Groq 或 OpenAI 備援金鑰');
       }
       if (!wToks.length && groqKey) {
         st.textContent = `步驟 1/2${tag}：Groq Whisper 詞級時間軸擷取中...`;
-        const callG = async (wordGran) => {
-          const fd = new FormData(); fd.append('file', ck.blob, ck.name); fd.append('model', state.groqSttModel || 'whisper-large-v3-turbo'); fd.append('response_format', 'verbose_json');
-          if (wordGran) fd.append('timestamp_granularities[]', 'word'); fd.append('timestamp_granularities[]', 'segment');
-          return fetch('https://api.groq.com/openai/v1/audio/transcriptions', { method: 'POST', headers: { Authorization: `Bearer ${groqKey}` }, body: fd });
-        };
-        let wr = await callG(true); if (!wr.ok && (wr.status === 400 || wr.status === 422)) wr = await callG(false);
-        if (!wr.ok) throw new Error(`Groq Whisper HTTP ${wr.status}`);
-        const wj = await wr.json();
-        rawTranscript = String(wj.text || '').trim();
-        for (const it of (wj.words?.length ? wj.words : (wj.segments || []))) pushTokens(it.word || it.text, Number(it.start || 0) + ck.offsetSec, Math.max(Number(it.start || 0) + 0.05, Number(it.end || 0)) + ck.offsetSec);
-        if (!srcLabel) srcLabel = 'Groq Whisper';
+        const gChain = Array.from(new Set([state.groqSttModel, ..._track('groq_stt_chain', ['whisper-large-v3-turbo', 'whisper-large-v3'])].filter(Boolean)));
+        let lastStatus = 0;
+        for (const gMdl of gChain) {
+          const callG = async (wordGran) => {
+            const fd = new FormData(); fd.append('file', ck.blob, ck.name); fd.append('model', gMdl); fd.append('response_format', 'verbose_json');
+            if (wordGran) fd.append('timestamp_granularities[]', 'word'); fd.append('timestamp_granularities[]', 'segment');
+            return fetch('https://api.groq.com/openai/v1/audio/transcriptions', { method: 'POST', headers: { Authorization: `Bearer ${groqKey}` }, body: fd });
+          };
+          let wr = await callG(true); if (!wr.ok && (wr.status === 400 || wr.status === 422)) wr = await callG(false);
+          if (!wr.ok) { lastStatus = wr.status; continue; }
+          const wj = await wr.json();
+          rawTranscript = String(wj.text || '').trim();
+          for (const it of (wj.words?.length ? wj.words : (wj.segments || []))) pushTokens(it.word || it.text, Number(it.start || 0) + ck.offsetSec, Math.max(Number(it.start || 0) + 0.05, Number(it.end || 0)) + ck.offsetSec);
+          if (wToks.length) { srcLabel = `Groq ${gMdl}`; break; }
+        }
+        if (!wToks.length && !oaiKey) throw new Error(`Groq Whisper HTTP ${lastStatus || 500}`);
       }
       if (!wToks.length && oaiKey) {
-        st.textContent = `步驟 1/2${tag}：OpenAI Whisper 詞級時間軸擷取中...`;
+        st.textContent = `步驟 1/2${tag}：OpenAI 詞級時間軸擷取中...`;
         const base = (state.openaiBaseUrl || 'https://api.openai.com/v1').replace(/\/+$/, '').replace(/\/chat\/completions$/, '');
-        const fd = new FormData(); fd.append('file', ck.blob, ck.name); fd.append('model', 'whisper-1'); fd.append('response_format', 'verbose_json');
-        fd.append('timestamp_granularities[]', 'word'); fd.append('timestamp_granularities[]', 'segment');
-        const or = await fetch(`${base}/audio/transcriptions`, { method: 'POST', headers: { Authorization: `Bearer ${oaiKey}` }, body: fd });
-        if (!or.ok) throw new Error(`OpenAI Whisper HTTP ${or.status}`);
-        const oj = await or.json();
-        rawTranscript = String(oj.text || '').trim();
-        for (const it of (oj.words?.length ? oj.words : (oj.segments || []))) pushTokens(it.word || it.text, Number(it.start || 0) + ck.offsetSec, Math.max(Number(it.start || 0) + 0.05, Number(it.end || 0)) + ck.offsetSec);
-        if (!srcLabel) srcLabel = 'OpenAI Whisper';
+        const oChain = _track('openai_stt_chain', ['gpt-4o-mini-transcribe']);
+        let lastStatus = 0;
+        for (const oMdl of [...oChain].reverse()) {
+          const fd = new FormData(); fd.append('file', ck.blob, ck.name); fd.append('model', oMdl); fd.append('response_format', 'verbose_json');
+          fd.append('timestamp_granularities[]', 'word'); fd.append('timestamp_granularities[]', 'segment');
+          const or = await fetch(`${base}/audio/transcriptions`, { method: 'POST', headers: { Authorization: `Bearer ${oaiKey}` }, body: fd });
+          if (!or.ok) { lastStatus = or.status; continue; }
+          const oj = await or.json();
+          rawTranscript = String(oj.text || '').trim();
+          for (const it of (oj.words?.length ? oj.words : (oj.segments || []))) pushTokens(it.word || it.text, Number(it.start || 0) + ck.offsetSec, Math.max(Number(it.start || 0) + 0.05, Number(it.end || 0)) + ck.offsetSec);
+          if (wToks.length) { srcLabel = `OpenAI ${oMdl}`; break; }
+        }
+        if (!wToks.length) throw new Error(`OpenAI STT HTTP ${lastStatus || 500}`);
       }
       if (!wToks.length) continue;
 
       let rawLines = '';
-      if (state.aiEngine === 'gemini' && state.apiKey) {
+      if (state.aiEngine === 'gemini' && state.apiKey && typeof callActiveAudioStream === 'function') {
         st.textContent = `步驟 2/2${tag}：Gemini 語意斷句 ＋ Banded DP 對齊...`;
-        rawLines = await callGeminiStream([{ inlineData: { mimeType: ck.mime, data: await blobToBase64(ck.blob) } }, { text: '嚴格逐字轉錄並依自然語意每行一條字幕輸出。' }], sysPrompt, () => {});
+        rawLines = await callActiveAudioStream(ck.blob, ck.mime, sysPrompt, '嚴格逐字轉錄並依自然語意每行一條字幕輸出。', () => {}, false);
       } else {
         st.textContent = `步驟 2/2${tag}：AI 語意斷句 ＋ Banded DP 對齊...`;
         const baseTxt = rawTranscript || wToks.map(w => w.tok).join(' ');
@@ -340,7 +359,7 @@ async function processAudioFileSrt() {
     const srt = cuesToSrtText(allCues); if (out) out.value = srt;
     loadWebSrtPreview(f, srt);
     st.className = 'status ok';
-    st.textContent = `已完成 SRT 字幕（${allCues.length} 條｜${srcLabel || '時間軸'}＋${segEngine} 強制對齊），可一鍵翻譯成雙語字幕或匯出 .srt / .vtt！`;
+    st.textContent = `已完成 SRT 字幕（${allCues.length} 條｜${srcLabel || '時間軸'}＋${segEngine} 強制對齊），可翻譯為雙語字幕或匯出 .srt / .vtt。`;
   } catch (err) { st.className = 'status err'; st.textContent = `${err.message}（已完成段落已保存斷點）`; }
 }
 
@@ -377,7 +396,7 @@ async function translateWebSrtBilingual() {
     out.value = biSrt;
     refreshWebSrtPreviewFromText(biSrt);
     st.className = 'status ok';
-    st.textContent = `雙語字幕翻譯完成（共 ${translated.length} 條 1-to-1 時間軸鎖定）！可下載 .srt 或 .vtt。`;
+    st.textContent = `雙語字幕翻譯完成（共 ${translated.length} 條 1-to-1 時間軸鎖定），可下載 .srt 或 .vtt。`;
     showToast('雙語字幕已對齊完成', 'success');
   } catch (err) {
     st.className = 'status err'; st.textContent = '雙語翻譯失敗：' + err.message;

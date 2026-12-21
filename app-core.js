@@ -1,29 +1,29 @@
-// Typeless TW Web v3.0.0 — Core State, 25 Languages, AES-GCM Vault, Vocab/History/Snippets, Drag&Drop & Navigation
+// Typeless TW Web v3.2.0 — Core State, 25 Clean Languages, AES-GCM Vault, Full Backup I/O & PWA Deep Links
 const LANGUAGES = [
-  { id: 'nan_tw', label: '🇹🇼 台灣台語 (媠聲真人發音)', bcp47: 'nan-TW', prompt: 'natural colloquial Taiwanese Hokkien (台灣台語). Output TWO lines ONLY: Line 1 is standard MOE Taiwanese Hanzi (教育部台灣台語漢字); Line 2 is the exact corresponding MOE Tâi-lô Romanization (臺羅拼音 with tone diacritics) for SuiSiann TTS.' },
-  { id: 'hak_tw', label: '🇹🇼 台灣客語 (四縣／海陸腔)', bcp47: 'zh-TW', prompt: 'authentic natural Taiwanese Hakka (台灣客家話，以四縣腔為主). Output TWO lines ONLY: Line 1 is standard MOE Taiwanese Hakka Hanzi (教育部臺灣客家語推薦用字); Line 2 is the corresponding MOE Hakka Pinyin (客語拼音).' },
-  { id: 'en', label: '英文 (English)', bcp47: 'en-US', prompt: 'natural idiomatic English' },
-  { id: 'ja', label: '日文 (日本語)', bcp47: 'ja-JP', prompt: 'natural polite Japanese' },
-  { id: 'ko', label: '韓文 (한국어)', bcp47: 'ko-KR', prompt: 'natural polite Korean' },
-  { id: 'yue', label: '🇭🇰 粵語 / 廣東話 (香港繁體)', bcp47: 'zh-HK', prompt: 'natural Hong Kong Cantonese (Traditional Chinese)' },
-  { id: 'zh_cn', label: '簡體中文 (简体中文)', bcp47: 'zh-CN', prompt: 'natural Mainland Simplified Chinese' },
-  { id: 'id', label: '印尼文 (Bahasa Indonesia)', bcp47: 'id-ID', prompt: 'natural polite Indonesian' },
-  { id: 'ms', label: '🇲🇾 馬來文 (Bahasa Melayu)', bcp47: 'ms-MY', prompt: 'natural polite Malaysian Malay' },
-  { id: 'vi', label: '越南文 (Tiếng Việt)', bcp47: 'vi-VN', prompt: 'natural polite Vietnamese' },
-  { id: 'th', label: '泰文 (ภาษาไทย)', bcp47: 'th-TH', prompt: 'natural polite Thai' },
-  { id: 'tl', label: '菲律賓文 / 他加祿語 (Filipino)', bcp47: 'fil-PH', prompt: 'natural polite Filipino (Tagalog)' },
-  { id: 'my', label: '🇲🇲 緬甸文 (မြန်မာဘာသာ)', bcp47: 'my-MM', prompt: 'natural polite Burmese (Myanmar script)' },
-  { id: 'km', label: '🇰🇭 柬埔寨文 / 高棉語 (ភាសាខ្មែរ)', bcp47: 'km-KH', prompt: 'natural polite Khmer (Cambodian script)' },
-  { id: 'hi', label: '印度文 / 印地語 (हिन्दी)', bcp47: 'hi-IN', prompt: 'natural polite Hindi (Devanagari script)' },
-  { id: 'fr', label: '法文 (Français)', bcp47: 'fr-FR', prompt: 'natural polite French' },
-  { id: 'de', label: '德文 (Deutsch)', bcp47: 'de-DE', prompt: 'natural standard German' },
-  { id: 'es', label: '西班牙文 (Español)', bcp47: 'es-ES', prompt: 'natural international Spanish' },
-  { id: 'it', label: '🇮🇹 義大利文 (Italiano)', bcp47: 'it-IT', prompt: 'natural polite Italian' },
-  { id: 'pt', label: '🇵🇹 葡萄牙文 (Português)', bcp47: 'pt-BR', prompt: 'natural polite Portuguese' },
-  { id: 'ru', label: '🇷🇺 俄文 (Русский)', bcp47: 'ru-RU', prompt: 'natural polite Russian' },
-  { id: 'nl', label: '🇳🇱 荷蘭文 (Nederlands)', bcp47: 'nl-NL', prompt: 'natural polite standard Dutch' },
-  { id: 'tr', label: '🇹🇷 土耳其文 (Türkçe)', bcp47: 'tr-TR', prompt: 'natural polite standard Turkish' },
-  { id: 'ar', label: '🇸🇦 阿拉伯文 (العربية)', bcp47: 'ar-SA', prompt: 'clear polite Modern Standard Arabic' },
+  { id: 'nan_tw', label: '台灣台語（媠聲真人發音）', bcp47: 'nan-TW', prompt: 'natural colloquial Taiwanese Hokkien (台灣台語). Output TWO lines ONLY: Line 1 is standard MOE Taiwanese Hanzi (教育部台灣台語漢字); Line 2 is the exact corresponding MOE Tâi-lô Romanization (臺羅拼音 with tone diacritics) for SuiSiann TTS.' },
+  { id: 'hak_tw', label: '台灣客語（四縣／海陸腔）', bcp47: 'zh-TW', prompt: 'authentic natural Taiwanese Hakka (台灣客家話，以四縣腔為主). Output TWO lines ONLY: Line 1 is standard MOE Taiwanese Hakka Hanzi (教育部臺灣客家語推薦用字); Line 2 is the corresponding MOE Hakka Pinyin (客語拼音).' },
+  { id: 'en', label: '英文（English）', bcp47: 'en-US', prompt: 'natural idiomatic English' },
+  { id: 'ja', label: '日文（日本語）', bcp47: 'ja-JP', prompt: 'natural polite Japanese' },
+  { id: 'ko', label: '韓文（한국어）', bcp47: 'ko-KR', prompt: 'natural polite Korean' },
+  { id: 'yue', label: '粵語／廣東話（香港繁體）', bcp47: 'zh-HK', prompt: 'natural Hong Kong Cantonese (Traditional Chinese)' },
+  { id: 'zh_cn', label: '簡體中文（简体中文）', bcp47: 'zh-CN', prompt: 'natural Mainland Simplified Chinese' },
+  { id: 'id', label: '印尼文（Bahasa Indonesia）', bcp47: 'id-ID', prompt: 'natural polite Indonesian' },
+  { id: 'ms', label: '馬來文（Bahasa Melayu）', bcp47: 'ms-MY', prompt: 'natural polite Malaysian Malay' },
+  { id: 'vi', label: '越南文（Tiếng Việt）', bcp47: 'vi-VN', prompt: 'natural polite Vietnamese' },
+  { id: 'th', label: '泰文（ภาษาไทย）', bcp47: 'th-TH', prompt: 'natural polite Thai' },
+  { id: 'tl', label: '菲律賓文／他加祿語（Filipino）', bcp47: 'fil-PH', prompt: 'natural polite Filipino (Tagalog)' },
+  { id: 'my', label: '緬甸文（မြန်မာဘာသာ）', bcp47: 'my-MM', prompt: 'natural polite Burmese (Myanmar script)' },
+  { id: 'km', label: '柬埔寨文／高棉語（ភាសាខ្មែរ）', bcp47: 'km-KH', prompt: 'natural polite Khmer (Cambodian script)' },
+  { id: 'hi', label: '印度文／印地語（हिन्दी）', bcp47: 'hi-IN', prompt: 'natural polite Hindi (Devanagari script)' },
+  { id: 'fr', label: '法文（Français）', bcp47: 'fr-FR', prompt: 'natural polite French' },
+  { id: 'de', label: '德文（Deutsch）', bcp47: 'de-DE', prompt: 'natural standard German' },
+  { id: 'es', label: '西班牙文（Español）', bcp47: 'es-ES', prompt: 'natural international Spanish' },
+  { id: 'it', label: '義大利文（Italiano）', bcp47: 'it-IT', prompt: 'natural polite Italian' },
+  { id: 'pt', label: '葡萄牙文（Português）', bcp47: 'pt-BR', prompt: 'natural polite Portuguese' },
+  { id: 'ru', label: '俄文（Русский）', bcp47: 'ru-RU', prompt: 'natural polite Russian' },
+  { id: 'nl', label: '荷蘭文（Nederlands）', bcp47: 'nl-NL', prompt: 'natural polite standard Dutch' },
+  { id: 'tr', label: '土耳其文（Türkçe）', bcp47: 'tr-TR', prompt: 'natural polite standard Turkish' },
+  { id: 'ar', label: '阿拉伯文（العربية）', bcp47: 'ar-SA', prompt: 'clear polite Modern Standard Arabic' },
   { id: 'zh_tw', label: '台灣繁體中文', bcp47: 'zh-TW', prompt: 'natural Traditional Chinese (Taiwan zh-TW)' },
 ];
 
@@ -104,6 +104,7 @@ let state = {
   autoFallbackGroq: localStorage.getItem('ttw_auto_fallback_groq') !== '0',
   style: localStorage.getItem('ttw_style') || 'natural',
   polishLevel: localStorage.getItem('ttw_polish_level') || 'medium',
+  outputChineseScript: localStorage.getItem('ttw_output_chinese_script') === 'simplified' ? 'simplified' : 'traditional',
   targetLang: localStorage.getItem('ttw_lang') || 'en',
   customInst: localStorage.getItem('ttw_custom_inst') || '',
   googleClientId: loadWebGoogleClientId(),
@@ -153,6 +154,7 @@ function saveState() {
   localStorage.setItem('ttw_auto_fallback_groq', state.autoFallbackGroq ? '1' : '0');
   localStorage.setItem('ttw_style', state.style);
   localStorage.setItem('ttw_polish_level', state.polishLevel || 'medium');
+  localStorage.setItem('ttw_output_chinese_script', state.outputChineseScript === 'simplified' ? 'simplified' : 'traditional');
   localStorage.setItem('ttw_lang', state.targetLang);
   localStorage.setItem('ttw_custom_inst', state.customInst);
   localStorage.setItem('ttw_google_client_id', state.googleClientId);
@@ -188,8 +190,11 @@ function switchTab(id, btn) {
   if (id === 'zhuyin' && typeof onZhuyinTabOpened === 'function') onZhuyinTabOpened();
   if (id === 'clip' && typeof renderWebClipboard === 'function') renderWebClipboard();
   if (id === 'med') {
-    if (typeof renderWebMedHistory === 'function') renderWebMedHistory();
-    if (typeof renderMedFavorites === 'function') renderMedFavorites();
+    if (typeof onMedTabOpened === 'function') onMedTabOpened();
+    else {
+      if (typeof renderWebMedHistory === 'function') renderWebMedHistory();
+      if (typeof renderMedFavorites === 'function') renderMedFavorites();
+    }
   }
   if (id === 'prompter' && typeof onPrompterTabOpened === 'function') onPrompterTabOpened();
 }
@@ -246,7 +251,10 @@ function playSuiSiannTailo(tailoText) {
   currentSuiSiannAudio = a;
   const playNext = () => {
     if (idx >= queue.length) return;
-    a.src = `https://hapsing.ithuan.tw/bangtsam?taibun=${encodeURIComponent(queue[idx++])}`;
+    const seg = queue[idx++];
+    a.src = (typeof WebEvergreenRuntime !== 'undefined' && WebEvergreenRuntime.getSuiSiannUrl)
+      ? WebEvergreenRuntime.getSuiSiannUrl(seg)
+      : `https://hapsing.ithuan.tw/bangtsam?taibun=${encodeURIComponent(seg)}`;
     a.onended = playNext;
     a.onerror = () => showToast('媠聲語音暫時無法播放，請稍後再試', 'error');
     a.play().catch(() => showToast('瀏覽器阻擋自動播放，請再點一次朗讀', 'warn'));
@@ -503,41 +511,7 @@ async function clearHistory() {
   showHistoryUndo(`已清空 ${cnt} 筆歷史紀錄`);
 }
 
-// ---------- Backup JSON ----------
-function exportBackupJson() {
-  downloadTextFile('typeless_tw_backup.json', JSON.stringify({
-    schema_version: 1, exported_at: Date.now(), provider: 'gemini',
-    providers: { gemini: { api_key: state.apiKey, model: state.model, base_url: '' } },
-    style_preset: state.style, polish_level: state.polishLevel || 'medium',
-    translate_target_lang: state.targetLang, custom_instruction: state.customInst,
-    vocab: state.vocab, snippets: state.snippets,
-  }, null, 2));
-}
-function importBackupJsonFile(f) {
-  if (!f) return;
-  const r = new FileReader();
-  r.onload = () => {
-    try {
-      const obj = JSON.parse(r.result), ss = obj.shared_settings || obj;
-      const gKey = ss.providers?.gemini?.api_key || obj.api_key;
-      if (gKey && gKey !== state.apiKey) { state.apiKey = gKey; state.apiKeysUpdatedAt = Date.now(); state.apiKeysExplicitlyCleared = false; }
-      if (ss.providers?.gemini?.model) state.model = normalizeWebModel(ss.providers.gemini.model);
-      if (ss.style_preset) state.style = ss.style_preset;
-      if (ss.polish_level && ['verbatim', 'light', 'medium', 'heavy'].includes(ss.polish_level)) state.polishLevel = ss.polish_level;
-      if (ss.translate_target_lang) state.targetLang = ss.translate_target_lang;
-      if (typeof ss.custom_instruction === 'string') state.customInst = ss.custom_instruction;
-      if (Array.isArray(obj.vocab)) obj.vocab.forEach(v => upsertVocab(v.term || '', v.aliases || '', v.category || ''));
-      if (Array.isArray(obj.snippets)) {
-        const ex = new Set(state.snippets.map(s => s.trigger));
-        obj.snippets.forEach(s => { if (s.trigger && !ex.has(s.trigger)) state.snippets.push(s); });
-      }
-      saveState(); syncUiFromState(); renderVocabAndSnippets();
-      showToast(`匯入成功！目前詞庫共 ${state.vocab.length} 筆`, 'success');
-    } catch (e) { showToast('備份檔格式錯誤：' + e.message, 'error'); }
-  };
-  r.readAsText(f);
-}
-function importBackupJson(ev) { importBackupJsonFile(ev?.target?.files?.[0]); }
+// Backup JSON export/import moved to app-vault-utils.js (keeps app-core.js < 750 lines)
 
 // ---------- Settings Save / UI Sync ----------
 async function saveSettings() {
@@ -576,7 +550,7 @@ async function saveSettings() {
   state.settingsUpdatedAt = Date.now();
   saveState();
   const stEl = document.getElementById('settingsStatus');
-  if (stEl) { stEl.className = 'status ok'; stEl.textContent = '設定已儲存！'; }
+  if (stEl) { stEl.className = 'status ok'; stEl.textContent = '設定已儲存。'; }
   showToast('設定已儲存', 'success');
 }
 function syncUiFromState() {
@@ -586,10 +560,12 @@ function syncUiFromState() {
   setVal('webDeepgramKeyInput', state.deepgramKey || '');
   validateWebApiKeys();
   const chkPub = document.getElementById('chkPublicPcMode'); if (chkPub) chkPub.checked = isPublicPcMode;
+  const chkPii = document.getElementById('chkPiiShield'); if (chkPii && typeof isClinicalPiiShieldEnabled === 'function') chkPii.checked = isClinicalPiiShieldEnabled();
   const btnU = document.getElementById('btnUnlockEncKey'); if (btnU) btnU.style.display = localStorage.getItem('ttw_api_key_enc') ? 'inline-flex' : 'none';
   setVal('modelSelect', normalizeWebModel(state.model));
   setVal('aiEngineSelect', state.aiEngine || 'gemini');
   if (typeof populateWebProviderControls === 'function') populateWebProviderControls();
+  if (typeof syncChineseScriptUi === 'function') syncChineseScriptUi();
   const chkFb = document.getElementById('chkAutoFallbackGroq'); if (chkFb) chkFb.checked = state.autoFallbackGroq !== false;
   setVal('stylePreset', state.style || 'natural');
   setVal('polishLevel', state.polishLevel || 'medium');
@@ -698,7 +674,24 @@ function initGlobalDragAndDrop() {
   applyWebTheme(savedTheme || (mq && mq.matches ? 'dark' : 'light'));
   if (mq && mq.addEventListener) mq.addEventListener('change', e => { if (!localStorage.getItem('ttw_web_theme')) applyWebTheme(e.matches ? 'dark' : 'light'); });
   if (_qrImportedOnBoot) setTimeout(() => showToast('已透過 QR 載入一次性金鑰（公用電腦記憶體模式）', 'success'), 350);
+  else if (window._qrExpiredOnBoot) setTimeout(() => showToast('一次性金鑰 QR 已超過 10 分鐘效期，請重新產生', 'warn'), 350);
   else if (!state.apiKey && !localStorage.getItem('ttw_web_onboard_done')) setTimeout(openWebOnboarding, 400);
+  try {
+    const sp = new URLSearchParams(location.search || '');
+    const tabArg = (sp.get('tab') || '').trim();
+    if (tabArg && ['voice', 'interp', 'zhuyin', 'file', 'prompter', 'clip', 'med', 'vocab', 'sync'].includes(tabArg)) {
+      switchTab(tabArg);
+    }
+    const shared = (sp.get('text') || sp.get('title') || '').trim();
+    if (shared) {
+      const out = document.getElementById('voiceOutput');
+      if (out) out.value = shared;
+      if (tabArg === 'zhuyin') {
+        const zIn = document.getElementById('zhuyinInput');
+        if (zIn) { zIn.value = shared; if (typeof runWebZhuyinLookup === 'function') runWebZhuyinLookup(); }
+      }
+    }
+  } catch {}
   if (typeof WebBus !== 'undefined') {
     WebBus.on((msg) => {
       if (msg.type === 'theme' && msg.payload?.theme) applyWebTheme(msg.payload.theme);

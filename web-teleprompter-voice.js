@@ -8,7 +8,23 @@
 })(typeof window !== 'undefined' ? window : globalThis, function () {
   'use strict';
 
-  const DEEPGRAM_WS_URL = 'wss://api.deepgram.com/v1/listen?model=nova-3&language=zh-TW&encoding=linear16&sample_rate=16000&channels=1&interim_results=true&smart_format=true';
+  function _getTrackModel(trackId, idx, fallback) {
+    try {
+      const mc = typeof WebModelCatalog !== 'undefined' ? WebModelCatalog : (typeof globalThis !== 'undefined' ? globalThis.WebModelCatalog : null);
+      const arr = mc?.getSpecialTrackModels?.(trackId) || [];
+      return arr[idx] || arr[0] || fallback;
+    } catch { return fallback; }
+  }
+  function _getGeminiTierModel(tier, fallback) {
+    try {
+      const mc = typeof WebModelCatalog !== 'undefined' ? WebModelCatalog : (typeof globalThis !== 'undefined' ? globalThis.WebModelCatalog : null);
+      return mc?.resolveTierTargetModel?.('gemini', tier) || fallback;
+    } catch { return fallback; }
+  }
+  function _buildDeepgramWsUrl() {
+    const mdl = _getTrackModel('deepgram_stt_chain', 0, 'nova-3');
+    return `wss://api.deepgram.com/v1/listen?model=${encodeURIComponent(mdl)}&language=zh-TW&encoding=linear16&sample_rate=16000&channels=1&interim_results=true&smart_format=true`;
+  }
   const BUILTIN_HALLUCINATIONS = new Set([
     '謝謝觀看', '感謝觀看', '謝謝收看', '感謝收看', '請訂閱', '訂閱頻道',
     '字幕由社區提供', 'thankyouforwatching', 'thanksforwatching', 'pleasesubscribe', 'you',
@@ -108,8 +124,10 @@
 
     async function _callGeminiAudioSnapshot(int16Arr, keys, hint) {
       const b64 = await _int16ToWavBase64(int16Arr, 16000);
-      const primary = 'gemini-flash-lite-latest';
-      const fallback = keys.model && keys.model !== primary ? keys.model : 'gemini-flash-latest';
+      const primary = _getGeminiTierModel('fast', 'gemini-flash-lite-latest');
+      const fallback = (keys.model && keys.model !== primary && !/^gemini-transcribe/i.test(keys.model))
+        ? keys.model
+        : _getGeminiTierModel('balanced', 'gemini-flash-latest');
       const promptTxt = `只逐字輸出這段音訊實際聽到的繁體中文或英文（不加標點說明或回覆）。若無清晰人聲請回傳空字串。${hint ? `背景專有名詞參考：${hint}` : ''}`;
 
       const tryCall = async (model, allowNoThink) => {
@@ -162,7 +180,7 @@
         if ((keys.groqKey || '').trim()) {
           const fd = new FormData();
           fd.append('file', _buildWavFromInt16(merged, 16000), 'tp.wav');
-          fd.append('model', 'whisper-large-v3-turbo');
+          fd.append('model', _getTrackModel('groq_stt_chain', 0, 'whisper-large-v3-turbo'));
           fd.append('language', 'zh');
           fd.append('response_format', 'json');
           if (hint) fd.append('prompt', hint);
@@ -172,7 +190,8 @@
           if (resp.ok) { txt = _cleanRestText((await resp.json())?.text); label = 'Groq Whisper'; }
         }
         if (!txt && !dgConnected && (keys.deepgramKey || '').trim()) {
-          const resp = await fetch('https://api.deepgram.com/v1/listen?model=nova-2&language=zh-TW&smart_format=true', {
+          const dgMdl = _getTrackModel('deepgram_stt_chain', 0, 'nova-3');
+          const resp = await fetch(`https://api.deepgram.com/v1/listen?model=${encodeURIComponent(dgMdl)}&language=zh-TW&smart_format=true`, {
             method: 'POST',
             headers: { Authorization: `Token ${keys.deepgramKey}`, 'Content-Type': 'audio/wav' },
             body: _buildWavFromInt16(merged, 16000),
@@ -187,11 +206,11 @@
           const base = (keys.openaiBaseUrl || 'https://api.openai.com/v1').replace(/\/+$/, '').replace(/\/chat\/completions$/, '');
           const fd = new FormData();
           fd.append('file', _buildWavFromInt16(merged, 16000), 'tp.wav');
-          fd.append('model', 'whisper-1');
+          fd.append('model', _getTrackModel('openai_stt_chain', 0, 'gpt-4o-mini-transcribe'));
           fd.append('language', 'zh');
           if (hint) fd.append('prompt', hint);
           const resp = await fetch(`${base}/audio/transcriptions`, { method: 'POST', headers: { Authorization: `Bearer ${keys.openaiKey}` }, body: fd });
-          if (resp.ok) { txt = _cleanRestText((await resp.json())?.text); label = 'OpenAI Whisper'; }
+          if (resp.ok) { txt = _cleanRestText((await resp.json())?.text); label = 'OpenAI STT'; }
         }
         if (!txt && (keys.apiKey || '').trim()) {
           txt = await _callGeminiAudioSnapshot(merged, keys, hint);
@@ -207,7 +226,7 @@
 
     function _startDeepgramWs(dgKey, sid) {
       try {
-        const ws = new WebSocket(DEEPGRAM_WS_URL, ['token', dgKey]);
+        const ws = new WebSocket(_buildDeepgramWsUrl(), ['token', dgKey]);
         dgWs = ws;
         ws.onopen = () => { if (isAlive(sid)) dgConnected = true; };
         ws.onmessage = (ev) => {
@@ -312,9 +331,9 @@
       let locked = false;
       try { locked = Boolean(typeof localStorage !== 'undefined' && localStorage.getItem('ttw_api_key_enc')); } catch {}
       if (locked) {
-        return '偵測到您的 API 金鑰目前上鎖中，請先至「同步／設定」點「解鎖金鑰」即可在豆包／各瀏覽器啟用 AI 語音跟讀！';
+        return '偵測到 API 金鑰目前上鎖中，請先至「同步／設定／紀錄」點「解鎖金鑰」即可啟用 AI 語音跟讀。';
       }
-      return '此瀏覽器（如豆包／Brave）未內建免費 Google 語音服務，請點右上「Google 同步」或至「同步／設定」填入免費 Gemini / Groq Key 即可啟用 AI 語音跟讀！';
+      return '此瀏覽器未內建免費語音辨識服務，請點右上「Google 同步」或至「同步／設定／紀錄」填入 Gemini 或 Groq 金鑰以啟用 AI 語音跟讀。';
     }
 
     function _startBrowserSr() {

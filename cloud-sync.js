@@ -18,6 +18,12 @@
     } catch { return fallback; }
   }
   const _normKey = (k) => String(k || '').trim().toLowerCase();
+  const VALID_POLISH = new Set(['verbatim', 'light', 'medium', 'heavy']);
+  const VALID_STYLES = new Set(['natural', 'casual_chat', 'concise_bullets', 'polite_business', 'warm_explain', 'medical_formal', 'formal', 'casual', 'concise', 'medical']);
+  const VALID_PROVIDERS = new Set(['gemini', 'groq', 'openai', 'claude', 'openrouter', 'deepseek']);
+  const _langToCloud = (id) => (String(id || '').trim() === 'nan_tw' ? 'taiwanese' : String(id || '').trim());
+  const _langFromCloud = (id) => (String(id || '').trim() === 'taiwanese' ? 'nan_tw' : String(id || '').trim());
+  const _normScript = (v) => (String(v || '').trim().toLowerCase() === 'simplified' ? 'simplified' : 'traditional');
 
   function _hasAnyLocalKey(st) {
     return Boolean(
@@ -221,24 +227,79 @@
       if (_hasAnyLocalKey({ apiKey: nextApiKey, groqKey: nextGroqKey, deepgramKey: nextDgKey, openaiKey: nextOpenaiKey, claudeKey: nextClaudeKey, openrouterKey: nextOpenrouterKey, deepseekKey: nextDeepseekKey })) nextCleared = false;
     }
 
-    // 無損保留 remote 與 shared_settings / providers 下所有跨平台欄位
+    // 無損保留 remote 與 shared_settings / providers 下所有跨平台欄位（與 Python sync_merge_settings.py 數學等價 remote_wins）
+    const localSettingsTs = Number(localState.settingsUpdatedAt || 0);
+    const remoteSettingsTs = Number(remote.settings_updated_at || 0);
+    const remoteWins = Boolean(opts.preferRemote) || (remoteSettingsTs > localSettingsTs) || (localSettingsTs === 0 && !locHasKey);
+
     const outShared = { ...rs };
     const outProvs = { ...(rs.providers && typeof rs.providers === 'object' ? rs.providers : {}) };
-    const nextOpenaiModel = localState.openaiModel || rs.providers?.openai?.model || _catalogDefaultModel('openai', 'gpt-4o-mini');
-    const nextClaudeModel = localState.claudeModel || rs.providers?.claude?.model || _catalogDefaultModel('claude', 'claude-sonnet-4-5');
-    const nextOpenrouterModel = localState.openrouterModel || rs.providers?.openrouter?.model || _catalogDefaultModel('openrouter', 'openrouter/auto');
-    const nextDeepseekModel = localState.deepseekModel || rs.providers?.deepseek?.model || _catalogDefaultModel('deepseek', 'deepseek-chat');
-    const nextOpenaiBase = localState.openaiBaseUrl || rs.providers?.openai?.base_url || '';
-    const nextDeepseekBase = localState.deepseekBaseUrl || rs.providers?.deepseek?.base_url || '';
-    const nextGroqSttModel = localState.groqSttModel || rs.custom_stt_model || _catalogDefaultModel('groq_stt', 'whisper-large-v3-turbo');
+    const pickVal = (locV, remV, defV) => (remoteWins ? (remV || locV || defV) : (locV || remV || defV));
     const gemDef = _catalogDefaultModel('gemini', 'gemini-flash-latest');
+    const nextGemModel = pickVal(localState.model, rs.providers?.gemini?.model, gemDef);
+    const nextOpenaiModel = pickVal(localState.openaiModel, rs.providers?.openai?.model, _catalogDefaultModel('openai', 'gpt-4o-mini'));
+    const nextClaudeModel = pickVal(localState.claudeModel, rs.providers?.claude?.model, _catalogDefaultModel('claude', 'claude-sonnet-4-5'));
+    const nextOpenrouterModel = pickVal(localState.openrouterModel, rs.providers?.openrouter?.model, _catalogDefaultModel('openrouter', 'openrouter/auto'));
+    const nextDeepseekModel = pickVal(localState.deepseekModel, rs.providers?.deepseek?.model, _catalogDefaultModel('deepseek', 'deepseek-chat'));
+    const nextOpenaiBase = pickVal(localState.openaiBaseUrl, rs.providers?.openai?.base_url, '');
+    const nextDeepseekBase = pickVal(localState.deepseekBaseUrl, rs.providers?.deepseek?.base_url, '');
+    const nextGroqSttModel = pickVal(localState.groqSttModel, rs.custom_stt_model, _catalogDefaultModel('groq_stt', 'whisper-large-v3-turbo'));
+    const nextAiEngine = (() => {
+      const rp = String(rs.provider || '').trim().toLowerCase();
+      const lp = String(localState.aiEngine || '').trim().toLowerCase();
+      if (remoteWins && VALID_PROVIDERS.has(rp)) return rp;
+      if (VALID_PROVIDERS.has(lp)) return lp;
+      return VALID_PROVIDERS.has(rp) ? rp : 'gemini';
+    })();
+    const nextStyle = (() => {
+      const rsVal = String(rs.style_preset || '').trim();
+      const lsVal = String(localState.style || '').trim();
+      if (remoteWins && VALID_STYLES.has(rsVal)) return rsVal;
+      if (VALID_STYLES.has(lsVal)) return lsVal;
+      return VALID_STYLES.has(rsVal) ? rsVal : 'natural';
+    })();
+    const nextPolish = (() => {
+      const rpVal = String(rs.polish_level || '').trim();
+      const lpVal = String(localState.polishLevel || '').trim();
+      if (remoteWins && VALID_POLISH.has(rpVal)) return rpVal;
+      if (VALID_POLISH.has(lpVal)) return lpVal;
+      return VALID_POLISH.has(rpVal) ? rpVal : 'medium';
+    })();
+    const nextScript = (() => {
+      const hasR = 'output_chinese_script' in rs;
+      if (remoteWins && hasR) return _normScript(rs.output_chinese_script);
+      if (localState.outputChineseScript) return _normScript(localState.outputChineseScript);
+      return hasR ? _normScript(rs.output_chinese_script) : 'traditional';
+    })();
+    const nextTargetLang = (() => {
+      const rl = _langFromCloud(rs.translate_target_lang || '');
+      const ll = _langFromCloud(localState.targetLang || '');
+      return remoteWins ? (rl || ll || 'en') : (ll || rl || 'en');
+    })();
+    const nextWhisper = (remoteWins && 'whisper_mode' in rs)
+      ? Boolean(rs.whisper_mode)
+      : (localState.whisperMode !== undefined ? Boolean(localState.whisperMode) : Boolean(rs.whisper_mode));
+    const nextBilingual = (remoteWins && 'translate_bilingual' in rs)
+      ? Boolean(rs.translate_bilingual)
+      : (localState.translateBilingual !== undefined ? Boolean(localState.translateBilingual) : Boolean(rs.translate_bilingual));
+    const nextBiOrder = (() => {
+      const ro = String(rs.translate_bilingual_order || '').trim();
+      const lo = String(localState.bilingualOrder || '').trim();
+      if (remoteWins && (ro === 'zh_first' || ro === 'target_first')) return ro;
+      if (lo === 'zh_first' || lo === 'target_first') return lo;
+      return (ro === 'zh_first' || ro === 'target_first') ? ro : 'zh_first';
+    })();
+    const nextCustomInst = (remoteWins && typeof rs.custom_instruction === 'string')
+      ? rs.custom_instruction
+      : (localState.customInst || String(rs.custom_instruction || ''));
+
     if (syncKeysEnabled) {
       outShared.sync_api_keys_enabled = true;
       outShared.api_keys_updated_at = nextKeyTs || (_hasAnyLocalKey({ apiKey: nextApiKey, groqKey: nextGroqKey, deepgramKey: nextDgKey, openaiKey: nextOpenaiKey, claudeKey: nextClaudeKey, openrouterKey: nextOpenrouterKey, deepseekKey: nextDeepseekKey }) ? nowMs : 0);
       outShared.custom_stt_api_key = nextGroqKey;
       outShared.custom_stt_model = nextGroqSttModel;
       outShared.deepgram_api_key = nextDgKey;
-      outProvs.gemini = { ...(outProvs.gemini || {}), api_key: nextApiKey, model: localState.model || outProvs.gemini?.model || gemDef };
+      outProvs.gemini = { ...(outProvs.gemini || {}), api_key: nextApiKey, model: nextGemModel };
       outProvs.openai = { ...(outProvs.openai || {}), api_key: nextOpenaiKey, model: nextOpenaiModel, base_url: nextOpenaiBase };
       outProvs.claude = { ...(outProvs.claude || {}), api_key: nextClaudeKey, model: nextClaudeModel };
       if (nextOpenrouterKey || outProvs.openrouter) outProvs.openrouter = { ...(outProvs.openrouter || {}), api_key: nextOpenrouterKey, model: nextOpenrouterModel };
@@ -247,15 +308,22 @@
       // 公用電腦／關閉金鑰同步：原封不動保留雲端既有金鑰與時間戳
       outShared.sync_api_keys_enabled = rs.sync_api_keys_enabled !== undefined ? Boolean(rs.sync_api_keys_enabled) : true;
       outShared.api_keys_updated_at = Number(rs.api_keys_updated_at || 0);
-      outProvs.gemini = { ...(outProvs.gemini || {}), model: localState.model || outProvs.gemini?.model || gemDef };
-      if (outProvs.openai) outProvs.openai = { ...outProvs.openai };
-      if (outProvs.claude) outProvs.claude = { ...outProvs.claude };
-      if (outProvs.deepseek) outProvs.deepseek = { ...outProvs.deepseek };
+      outProvs.gemini = { ...(outProvs.gemini || {}), model: nextGemModel };
+      if (outProvs.openai) outProvs.openai = { ...outProvs.openai, model: nextOpenaiModel };
+      if (outProvs.claude) outProvs.claude = { ...outProvs.claude, model: nextClaudeModel };
+      if (outProvs.deepseek) outProvs.deepseek = { ...outProvs.deepseek, model: nextDeepseekModel };
     }
     outShared.providers = outProvs;
-    if (localState.aiEngine) outShared.provider = localState.aiEngine;
+    outShared.provider = nextAiEngine;
+    outShared.style_preset = nextStyle;
+    outShared.polish_level = nextPolish;
+    outShared.output_chinese_script = nextScript;
+    outShared.translate_target_lang = _langToCloud(nextTargetLang);
+    outShared.whisper_mode = nextWhisper;
+    outShared.translate_bilingual = nextBilingual;
+    outShared.translate_bilingual_order = nextBiOrder;
     outShared.sync_history_limit = syncHistLimitRaw;
-    if (!localState.customInst && rs.custom_instruction) outShared.custom_instruction = rs.custom_instruction;
+    outShared.custom_instruction = nextCustomInst;
 
     // 歷史紀錄去重合併（以標準 ISO timestamp 降冪排序，保留 starred）
     const histMap = new Map();
@@ -290,6 +358,7 @@
     }
     const mergedTp = _mergeTeleprompterStores(opts.localTeleprompter, remote.teleprompter_store);
 
+    const nextSettingsTs = Math.max(localSettingsTs, remoteSettingsTs) || nowMs;
     const nextLocalState = {
       apiKey: nextApiKey,
       groqKey: nextGroqKey,
@@ -298,6 +367,8 @@
       claudeKey: nextClaudeKey,
       openrouterKey: nextOpenrouterKey,
       deepseekKey: nextDeepseekKey,
+      aiEngine: nextAiEngine,
+      model: nextGemModel,
       openaiModel: nextOpenaiModel,
       claudeModel: nextClaudeModel,
       openrouterModel: nextOpenrouterModel,
@@ -305,9 +376,17 @@
       openaiBaseUrl: nextOpenaiBase,
       deepseekBaseUrl: nextDeepseekBase,
       groqSttModel: nextGroqSttModel,
+      style: nextStyle,
+      polishLevel: nextPolish,
+      outputChineseScript: nextScript,
+      targetLang: nextTargetLang,
+      whisperMode: nextWhisper,
+      translateBilingual: nextBilingual,
+      bilingualOrder: nextBiOrder,
+      settingsUpdatedAt: nextSettingsTs,
       apiKeysUpdatedAt: nextKeyTs,
       apiKeysExplicitlyCleared: nextCleared,
-      customInst: localState.customInst || String(rs.custom_instruction || ''),
+      customInst: nextCustomInst,
       vocab: vMerged.items,
       vocabTombstones: vMerged.tombstones,
       vocabCategoryTombstones: catTombs,
@@ -320,7 +399,7 @@
       ...remote,
       schema_version: SYNC_SCHEMA_VERSION,
       min_reader_schema_version: Math.max(SYNC_MIN_READER_SCHEMA_VERSION, Number(remote.min_reader_schema_version || 1)),
-      settings_updated_at: Math.max(Number(localState.settingsUpdatedAt || 0), Number(remote.settings_updated_at || 0), nowMs),
+      settings_updated_at: nextSettingsTs,
       updated_at: nowMs,
       updated_by_device: localState.deviceId || 'WebApp',
       shared_settings: outShared,
@@ -338,6 +417,7 @@
     return {
       nextLocalState,
       uploadPayload,
+      remoteWins,
       medFavoritesFlat: medPin.flatList,
       medFavTombstones: medPin.pinnedPayload.tombstones,
       medHistory: mergedMedHist.slice(0, 50),
@@ -491,7 +571,13 @@
       if (typeof window.createLocalSnapshot === 'function') {
         try { window.createLocalSnapshot('雲端同步前自動備份'); } catch {}
       }
-      const res = mergeCloudSyncPayloads(state, remote, {
+      const localSnap = {
+        ...state,
+        whisperMode: localStorage.getItem('ttw_whisper_mode') === '1',
+        translateBilingual: Boolean(document.getElementById('chkBilingual')?.checked),
+        bilingualOrder: localStorage.getItem('ttw_bilingual_order') === 'target_first' ? 'target_first' : 'zh_first',
+      };
+      const res = mergeCloudSyncPayloads(localSnap, remote, {
         isPublicPcMode: typeof isPublicPcMode !== 'undefined' && isPublicPcMode,
         syncHistoryLimit: Number(localStorage.getItem('ttw_sync_hist_limit') || '100'),
         localMedFavorites: typeof window.getWebMedFavorites === 'function' ? window.getWebMedFavorites() : [],
@@ -500,7 +586,21 @@
         localTeleprompter: typeof window.exportWebTeleprompterStore === 'function' ? window.exportWebTeleprompterStore() : null,
       });
       await driveUploadJson(SYNC_MAIN_FILENAME, res.uploadPayload, fid);
+      const prevModels = { gemini: state.model, openai: state.openaiModel, claude: state.claudeModel, openrouter: state.openrouterModel, deepseek: state.deepseekModel };
       Object.assign(state, res.nextLocalState);
+      if (res.remoteWins && typeof setProviderModelTier === 'function') {
+        const nextModels = { gemini: state.model, openai: state.openaiModel, claude: state.claudeModel, openrouter: state.openrouterModel, deepseek: state.deepseekModel };
+        for (const [pid, nm] of Object.entries(nextModels)) {
+          if (nm && nm !== prevModels[pid]) setProviderModelTier(pid, 'pinned');
+        }
+      }
+      localStorage.setItem('ttw_whisper_mode', state.whisperMode ? '1' : '0');
+      localStorage.setItem('ttw_bilingual_order', state.bilingualOrder === 'target_first' ? 'target_first' : 'zh_first');
+      const chkBi = document.getElementById('chkBilingual');
+      if (chkBi) chkBi.checked = Boolean(state.translateBilingual);
+      if (typeof setOutputChineseScript === 'function') {
+        setOutputChineseScript(state.outputChineseScript, { fromSync: true, silent: true });
+      }
       if (typeof window.setWebMedFavorites === 'function') window.setWebMedFavorites(res.medFavoritesFlat);
       if (typeof window.setWebMedFavTombstones === 'function') window.setWebMedFavTombstones(res.medFavTombstones);
       if (typeof window.setWebMedCodeHistory === 'function') window.setWebMedCodeHistory(res.medHistory);
@@ -551,7 +651,7 @@
       localStorage.setItem('ttw_last_sent_relay_txt', clean);
       localStorage.setItem('ttw_last_sent_relay_ts', String(now));
       _markRelaySeen(rid);
-      showToast('已推送至電腦／手機！對方幾秒內將自動接收', 'success');
+      showToast('已推送至電腦／手機，對方幾秒內將自動接收', 'success');
     } catch (err) { showToast('傳送失敗：' + err.message, 'error'); }
   }
   async function pollRelayFromDrive(silent = false) {
