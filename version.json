@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T04:01:59+08:00",
+  "updated_at": "2026-12-22T04:14:52+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,18 +11,18 @@
     "installer_sha256": "1e4dd3798a144105bc2cf6e3a88c5b1eac8753cda07dcb17d8c16acd3268bab5"
   },
   "android": {
-    "version": "1.54.15",
-    "notes": "• 懸浮球快捷選單切換「懸浮球」開關改為原地即時切換開／關並保持選單開啟不消失，關閉選單後才停用背景服務\n• 鍵盤快捷選單「系統」分區將「完整設定」獨立置底為單列滿版加高按鈕，與「懸浮球｜切換輸入法」雙欄排布更清晰好按",
+    "version": "1.54.16",
+    "notes": "• 強制懸浮球永遠居於最上層（位於懸浮快捷選單、狀態膠囊與桌面提詞機之上），並保護拖曳／長按懸浮球不誤觸關閉選單\n• 新增全域 overlay/*.kt 懸浮球最上層永久靜態自我審查守衛與單元測試",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.43.12/TypelessTW_Android_v1.54.15.apk",
-    "apk_size": 39899799,
-    "apk_sha256": "b5ef3ae6891e902dba0baaf536ad77bfee9a277afdf0925602161aad0d944b8c"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.54.16/TypelessTW_Android_v1.54.16.apk",
+    "apk_size": 39900683,
+    "apk_sha256": "f423e462f67482d3777f39a6fafdb150b03f21c90efd274360826e97399ebee4"
   },
-  "signature_ed25519": "75e370e0dda38dc2b4d593af505cb03d18921e172bee45e53c4bda74b9bb257f68811fbc7acc0a54e5b71f165b3af15da8bea6d1b05a90b9992fe83ec9adb401",
+  "signature_ed25519": "b7ff3a13aa0ade5e0ece42f298f1d1a8788fae0ab22bd7f0bb04edca4661077628912e726df15b7bb743a3102511cdf44f159439db22eb4555d927f175d1850b",
   "security_envelope": {
-    "manifest_seq": 2026122205,
+    "manifest_seq": 2026122206,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "b7e1f72bcb05d074472ad9c7e3344555a3f0b19ba53d935ea98abea0c6dd7e7d83904c89a3c3469b9c188fba343132717dff1aee0400e17854fa29317199f30b"
+    "signature_ed25519": "24a7d867ff6cbd9f93f7649d1a5698f7de7b3b9a3048ee4c0335f0acd84cf9556809a35adcfe016108972fb382cd6e24b3eed92930d205f5c5f1596e34564d0b"
   }
 }
