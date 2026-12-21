@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T14:17:29+08:00",
+  "updated_at": "2026-12-21T15:03:53+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,12 +11,12 @@
     "installer_sha256": "262c120fc29d5ebc33736d9a5741afc03f9973e4758a0f7c5179a52fbf6ba2c2"
   },
   "android": {
-    "version": "1.54.9",
-    "notes": "鍵盤剪貼簿面板升級為「剪貼簿｜紀錄｜片語｜詞庫」四分頁合一（支援點擊直貼與右上角管理精準跳轉），並將鍵盤快捷選單之「桌面懸浮球、剪貼簿同步、完整設定」獨立歸類為第四區「系統與設定」，與快捷工具徹底分離",
+    "version": "1.54.10",
+    "notes": "鍵盤全面升級統一向量空白鍵圖示與無文字 2D 上下左右游標觸控板（語音鍵盤底列同步新增空白鍵、移除嘸蝦米重複地球鍵並將切換輸入法收斂至快捷選單 2×2 系統與設定區）；剪貼簿面板調整為「剪貼簿｜紀錄｜詞庫｜片語」順序，詞庫升級為分類氣泡雲、片語升級為分類卡片並補齊簡體輸出轉換",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.54.9/TypelessTW_Android_v1.54.9.apk",
-    "apk_size": 39883287,
-    "apk_sha256": "b56e86d0be85558edf899273cc253b849eb0bd8bc4182c241f193470163138c3"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.54.10/TypelessTW_Android_v1.54.10.apk",
+    "apk_size": 39886695,
+    "apk_sha256": "98e8c625246d556f2328e010cc557394a3fb39bc4dbd7e273bc350596ee26740"
   },
-  "signature_ed25519": "462295ac99e5a3423275be8ce13682e7e7b3efd81f70520dfec5e6b955abf0c97e78fbe9ef693aba612debeaedea19c3cc1f570a08a3381f621cd72717b24c03"
+  "signature_ed25519": "4cc2a511b315b591ee39a1a240af1ba5599f63668073d544c247ed685a30acd2f02deee85c9f707859a501ee9c3564db3a135639f32f6d86aff634009fff460b"
 }
