@@ -717,3 +717,46 @@ test('Layer 3 & Layer 4: snapshot sorting, header-only Gemini discovery, 404/400
     clearModelCapabilityCache();
   }
 });
+
+// Cross-platform shared golden vectors (spoken disfluency + cloud sync tombstones)
+test('web spoken formatter and cloud sync satisfy shared golden_vectors.json', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const url = await import('node:url');
+  const dir = path.dirname(url.fileURLToPath(import.meta.url));
+  const golden = JSON.parse(fs.readFileSync(path.join(dir, 'golden_vectors.json'), 'utf8'));
+
+  for (const c of golden.spoken_disfluency_cases || []) {
+    const out = formatSpokenText(c.raw, { polishLevel: c.polish_level, mode: 'dictate', isFinal: true });
+    if (c.expected !== undefined) {
+      assert.equal(out, c.expected, `${c.id} mismatch: ${out}`);
+    }
+    for (const tok of c.must_contain || []) {
+      assert.ok(out.includes(tok), `${c.id} missing ${tok} in: ${out}`);
+    }
+    for (const tok of c.must_not_contain || []) {
+      assert.ok(!out.includes(tok), `${c.id} leaked ${tok} in: ${out}`);
+    }
+  }
+
+  const tv = golden.cloud_sync_merge?.tombstone_vs_readd;
+  if (tv) {
+    const local = {
+      apiKey: 'AIzaK', groqKey: '', deepgramKey: '', apiKeysUpdatedAt: 100,
+      vocab: [{ term: tv.readded_term, updated_at: tv.readded_edit_at }],
+      vocabTombstones: {
+        [tv.deleted_term.toLowerCase()]: tv.deleted_at,
+        [tv.readded_term.toLowerCase()]: tv.readded_tombstone_at,
+      },
+      snippets: [], snippetTombstones: {}, history: [],
+    };
+    const remote = {
+      vocab: [{ term: tv.deleted_term, updated_at: tv.deleted_remote_edit_at }],
+      vocab_tombstones: {},
+    };
+    const res = mergeCloudSyncPayloads(local, remote, { nowMs: 10000 });
+    const terms = new Set(res.nextLocalState.vocab.map(v => v.term));
+    assert.ok(!terms.has(tv.deleted_term), 'deleted term must stay tombstoned');
+    assert.ok(terms.has(tv.readded_term), 'readded term with newer timestamp must survive');
+  }
+});

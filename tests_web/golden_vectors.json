@@ -121,8 +121,34 @@
     "expect_smart_empty_local_keeps_all": 6,
     "expect_smart_empty_remote_keeps_all": 6,
     "expect_smart_wipe_blocked": true,
-    "expect_union_only_rescues_all": 6
+    "expect_union_only_rescues_all": 6,
+    "tombstone_vs_readd": {
+      "deleted_term": "已刪詞",
+      "deleted_at": 5000,
+      "deleted_remote_edit_at": 1000,
+      "readded_term": "重加詞",
+      "readded_tombstone_at": 2000,
+      "readded_edit_at": 8000
+    }
   },
+  "cloud_failover_classification": [
+    {"id": "CFO-01", "error": "HTTP 401 Invalid API key", "expected": ""},
+    {"id": "CFO-02", "error": "incorrect api key provided", "expected": ""},
+    {"id": "CFO-03", "error": "Unauthorized 401", "expected": ""},
+    {"id": "CFO-04", "error": "HTTP 429 Resource exhausted", "expected": "quota_or_rate_limit"},
+    {"id": "CFO-05", "error": "insufficient_quota", "expected": "quota_or_rate_limit"},
+    {"id": "CFO-06", "error": "rate limit exceeded", "expected": "quota_or_rate_limit"},
+    {"id": "CFO-07", "error": "503 Service Unavailable", "expected": "network_or_server"},
+    {"id": "CFO-08", "error": "Connection timed out", "expected": "network_or_server"}
+  ],
+  "spoken_disfluency_cases": [
+    {"id": "SPK-01", "raw": "我們約星期三，啊不對，星期四", "polish_level": "verbatim", "expected": "我們約星期三，啊不對，星期四"},
+    {"id": "SPK-02", "raw": "我們約星期三，啊不對，星期四兩點開會", "polish_level": "medium", "must_contain": ["星期四"], "must_not_contain": ["星期三", "啊不對"]},
+    {"id": "SPK-03", "raw": "你這樣說不對，這樣對不對？", "polish_level": "medium", "expected": "你這樣說不對，這樣對不對？"},
+    {"id": "SPK-04", "raw": "這個答案不對。", "polish_level": "medium", "expected": "這個答案不對。"},
+    {"id": "SPK-05", "raw": "他說「不要換行，加個問號」然後結束", "polish_level": "medium", "must_contain": ["「不要換行，加個問號」"]},
+    {"id": "SPK-06", "raw": "早安，換行，請問明天方便嗎，問號", "polish_level": "medium", "must_contain": ["早安\n請問明天方便嗎？"]}
+  ],
   "pii_redactor": [
     {
       "id": "PII-01",
