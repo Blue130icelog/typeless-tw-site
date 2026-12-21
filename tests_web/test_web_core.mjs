@@ -550,7 +550,7 @@ test('Layer 2: Ed25519 signature verification on data/models_catalog.json, anti-
     return copy;
   };
 
-  const rollbackDoc = await signWithTestKey({ ...signedDoc, catalog_seq: signedDoc.catalog_seq - 1 });
+  const rollbackDoc = await signWithTestKey({ ...signedDoc, catalog_seq: getBuiltinModelsCatalog().catalog_seq - 1 });
   assert.equal(await validateAndAcceptRemoteCatalog(rollbackDoc, { publicKeyHex: pubHex }), null, 'Downgraded catalog_seq must be rejected');
 
   const futureSeq = signedDoc.catalog_seq + 5;
