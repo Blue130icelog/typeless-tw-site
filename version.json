@@ -1,28 +1,28 @@
 {
-  "updated_at": "2026-12-22T03:25:17+08:00",
+  "updated_at": "2026-12-22T04:01:59+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.43.11",
-    "notes": "• 根治更新退出重啟時偶發 shiboken6.abi3.dll 記憶體崩潰（非同步退棧＋安全釋放更新對話框）\n• 修正設定視窗關閉時於系統匣點選「檢查更新」背後誤現空白大視窗的問題\n• 右鍵選單與設定頁統一對齊「繁／簡：繁體」與「ICD 碼／健保碼」命名",
+    "version": "2.43.12",
+    "notes": "• 系統匣右鍵選單與所有級聯子選單全面升級為 Win32 HWND_TOPMOST 置頂並嚴格定位於工作列上方，永不被 Windows 11 工作列遮擋\n• 修正預設非全螢幕與窄視窗下「AI 與離線模型」常青檔位、快捷鍵修飾鍵、頂部管線列、模型探索彈窗、口譯字級與提詞／跟讀工具列文字裁切問題\n• 建立雙重永久自我審查機制（系統匣置頂與避工作列回歸測試＋全 13 分頁與獨立彈窗 0 裁切自動掃描測試）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.43.11/TypelessTW_Setup_v2.43.11.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.43.11/TypelessTW.exe",
-    "installer_sha256": "c449438765d352179472829abb9b30a9f5fbb53cc226d5ac773d79227dffacb6"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.43.12/TypelessTW_Setup_v2.43.12.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.43.12/TypelessTW.exe",
+    "installer_sha256": "1e4dd3798a144105bc2cf6e3a88c5b1eac8753cda07dcb17d8c16acd3268bab5"
   },
   "android": {
-    "version": "1.54.14",
-    "notes": "• 鍵盤 9 大頁籤與展開候選區全面像素級等高鎖定、最底列零底部留白，切換頁籤絕不上下跳動\n• 鍵盤與懸浮球快捷選單改為原地重繪並保留捲動位置，點擊任何開關畫面不跳頂\n• 雙快捷選單全面比照 Windows 4 大邏輯分區，常用工具收斂為「查注音／ICD 碼／健保碼／語言學習／影音製作」\n• 移除懸浮球選單「貼上常用片語」並新增「懸浮球」開關，統一去除「桌面」字樣",
+    "version": "1.54.15",
+    "notes": "• 懸浮球快捷選單切換「懸浮球」開關改為原地即時切換開／關並保持選單開啟不消失，關閉選單後才停用背景服務\n• 鍵盤快捷選單「系統」分區將「完整設定」獨立置底為單列滿版加高按鈕，與「懸浮球｜切換輸入法」雙欄排布更清晰好按",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.43.11/TypelessTW_Android_v1.54.14.apk",
-    "apk_size": 39899839,
-    "apk_sha256": "ff284cb4f6c189ae96832a3d840cc2b0775c7ff21b8d99703ebaf6eb6e0d6caf"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.43.12/TypelessTW_Android_v1.54.15.apk",
+    "apk_size": 39899799,
+    "apk_sha256": "b5ef3ae6891e902dba0baaf536ad77bfee9a277afdf0925602161aad0d944b8c"
   },
-  "signature_ed25519": "5cee221527bae0889a9a4e09f9b7a8286d97dcbf46f982e848c31c4e8290456c7deeb0145ea1cccef460b2d9c862ec918551ea55c0d11aa13a3aa2bd10c76304",
+  "signature_ed25519": "75e370e0dda38dc2b4d593af505cb03d18921e172bee45e53c4bda74b9bb257f68811fbc7acc0a54e5b71f165b3af15da8bea6d1b05a90b9992fe83ec9adb401",
   "security_envelope": {
-    "manifest_seq": 2026122204,
+    "manifest_seq": 2026122205,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "441ad3779d31513917bc229ce8ef7c396149cfd15ce3bd1b6d1bf6d4b8430284d8d2b4654e3e241878fc738113ced8be1096edb125c8ac871d6e79f16fcfa500"
+    "signature_ed25519": "b7e1f72bcb05d074472ad9c7e3344555a3f0b19ba53d935ea98abea0c6dd7e7d83904c89a3c3469b9c188fba343132717dff1aee0400e17854fa29317199f30b"
   }
 }
