@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-22T14:39:46+08:00",
+  "updated_at": "2026-12-22T15:42:48+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.45.0",
-    "notes": "Windows v2.45.0：重構 AI 剪片工作台（消除雙重標題、狀態與環境健檢併入頂列、工具卡與清單按鈕嚴格雙列邏輯分類、大幅放大 16:9 影片預覽畫布）、根治淺色模式清單選取對比度與核取框白色勾號（新增靜態與像素級 WCAG 永久守門員）、修復點選字幕試聽尋軌中斷與尾音截斷，並新增第 5 張 Ed25519 簽章常青影音型錄（Evergreen Media Autopilot v2.0）。",
+    "version": "2.45.1",
+    "notes": "1. AI 剪片「轉字幕」初始即採用離線標準自然斷句：移除雲端自由換行覆蓋，補強中文句尾懸掛虛詞與孤兒短句平衡，並讓無 words 的 Whisper 分段同樣走標準詞級斷句。\n2. AI 剪片播放器即時預覽與匯出切點分離：未刪除句子之自然換氣停頓於即時預覽平滑連播，根除 H.264 頻繁跳切加速感與聲音斷續；單句點播加入尋軌落地判定、30ms 停止監控與 WASAPI 尾音緩衝補償，確保完整播放不截斷。\n3. 修復繁體中文 Windows cp950 子程序 _readerthread UnicodeDecodeError：補齊全專案 UTF-8 編碼與雙 PyInstaller .spec PEP 540 X utf8 模式、診斷報告新增發生版本標示，並建立永久 AST 守門員。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.45.0/TypelessTW_Setup_v2.45.0.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.45.0/TypelessTW.exe",
-    "installer_sha256": "52102ae11ac98637edd480957ec11d19b969b2543bc5f24c904c62bd8a66162a"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.45.1/TypelessTW_Setup_v2.45.1.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.45.1/TypelessTW.exe",
+    "installer_sha256": "88a567fe364e7c67badf0bab6655f03d3315baa44df512969c2125be8ee25a6e"
   },
   "android": {
     "version": "1.56.0",
@@ -18,11 +18,11 @@
     "apk_size": 39910675,
     "apk_sha256": "cdcbe513386d65b619ffd78b9e650b5f17d1d9280b222acadfb9ff00ca4816e4"
   },
-  "signature_ed25519": "32a33bea9810ace012e945a4aff15766b7da05a6ec176d38d52fd8f11e5f55e35db21d5df3dee8c94f9180d87c7cc444b0a52695c971f090acb79b02c4675409",
+  "signature_ed25519": "4c6550e0e5f6f75d166059a5fde86b279490ea60e2854fbae70362d7fb8f832862a644b2638ffdaf8705ae7c41bf63853eb66798c43cfff50888f1966831340a",
   "security_envelope": {
-    "manifest_seq": 2026122208,
+    "manifest_seq": 2026122209,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "3e6baf9abeefd964674792fc35babd166e2d6aac59d0750bd11c24f81e1a765c42cda5088c5636ec54d8eb10d88c966b0f2d52eeefccdadf0ffb06fd98c3b906"
+    "signature_ed25519": "d5302fee7f5208ff38060aff5c4ed284dab0f805b13c4ee1324f0666fa5e4653e320269b0254b4a08b16bd1102cfe7b24cbd4af7651c93d70c4afcfb8dcfa401"
   }
 }
