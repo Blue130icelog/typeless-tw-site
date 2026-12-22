@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-22T20:12:07+08:00",
+  "updated_at": "2026-12-22T21:25:32+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.47.0",
-    "notes": "• AI 剪片新增獨立 GPU OpenGL Fragment Shader 即時預覽管線：4K 60fps 影片以 NV12／YUV420P／RGBA 零轉換直傳顯卡，33³ 3D LUT、局部放大與左右分割捲簾全程由 GPU 渲染（無頭或舊驅動自動安全降級 CPU）\n• 語音補丁新增「麥克風親聲直錄」預設模式：免金鑰零費用直接親口覆蓋口誤詞句、自動裁切空白並貼齊原句時長，支援選填自動辨識更新字幕，並保留 AI 聲音合成切換\n• AI 指揮棒支援語音熱鍵直觸與可點擊麥克風直錄口述指令；9:16 預設三欄自動展開足夠寬度且右側 Inspector 全零截字\n• 頂列階段膠囊嚴格垂直置中對齊、移除未載入灰框、鎖定預設原片色彩並防滾輪誤切 LUT\n• 全面清查並移除 3 處帶標題列視窗之重複右上角打叉按鈕，並納入發版前永久 AST 自動審查守衛",
+    "version": "2.47.1",
+    "notes": "修正收合側邊欄後全 13 個設定分頁標題左對齊一致性；統一頂列「隱私已鎖定 · 解鎖」與全 7 個獨立工具視窗（雙向口譯、AI 剪片等）頂列「置頂／收回設定頁」按鈕尺寸與膠囊格式並全面消除按鈕膨脹與邊界融合；修復隱私密碼保護卡（「懸浮提詞講稿已受密碼保護」等）中文字上下切字問題；啟用密碼鎖時同步強制保護「AI 剪片」工作區、系統匣入口與獨立視窗；新增靜態 AST 與像素級幾何永久自我審查守門。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.47.0/TypelessTW_Setup_v2.47.0.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.47.0/TypelessTW.exe",
-    "installer_sha256": "b3ae8e6a7fc96b589e66ee8dfe6dc5b273c32f8037817ce0ef46633041caf896"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.47.1/TypelessTW_Setup_v2.47.1.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.47.1/TypelessTW.exe",
+    "installer_sha256": "d64f10ecec3012c305c3d131201b183e99f602f932d84eadd4186088280c0c2c"
   },
   "android": {
     "version": "1.57.0",
@@ -18,11 +18,11 @@
     "apk_size": 39914075,
     "apk_sha256": "b623e8968e6498f1775ad813650bbd6d938f859ab9a2f0422563159213e75d87"
   },
-  "signature_ed25519": "262c7dc63b1813520311b8d45eadd5733353809eb606cf7d499611e4e9553a057329764f2e52b80e5d5e23edd7dd80a4735af83ef3972dc51996781ba8317008",
+  "signature_ed25519": "b74dc951071d3a45a8566d039a0b337fe2a6bd3bd61e5aa0d66e157718f63ef62a111c07ea9e93b022dddeb1f7f2c50e09ee847aaef49afda74a7007bc42cb04",
   "security_envelope": {
-    "manifest_seq": 2026122211,
+    "manifest_seq": 2026122212,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "8df15bfd47c289ce36697963b319aae7a4b090468d5f90d363c4c0b43dd90826a2a6ace000b2ce45f31d7c9fe4e42a87aed7d60b6b6ee2302e4795b8a200970e"
+    "signature_ed25519": "a525cce1ad0d30361c50f4fdf4022e7cbc8d231d0f638c79ae7715d1c59ab6633dd53af7c13f7834374061d231aa21a9e4d1e36fbc83d66e06fb262793f8760e"
   }
 }
