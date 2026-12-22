@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T21:25:32+08:00",
+  "updated_at": "2026-12-23T01:06:01+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,18 +11,18 @@
     "installer_sha256": "d64f10ecec3012c305c3d131201b183e99f602f932d84eadd4186088280c0c2c"
   },
   "android": {
-    "version": "1.57.0",
-    "notes": "• 雲端長語音防回空 7 項根因修復：靜音裁切升級 P5 底噪與長語音防過裁安全網、局部清洗 [[NO_SPEECH]] 不再誤刪整篇口述、音訊請求附帶安全過濾自適應與非隱私診斷\n• 提高 Gemini 壓縮門檻（Wi-Fi 30 秒／行動網路 15 秒）、ADTS AAC 動態同步硬體輸出取樣率，壓縮失敗或回空立即無損 WAV 救援重試\n• 修復 Gemini Transcribe 1 雙軌潤飾／翻譯／摘要誤呼叫非 Gemini 文字端點之 404 異常，並升級 50 秒氣口自動分段\n• 懸浮球與語音鍵盤遇雲端異常回空（確認含有效人聲）自動切換備援供應商與本機離線救援，回空時保留錄音緩衝並提供一鍵重新送出",
+    "version": "1.58.0",
+    "notes": "• Android AI 剪片全面對齊 Windows v3.5 旗艦工作室並升級 V3 行動極致版介面：零殼中殼全螢幕劇院舞台、9:16 豎屏左右並排智慧儀表盤、底部三階段大拇指 Dock 與零捲動四分頁精密刻度尺工具盤\n• 新增三層混合 AI 校稿（離線毫秒快掃＋講稿 Diff＋LLM 深度校稿）、90 秒極速審剪巡航（12ms 三角交叉淡化無縫預聽）、單焦點柔和局部放大、6 套重點強調字卡與 60fps 畫布直拖磁吸\n• 新增非破壞式 A2 語音補丁（親聲直錄 WSOLA 保調變速＋BYOK Fish Audio／OpenAI 合成）、0-Token 語音指揮棒、跨裝置 Google 雲端接力與課程講義 Markdown 匯出\n• 全面強化母帶音訊與長片硬體輸出：BS.1770-4 -14 LUFS 響度標準化、BGM 配樂自動閃避、長片無損分批拼接、MP4 covr 串流封面內嵌、前景服務防殺保護與 PCM16 波形解碼修復",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.46.0/TypelessTW_Android_v1.57.0.apk",
-    "apk_size": 39914075,
-    "apk_sha256": "b623e8968e6498f1775ad813650bbd6d938f859ab9a2f0422563159213e75d87"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.58.0/TypelessTW_Android_v1.58.0.apk",
+    "apk_size": 40072067,
+    "apk_sha256": "4028a5881120331e831f210a8bf2f2b6277333e0aa4944774f6522cc260aaf56"
   },
-  "signature_ed25519": "b74dc951071d3a45a8566d039a0b337fe2a6bd3bd61e5aa0d66e157718f63ef62a111c07ea9e93b022dddeb1f7f2c50e09ee847aaef49afda74a7007bc42cb04",
+  "signature_ed25519": "d0e3086dc809c6a3dcde2abd85805e5d6d0f1b8adeeec1cae5a7bbb203aa8316698ef5a1fd80102cbf4aadce48e1527ec7f0a9d347c27b70210c8bb0ffa4800f",
   "security_envelope": {
-    "manifest_seq": 2026122212,
+    "manifest_seq": 2026122301,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "a525cce1ad0d30361c50f4fdf4022e7cbc8d231d0f638c79ae7715d1c59ab6633dd53af7c13f7834374061d231aa21a9e4d1e36fbc83d66e06fb262793f8760e"
+    "signature_ed25519": "566a5b3db3a10241494c3893fb5e7d358f4bab9003ec7fb55300972207224309d362bb0ecc896935f28a1d8e9e36d9bb65199348d69a40bd8863270d6ec8d801"
   }
 }
