@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "catalog_seq": 2026122201,
+  "catalog_url": "https://blue130icelog.github.io/typeless-tw-site/data/media_production_catalog.json",
+  "catalog_raw_url": "https://raw.githubusercontent.com/Blue130icelog/typeless-tw-site/main/data/media_production_catalog.json",
+  "voice_patch_tts": {
+    "active_profile": "fish_audio",
+    "status_notice_tw": "",
+    "silence_trim_db": -42,
+    "min_speed": 0.75,
+    "max_speed": 1.5,
+    "warn_speed": 1.35,
+    "timeout_sec": 45,
+    "profiles": {
+      "fish_audio": {
+        "protocol": "fish_v1_json",
+        "endpoint_url": "https://api.fish.audio/v1/tts",
+        "fallback_endpoints": [],
+        "model_header": "model",
+        "default_model": "s1",
+        "available_models": [
+          "s1",
+          "speech-1.6",
+          "speech-1.5"
+        ]
+      },
+      "openai_tts": {
+        "protocol": "openai_speech_v1",
+        "endpoint_url": "https://api.openai.com/v1/audio/speech",
+        "fallback_endpoints": [],
+        "model_header": "",
+        "default_model": "gpt-4o-mini-tts",
+        "available_models": [
+          "gpt-4o-mini-tts",
+          "tts-1-hd"
+        ]
+      }
+    }
+  },
+  "rough_cut_rules": {
+    "min_cut_confidence": 0.78,
+    "pure_filler_tokens": [
+      "呃",
+      "嗯",
+      "啊",
+      "哦",
+      "喔",
+      "欸",
+      "唉",
+      "那個",
+      "這個",
+      "就是",
+      "然後",
+      "好",
+      "對",
+      "測試",
+      "測試測試",
+      "試音",
+      "等一下",
+      "等我一下",
+      "稍等",
+      "開始",
+      "三二一",
+      "321",
+      "um",
+      "uh",
+      "erm",
+      "hmm",
+      "ah",
+      "oh",
+      "uhh",
+      "umm",
+      "testing",
+      "test",
+      "check",
+      "mic check",
+      "one two",
+      "one two three",
+      "wait",
+      "hold on"
+    ],
+    "self_correction_phrases": [
+      "重來",
+      "再來一次",
+      "再講一次",
+      "重講",
+      "重錄",
+      "剛剛講錯",
+      "講錯了",
+      "說錯了",
+      "不對不對",
+      "不對重來",
+      "卡詞",
+      "吃螺絲",
+      "剪掉",
+      "這段剪掉",
+      "scratch that",
+      "let me redo",
+      "let me rephrase",
+      "start over",
+      "take two",
+      "take 2",
+      "wait no",
+      "sorry let me",
+      "cut that"
+    ]
+  },
+  "proofread_rules": {
+    "repeat_tokens_zh": [
+      "那個",
+      "這個",
+      "就是",
+      "然後",
+      "因為",
+      "所以",
+      "其實",
+      "基本上",
+      "怎麼說",
+      "嗯",
+      "呃",
+      "啊"
+    ],
+    "repeat_tokens_en": [
+      "um",
+      "uh",
+      "like",
+      "you know",
+      "actually",
+      "basically"
+    ],
+    "universal_tw_typos": [
+      [
+        "按讚訂閲",
+        "按讚訂閱"
+      ],
+      [
+        "開啓小鈴鐺",
+        "開啟小鈴鐺"
+      ],
+      [
+        "剪輯軟体",
+        "剪輯軟體"
+      ],
+      [
+        "人工智慧語音辨試",
+        "人工智慧語音辨識"
+      ],
+      [
+        "字幕校隊",
+        "字幕校對"
+      ]
+    ],
+    "domain_packs": {
+      "medical_obgyn": [
+        [
+          "子癲前症",
+          "子癇前症"
+        ],
+        [
+          "子癲症",
+          "子癇症"
+        ],
+        [
+          "高層次超因波",
+          "高層次超音波"
+        ],
+        [
+          "妊娠糖尿並",
+          "妊娠糖尿病"
+        ],
+        [
+          "羊膜穿刺樹",
+          "羊膜穿刺術"
+        ],
+        [
+          "子宮景抹片",
+          "子宮頸抹片"
+        ],
+        [
+          "輸卵管水種",
+          "輸卵管水腫"
+        ]
+      ]
+    }
+  },
+  "social_profiles": {
+    "shorts_9_16": {
+      "safe_bottom_pct": 71,
+      "safe_side_margin_pct": 11,
+      "max_chars_per_line": 14,
+      "target_lufs": -14.0
+    },
+    "reels_9_16": {
+      "safe_bottom_pct": 71,
+      "safe_side_margin_pct": 11,
+      "max_chars_per_line": 14,
+      "target_lufs": -14.0
+    },
+    "tiktok_9_16": {
+      "safe_bottom_pct": 70,
+      "safe_side_margin_pct": 12,
+      "max_chars_per_line": 14,
+      "target_lufs": -14.0
+    },
+    "landscape_16_9": {
+      "safe_bottom_pct": 88,
+      "safe_side_margin_pct": 6,
+      "max_chars_per_line": 22,
+      "target_lufs": -14.0
+    }
+  },
+  "preflight_thresholds": {
+    "micro_segment_min_sec": 0.22,
+    "overlong_extra_chars_tolerance": 2,
+    "voice_patch_warn_speed": 1.35
+  },
+  "updated_at": "2026-12-22T14:39:46+08:00",
+  "signature_ed25519": "d1e3e5f28b02bc801f13c18de87a843dff9056c7cbf8a63f1d9afa1eac8441258733dedd43a0498c065728ef15ba199478fbee4947dc0ef419efb54442828d0f"
+}
