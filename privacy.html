@@ -74,6 +74,7 @@
         <a href="#vault">4. 硬體加密保險箱</a>
         <a href="#medical-pii">5. 醫療 PII 脫敏與三級建議</a>
         <a href="#permissions">6. 權限透明表</a>
+        <a href="#feature-flow-matrix">功能資料流對照表</a>
         <a href="#whitelist">7. 外部連線白名單</a>
         <a href="#live-check">現場瀏覽器自檢</a>
         <a href="#deletion">8. 刪除與撤銷</a>
@@ -213,6 +214,28 @@
         </div>
       </section>
 
+      <!-- Section 6.5: Plain-Language Feature Data-Flow Comparison Table -->
+      <section id="feature-flow-matrix" class="card policy-text">
+        <h2>功能資料流白話對照表 <a class="anchor-link" href="#feature-flow-matrix">#</a></h2>
+        <p>為了讓每位使用者與醫療機構資訊人員一眼看清每項功能的資料去向，以下依功能逐項列示：</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>功能模組</th><th>運算位置與連線對象</th><th>傳送資料範圍</th><th>開發者中繼伺服器</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>純離線語音輸入與本機 GGUF 潤飾</strong></td><td>100% 本機 GPU / NPU / CPU 執行</td><td>無，全程 0 外網封包</td><td>無</td></tr>
+              <tr><td><strong>雲端 BYOK 語音輸入、翻譯與 AI 剪片校稿</strong></td><td>本機直連使用者自選 AI 供應商</td><td>僅當次錄音片段或待校稿文字</td><td>無</td></tr>
+              <tr><td><strong>AI 剪片氣口偵測、波形吸附與 2K/4K MP4 渲染</strong></td><td>100% 本機 FFmpeg / Media3 運算</td><td>無，原始影音不離機</td><td>無</td></tr>
+              <tr><td><strong>Fish Audio BYOK 語音補丁</strong></td><td>僅在使用者主動生成並勾選聲音授權時，直連 <code>api.fish.audio</code></td><td>8–12 秒乾淨參考音與單句目標台詞</td><td>無</td></tr>
+              <tr><td><strong>0-Token 雙語影片跟讀與離線查注音／醫療碼</strong></td><td>查注音與 7.8 萬筆醫療碼 100% 本機離線；免費雙語翻譯直連 Google 翻譯端點</td><td>離線查詢為 0；字幕翻譯僅送待翻字幕文字</td><td>無</td></tr>
+              <tr><td><strong>醫療臨床個資脫敏（<code>PiiRedactor</code>）</strong></td><td>送交任何雲端 AI 前，100% 於本機先行過濾遮罩</td><td>姓名、身分證模 10、病歷號、電話與 Email 於本機先脫敏</td><td>無</td></tr>
+              <tr><td><strong>Google Drive 跨裝置同步</strong></td><td>直連使用者個人隱藏 <code>appDataFolder</code></td><td>詞庫、片語與加密設定偏好（不含其他雲端檔案）</td><td>無</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <!-- Section 7 -->
       <section id="whitelist" class="card policy-text">
         <h2>7. 可自我驗證的外部連線網域白名單 <a class="anchor-link" href="#whitelist">#</a></h2>
@@ -226,6 +249,7 @@
               <tr><td><code>generativelanguage.googleapis.com</code><br>（HTTPS / WSS）</td><td>Google Gemini 語音辨識、潤飾、翻譯、0.3s 即時串流與影片跟讀分析（需使用者自填 Key）。</td></tr>
               <tr><td><code>api.groq.com</code> / <code>api.deepgram.com</code></td><td>高速語音轉錄與雙引擎備援（僅在使用者啟用並填入對應金鑰時連線）。</td></tr>
               <tr><td><code>api.openai.com</code> / <code>api.anthropic.com</code> / <code>api.deepseek.com</code></td><td>桌面與 Android 選用之其他雲端 AI 模型供應商（僅在使用者主動切換並填入自有金鑰時連線）。</td></tr>
+              <tr><td><code>api.fish.audio</code></td><td>Windows AI 剪片選用之 BYOK 語音補丁端點（僅在使用者主動填入金鑰、勾選聲音授權並點擊生成補音時直連）。</td></tr>
               <tr><td><code>www.googleapis.com</code> / <code>oauth2.googleapis.com</code> / <code>accounts.google.com</code></td><td>僅在您主動登入個人 Google 帳號同步 <code>appDataFolder</code> 時連線。</td></tr>
               <tr><td><code>hapsing.ithuan.tw</code></td><td>僅在您點擊朗讀「台語媠聲」時播放台語合成語音。</td></tr>
               <tr><td><code>api.github.com</code> / <code>raw.githubusercontent.com</code> / <code>github.com</code></td><td>檢查公開版本清單 <code>version.json</code> 與下載經過 Ed25519 / SHA-256 驗證之更新檔。</td></tr>

@@ -333,13 +333,13 @@
 
   // --- 5. Sandbox 2: Click-to-Cut AI Rough-Cut Demo (with Undo) ---
   const CUT_SEGMENTS = [
-    { id: 'c0', text: '大家好，今天要分享一個超實用的剪片技巧，', ng: false, sec: 3.8, bars: [18, 30, 24, 38, 28, 32, 20] },
-    { id: 'c1', text: '呃…就是說', ng: true, sec: 1.6, bars: [12, 16, 10, 14] },
-    { id: 'c2', text: '以前剪一支三分鐘的口播影片至少要花一小時，', ng: false, sec: 4.1, bars: [24, 40, 34, 44, 30, 26, 36, 22] },
-    { id: 'c3', text: '那個那個', ng: true, sec: 1.2, bars: [14, 18, 12] },
-    { id: 'c4', text: '現在用 Typeless TW 只要像改 Word 一樣', ng: false, sec: 3.4, bars: [22, 34, 42, 38, 28, 32] },
-    { id: 'c5', text: '欸不對重來', ng: true, sec: 1.5, bars: [20, 14, 24, 10] },
-    { id: 'c6', text: '點掉多餘口吃，畫面跟字幕就會自動吸附對齊，直接輸出 9:16 成品！', ng: false, sec: 4.5, bars: [26, 36, 46, 38, 32, 40, 28, 20] },
+    { id: 'c0', text: '大家好，今天要分享一個超實用的剪片技巧，', ng: false, sec: 3.6, bars: [18, 30, 24, 38, 28, 32, 20] },
+    { id: 'c1', text: '呃…就是說', ng: true, sec: 1.1, bars: [12, 16, 10, 14] },
+    { id: 'c2', text: '以前剪一支三分鐘的口播影片至少要花一小時，', ng: false, sec: 4.0, bars: [24, 40, 34, 44, 30, 26, 36, 22] },
+    { id: 'c3', text: '那個那個', ng: true, sec: 0.8, bars: [14, 18, 12] },
+    { id: 'c4', text: '現在用 Typeless TW 只要像改 Word 一樣', ng: false, sec: 3.2, bars: [22, 34, 42, 38, 28, 32] },
+    { id: 'c5', text: '欸不對重來', ng: true, sec: 1.1, bars: [20, 14, 24, 10] },
+    { id: 'c6', text: '點掉多餘口吃，畫面跟字幕就會自動吸附對齊，直接輸出 9:16 成品！', ng: false, sec: 5.8, bars: [26, 36, 46, 38, 32, 40, 28, 20] },
   ];
   const removedCutIds = new Set();
 
