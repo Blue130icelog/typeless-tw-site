@@ -1,28 +1,28 @@
 {
-  "updated_at": "2026-12-22T15:42:48+08:00",
+  "updated_at": "2026-12-22T18:19:46+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.45.1",
-    "notes": "1. AI 剪片「轉字幕」初始即採用離線標準自然斷句：移除雲端自由換行覆蓋，補強中文句尾懸掛虛詞與孤兒短句平衡，並讓無 words 的 Whisper 分段同樣走標準詞級斷句。\n2. AI 剪片播放器即時預覽與匯出切點分離：未刪除句子之自然換氣停頓於即時預覽平滑連播，根除 H.264 頻繁跳切加速感與聲音斷續；單句點播加入尋軌落地判定、30ms 停止監控與 WASAPI 尾音緩衝補償，確保完整播放不截斷。\n3. 修復繁體中文 Windows cp950 子程序 _readerthread UnicodeDecodeError：補齊全專案 UTF-8 編碼與雙 PyInstaller .spec PEP 540 X utf8 模式、診斷報告新增發生版本標示，並建立永久 AST 守門員。",
+    "version": "2.46.0",
+    "notes": "• 雲端長語音防回空 7 項根因修復：靜音裁切升級 P5 底噪與長語音防過裁安全網、局部清洗 [[NO_SPEECH]] 不再誤刪整篇口述、音訊請求附帶安全過濾自適應與非隱私診斷\n• Gemini 壓縮門檻提升至 30 秒且遇 HTTP 400/415/422 或回空自動無損 WAV 重試；超 50 秒改採 45 秒換氣氣口分段並補齊 Transcribe 1 熔斷器\n• 確認含人聲音檔遇雲端回空自動接軌備援雲端與本機離線救援，並保留一鍵重試緩衝\n• AI 剪片工作室 v3.5：升級雙向三欄比例佈局、活文本 NG 摺疊與剪接巡覽、即時屬性 Inspector、時間軸雙邊拖曳與語音剪輯指令官\n• 新增雙平台長語音防回空發版前永久自我審查守衛（574 項測試全數通過）",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.45.1/TypelessTW_Setup_v2.45.1.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.45.1/TypelessTW.exe",
-    "installer_sha256": "88a567fe364e7c67badf0bab6655f03d3315baa44df512969c2125be8ee25a6e"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.46.0/TypelessTW_Setup_v2.46.0.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.46.0/TypelessTW.exe",
+    "installer_sha256": "bc6fe24463b30a89e36ca1ddde760c4421a9a809057111abc78823b02758cb63"
   },
   "android": {
-    "version": "1.56.0",
-    "notes": "Android v1.56.0 (versionCode 464)：新增第 5 張 Ed25519 簽章常青影音生產型錄控制器（MediaProductionCatalogController），支援 AI 粗剪防誤殺詞表、信心門檻與 9:16 社群安全區比例 OTA 同步，並於系統健檢中心新增 5 大常青型錄狀態與手動檢查更新。",
+    "version": "1.57.0",
+    "notes": "• 雲端長語音防回空 7 項根因修復：靜音裁切升級 P5 底噪與長語音防過裁安全網、局部清洗 [[NO_SPEECH]] 不再誤刪整篇口述、音訊請求附帶安全過濾自適應與非隱私診斷\n• 提高 Gemini 壓縮門檻（Wi-Fi 30 秒／行動網路 15 秒）、ADTS AAC 動態同步硬體輸出取樣率，壓縮失敗或回空立即無損 WAV 救援重試\n• 修復 Gemini Transcribe 1 雙軌潤飾／翻譯／摘要誤呼叫非 Gemini 文字端點之 404 異常，並升級 50 秒氣口自動分段\n• 懸浮球與語音鍵盤遇雲端異常回空（確認含有效人聲）自動切換備援供應商與本機離線救援，回空時保留錄音緩衝並提供一鍵重新送出",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.45.0/TypelessTW_Android_v1.56.0.apk",
-    "apk_size": 39910675,
-    "apk_sha256": "cdcbe513386d65b619ffd78b9e650b5f17d1d9280b222acadfb9ff00ca4816e4"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.46.0/TypelessTW_Android_v1.57.0.apk",
+    "apk_size": 39914075,
+    "apk_sha256": "b623e8968e6498f1775ad813650bbd6d938f859ab9a2f0422563159213e75d87"
   },
-  "signature_ed25519": "4c6550e0e5f6f75d166059a5fde86b279490ea60e2854fbae70362d7fb8f832862a644b2638ffdaf8705ae7c41bf63853eb66798c43cfff50888f1966831340a",
+  "signature_ed25519": "577264da865b4ec63833ded7981dbda74263e25e1b29a691dc9ad4cd68915b41701864cd6a4f1e61f9f3e929301f758f73f91431388b56543e29fab605e8d206",
   "security_envelope": {
-    "manifest_seq": 2026122209,
+    "manifest_seq": 2026122210,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "d5302fee7f5208ff38060aff5c4ed284dab0f805b13c4ee1324f0666fa5e4653e320269b0254b4a08b16bd1102cfe7b24cbd4af7651c93d70c4afcfb8dcfa401"
+    "signature_ed25519": "b5a4cb2d272317e4ed17bedc96d762c5c9f7fa3d225f04a32ac81f2c4756da7a32c7db1fe398f5171667deae5948e1a571025a6cd08759c10ce3399f75ecea0e"
   }
 }
