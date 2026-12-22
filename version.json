@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T01:06:01+08:00",
+  "updated_at": "2026-12-23T06:37:59+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,18 +11,18 @@
     "installer_sha256": "d64f10ecec3012c305c3d131201b183e99f602f932d84eadd4186088280c0c2c"
   },
   "android": {
-    "version": "1.58.0",
-    "notes": "• Android AI 剪片全面對齊 Windows v3.5 旗艦工作室並升級 V3 行動極致版介面：零殼中殼全螢幕劇院舞台、9:16 豎屏左右並排智慧儀表盤、底部三階段大拇指 Dock 與零捲動四分頁精密刻度尺工具盤\n• 新增三層混合 AI 校稿（離線毫秒快掃＋講稿 Diff＋LLM 深度校稿）、90 秒極速審剪巡航（12ms 三角交叉淡化無縫預聽）、單焦點柔和局部放大、6 套重點強調字卡與 60fps 畫布直拖磁吸\n• 新增非破壞式 A2 語音補丁（親聲直錄 WSOLA 保調變速＋BYOK Fish Audio／OpenAI 合成）、0-Token 語音指揮棒、跨裝置 Google 雲端接力與課程講義 Markdown 匯出\n• 全面強化母帶音訊與長片硬體輸出：BS.1770-4 -14 LUFS 響度標準化、BGM 配樂自動閃避、長片無損分批拼接、MP4 covr 串流封面內嵌、前景服務防殺保護與 PCM16 波形解碼修復",
+    "version": "1.58.1",
+    "notes": "• 緊急修復 v1.58.0 進入 AI 剪片首幀預覽時觸發無限遞迴導致 StackOverflowError 閃退（CR-53B0DBE5）\n• 新增舞台刷新與首幀掛載雙重防重入保護鎖，並優化粗剪清單點擊時略過非作用中包裝面板與 LUT 橫列重建，操作更流暢",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.58.0/TypelessTW_Android_v1.58.0.apk",
-    "apk_size": 40072067,
-    "apk_sha256": "4028a5881120331e831f210a8bf2f2b6277333e0aa4944774f6522cc260aaf56"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.58.1/TypelessTW_Android_v1.58.1.apk",
+    "apk_size": 40071931,
+    "apk_sha256": "6dd2f7da1344f725e80abf4cde25c092de669241d77d7eca43c171991f4bd472"
   },
-  "signature_ed25519": "d0e3086dc809c6a3dcde2abd85805e5d6d0f1b8adeeec1cae5a7bbb203aa8316698ef5a1fd80102cbf4aadce48e1527ec7f0a9d347c27b70210c8bb0ffa4800f",
+  "signature_ed25519": "2c0167fdffc35ccd13d81fb694aaec9514930fe29547d6605ab14a769a1e27260767e273c0f0b9efcf1262f06a9ff5fb17750563d5df91a72f57a73acf94da0e",
   "security_envelope": {
-    "manifest_seq": 2026122301,
+    "manifest_seq": 2026122302,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "566a5b3db3a10241494c3893fb5e7d358f4bab9003ec7fb55300972207224309d362bb0ecc896935f28a1d8e9e36d9bb65199348d69a40bd8863270d6ec8d801"
+    "signature_ed25519": "7f50ffdc8c5bdeaa2f47dce7a3273cc576507a61e8ab0964585458e29c23d513a690a2db0d34b072845cf0d69bb7f4758e327cb3c38aed608ddcc85173c53f06"
   }
 }
