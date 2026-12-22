@@ -90,6 +90,7 @@ def _verify_ed25519_manifest(vj: dict, errors: list[str]) -> None:
     if str(win_root) not in sys.path:
         sys.path.insert(0, str(win_root))
     try:
+        from src.media_catalog_service import verify_media_catalog_signature
         from src.medical_catalog_service import verify_medical_catalog_signature
         from src.model_catalog_service import verify_models_catalog_signature
         from src.offline_catalog_service import verify_offline_catalog_signature
@@ -100,6 +101,7 @@ def _verify_ed25519_manifest(vj: dict, errors: list[str]) -> None:
             ("offline_models_catalog.json", verify_offline_catalog_signature),
             ("runtime_endpoints_catalog.json", verify_runtime_endpoints_signature),
             ("medical_coding_catalog.json", verify_medical_catalog_signature),
+            ("media_production_catalog.json", verify_media_catalog_signature),
         ):
             p = SITE_DIR / "data" / fn
             if p.is_file():

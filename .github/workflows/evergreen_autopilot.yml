@@ -59,6 +59,17 @@ jobs:
             echo "No catalog changes needed."
           fi
 
+      - name: Auto-close resolved Evergreen Alert issues
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TITLE="[Evergreen Alert] Automated catalog probe failed"
+          EXISTING=$(gh issue list --state open --search "$TITLE" --json number --jq '.[].number')
+          for NUM in $EXISTING; do
+            gh issue close "$NUM" --comment "Auto-closed: Evergreen Autopilot probe & signature verification returned green."
+          done
+
       - name: Open or comment Evergreen Alert issue on failure
         if: failure()
         env:

@@ -388,6 +388,127 @@ def _days_since_last_data_update(doc: dict[str, Any]) -> float:
         return 999.0
 
 
+def _clean_pair_str(arr: Any) -> str:
+    if not isinstance(arr, list):
+        return ""
+    parts: list[str] = []
+    for item in arr:
+        if isinstance(item, (list, tuple)) and len(item) >= 2:
+            parts.append(f"{str(item[0] or '').strip()}=>{str(item[1] or '').strip()}")
+    return ";".join(parts)
+
+
+def build_media_production_payload(doc: dict[str, Any]) -> bytes:
+    """與 Windows media_catalog_service.py / Android MediaProductionCatalogController.kt 逐位元組一致。"""
+    vp = doc.get("voice_patch_tts") if isinstance(doc.get("voice_patch_tts"), dict) else {}
+    rc = doc.get("rough_cut_rules") if isinstance(doc.get("rough_cut_rules"), dict) else {}
+    pr = doc.get("proofread_rules") if isinstance(doc.get("proofread_rules"), dict) else {}
+    sp = doc.get("social_profiles") if isinstance(doc.get("social_profiles"), dict) else {}
+    pf = doc.get("preflight_thresholds") if isinstance(doc.get("preflight_thresholds"), dict) else {}
+    lines = [
+        "typeless-tw-media-catalog-v1",
+        f"schema_version={int(doc.get('schema_version') or 0)}",
+        f"catalog_seq={int(doc.get('catalog_seq') or 0)}",
+        (
+            f"vp.meta={str(vp.get('active_profile') or '').strip()}|"
+            f"{str(vp.get('status_notice_tw') or '').strip()}|"
+            f"{int(vp.get('silence_trim_db') or -42)}|"
+            f"{float(vp.get('min_speed') or 0.75):.2f}|"
+            f"{float(vp.get('max_speed') or 1.50):.2f}|"
+            f"{float(vp.get('warn_speed') or 1.35):.2f}|"
+            f"{int(vp.get('timeout_sec') or 45)}"
+        ),
+    ]
+    profs = vp.get("profiles") if isinstance(vp.get("profiles"), dict) else {}
+    for pid in sorted(profs):
+        info = profs[pid] if isinstance(profs[pid], dict) else {}
+        fbs = ",".join(str(x).strip() for x in (info.get("fallback_endpoints") or []))
+        models = ",".join(str(x).strip() for x in (info.get("available_models") or []))
+        lines.append(
+            f"vp.profile.{str(pid).strip()}={str(info.get('protocol') or '').strip()}|"
+            f"{str(info.get('endpoint_url') or '').strip()}|{fbs}|"
+            f"{str(info.get('model_header') or '').strip()}|"
+            f"{str(info.get('default_model') or '').strip()}|{models}"
+        )
+    lines.append(f"rc.min_conf={float(rc.get('min_cut_confidence') or 0.78):.2f}")
+    lines.append("rc.fillers=" + "|".join(str(x).strip() for x in (rc.get("pure_filler_tokens") or [])))
+    lines.append("rc.self_corr=" + "|".join(str(x).strip() for x in (rc.get("self_correction_phrases") or [])))
+    lines.append("pr.rep_zh=" + "|".join(str(x).strip() for x in (pr.get("repeat_tokens_zh") or [])))
+    lines.append("pr.rep_en=" + "|".join(str(x).strip() for x in (pr.get("repeat_tokens_en") or [])))
+    lines.append("pr.typos=" + _clean_pair_str(pr.get("universal_tw_typos")))
+    packs = pr.get("domain_packs") if isinstance(pr.get("domain_packs"), dict) else {}
+    for pk in sorted(packs):
+        lines.append(f"pr.pack.{str(pk).strip()}=" + _clean_pair_str(packs[pk]))
+    for sid in sorted(sp):
+        sinfo = sp[sid] if isinstance(sp[sid], dict) else {}
+        lines.append(
+            f"sp.{str(sid).strip()}={int(sinfo.get('safe_bottom_pct') or 71)}|"
+            f"{int(sinfo.get('safe_side_margin_pct') or 11)}|"
+            f"{int(sinfo.get('max_chars_per_line') or 14)}|"
+            f"{float(sinfo.get('target_lufs') or -14.0):.1f}"
+        )
+    lines.append(
+        f"pf.thresholds={float(pf.get('micro_segment_min_sec') or 0.22):.2f}|"
+        f"{int(pf.get('overlong_extra_chars_tolerance') or 2)}|"
+        f"{float(pf.get('voice_patch_warn_speed') or 1.35):.2f}"
+    )
+    return "\n".join(lines).encode("utf-8")
+
+
+_MEDIA_PROTECTED_SENTENCES = (
+    "第一個重點是睡眠",
+    "第二個重點是飲食",
+    "今天我們來介紹子宮頸癌篩檢",
+)
+_ALLOWED_VP_PREFIXES = ("https://api.fish.audio/", "https://api.openai.com/")
+
+
+def verify_media_golden_corpus_gate(doc: dict[str, Any], alerts: list[str]) -> bool:
+    """Fail-Closed 黃金語料閘門：確認贅詞清單不會誤殺正常教學／醫療例句，且端點皆在 HTTPS 官方白名單。"""
+    vp = doc.get("voice_patch_tts") if isinstance(doc.get("voice_patch_tts"), dict) else {}
+    profs = vp.get("profiles") if isinstance(vp.get("profiles"), dict) else {}
+    for pid, info in profs.items():
+        if not isinstance(info, dict):
+            alerts.append(f"[Bot 5] 影音型錄 profile 格式無效：{pid}，已阻斷更新。")
+            return False
+        ep = str(info.get("endpoint_url") or "")
+        if not any(ep.startswith(pref) for pref in _ALLOWED_VP_PREFIXES):
+            alerts.append(f"[Bot 5] 非法語音補丁端點 {ep}，已阻斷更新。")
+            return False
+    rc = doc.get("rough_cut_rules") if isinstance(doc.get("rough_cut_rules"), dict) else {}
+    fillers = {str(x).strip().lower() for x in (rc.get("pure_filler_tokens") or []) if str(x).strip()}
+    for sent in _MEDIA_PROTECTED_SENTENCES:
+        if sent.lower() in fillers:
+            alerts.append(f"[Bot 5] 黃金語料誤殺保護失敗：{sent} 不可列為純贅詞，已阻斷更新。")
+            return False
+    return True
+
+
+def bot_media_production(doc: dict[str, Any], alerts: list[str]) -> bool:
+    """Bot 5：零金鑰探測 Fish Audio TTS 端點存活性並驗證黃金語料閘門。"""
+    if not verify_media_golden_corpus_gate(doc, alerts):
+        return False
+    vp = doc.get("voice_patch_tts") if isinstance(doc.get("voice_patch_tts"), dict) else {}
+    fish = ((vp.get("profiles") or {}).get("fish_audio") or {}) if isinstance(vp.get("profiles"), dict) else {}
+    ep = str(fish.get("endpoint_url") or "https://api.fish.audio/v1/tts").strip()
+    if not ep.startswith("https://api.fish.audio/"):
+        return False
+    try:
+        resp = requests.post(ep, json={"text": "ping"}, timeout=8)
+        if resp.status_code in (404, 410):
+            new_notice = "偵測到 Fish Audio 預設端點異動，建議於系統健檢確認型錄更新。"
+            if str(vp.get("status_notice_tw") or "") != new_notice:
+                vp["status_notice_tw"] = new_notice
+                alerts.append(f"[Bot 5] Fish Audio 端點回傳 HTTP {resp.status_code}")
+                return True
+        elif resp.status_code in (200, 400, 401, 402, 403, 422) and vp.get("status_notice_tw"):
+            vp["status_notice_tw"] = ""
+            return True
+    except Exception as exc:
+        alerts.append(f"[Bot 5] Fish Audio 零金鑰路由探測略過：{exc}")
+    return False
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
@@ -404,6 +525,7 @@ def main() -> int:
         ("offline_models_catalog.json", build_offline_payload, lambda _d, _a: False),
         ("runtime_endpoints_catalog.json", build_runtime_endpoints_payload, bot_runtime_endpoints),
         ("medical_coding_catalog.json", build_medical_payload, bot_medical_guard),
+        ("media_production_catalog.json", build_media_production_payload, bot_media_production),
     ]
 
     updated_files: list[str] = []
@@ -414,7 +536,7 @@ def main() -> int:
             continue
         doc = json.loads(path.read_text(encoding="utf-8"))
         changed = bool(bot_fn(doc, alerts))
-        heartbeat = fname == "runtime_endpoints_catalog.json" and _days_since_last_data_update(doc) >= args.heartbeat_if_idle_days
+        heartbeat = fname in ("runtime_endpoints_catalog.json", "media_production_catalog.json") and _days_since_last_data_update(doc) >= args.heartbeat_if_idle_days
         if changed or heartbeat:
             doc["catalog_seq"] = next_catalog_seq(int(doc.get("catalog_seq") or 0))
             doc["updated_at"] = datetime.now(TZ_TW).isoformat(timespec="seconds")
