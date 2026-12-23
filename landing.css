@@ -228,12 +228,23 @@ code {
 
 .os-hint {
   font-size: 12.5px; color: var(--muted); margin-bottom: 22px;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
+  display: block; text-align: center; line-height: 1.7;
 }
+.os-hint strong { color: var(--text-soft); }
 .os-hint button {
   background: none; border: none; color: var(--accent); font-weight: 700;
-  cursor: pointer; padding: 0; font-size: 12.5px; text-decoration: underline;
+  cursor: pointer; padding: 0 0 0 2px; font-size: 12.5px; text-decoration: underline;
 }
+
+/* Hero 一句話隱私承諾 */
+.privacy-promise {
+  max-width: 640px; margin: -8px auto 22px; padding: 10px 16px;
+  font-size: 13.5px; line-height: 1.6; color: var(--text-soft); text-align: center;
+  background: var(--ok-soft); border-radius: 14px;
+}
+.privacy-promise strong { color: var(--ok); }
+.faq-item .sp-list { margin: 12px 0 4px; }
+.faq-item .sp-list li { font-size: 13.5px; }
 
 /* Persona Quick Nav */
 .persona-bar {
@@ -571,6 +582,22 @@ code {
 .tag-yes { color: var(--ok); font-weight: 800; }
 .tag-no { color: var(--muted); }
 
+/* 手機版：比較表改為逐項卡片，Typeless TW 欄位不再被擠出畫面 */
+@media (max-width: 640px) {
+  .table-wrap { overflow-x: visible; }
+  .cmp-table { min-width: 0; font-size: 13.5px; }
+  .cmp-table thead { display: none; }
+  .cmp-table, .cmp-table tbody, .cmp-table tr, .cmp-table td { display: block; width: 100%; }
+  .cmp-table tr { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+  .cmp-table tr:last-child { border-bottom: none; }
+  .cmp-table td { padding: 3px 0; border-bottom: none; }
+  .cmp-table td:first-child { font-size: 14.5px; margin-bottom: 6px; }
+  .cmp-table td:nth-child(2)::before { content: "系統內建語音輸入："; color: var(--muted); font-weight: 600; }
+  .cmp-table td:nth-child(3)::before { content: "國外付費語音工具："; color: var(--muted); font-weight: 600; }
+  .cmp-table td.hl { margin-top: 8px; padding: 9px 12px; border-radius: 10px; }
+  .cmp-table td.hl::before { content: "Typeless TW："; display: block; font-size: 12px; color: var(--accent); font-weight: 800; margin-bottom: 2px; }
+}
+
 /* Platforms 3-Column */
 .plat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .plat-card {
@@ -692,6 +719,15 @@ code {
   .sb-dual, .bento-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
+  .kpi-strip { gap: 10px; }
+  .kpi-item { padding: 13px 12px; }
+  .kpi-val { font-size: 15.5px; flex-wrap: wrap; gap: 3px; }
+  .kpi-lbl { font-size: 12px; }
+  .release-banner { padding: 12px 14px; }
+  #liveReleaseNote {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
+  }
+  .privacy-promise { margin-top: -6px; font-size: 13px; text-align: left; }
   .wrap { padding: 18px 14px 96px; }
   .hero { padding: 26px 18px 22px; }
   .sandbox-shell, .spotlight { padding: 18px; }

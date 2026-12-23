@@ -63,13 +63,13 @@
     const secondary = document.getElementById('idxWebCta');
 
     if (os === 'ios' || os === 'macos') {
-      if (hint) hint.innerHTML = '已偵測為 Apple 裝置：免安裝即可直接使用 <strong>Web v3.0 PWA</strong>（含置頂靈動島與提詞機）';
+      if (hint) hint.innerHTML = '已偵測為 Apple 裝置：免安裝即可直接使用 <strong>Web v3.2 PWA</strong>（含置頂靈動島與提詞機）';
       if (secondary) {
         secondary.classList.remove('btn-sec'); secondary.classList.add('btn-primary');
-        secondary.textContent = os === 'ios' ? '立即開啟 iPhone 網頁版（Web v3.0）' : '立即開啟 Mac 網頁版（Web v3.0）';
+        secondary.textContent = os === 'ios' ? '立即開啟 iPhone 網頁版（Web v3.2）' : '立即開啟 Mac 網頁版（Web v3.2）';
       }
       if (primary) { primary.classList.remove('btn-primary'); primary.classList.add('btn-sec'); }
-      if (mobTitle) mobTitle.textContent = 'Typeless TW Web v3.0';
+      if (mobTitle) mobTitle.textContent = 'Typeless TW Web v3.2';
       if (mobSub) mobSub.textContent = 'iPhone / Mac 免安裝即用';
       if (mobBtn) { mobBtn.href = './app.html'; mobBtn.textContent = '開啟網頁版'; }
     } else if (os === 'android') {
@@ -86,8 +86,8 @@
 
   // --- 3. Live version.json Sync (Evergreen Architecture) ---
   function loadLiveVersion() {
-    const fallbackWin = '2.43.4';
-    const fallbackAnd = '1.54.11';
+    const fallbackWin = '2.47.1';
+    const fallbackAnd = '1.58.1';
     applySmartOsCta(fallbackWin, fallbackAnd);
 
     fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
@@ -109,14 +109,17 @@
           const liveVer = document.getElementById('liveVersionSummary');
           if (liveVer) {
             const dateStr = d.updated_at ? String(d.updated_at).slice(0, 10) : '';
-            liveVer.textContent = '最新發布 Win v' + wv + ' ・ Android v' + av + (dateStr ? '（' + dateStr + ' 更新）' : '') + ' ・ Ed25519 已簽章';
+            liveVer.textContent = '最新發布 Win v' + wv + ' ・ Android v' + av + (dateStr ? '（' + dateStr + ' 更新）' : '') + ' ・ 官方簽章已驗證';
           }
           const noteLabel = document.getElementById('liveReleaseLabel');
           if (noteLabel) noteLabel.textContent = '最新動態（Win v' + wv + ' / Android v' + av + '）：';
           const noteEl = document.getElementById('liveReleaseNote');
           if (noteEl) {
             const firstLine = function (s) {
-              return String(s || '').split(/\r?\n/)[0].replace(/^[•\-\s]+/, '').trim();
+              const line = String(s || '').split(/\r?\n/)[0].replace(/^[•\-\s]+/, '').trim();
+              // 只取第一句並限制長度，避免手機首屏出現一大段技術說明；完整內容請見下載中心更新日誌
+              const sentence = line.split(/[；。;]/)[0].trim();
+              return sentence.length > 48 ? sentence.slice(0, 47) + '…' : sentence;
             };
             const winNote = firstLine(d.windows.notes);
             const andNote = firstLine(d.android.notes);

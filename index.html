@@ -4,25 +4,25 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://github.com https://objects.githubusercontent.com https://raw.githubusercontent.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Typeless TW — 說出口，就是成品｜台灣繁體中文 AI 語音輸入、25 語口譯、影片跟讀與剪片工作台</title>
-  <meta name="description" content="專為台灣繁體中文與 25 語系打造的零月費跨平台 AI 語音工作台（Windows 11 / Android / Mac & iPhone Web v3.2）：繁體組字與純字形簡體自由輸出、Design System v5 四大場景工作台、台語媠聲與雙向口譯、0-Token 雙語影片跟讀、文字改稿 AI 剪片、醫療 ICD-10 防核刪、六合一對稱鍵盤與 2D 游標觸控板、手機無線 AI 麥克風區網直連，以及雙平台顯卡與高通 NPU 硬體加速純離線全管線。">
+  <title>Typeless TW — 說出口，就是成品｜台灣繁體中文 AI 語音輸入、口譯、影片跟讀與剪片</title>
+  <meta name="description" content="專為台灣繁體中文打造的零月費 AI 語音工具（Windows、Android、Mac 與 iPhone 網頁版）：開口就能打字、潤稿與翻譯，支援台語與 25 種語言口譯、免費雙語影片跟讀、像改文章一樣剪片，以及醫療診斷碼提示。錄音與金鑰加密存在自己的裝置，也能完全離線使用。">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_TW">
-  <meta property="og:title" content="Typeless TW — 說出口，就是成品｜跨平台 AI 語音輸入、口譯、跟讀與剪片">
-  <meta property="og:description" content="零月費訂閱、零第三方中繼伺服器。整合 Windows 11、Android 原生六合一鍵盤與 Mac/iPhone Web v3.2，支援繁體組字純字形簡體輸出、跨裝置區網秒同步、Design System v5 四大場景工作台、手機無線 AI 麥克風與 GPU/NPU 硬體加速純離線全管線。">
+  <meta property="og:title" content="Typeless TW — 說出口，就是成品｜台灣繁體中文 AI 語音輸入、口譯、跟讀與剪片">
+  <meta property="og:description" content="零月費、無廣告、沒有開發者伺服器經手。Windows 與 Android 原生版加上 Mac、iPhone 免安裝網頁版，開口打字、翻譯、跟讀與剪片一次到位，斷網也能用。">
   <meta property="og:url" content="https://blue130icelog.github.io/typeless-tw-site/">
   <meta property="og:image" content="https://blue130icelog.github.io/typeless-tw-site/assets/og_cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Typeless TW — 台灣繁體中文跨平台 AI 語音生產力工作台">
-  <meta name="twitter:description" content="繁體組字純字形繁簡輸出、四大場景工作台、六合一鍵盤與 2D 游標觸控板、25 語與台語口譯、0-Token 影片跟讀、刪字剪片及 GPU/NPU 純離線加速。">
+  <meta name="twitter:description" content="開口就能打字、翻譯與剪片：台灣繁體、台語與 25 種語言口譯、免費雙語影片跟讀，錄音留在自己的裝置，斷網也能用。">
   <meta name="twitter:image" content="https://blue130icelog.github.io/typeless-tw-site/assets/og_cover.jpg">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="apple-touch-icon" href="./assets/icon-192.png">
   <meta id="metaThemeColor" name="theme-color" content="#ffffff">
   <script>(function(){try{var s=localStorage.getItem('ttw_web_theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content',d?'#111827':'#ffffff');}catch(_){}})();</script>
-  <link rel="stylesheet" href="./landing.css?v=405">
+  <link rel="stylesheet" href="./landing.css?v=406">
 </head>
 <body>
   <header class="topbar">
@@ -38,6 +38,7 @@
         <a href="#compare">優勢對比</a>
         <a href="#platforms">三平台</a>
         <a href="#security">資安隱私</a>
+        <a href="#specs">技術規格</a>
       </nav>
       <div class="top-actions">
         <button id="themeToggleBtn" type="button" class="pill-btn">深色模式</button>
@@ -51,15 +52,15 @@
     <!-- 1. Hero 首屏 -->
     <section id="heroSection" class="hero" aria-label="產品主視覺">
       <div class="hero-top">
-        <button id="liveStatusTrigger" type="button" class="live-pill" title="點擊查看最新 SHA-256 與 Ed25519 數位簽章">
+        <button id="liveStatusTrigger" type="button" class="live-pill" title="點擊查看最新安裝檔的校驗碼與官方數位簽章">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span id="liveVersionSummary">最新發布 Win v2.47.1 ・ Android v1.58.1 ・ Web v3.2.0 ・ Ed25519 已簽章</span>
+          <span id="liveVersionSummary">最新發布 Win v2.47.1 ・ Android v1.58.1 ・ Web v3.2.0 ・ 官方簽章已驗證</span>
         </button>
 
         <h1>說出口，<span class="grad-text">就是成品。</span></h1>
         <p class="hero-sub">
-          一個語音核心，打通<strong>日常寫作、25 語與台語口譯、0-Token 影片跟讀、文字改稿剪片與醫療編碼</strong>。
-          全程台灣繁體組字、支援<strong>純字形繁／簡自由輸出與雙端秒同步</strong>，搭載 <strong>Design System v5 四大場景工作台</strong>、Android 六合一對稱鍵盤與 GPU／NPU 純離線硬體加速，資料完全留在您手上。
+          按住說話、放開就是一段通順的台灣繁體文字。同一套工具還能<strong>即時翻譯與口譯、帶您跟著 YouTube 練口說、像改文章一樣剪片</strong>，看診時也能順手提示診斷碼。
+          電腦、手機與瀏覽器都能用，<strong>沒有月費、沒有廣告，斷網也能照常工作</strong>。
         </p>
 
         <div class="cta-row">
@@ -71,6 +72,10 @@
         <div id="osDetectHint" class="os-hint">
           支援 Windows 10/11、Android 8+，以及 Mac / iPhone / 公用電腦免安裝 PWA 網頁版。
         </div>
+
+        <p class="privacy-promise">
+          <strong>資料留在您手上：</strong>錄音與金鑰加密存在自己的裝置，沒有任何開發者伺服器經手；需要時也能完全離線使用。
+        </p>
 
         <div class="persona-bar" aria-label="依身分快速定位">
           <button type="button" class="persona-chip active" data-persona-target="top">全覽模式</button>
@@ -104,26 +109,26 @@
       <div class="kpi-strip" aria-label="核心數據摘要">
         <div class="kpi-item">
           <div class="kpi-val"><span class="em" data-lang-count>25</span> 語系＋台語</div>
-          <div class="kpi-lbl">強制台灣繁體中文用語，內建台語媠聲真人發音與台羅／注音提示</div>
+          <div class="kpi-lbl">說中文、台語或外語，都能轉成台灣慣用的繁體文字</div>
         </div>
         <div class="kpi-item">
           <div class="kpi-val"><span class="em">NT$0</span> 月費訂閱</div>
-          <div class="kpi-lbl">零廣告無綁約；自備免費 Gemini Key、0-Token 跟讀或純離線運作</div>
+          <div class="kpi-lbl">沒有廣告、不用綁約；可用免費金鑰，也能完全離線使用</div>
         </div>
         <div class="kpi-item">
-          <div class="kpi-val"><span class="em">450+</span> 次實戰迭代</div>
-          <div class="kpi-lbl">通過 30+ 道零技術債、HSV 色相白名單與 465+ 項自動化測試把關</div>
+          <div class="kpi-val"><span class="em">450+</span> 次改版</div>
+          <div class="kpi-lbl">每次發布前都通過數百項自動測試，安裝檔皆附官方簽章</div>
         </div>
         <div class="kpi-item">
-          <div class="kpi-val"><span class="em">0</span> 第三方中繼</div>
-          <div class="kpi-lbl">硬體層 DPAPI / Keystore 加密，直連個人 Google Drive 隱藏區</div>
+          <div class="kpi-val"><span class="em">0</span> 第三方伺服器</div>
+          <div class="kpi-lbl">同步只經過您自己的 Google 雲端硬碟，別人看不到您的內容</div>
         </div>
       </div>
 
       <div class="release-banner" aria-label="最新版本動態">
         <div class="release-banner-text">
           <strong id="liveReleaseLabel">最新動態（Win v2.47.1 / Android v1.58.1）：</strong>
-          <span id="liveReleaseNote">雙平台打通零外網純離線全管線（AI 剪片、SRT 字幕、影片跟讀與雙向口譯），支援 Windows DXGI 顯存偵測 CUDA 12 / Vulkan 顯卡加速、Android 高通 Snapdragon Hexagon NPU / Adreno GPU 與本機 GGUF 常駐潤飾引擎，並上架 Breeze-ASR-25 台灣繁中模型。</span>
+          <span id="liveReleaseNote">在飛機上或沒有網路的地方，也能照常剪片、上字幕、跟讀與口譯；新增台灣繁中專用的離線辨識模型，電腦顯卡與手機晶片都能加速。</span>
         </div>
         <a class="pill-btn" href="./downloads.html">完整更新日誌 →</a>
       </div>
@@ -199,7 +204,7 @@
           <div id="cutTranscript" class="cut-transcript" aria-label="可點擊刪字剪片逐字稿"></div>
           <div id="cutTimeline" class="wave-timeline" aria-label="即時聯動聲波剪輯時間軸"></div>
           <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted);">
-            實際在 Windows / Android 版內建 <strong>20ms VAD 聲學波形自動吸附</strong>、<strong>氣口靈敏度偵測、單句與剪接點前後即時試聽預覽</strong>、單字級時間軸重算、LUT 電影調色預覽與 9:16 社群安全區硬體加速直出 2K/4K MP4，並完整支援零外網純離線剪片與字幕精修。
+            正式版的 Windows 與 Android 剪片工作台還能：自動對準說話的停頓下刀、偵測換氣聲、剪下去前後先試聽、即時預覽調色，並直接輸出不被社群按鈕擋到字幕的直式短片；沒有網路也能剪。
           </p>
         </div>
 
@@ -253,8 +258,8 @@
       <div class="tw-grid">
         <article class="tw-card">
           <div class="tw-num">01 / TW MANDARIN</div>
-          <h3>台灣繁體辨識組字＋純字形繁／簡自由輸出</h3>
-          <p>全程以台灣繁體辨識、潤稿、鎖定詞庫與預測醫療碼，送出瞬間可自由輸出繁體或 OpenCC 純字形簡體且不改台灣慣用詞彙；Windows 右鍵更內建「文字轉簡／繁體」三層智慧互換並跨裝置 &lt; 0.1 秒同步。</p>
+          <h3>台灣繁體用語，需要時一鍵轉簡體</h3>
+          <p>辨識、潤稿與詞庫全程使用台灣慣用詞；要傳給對岸朋友時，可以只把字形轉成簡體、不更改用詞。Windows 右鍵就能互轉，電腦與手機的設定自動同步。</p>
         </article>
         <article class="tw-card">
           <div class="tw-num">02 / TAIGI VOICE</div>
@@ -263,8 +268,8 @@
         </article>
         <article class="tw-card">
           <div class="tw-num">03 / ZHUYIN &amp; BOSHIAMY</div>
-          <h3>六合一純向量滑行鍵盤＋2D 游標觸控板</h3>
-          <p>Android 統一語音／注音／嘸蝦米／ABC／123／符號橫向對稱鍵盤與單一品牌藍紫高對比規範，空白鍵長按支援上下左右全方向移動游標，內嵌分類詞庫氣泡與雙欄四區快捷選單。</p>
+          <h3>語音、注音、嘸蝦米一個鍵盤搞定</h3>
+          <p>Android 鍵盤把語音、注音、嘸蝦米、英文、數字與符號整合在同一個版面；長按空白鍵就能上下左右移動游標，常用詞一點就輸入。</p>
         </article>
         <article class="tw-card">
           <div class="tw-num">04 / NHI &amp; ICD-10</div>
@@ -273,13 +278,13 @@
         </article>
         <article class="tw-card">
           <div class="tw-num">05 / LOCAL PII SHIELD</div>
-          <h3>台灣身分證模 10 檢核本機脫敏</h3>
-          <p>送交雲端 AI 前，純本機自動遮罩姓名、身分證（含官方檢核碼防誤殺）、病歷號、電話與 Email，同時完整保留血壓、劑量與孕週。</p>
+          <h3>送出前先在本機遮住病人個資</h3>
+          <p>交給雲端 AI 之前，會先在您的裝置上遮住姓名、身分證字號、病歷號、電話與 Email，血壓、劑量與孕週等臨床數字則完整保留。</p>
         </article>
         <article class="tw-card">
           <div class="tw-num">06 / UAC &amp; HIS READY</div>
-          <h3>管理員視窗（HIS / ERP）照樣精準貼上</h3>
-          <p>Windows 搭載常駐 FIFO 快捷鍵佇列與 35ms 管理員備援偵測，就算在醫院 HIS 或系統管理員權限視窗內，語音輸入一樣絲滑不漏字。</p>
+          <h3>醫院系統與管理員視窗一樣能貼上</h3>
+          <p>在醫院 HIS、公司 ERP 或需要管理員權限的視窗裡，按下快捷鍵說話一樣能完整輸入，不漏字。</p>
         </article>
       </div>
     </section>
@@ -289,7 +294,7 @@
       <div class="sec-head">
         <div class="sec-kicker">All-in-One Workspace</div>
         <h2 class="sec-title">四大旗艦工作台，整合完整語音與影音流程</h2>
-        <p class="sec-desc">內建 <strong>Design System v5 四大工作台場景模式</strong>（日常辦公／醫療臨床／影音外語／完整工作台），支援免按儲存即時自動套用與一步復原。</p>
+        <p class="sec-desc">依照您的工作選擇「日常辦公」「醫療臨床」「影音外語」或「完整功能」模式，用不到的功能自動收起；設定改完立即生效，不滿意可以一鍵復原。</p>
       </div>
 
       <div class="spotlight-stack">
@@ -307,10 +312,10 @@
             <h3>按住就講、放開即成稿，連改寫都能用說的</h3>
             <p>把打字速度解放到說話的速度。無論是在 LINE、Word、Notion、程式碼編輯器或手機任何 App，都能零延遲輸出自然流暢的成品。</p>
             <ul class="sp-list">
-              <li><strong>雙軌精準體驗</strong>：Android 語音鍵盤「邊講邊直接出字」，懸浮球則於懸浮框即時顯示字幕、說完一次精準貼上。</li>
-              <li><strong>專業快捷鍵與雙模觸發</strong>：支援鍵盤、滑鼠側鍵與 Kensington 軌跡球雙鍵同按和弦，具備「按住說話、按一下切換錄音」兩種觸發方式與不同視窗專屬語氣記憶。</li>
-              <li><strong>手機化身電腦無線 AI 麥克風</strong>：同 Wi-Fi 區網下採 AES-256-GCM 加密直連，支援 <code>TTW1</code> 離線配對碼、電腦熱鍵反向喚醒手機收音並自動貼入電腦游標，亦支援跨裝置剪貼簿接力。</li>
-              <li><strong>講完快修列與 Design System v5 桌面工藝</strong>：內建頂部 4 節點互動語音管線列、60fps 即時試音、右鍵「文字轉簡／繁體」三層智慧轉換、<code>Ctrl+K</code> 指令面板與免按儲存一步復原；Android 語音鍵盤更整合單鍵切換雲端／離線語音與潤飾模型。</li>
+              <li><strong>手機邊講邊出字</strong>：Android 語音鍵盤說話的同時就出字；懸浮球則先顯示字幕，說完再一次貼上。</li>
+              <li><strong>用您習慣的按鍵開始</strong>：鍵盤、滑鼠側鍵或軌跡球都能當開關，可選「按住說話」或「按一下開始、再按一下結束」，不同視窗還會記住各自的語氣。</li>
+              <li><strong>手機變成電腦的無線麥克風</strong>：同一個 Wi-Fi 下加密連線，對著手機說話，文字直接出現在電腦游標位置；兩台裝置也能互傳剪貼簿。</li>
+              <li><strong>講完還能快速改稿</strong>：說完後可一鍵改成商務語氣、翻譯或轉簡體；手機鍵盤也能一鍵切換雲端或離線辨識。</li>
             </ul>
           </div>
         </article>
@@ -344,9 +349,9 @@
             <h3>從海外差旅、外籍病患看診到跨國會議，開口就通</h3>
             <p>不只支援英、日、韓、東南亞與歐美等 <span data-lang-count>25</span> 種主力語系，更能透過再潤飾自由指定任意小眾語言，搭配真人語音即時播報。</p>
             <ul class="sp-list">
-              <li><strong>面對面雙向口譯（支援純離線）</strong>：支援任意兩種語言自由互譯與 60fps 阻尼聲波回饋；即使身處機艙或無網路環境，亦可透過本機離線引擎完成雙向口譯。</li>
-              <li><strong>長語音雙軌防漏句與講者分離</strong>：連續長口述與會議音檔自動啟用 Gemini Transcribe 1 長語音防漏句與多位講者自動標記，搭配台語媠聲真人發音與注音／台羅提示。</li>
-              <li><strong>雙語對照自由排序</strong>：支援「中文在前／外語在前」一鍵切換，寄送雙語信件或回覆海外客戶瞬間完成。</li>
+              <li><strong>面對面雙向口譯，斷網也能用</strong>：任意兩種語言互譯，就算在飛機上沒有網路，也能靠手機或電腦本身完成翻譯。</li>
+              <li><strong>長時間會議不漏句，自動分出講者</strong>：長段口述與會議錄音會自動檢查漏句，並標出是哪一位在說話；台語也有真人發音與注音、台羅提示。</li>
+              <li><strong>雙語對照自由排序</strong>：「中文在前」或「外語在前」一鍵切換，寫雙語信件或回覆海外客戶都很快。</li>
             </ul>
           </div>
         </article>
@@ -365,10 +370,10 @@
             <h3>一邊把影片剪成爆款短影音，一邊靠 YouTube 練出母語級口說</h3>
             <p>整合創作者與外語學習者最耗時的兩大影音工作流，全部在雙平台原生順跑。</p>
             <ul class="sp-list">
-              <li><strong>像改 Word 一樣刪字剪片</strong>：語意＋停頓自動斷句、氣口靈敏度偵測、單句區間與剪接點前後即時試聽預覽，句中刪字即自動去除 NG 口吃並以 20ms 波形吸附對齊。</li>
-              <li><strong>電影級直出 2K/4K MP4</strong>：即時 LUT 調色預覽、動態雙語字幕與 9:16 社群安全區保護，不遮擋 TikTok / Reels 介面。</li>
-              <li><strong>0-Token 免費雙語跟讀</strong>：支援 YouTube <code>json3</code> 詞級時間軸與完整語法句重組，預設雙源免費滑動視窗雙語翻譯＋30 天快取。</li>
-              <li><strong>全片詞表鎖定、SRS 閃卡與純離線支援</strong>：單句按需即譯、AI 語法精講、A/B 發音評分與每日 5 分鐘 SRS 複習；AI 剪片、SRT 字幕精修與影片跟讀皆完整支援零外網純離線模式。</li>
+              <li><strong>像改 Word 一樣刪字剪片</strong>：自動分句並找出卡詞、重複與換氣聲，刪掉文字就是剪掉畫面，剪下去前後都能先試聽，刀口自動對準說話的停頓。</li>
+              <li><strong>直接輸出高畫質短片</strong>：即時預覽調色，雙語字幕自動避開 TikTok、Reels 的按鈕區，最高可輸出 4K。</li>
+              <li><strong>免費雙語跟讀</strong>：貼上 YouTube 連結就能逐字跟讀，字幕自動整理成完整句子並配上中文翻譯，不花任何 AI 額度。</li>
+              <li><strong>單字本、發音評分與離線使用</strong>：單句翻譯、AI 文法解說、發音評分與每天 5 分鐘單字複習；剪片、字幕與跟讀在沒有網路時也能使用。</li>
             </ul>
           </div>
         </article>
@@ -379,18 +384,18 @@
             <div class="media-frame" role="button" tabindex="0" aria-label="放大檢視醫療隱私盾牌與雲端離線雙引擎架構視覺">
               <img class="theme-img img-light" src="./assets/feat_privacy_engine_light.webp?v=403" alt="藍寶石安全盾牌、毛玻璃個資脫敏濾鏡與本機離線／雲端多 AI 核心架構淺色視覺" width="1440" height="810" loading="lazy">
               <img class="theme-img img-dark" src="./assets/feat_privacy_engine.webp?v=400" alt="藍寶石安全盾牌、毛玻璃個資脫敏濾鏡與本機離線／雲端多 AI 核心架構深色視覺" width="1440" height="810" loading="lazy">
-              <span class="media-badge">台灣個資 PII 本機脫敏 × 常青多引擎與雙端 GPU/NPU 純離線</span>
+              <span class="media-badge">本機遮住個資 × 雲端與離線雙引擎</span>
             </div>
           </div>
           <div class="sp-copy">
-            <span class="sp-tag">04 / 醫療臨床編碼 × 常青模型架構與 GPU/NPU 純離線加速</span>
+            <span class="sp-tag">04 / 醫療臨床編碼 × 不綁定單一 AI × 完全離線</span>
             <h3>從診間病歷到斷網高鐵，效能與隱私從不妥協</h3>
-            <p>不被任何單一 AI 廠商綁架——可自由搭配五大雲端頂級模型，或一鍵切換純本機硬體加速離線引擎，就算完全斷網也能流暢工作。</p>
+            <p>不被任何單一 AI 廠商綁住——可自由選擇五家主流雲端 AI，也可以一鍵切換成完全在本機運作的離線模式，就算完全斷網也能流暢工作。</p>
             <ul class="sp-list">
-              <li><strong>臨床 ICD-10 與健保防核刪</strong>：語音／剪貼簿雙模預測診斷碼與健保支付碼，主動提醒 Z3A 妊娠週數與 Excludes1 互斥。</li>
-              <li><strong>新一代台灣繁中純離線與四層智慧標點</strong>：雙平台一鍵下載聯發科 <strong>Breeze-ASR-25</strong>、<strong>Breeze 2 (3B)</strong>、<strong>Qwen3.5 (0.8B–4B)</strong>、<strong>FireRedASR2-CTC</strong>、<strong>Qwen3-ASR</strong> 與 <strong>SenseVoice</strong>；內建離線聲學停頓氣口分段、4 層台灣繁中智慧標點補齊與三層防提示詞外洩守門，同 Wi-Fi 可區網加密秒傳共享模型。</li>
-              <li><strong>顯卡與高通 NPU 常駐硬體加速</strong>：Windows 內建 DXGI 顯存探測與 <strong>CUDA 12 / OpenBLAS / Vulkan 顯卡防爆顯存加速</strong>；Android 深度支援 <strong>高通 Snapdragon（Hexagon NPU / Adreno GPU / 效能大核調度，並內建非高通機種 OpenCL 保底相容）</strong>；雙端皆採 <code>llama-server</code> 懶啟動常駐守護引擎，連續口述 0.3～0.5 秒極速潤飾、閒置 5 分鐘自動卸載釋放全部記憶體。</li>
-              <li><strong>永不過時常青模型架構</strong>：整合 Google Gemini、OpenAI、Claude、DeepSeek 與 Groq 自動備援；線上與離線模型皆透過 <strong>Ed25519 數位簽章型錄</strong> OTA 靜默更新與退役自動接替，新模型問世免重裝主程式。</li>
+              <li><strong>診斷碼與健保碼提示</strong>：口述或複製病歷就能建議 ICD-10 診斷碼與健保支付碼，並主動提醒孕週與互斥碼等容易被核刪的項目。</li>
+              <li><strong>台灣繁中離線辨識，自動補標點</strong>：可一鍵下載台灣繁中專用的離線語音與潤稿模型，沒有網路也會自動斷句、補上標點；同一個 Wi-Fi 下的其他裝置可直接互傳模型，不必重新下載。</li>
+              <li><strong>電腦顯卡、手機晶片都能加速</strong>：離線潤稿會自動使用電腦顯卡或手機 AI 晶片，連續口述約半秒就完成潤稿；閒置 5 分鐘自動釋放記憶體。</li>
+              <li><strong>新模型自動更新，不必重裝</strong>：支援 Google Gemini、OpenAI、Claude、DeepSeek 與 Groq，一家異常時自動換另一家；有新模型或舊模型停用時會自動更新，且每次更新都經過官方簽章驗證。</li>
             </ul>
           </div>
         </article>
@@ -426,7 +431,7 @@
               <td><strong>繁體組字純字形繁／簡輸出＋台語媠聲</strong></td>
               <td class="tag-no">常混簡體或無台語</td>
               <td class="tag-no">以英文為主、常跑非台灣用語</td>
-              <td class="hl"><span class="tag-yes">✓</span> 台灣繁體組字＋OpenCC 純字形繁簡輸出與雙端秒同步</td>
+              <td class="hl"><span class="tag-yes">✓</span> 台灣慣用詞的繁體輸出，需要時一鍵轉簡體，電腦與手機自動同步</td>
             </tr>
             <tr>
               <td><strong>跨平台整合（Win / Android / iOS / Mac）</strong></td>
@@ -441,22 +446,22 @@
               <td class="hl"><span class="tag-yes">✓</span> 內建完整剪片工作台與 SRS 跟讀工作室</td>
             </tr>
             <tr>
-              <td><strong>醫療 ICD-10 防核刪 ＋ 台灣 PII 脫敏</strong></td>
+              <td><strong>醫療診斷碼提示 ＋ 病人個資保護</strong></td>
               <td class="tag-no">無</td>
               <td class="tag-no">無</td>
-              <td class="hl"><span class="tag-yes">✓</span> 本機模 10 檢核脫敏 ＋ 健保碼／Z3A 提醒</td>
+              <td class="hl"><span class="tag-yes">✓</span> 送出前在本機遮住個資 ＋ 診斷碼與健保碼提醒</td>
             </tr>
             <tr>
               <td><strong>純離線模式 &amp; 零第三方中繼伺服器</strong></td>
               <td>僅基礎離線辨識</td>
               <td class="tag-no">需經廠商雲端帳號與中繼</td>
-              <td class="hl"><span class="tag-yes">✓</span> Breeze-ASR-25 + Qwen3.5 / Breeze 2 雙端 GPU/NPU 加速離線 ＋ 直連個人 Google Drive</td>
+              <td class="hl"><span class="tag-yes">✓</span> 台灣繁中離線辨識，電腦與手機都能加速 ＋ 同步只經過您自己的 Google 雲端硬碟</td>
             </tr>
             <tr>
               <td><strong>跨裝置無線麥克風 &amp; 永不過時模型架構</strong></td>
               <td class="tag-no">無</td>
               <td class="tag-no">綁定單一廠商模型</td>
-              <td class="hl"><span class="tag-yes">✓</span> 手機無線 AI 麥克風 ＋ 區網模型秒傳 ＋ Ed25519 簽章常青型錄</td>
+              <td class="hl"><span class="tag-yes">✓</span> 手機當電腦麥克風 ＋ 裝置間互傳模型 ＋ 新模型自動更新</td>
             </tr>
           </tbody>
         </table>
@@ -478,11 +483,11 @@
             <h3>桌面旗艦原生版</h3>
             <p>為重度辦公、診間 HIS 與創作者打造的全能主力。</p>
             <ul class="sp-list">
-              <li>全域鍵盤／滑鼠軌跡球和弦與 UAC 管理員直貼</li>
-              <li>Design System v5 四大場景工作台、4 節點管線列、60fps 即時試音與右鍵文字轉簡／繁體</li>
-              <li>DXGI 顯存偵測 CUDA 12 / Vulkan 加速（4 層離線智慧標點＋三層防提示詞外洩守門）</li>
-              <li>手機無線 AI 麥克風直連、區網模型秒傳與 &lt; 0.1 秒繁簡跨裝置熱同步</li>
-              <li>純離線／雲端雙模 AI 剪片、氣口試聽、影片跟讀與框選查注音</li>
+              <li>在任何視窗按快捷鍵說話，連醫院系統與管理員視窗都能貼上</li>
+              <li>四種使用模式、設定改完立即生效，右鍵就能繁簡互轉</li>
+              <li>有獨立顯卡的電腦，離線潤稿會自動加速</li>
+              <li>手機可當無線麥克風，設定與詞庫跨裝置自動同步</li>
+              <li>剪片、跟讀與查注音，有沒有網路都能用</li>
             </ul>
           </div>
           <div class="plat-foot">
@@ -496,11 +501,11 @@
             <h3>原生語音鍵盤與懸浮球</h3>
             <p>徹底取代系統輸入法，單手就能完成口述、翻譯與跟讀。</p>
             <ul class="sp-list">
-              <li>語音鍵盤邊講邊出字；懸浮球即時字幕、說完精準貼上</li>
-              <li>高通 Snapdragon Hexagon NPU / Adreno GPU 加速本機 GGUF AI 潤飾（含非高通保底）</li>
-              <li>六合一純向量對稱鍵盤、單一品牌藍紫高對比規範與空白鍵 2D 全方向游標觸控板</li>
-              <li>單鍵切換雲端／離線語音與潤飾模型、分類詞庫氣泡與雙欄四區快捷選單</li>
-              <li>一鍵化身電腦無線 AI 麥克風、區網繁簡秒同步、0-Token 跟讀與 AI 剪片</li>
+              <li>語音鍵盤邊講邊出字；懸浮球先顯示字幕、說完再貼上</li>
+              <li>手機 AI 晶片加速離線潤稿，各廠牌手機都能使用</li>
+              <li>語音、注音、嘸蝦米等六種鍵盤整合，長按空白鍵移動游標</li>
+              <li>一鍵切換雲端或離線辨識，常用詞一點就輸入</li>
+              <li>可當電腦無線麥克風，也能跟讀與剪片</li>
             </ul>
           </div>
           <div class="plat-foot">
@@ -515,10 +520,10 @@
             <h3>免安裝 Web v3.2.0 PWA</h3>
             <p>打開瀏覽器即刻開工，加入主畫面宛如原生 App。</p>
             <ul class="sp-list">
-              <li>置頂懸浮靈動島（Document PiP）與純字形繁／簡即時切換</li>
-              <li>六大 AI 供應商常青引擎（Ed25519 簽章 OTA）與 25 語雙向口譯</li>
-              <li>78,839 筆離線 ICD 碼／健保碼（含三層防核刪）與 9.6 萬字查注音</li>
-              <li>0-Token 語音跟讀雲端提詞機、10 分鐘時效離線 QR 閃傳與診間 7 鑰自動上鎖／零殘留抹除</li>
+              <li>小視窗懸浮在其他程式上方，繁簡體隨時切換</li>
+              <li>支援六家 AI 服務與 25 種語言雙向口譯</li>
+              <li>近 8 萬筆診斷碼與健保碼可離線查詢，另有 9.6 萬字查注音</li>
+              <li>提詞機跟著您的聲音捲動，掃碼即可把內容傳到手機；診間公用電腦關閉後不留痕跡</li>
             </ul>
           </div>
           <div class="plat-foot">
@@ -534,33 +539,95 @@
       <div class="sec-head">
         <div class="sec-kicker">Zero-Trust Privacy &amp; Reliability</div>
         <h2 class="sec-title">您的聲音、金鑰與病歷，只屬於您自己</h2>
-        <p class="sec-desc">從加密儲存、網路傳輸到自動更新驗證，每一層都以醫療級與零遺失標準設計。</p>
+        <p class="sec-desc">一句話說明我們的承諾：<strong>錄音與金鑰加密存在自己的裝置，沒有任何開發者伺服器經手；需要時也能完全離線使用。</strong></p>
       </div>
 
       <div class="bento-grid">
         <article class="bento-card">
-          <h3>硬體層加密錄音保險箱（VoiceVault）</h3>
-          <p>Windows 綁定本機登入帳號 DPAPI、Android 採用 Android Keystore AES-256-GCM 加密 API 金鑰與錄音。若系統金鑰庫異常，絕不靜默降級寫入明文磁碟，改以記憶體搶救暫存並在關閉時原地 <code>0x00</code> 歸零。</p>
+          <h3>錄音與金鑰只以加密形式保存</h3>
+          <p>API 金鑰與錄音使用電腦與手機內建的安全晶片加密。就算加密功能暫時異常，也絕不會把未加密的資料寫到硬碟。</p>
           <span class="trust-pill">✓ 零明文落盤保護</span>
         </article>
 
         <article class="bento-card">
-          <h3>直連個人 Google Drive 隱藏空間</h3>
-          <p>詞庫、片語與歷史紀錄直接同步於您自己的 Google Drive 專屬 <code>appDataFolder</code>，完全不經任何第三方中繼伺服器；支援雙向防覆蓋合併與 tombstone 刪除保護。</p>
+          <h3>同步只存在您自己的 Google 雲端硬碟</h3>
+          <p>詞庫、片語與歷史紀錄只存在您 Google 雲端硬碟裡的隱藏專區，不經過任何第三方伺服器；兩台裝置同時修改也不會互相覆蓋。</p>
           <span class="trust-pill">✓ 零第三方中繼伺服器</span>
         </article>
 
         <article class="bento-card">
-          <h3>零遺失保險：7 日滾動加密快照</h3>
-          <p>本機自動滾動保留近期加密設定快照，搭配單筆紀錄誤刪復原、離線黑盒子崩潰診斷與一鍵系統健檢中心，換機或異常重啟都能秒速無痛還原。</p>
+          <h3>誤刪、換機都能還原</h3>
+          <p>自動保留最近 7 天的加密設定備份，單筆紀錄誤刪可以救回；程式異常時也有一鍵健檢幫您找出問題。</p>
           <span class="trust-pill">✓ 防誤刪與自動滾動備份</span>
         </article>
 
         <article class="bento-card">
-          <h3>Ed25519 數位簽章 ＋ SHA-256 強制校驗</h3>
-          <p>所有安裝檔託管於 GitHub Releases 永久直連、無廣告不過期。雙平台 Fail-Closed 安全更新器與線上／離線常青 AI 模型型錄，皆強制驗證 Ed25519 非對稱數位簽章與 SHA-256 雜湊值後才允許套用。</p>
+          <h3>每個安裝檔與更新都經過驗證</h3>
+          <p>安裝檔公開放在 GitHub，沒有廣告也不會失效。程式與 AI 模型更新前，都會先確認官方簽章與校驗碼，對不上就不安裝。</p>
           <span class="trust-pill">✓ 點擊首屏綠燈即可即時查驗</span>
         </article>
+      </div>
+    </section>
+
+    <!-- 7b. 技術規格（給進階使用者與資安稽核，預設折疊） -->
+    <section id="specs" class="sec">
+      <div class="sec-head">
+        <div class="sec-kicker">Technical Specifications</div>
+        <h2 class="sec-title">技術規格與資安細節</h2>
+        <p class="sec-desc">給進階使用者、IT 人員與資安稽核參考，點開各項目即可查看完整規格。</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>資安與加密</summary>
+          <ul class="sp-list">
+            <li>API 金鑰與錄音保險箱（VoiceVault）：Windows 綁定本機登入帳號 DPAPI，Android 採用 Android Keystore AES-256-GCM；金鑰庫異常時改以記憶體暫存，關閉時原地 <code>0x00</code> 歸零，絕不降級寫入明文。</li>
+            <li>雲端同步：直連個人 Google Drive <code>appDataFolder</code>，雙向防覆蓋合併與 tombstone 刪除保護，全程零第三方中繼。</li>
+            <li>個資去識別化：送出前於本機以台灣身分證模 10 官方檢核碼辨識並遮罩，避免誤殺臨床數值。</li>
+            <li>備份與診斷：7 日滾動加密設定快照、單筆紀錄誤刪復原、離線黑盒子崩潰診斷與系統健檢中心。</li>
+          </ul>
+        </details>
+        <details class="faq-item">
+          <summary>更新與數位簽章</summary>
+          <ul class="sp-list">
+            <li>安裝檔託管於 GitHub Releases，下載中心附 SHA-256 校驗碼。</li>
+            <li>雙平台 Fail-Closed 安全更新器與線上／離線常青 AI 模型型錄，皆強制驗證 Ed25519 非對稱數位簽章與 SHA-256 雜湊值後才套用；新模型上線與舊模型退役皆以 OTA 自動接替。</li>
+            <li>發布前經 30+ 道零技術債靜態審查、HSV 色相白名單與數百項自動化測試把關。</li>
+          </ul>
+        </details>
+        <details class="faq-item">
+          <summary>語音辨識與 AI 引擎</summary>
+          <ul class="sp-list">
+            <li>雲端：Google Gemini（含 Gemini Transcribe 1 長語音防漏句與講者分離）、OpenAI、Claude、DeepSeek、Groq 自動備援。</li>
+            <li>離線語音：聯發科 Breeze-ASR-25、FireRedASR2-CTC、Qwen3-ASR、SenseVoice。</li>
+            <li>離線潤飾：Breeze 2 (3B)、Qwen3.5 (0.8B–4B) GGUF，搭配離線聲學停頓分段、4 層台灣繁中智慧標點與三層防提示詞外洩守門。</li>
+            <li>繁簡轉換：OpenCC 純字形轉換，不替換台灣慣用詞彙。</li>
+          </ul>
+        </details>
+        <details class="faq-item">
+          <summary>硬體加速</summary>
+          <ul class="sp-list">
+            <li>Windows：DXGI 顯存探測，CUDA 12 / OpenBLAS / Vulkan 防爆顯存加速。</li>
+            <li>Android：高通 Snapdragon Hexagon NPU / Adreno GPU 與效能大核調度，非高通機種以 OpenCL 保底相容。</li>
+            <li>雙端採 <code>llama-server</code> 懶啟動常駐守護引擎，連續口述 0.3～0.5 秒潤飾，閒置 5 分鐘自動卸載。</li>
+          </ul>
+        </details>
+        <details class="faq-item">
+          <summary>跨裝置連線</summary>
+          <ul class="sp-list">
+            <li>手機無線 AI 麥克風：同 Wi-Fi 區網 AES-256-GCM 加密直連，支援 <code>TTW1</code> 離線配對碼與電腦熱鍵反向喚醒。</li>
+            <li>區網模型加密秒傳、跨裝置剪貼簿接力與 &lt; 0.1 秒繁簡設定同步。</li>
+            <li>網頁版：Document Picture-in-Picture 置頂懸浮靈動島、10 分鐘時效離線 QR 閃傳、診間 7 鑰自動上鎖與零殘留抹除。</li>
+          </ul>
+        </details>
+        <details class="faq-item">
+          <summary>剪片、字幕與跟讀</summary>
+          <ul class="sp-list">
+            <li>剪片：語意＋聲學微停頓斷句、詞級時間軸、Banded DP 對齊與 20ms VAD 波形吸附。</li>
+            <li>輸出：LUT 調色、ASS 字幕燒錄、9:16 社群安全區（字幕位置 71%）與 2K/4K MP4 硬體加速輸出；輸出後自動檢查畫面、聲音與長度。</li>
+            <li>跟讀：YouTube <code>json3</code> 詞級時間軸與完整語法句重組，雙源免費滑動視窗翻譯與 30 天磁碟快取，SRS 間隔複習。</li>
+          </ul>
+        </details>
       </div>
     </section>
 
@@ -596,27 +663,27 @@
       <div class="faq-list">
         <details class="faq-item">
           <summary>Typeless TW 需要付月費嗎？使用 AI 會花很多錢嗎？</summary>
-          <p>軟體本身完全免費、無訂閱月費、無廣告。您只需填入自己的 Google AI Studio 免費 Gemini API Key 即可滿足絕大多數日常語音與翻譯需求；此外，影片跟讀預設採 0-Token 免費雙源翻譯，您也可以切換為純離線 Breeze-ASR-25 / SenseVoice ＋ Qwen3.5 / Breeze 2 本機常駐潤飾（支援電腦顯卡與手機高通 NPU/GPU 硬體加速，同 Wi-Fi 多裝置還可區網加密秒傳共享模型），全程零雲端費用。</p>
+          <p>軟體本身完全免費、沒有月費也沒有廣告。一般日常使用，只要到 Google AI Studio 免費申請一組 Gemini 金鑰就夠用；影片跟讀預設使用免費翻譯，不會消耗 AI 額度。您也可以改用完全離線的語音與潤稿模型，電腦顯卡與手機晶片都能加速，全程不花任何雲端費用。</p>
         </details>
         <details class="faq-item">
           <summary>新世代 AI 模型一直推陳出新，或是完全斷網時，軟體會不會過時或不能用？</summary>
-          <p>不會。本專案內建 Ed25519 數位簽章常青模型型錄，無論是線上雲端或本機離線模型，新模型問世或舊模型退役皆可免重裝主程式自動 OTA 更新與接替；完全斷網時，語音潤飾、雙向口譯、AI 剪片、SRT 字幕與影片跟讀皆可切換純本機硬體加速離線運作。</p>
+          <p>不會。新的 AI 模型推出或舊模型停用時，軟體會自動更新模型清單，不必重新安裝，且每次更新都經過官方簽章驗證。完全斷網時，潤稿、口譯、剪片、字幕與跟讀都可以切換成離線模式繼續使用。</p>
         </details>
         <details class="faq-item">
           <summary>我是 Mac 或 iPhone 使用者，可以使用 Typeless TW 嗎？</summary>
-          <p>可以。直接開啟 <a href="./app.html" style="color:var(--accent);font-weight:700;">Web v3.2.0 跨平台網頁版</a> 並加入主畫面即可像原生 App 使用，完整支援六大 AI 供應商常青引擎、置頂懸浮靈動島（Mac Chrome/Edge）、純字形繁／簡切換、0-Token 雲端提詞機、25 語雙向口譯、78,839 筆離線 ICD 碼／健保碼與三層防核刪、離線查注音、臨床個資去識別化與 Google Drive 雙向同步。</p>
+          <p>可以。直接開啟 <a href="./app.html" style="color:var(--accent);font-weight:700;">Web v3.2.0 跨平台網頁版</a> 並加入主畫面，就能像一般 App 一樣使用：口述與潤稿、25 種語言雙向口譯、繁簡切換、跟著聲音捲動的提詞機、近 8 萬筆離線診斷碼與健保碼查詢、查注音、病人個資遮罩與 Google 雲端硬碟同步；Mac 的 Chrome 或 Edge 還能讓小視窗懸浮在其他程式上方。</p>
         </details>
         <details class="faq-item">
           <summary>下載 Windows 安裝檔或 Android APK 時，系統跳出未知發行者提示正常嗎？</summary>
-          <p>這是獨立開發者未購買高額企業憑證時的常見系統提醒。所有安裝檔皆託管於 GitHub Releases 公開透明發布，並在 <a href="./downloads.html" style="color:var(--accent);font-weight:700;">下載中心</a> 附上完整的 SHA-256 校驗碼與 Ed25519 數位簽章，下載後隨時可驗證檔案未被竄改。</p>
+          <p>這是獨立開發者沒有購買昂貴企業憑證時常見的系統提醒。所有安裝檔都公開放在 GitHub，<a href="./downloads.html" style="color:var(--accent);font-weight:700;">下載中心</a> 也附上校驗碼與官方簽章，下載後隨時可以確認檔案沒有被竄改。</p>
         </details>
         <details class="faq-item">
           <summary>我只是想輕鬆語音打字，功能這麼多會不會很複雜？</summary>
-          <p>完全不會！雙平台與網頁版皆內建四大工作台場景模式（日常辦公／醫療臨床／影音外語／完整工作台），且設定免按儲存即時自動套用並支援一步復原。平常打開只要按住快捷鍵講話即可，需要影片跟讀、AI 剪片或醫療編碼時再切換對應場景。</p>
+          <p>不會。第一次開啟時選擇「日常辦公」「醫療臨床」「影音外語」或「完整功能」模式，用不到的功能就會收起來；設定改完立即生效，不滿意可以一鍵復原。平常只要按住快捷鍵說話就好，需要跟讀、剪片或診斷碼時再切換模式。</p>
         </details>
         <details class="faq-item">
           <summary>我的語音、API 金鑰和病歷文字會被開發者看到嗎？</summary>
-          <p>絕對不會。本專案沒有任何自建中繼伺服器：您的金鑰加密儲存在本機硬體安全區（DPAPI / Keystore），語音與請求由您的裝置直連您選用的 AI 供應商或純本機離線模型；醫療編碼更會在送出前於本機自動遮罩台灣病人個資。</p>
+          <p>不會。我們沒有任何自己的伺服器：金鑰加密存在您的電腦或手機，語音由您的裝置直接送到您選用的 AI 服務，或完全在本機離線處理；使用醫療功能時，還會在送出前先遮住病人個資。</p>
         </details>
       </div>
 
@@ -684,7 +751,7 @@
   </div>
 
   <script src="./web-qr-share.js?v=300" defer></script>
-  <script src="./landing.js?v=405" defer></script>
+  <script src="./landing.js?v=406" defer></script>
   <script src="./rough-cut-audio-demo.js?v=406" defer></script>
 </body>
 </html>
