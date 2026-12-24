@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T18:41:54+08:00",
+  "updated_at": "2026-12-24T19:17:17+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,18 +11,18 @@
     "installer_sha256": "100852f5b2cf771d9a99b7f31c1231e4d56e39bcab226367dce8af46d63d3df0"
   },
   "android": {
-    "version": "1.59.1",
-    "notes": "• 重新整理影音分頁並移除剪片舊中繼頁，打開就能直接進入四軌剪輯、續剪近期專案或音檔轉文字\n• 影音分頁改為三層清爽結構：「懸浮提詞 → AI 剪片」製作流程、帶封面微縮圖的最近剪輯專案，以及「音檔轉文字／影片跟讀」工具清單\n• 音檔轉文字改為滿版純淨閱讀頁並自動存進紀錄；字幕整體時間微調歸位進剪片「字幕」抽屜",
+    "version": "1.59.2",
+    "notes": "• 剪片選片前就能先帶入講稿降低辨識錯字，影音分頁按鈕改為等大等色更清爽\n• 空白剪片頁新增「帶入參考講稿」，匯入影片前就能先選提詞稿或貼上逐字稿，從語音辨識一開始就提升專有名詞準確度\n• 剪片「字幕」編輯列同步加入「參考講稿」捷徑，隨時能一鍵校準錯字；「懸浮提詞」與「AI 剪片」改為同大小同色系對稱呈現",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.59.1/TypelessTW_Android_v1.59.1.apk",
-    "apk_size": 40222071,
-    "apk_sha256": "d572b9756f5794c6f935566e07b14ac1e40f06418f5f60f1e810399c032619c3"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.59.2/TypelessTW_Android_v1.59.2.apk",
+    "apk_size": 40222735,
+    "apk_sha256": "f700df388725b35cffb67941a07fb117cd1dda7e55347b4980f34e50276a64eb"
   },
-  "signature_ed25519": "3b5ddc6f42b43194186162dde2d8c25ef2cd9578954db33d8b3e7001e7ee9cd943261c769c11fb351240de0cb32088b49fc470947511fbb4b2cb2f5adabe2f09",
+  "signature_ed25519": "f59d5b92aecd9d685779f089601ba901cd5ce3f6d5bd128312dc3d8d4195b2860d6a9f874477f27f33f800a5094261c2c991839cc44b03ce4fbb0aed4e6a3701",
   "security_envelope": {
-    "manifest_seq": 2026122402,
+    "manifest_seq": 2026122403,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "12e7b37cec59e325938c5087936132cd7c09df2aeb36a25f661fb99d521548ec1eebc4691e999af858756d1770baeec413339039ed398cf938fc2fc86b69fd03"
+    "signature_ed25519": "cb101bd82f7f738f6d445b9a56d15bdef8607fd12225b4d8ef08b7ee029ec24a809eb2a6984c2424c39dba0b110dd35a2355d23676381ab0feafce56835c5c02"
   }
 }
