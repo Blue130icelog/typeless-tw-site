@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T17:47:27+08:00",
+  "updated_at": "2026-12-24T18:41:54+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,18 +11,18 @@
     "installer_sha256": "100852f5b2cf771d9a99b7f31c1231e4d56e39bcab226367dce8af46d63d3df0"
   },
   "android": {
-    "version": "1.59.0",
-    "notes": "• 手機剪片改為清爽四軌時間軸，新增離線人物去背、畫面上方提詞補錄與平板大螢幕三欄介面\n• 匯入影片直接進入直覺四軌剪輯並可一鍵切換改稿模式；新增人物去背、原聲變速、段落替換、貼稿自動對齊，以及貼圖關鍵幀與變速曲線\n• 優化平板大螢幕三欄工作區，並讓平板分離鍵盤按鈕只在注音、嘸蝦米與英文鍵盤顯示，頂部按鈕位置更穩定不跳動",
+    "version": "1.59.1",
+    "notes": "• 重新整理影音分頁並移除剪片舊中繼頁，打開就能直接進入四軌剪輯、續剪近期專案或音檔轉文字\n• 影音分頁改為三層清爽結構：「懸浮提詞 → AI 剪片」製作流程、帶封面微縮圖的最近剪輯專案，以及「音檔轉文字／影片跟讀」工具清單\n• 音檔轉文字改為滿版純淨閱讀頁並自動存進紀錄；字幕整體時間微調歸位進剪片「字幕」抽屜",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.48.0/TypelessTW_Android_v1.59.0.apk",
-    "apk_size": 40221515,
-    "apk_sha256": "d6014456a756790189b27a4a997a6fc513622f03d0e4216437ef84ef33ffc5a5"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.59.1/TypelessTW_Android_v1.59.1.apk",
+    "apk_size": 40222071,
+    "apk_sha256": "d572b9756f5794c6f935566e07b14ac1e40f06418f5f60f1e810399c032619c3"
   },
-  "signature_ed25519": "e2754b2bfab8de66fecf43aef5a01b347b4d383af6c898872788392506d179b5edbc0ed403425778f9ed8acfd6098a6074236734191085cd910ea2329cad6503",
+  "signature_ed25519": "3b5ddc6f42b43194186162dde2d8c25ef2cd9578954db33d8b3e7001e7ee9cd943261c769c11fb351240de0cb32088b49fc470947511fbb4b2cb2f5adabe2f09",
   "security_envelope": {
-    "manifest_seq": 2026122401,
+    "manifest_seq": 2026122402,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "cbfd19c76842ffebd782dbc2aeab5f06e4bde2b7fb612dd6a8f26378c2391f79d2fcc9bb42f0295fe695df568bcbad55623a991dfd5ac5697f53e840d1c02807"
+    "signature_ed25519": "12e7b37cec59e325938c5087936132cd7c09df2aeb36a25f661fb99d521548ec1eebc4691e999af858756d1770baeec413339039ed398cf938fc2fc86b69fd03"
   }
 }
