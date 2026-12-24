@@ -242,6 +242,12 @@
       {"id": "PK-02", "raw_kind": "", "patch_id": "sfx_pop_1", "cue_index": -1, "kind_explicit": false, "expected_kind": "sfx", "expected_is_sfx": true, "expected_cue_bound": false},
       {"id": "PK-03", "raw_kind": "", "patch_id": "vp_legacy_vo", "cue_index": -1, "kind_explicit": false, "expected_kind": "voiceover", "expected_is_sfx": false, "expected_cue_bound": false},
       {"id": "PK-04", "raw_kind": "sfx", "patch_id": "custom_no_prefix", "cue_index": -1, "kind_explicit": true, "expected_kind": "sfx", "expected_is_sfx": true, "expected_cue_bound": false}
+    ],
+    "curated_fallback_queries": [
+      {"id": "CFQ-01", "query": "piano soft", "expected_category": "piano"},
+      {"id": "CFQ-02", "query": "lofi chill", "expected_category": "cafe"},
+      {"id": "CFQ-03", "query": "溫馨鋼琴", "expected_category": "piano"},
+      {"id": "CFQ-04", "query": "epic cinematic", "expected_category": "epic"}
     ]
   }
 }
