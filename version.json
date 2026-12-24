@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T19:17:17+08:00",
+  "updated_at": "2026-12-24T20:49:00+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,18 +11,18 @@
     "installer_sha256": "100852f5b2cf771d9a99b7f31c1231e4d56e39bcab226367dce8af46d63d3df0"
   },
   "android": {
-    "version": "1.59.2",
-    "notes": "• 剪片選片前就能先帶入講稿降低辨識錯字，影音分頁按鈕改為等大等色更清爽\n• 空白剪片頁新增「帶入參考講稿」，匯入影片前就能先選提詞稿或貼上逐字稿，從語音辨識一開始就提升專有名詞準確度\n• 剪片「字幕」編輯列同步加入「參考講稿」捷徑，隨時能一鍵校準錯字；「懸浮提詞」與「AI 剪片」改為同大小同色系對稱呈現",
+    "version": "1.60.0",
+    "notes": "• 點一下播放就能連續看完整支剪好的影片，字幕與粗剪合而為一，平板排版更俐落對稱\n• 按預覽播放鍵會從目前位置一路播到片尾，並自動跳過已刪的口吃與氣口、同步顯示剪後總片長；點句旁小播放鍵依然可隨時單句試聽\n• 把原本分開的「字幕」與「粗剪」合併成單一「文稿」頁，點一下就能刪留、改字、切字與篩選；下方 8 個工具鍵對稱排列，平板改為左預覽、右文稿、下全寬時間軸三區排版，開頭選片按鈕也不再拉得過長",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.59.2/TypelessTW_Android_v1.59.2.apk",
-    "apk_size": 40222735,
-    "apk_sha256": "f700df388725b35cffb67941a07fb117cd1dda7e55347b4980f34e50276a64eb"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.60.0/TypelessTW_Android_v1.60.0.apk",
+    "apk_size": 40201935,
+    "apk_sha256": "9dc94a784c46a34dd72add484393c30ae0cbbe8e0c542123c80f1ef1bdde1563"
   },
-  "signature_ed25519": "f59d5b92aecd9d685779f089601ba901cd5ce3f6d5bd128312dc3d8d4195b2860d6a9f874477f27f33f800a5094261c2c991839cc44b03ce4fbb0aed4e6a3701",
+  "signature_ed25519": "058428e057d9304a711c77fcb59cc2fd941ec5cb069b372c8d1b1f49bcc33ff3925572b467e0f4c70729c8be95b23c4346c2fa38eba8c77defd2e0594b75b308",
   "security_envelope": {
-    "manifest_seq": 2026122403,
+    "manifest_seq": 2026122404,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "cb101bd82f7f738f6d445b9a56d15bdef8607fd12225b4d8ef08b7ee029ec24a809eb2a6984c2424c39dba0b110dd35a2355d23676381ab0feafce56835c5c02"
+    "signature_ed25519": "61b1ba89747f61954d29111b6cea5ddf798636c4f4b0fb0d332beb8d36c50468fec3780f5bae3bf8371b1cfe823437ee75ada1ec53b6d4b75c9585e801649b07"
   }
 }
