@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>分享包打包工具 — Typeless TW</title>
+  <meta name="description" content="完全在您的瀏覽器內打包 Typeless TW 分享包（.ttwpack），把字幕樣式、個人詞庫、調色濾鏡與字型一次整理成單一檔案，全程絕不上傳任何伺服器。">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <meta id="metaThemeColor" name="theme-color" content="#ffffff">
+  <script>(function(){try{var s=localStorage.getItem('ttw_web_theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content',d?'#111827':'#ffffff');}catch(_){}})();</script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --card: #f4f6f9;
+      --border: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #64748b;
+      --accent: #4f46e5;
+      --accent-soft: #eef2ff;
+      --accent-fg: #3730a3;
+      --accent-on: #ffffff;
+      --ok: #059669;
+      --warn: #d97706;
+    }
+    [data-theme="dark"] {
+      --bg: #0d1117;
+      --surface: #151b23;
+      --card: #1c2333;
+      --border: #263146;
+      --fg: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #818cf8;
+      --accent-soft: #232b4a;
+      --accent-fg: #c7d2fe;
+      --accent-on: #0b0f1a;
+      --ok: #34d399;
+      --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--fg);
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .pill-primary {
+      background: var(--accent);
+      color: var(--accent-on);
+      border-color: transparent;
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(24px, 4vw, 34px); letter-spacing: -0.02em; }
+    .sub { margin: 0 0 22px; color: var(--muted); font-size: 15px; }
+    .privacy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent-fg);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px solid var(--border);
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      color: var(--fg);
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 14px;
+      font-family: inherit;
+      margin-bottom: 12px;
+    }
+    textarea { min-height: 112px; resize: vertical; }
+    .row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .row2 { grid-template-columns: 1fr; }
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0 12px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .drop-zone {
+      border: 1.5px dashed var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 13.5px;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .drop-zone:hover { border-color: var(--accent); color: var(--fg); }
+    .file-list { list-style: none; padding: 0; margin: 0 0 10px; }
+    .file-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--bg);
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+    .rm-btn {
+      border: none;
+      background: transparent;
+      color: var(--warn);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .cta-bar {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-main {
+      padding: 12px 24px;
+      border-radius: 14px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-on);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .status { font-size: 13.5px; color: var(--ok); font-weight: 600; }
+    .inspect-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      font-size: 13px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <a class="brand" href="./index.html">
+        <img src="./assets/favicon.svg" alt="Typeless TW 圖示" width="26" height="26">
+        <span>Typeless TW 分享包工具</span>
+      </a>
+      <div class="nav-actions">
+        <button id="themeBtn" type="button" class="pill">切換主題</button>
+        <a class="pill" href="./index.html">回首頁</a>
+        <a class="pill pill-primary" href="./downloads.html">下載中心</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <h1>把您的字幕風格與詞庫，打包成一個檔案分享給朋友</h1>
+    <p class="sub">挑選字幕樣式、貼上常用名詞，或加入本機調色濾鏡與字型，按一下即可產生 <code>.ttwpack</code> 分享包，手機與電腦版都能直接預覽並安全匯入。</p>
+    <div class="privacy-badge">完全在您的瀏覽器本機運算・檔案與詞庫絕不上傳任何伺服器</div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. 基本資訊與字幕樣式</h2>
+        <label for="packName">分享包名稱</label>
+        <input id="packName" type="text" value="我的清爽字幕組" placeholder="例如：診間衛教極簡組">
+
+        <div class="row2">
+          <div>
+            <label for="packAuthor">作者名稱（選填）</label>
+            <input id="packAuthor" type="text" placeholder="例如：藍醫師">
+          </div>
+          <div>
+            <label for="subTemplate">字幕樣式</label>
+            <select id="subTemplate">
+              <option value="cinema_minimal">極簡電影感</option>
+              <option value="editorial_glass">編輯磨砂框</option>
+              <option value="smooth_karaoke">柔順逐字跟讀</option>
+              <option value="editorial_bar">標題橫條</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="packDesc">簡介說明（選填）</label>
+        <input id="packDesc" type="text" placeholder="簡短說明這個分享包的適用情境">
+
+        <div class="row2">
+          <div>
+            <label for="subFont">預設字幕字型</label>
+            <select id="subFont">
+              <option value="auto">跟隨系統</option>
+              <option value="noto_sans_tc">思源黑體</option>
+              <option value="noto_serif_tc">思源宋體</option>
+              <option value="huninn">粉圓體</option>
+              <option value="iansui">芫荽體</option>
+              <option value="chenyu">辰宇落雁體</option>
+            </select>
+          </div>
+          <div>
+            <label for="subColor">主字幕顏色</label>
+            <select id="subColor">
+              <option value="#F8FAFC">柔和純白</option>
+              <option value="#FACC15">高亮暖黃</option>
+              <option value="#818CF8">品牌靛藍</option>
+              <option value="#E2E8F0">輕灰白</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="check-row">
+          <input id="includeStyle" type="checkbox" checked>
+          <span>將上述字幕樣式收錄進分享包</span>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>2. 個人詞庫（選填）</h2>
+        <label for="vocabText">每行一筆，格式為「正確寫法, 常見誤認詞」（可只填正確寫法）</label>
+        <textarea id="vocabText" placeholder="例如：&#10;藍彥博, 籃彥博&#10;子癇前症, 子癲前症&#10;Typeless TW"></textarea>
+
+        <label for="vocabCat">詞庫分類名稱</label>
+        <input id="vocabCat" type="text" value="分享包" placeholder="例如：婦產科、影視製作">
+      </section>
+
+      <section class="card">
+        <h2>3. 加入調色濾鏡與自訂字型（選填）</h2>
+        <div id="assetDrop" class="drop-zone">點擊或拖曳 <code>.cube</code> 濾鏡與 <code>.ttf / .otf</code> 字型至此</div>
+        <input id="assetInput" type="file" multiple accept=".cube,.ttf,.otf,.ttc" hidden>
+        <ul id="assetList" class="file-list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>4. 檢查現有分享包內容</h2>
+        <div id="inspectDrop" class="drop-zone">選擇任一 <code>.ttwpack</code> 檔案，在瀏覽器直接預覽內容清單</div>
+        <input id="inspectInput" type="file" accept=".ttwpack,.zip" hidden>
+        <div id="inspectOut" class="inspect-box"></div>
+      </section>
+    </div>
+
+    <div class="cta-bar">
+      <button id="btnBuild" type="button" class="btn-main">打包下載分享包</button>
+      <span id="statusText" class="status" role="status"></span>
+    </div>
+  </main>
+
+  <script>
+  (function () {
+    const themeBtn = document.getElementById('themeBtn');
+    function syncThemeLabel() {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      themeBtn.textContent = dark ? '淺色模式' : '深色模式';
+      const meta = document.getElementById('metaThemeColor');
+      if (meta) meta.setAttribute('content', dark ? '#111827' : '#ffffff');
+    }
+    syncThemeLabel();
+    themeBtn.addEventListener('click', function () {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('ttw_web_theme', next); } catch (_) {}
+      syncThemeLabel();
+    });
+
+    const assets = [];
+    const assetDrop = document.getElementById('assetDrop');
+    const assetInput = document.getElementById('assetInput');
+    const assetList = document.getElementById('assetList');
+
+    function fmtSize(n) {
+      if (n < 1024 * 1024) return Math.max(1, Math.round(n / 1024)) + ' KB';
+      return (n / (1024 * 1024)).toFixed(1) + ' MB';
+    }
+
+    function renderAssets() {
+      assetList.innerHTML = '';
+      assets.forEach(function (item, idx) {
+        const li = document.createElement('li');
+        const span = document.createElement('span');
+        span.textContent = (item.kind === 'lut' ? '濾鏡 · ' : '字型 · ') + item.name + ' (' + fmtSize(item.bytes.length) + ')';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'rm-btn';
+        btn.textContent = '移除';
+        btn.addEventListener('click', function () {
+          assets.splice(idx, 1);
+          renderAssets();
+        });
+        li.appendChild(span);
+        li.appendChild(btn);
+        assetList.appendChild(li);
+      });
+    }
+
+    async function addFiles(fileList) {
+      let skipped = 0;
+      for (const f of Array.from(fileList || [])) {
+        const low = f.name.toLowerCase();
+        const kind = low.endsWith('.cube') ? 'lut' : (low.endsWith('.ttf') || low.endsWith('.otf') || low.endsWith('.ttc') ? 'font' : null);
+        const minSize = kind === 'font' ? 64 : 1;
+        if (!kind || f.size < minSize || f.size > 32 * 1024 * 1024) {
+          skipped++;
+          continue;
+        }
+        const buf = new Uint8Array(await f.arrayBuffer());
+        const safeName = f.name.replace(/[^\w.\- \u4e00-\u9fff]+/g, '_');
+        const dupIdx = assets.findIndex(function (x) { return x.kind === kind && x.name === safeName; });
+        if (dupIdx >= 0) assets.splice(dupIdx, 1);
+        assets.push({ kind: kind, name: safeName, bytes: buf });
+      }
+      if (skipped > 0) {
+        document.getElementById('statusText').textContent = '已略過 ' + skipped + ' 個非支援格式或超過 32 MB 的檔案。';
+      }
+      renderAssets();
+    }
+
+    assetDrop.addEventListener('click', function () { assetInput.click(); });
+    assetInput.addEventListener('change', function () { addFiles(assetInput.files); assetInput.value = ''; });
+    assetDrop.addEventListener('dragover', function (e) { e.preventDefault(); });
+    assetDrop.addEventListener('drop', function (e) { e.preventDefault(); addFiles(e.dataTransfer.files); });
+
+    // 純原生零外部相依 ZIP 封裝器（Stored 模式 + 標準 CRC32，100% 相容 Android / Windows / macOS）
+    const crcTable = (function () {
+      const t = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+        t[i] = c >>> 0;
+      }
+      return t;
+    })();
+    function crc32(bytes) {
+      let c = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+      return (c ^ 0xffffffff) >>> 0;
+    }
+    function buildZip(entries) {
+      const enc = new TextEncoder();
+      const parts = [];
+      const central = [];
+      let offset = 0;
+      for (const e of entries) {
+        const nameBytes = enc.encode(e.name);
+        const data = e.bytes;
+        const crc = crc32(data);
+        const lh = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(lh.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, data.length, true);
+        lv.setUint32(22, data.length, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lh.set(nameBytes, 30);
+        parts.push(lh, data);
+
+        const ch = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(ch.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, data.length, true);
+        cv.setUint32(24, data.length, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint32(42, offset, true);
+        ch.set(nameBytes, 46);
+        central.push(ch);
+
+        offset += lh.length + data.length;
+      }
+      const centralSize = central.reduce(function (s, a) { return s + a.length; }, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      return new Blob(parts.concat(central, [eocd]), { type: 'application/octet-stream' });
+    }
+
+    document.getElementById('btnBuild').addEventListener('click', function () {
+      const enc = new TextEncoder();
+      const name = document.getElementById('packName').value.trim() || 'Typeless TW 分享包';
+      const author = document.getElementById('packAuthor').value.trim();
+      const desc = document.getElementById('packDesc').value.trim();
+      const includeStyle = document.getElementById('includeStyle').checked;
+      const cat = document.getElementById('vocabCat').value.trim() || '分享包';
+      const vocabLines = document.getElementById('vocabText').value.split(/\r?\n/);
+      const vocab = [];
+      for (const ln of vocabLines) {
+        const s = ln.trim();
+        if (!s) continue;
+        const parts = s.split(/[,，]/).map(function (x) { return x.trim(); }).filter(Boolean);
+        if (!parts.length) continue;
+        vocab.push({ term: parts[0], aliases: parts.slice(1).join(', '), category: cat });
+      }
+      if (!includeStyle && !vocab.length && !assets.length) {
+        document.getElementById('statusText').textContent = '請至少勾選字幕樣式，或加入詞庫、濾鏡、字型任一項再打包。';
+        return;
+      }
+      const manifest = {
+        schema: 'ttwpack.v1',
+        name: name,
+        author: author,
+        description: desc,
+        created_at: new Date().toISOString().slice(0, 19),
+        kind: (includeStyle && !vocab.length && !assets.length) ? 'style' : ((vocab.length && !includeStyle && !assets.length) ? 'vocab' : 'bundle')
+      };
+      if (includeStyle) {
+        manifest.subtitle_style = {
+          template: document.getElementById('subTemplate').value,
+          font_family: document.getElementById('subFont').value,
+          size_preset: '100',
+          position: 'auto',
+          color_hex: document.getElementById('subColor').value,
+          bottom_scrim: true,
+          slide_motion: true,
+          bilingual: false,
+          sec_size_pct: 80,
+          sec_color_hex: document.getElementById('subColor').value,
+          sec_font_family: 'follow',
+          sec_order: 'primary_top'
+        };
+      }
+      const entries = [{ name: 'manifest.json', bytes: enc.encode(JSON.stringify(manifest, null, 2)) }];
+      if (vocab.length) {
+        entries.push({ name: 'vocab.json', bytes: enc.encode(JSON.stringify(vocab, null, 2)) });
+      }
+      for (const a of assets) {
+        entries.push({ name: (a.kind === 'lut' ? 'luts/' : 'fonts/') + a.name, bytes: a.bytes });
+      }
+      const blob = buildZip(entries);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = name.replace(/[^\w.\-\u4e00-\u9fff]+/g, '_') + '.ttwpack';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      document.getElementById('statusText').textContent = '已打包完成（' + fmtSize(blob.size) + '），可直接傳給朋友在手機或電腦版匯入。';
+    });
+
+    // 本機安全檢視現有 .ttwpack 目錄清單（從檔尾 EOCD 定位 Central Directory，防二進位假命中且零執行風險）
+    const inspectDrop = document.getElementById('inspectDrop');
+    const inspectInput = document.getElementById('inspectInput');
+    const inspectOut = document.getElementById('inspectOut');
+    async function inspectFile(f) {
+      if (!f) return;
+      const bytes = new Uint8Array(await f.arrayBuffer());
+      const dv = new DataView(bytes.buffer);
+      const dec = new TextDecoder();
+      let eocdPos = -1;
+      const minPos = Math.max(0, bytes.length - 65557);
+      for (let i = bytes.length - 22; i >= minPos; i--) {
+        if (dv.getUint32(i, true) === 0x06054b50) {
+          eocdPos = i;
+          break;
+        }
+      }
+      const names = [];
+      let blocked = 0;
+      if (eocdPos >= 0) {
+        const entryCount = dv.getUint16(eocdPos + 10, true);
+        let ptr = dv.getUint32(eocdPos + 16, true);
+        for (let idx = 0; idx < entryCount && ptr + 46 <= bytes.length; idx++) {
+          if (dv.getUint32(ptr, true) !== 0x02014b50) break;
+          const nLen = dv.getUint16(ptr + 28, true);
+          const xLen = dv.getUint16(ptr + 30, true);
+          const cLen = dv.getUint16(ptr + 32, true);
+          if (ptr + 46 + nLen > bytes.length) break;
+          const nm = dec.decode(bytes.subarray(ptr + 46, ptr + 46 + nLen));
+          ptr += 46 + nLen + xLen + cLen;
+          if (nm.endsWith('/')) continue;
+          const low = nm.toLowerCase();
+          const ok = nm.indexOf('..') === -1 && !nm.startsWith('/') && nm.indexOf(':') === -1 && (
+            low === 'manifest.json' || low === 'vocab.json' ||
+            (low.startsWith('luts/') && low.endsWith('.cube')) ||
+            (low.startsWith('fonts/') && (low.endsWith('.ttf') || low.endsWith('.otf') || low.endsWith('.ttc')))
+          );
+          if (ok) names.push(nm); else blocked++;
+        }
+      }
+      inspectOut.style.display = 'block';
+      inspectOut.textContent = eocdPos < 0
+        ? '無法辨識此檔案格式，請確認為有效的 .ttwpack 分享包。'
+        : '檔案「' + f.name + '」內含 ' + names.length + ' 個安全項目：' + (names.join('、') || '無') + (blocked > 0 ? '（已略過 ' + blocked + ' 個非允許項目）' : '');
+    }
+    inspectDrop.addEventListener('click', function () { inspectInput.click(); });
+    inspectDrop.addEventListener('dragover', function (e) { e.preventDefault(); });
+    inspectDrop.addEventListener('drop', function (e) {
+      e.preventDefault();
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      inspectFile(f);
+    });
+    inspectInput.addEventListener('change', async function () {
+      const f = inspectInput.files && inspectInput.files[0];
+      await inspectFile(f);
+      inspectInput.value = '';
+    });
+  })();
+  </script>
+</body>
+</html>
