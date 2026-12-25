@@ -278,6 +278,64 @@
         "beat3_check_sec": 0.28,
         "settled_sec": 1.0
       }
+    },
+    "video_cover_studio": {
+      "preset_count": 20,
+      "category_count": 5,
+      "dual_syntax_spans": [
+        { "input": "產檢前先看【3個重點】", "expected": [["產檢前先看", false], ["3個重點", true]] },
+        { "input": "每天多睡 *90 分鐘*", "expected": [["每天多睡 ", false], ["90 分鐘", true]] },
+        { "input": "【葉酸】補充 *400微克*", "expected": [["葉酸", true], ["補充 ", false], ["400微克", true]] }
+      ],
+      "cjk_latin_runs": [
+        { "input": "多睡90分鐘", "expected": ["多睡", "90", "分鐘"] },
+        { "input": "改善84.6%睡眠", "expected": ["改善", "84.6%", "睡眠"] },
+        { "input": "純中文標題", "expected": ["純中文標題"] }
+      ],
+      "medical_compliance_sanitize": [
+        { "input": "100%根治失眠的最有效方法", "expected": "改善失眠的實用方法" },
+        { "input": "唯一頂級保證好睡秘訣", "expected": "安心好睡重點整理" },
+        { "input": "孕期鐵質補充【3個關鍵】", "expected": "孕期鐵質補充【3個關鍵】" }
+      ],
+      "dual_aspect_reflow": {
+        "from_16x9_to_9x16": { "preset_id": "editorial_bar", "x_pct": 34, "y_pct": 82, "expected_y_max": 72, "expected_x": 50 }
+      },
+      "v5_worldclass": {
+        "shared_card_count": 18,
+        "rejected_preset_ids": [
+          "cinema_serif", "bracket_focus", "magazine", "vogue_frame",
+          "swiss_grid", "neon_split", "news_banner", "polaroid_gallery",
+          "vertical_poetic", "bento_duo", "gold_plaque", "whisper_caption"
+        ],
+        "balanced_wrap_cases": [
+          {
+            "input": "「孕期出血」別慌張：先觀察這3個關鍵訊號！",
+            "max_chars": 12,
+            "expected": ["「孕期出血」別慌張：", "先觀察這3個關鍵訊號！"]
+          },
+          {
+            "input": "每天規律多睡90分鐘改善深睡效率",
+            "max_chars": 10,
+            "expected": ["每天規律多睡", "90分鐘改善深睡效率"]
+          },
+          {
+            "input": "「規律作息是最好的日常處方」",
+            "max_chars": 11,
+            "expected": ["「規律作息", "是最好的日常處方」"]
+          }
+        ],
+        "accent_contrast_cases": [
+          { "hex": "#4F46E5", "on_light": false, "min_lum": 0.42 },
+          { "hex": "#3B82F6", "on_light": false, "min_lum": 0.42 },
+          { "hex": "#67E8F9", "on_light": true, "max_lum": 0.14 },
+          { "hex": "#EAB308", "on_light": true, "max_lum": 0.14 }
+        ],
+        "subtitle_auto_dodge": [
+          { "norm_y": 0.82, "is_portrait": true, "has_sub": true, "expected_max_y": 0.58 },
+          { "norm_y": 0.78, "is_portrait": false, "has_sub": true, "expected_max_y": 0.64 },
+          { "norm_y": 0.25, "is_portrait": true, "has_sub": true, "expected_max_y": 0.26 }
+        ]
+      }
     }
   }
 }
