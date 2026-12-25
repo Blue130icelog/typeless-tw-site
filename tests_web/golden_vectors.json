@@ -248,6 +248,36 @@
       {"id": "CFQ-02", "query": "lofi chill", "expected_category": "cafe"},
       {"id": "CFQ-03", "query": "溫馨鋼琴", "expected_category": "piano"},
       {"id": "CFQ-04", "query": "epic cinematic", "expected_category": "epic"}
-    ]
+    ],
+    "title_card_studio": {
+      "emphasis_spans": [
+        { "input": "每天多睡 *90 分鐘*", "expected": [["每天多睡 ", false], ["90 分鐘", true]] },
+        { "input": "純文字標題", "expected": [["純文字標題", false]] },
+        { "input": "*重點* 與 *關鍵*", "expected": [["重點", true], [" 與 ", false], ["關鍵", true]] }
+      ],
+      "increment_kicker": [
+        { "input": "重點 01", "expected": "重點 02" },
+        { "input": "STEP 9", "expected": "STEP 10" },
+        { "input": "核心觀點", "expected": "核心觀點" },
+        { "input": "", "expected": "" }
+      ],
+      "accent_on_light": [
+        { "dark_hex": "#F8FAFC", "expected_light_hex": "#1E293B" },
+        { "dark_hex": "#C8A96A", "expected_light_hex": "#8B7344" },
+        { "dark_hex": "#818CF8", "expected_light_hex": "#3730A3" }
+      ],
+      "metric_pct_parse": [
+        { "input": "78%", "expected": 78.0 },
+        { "input": "改善 84.6% 睡眠", "expected": 84.6 },
+        { "input": "無數字標題", "expected": 65.0 }
+      ],
+      "three_beat_timings": {
+        "duration_sec": 3.0,
+        "beat1_check_sec": 0.09,
+        "beat2_check_sec": 0.18,
+        "beat3_check_sec": 0.28,
+        "settled_sec": 1.0
+      }
+    }
   }
 }
