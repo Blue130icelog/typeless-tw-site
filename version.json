@@ -1,28 +1,28 @@
 {
-  "updated_at": "2026-12-26T00:36:46+08:00",
+  "updated_at": "2026-12-26T06:43:55+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.54.0",
-    "notes": "• AI 剪片支援指定片段人物去背，可換模糊、純色或自訂圖片背景，未選片段原畫質保留\n• 最近剪輯專案新增單筆垃圾桶刪除與遺失反灰辨識；封面入口整合至時間軸最左側，字卡與精華短片介面更直覺",
+    "version": "2.55.0",
+    "notes": "• 補錄配音後按播放就能直接聽見新聲音，前後試聽也可無限次重播，並新增視覺節拍條與聽原音對齊語速\n• 補錄支援前導原音助跑、自動對齊鄰近音量與環境底噪、三版本比較、時間微調與同頁 AI 合成，變速預覽也同步跟隨",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.54.0/TypelessTW_Setup_v2.54.0.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.54.0/TypelessTW.exe",
-    "installer_sha256": "73359a03ec87254e9932b4c234ad2fd2c8eba7ce49eded55d38a5d5b20e1fbe7"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.55.0/TypelessTW_Setup_v2.55.0.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.55.0/TypelessTW.exe",
+    "installer_sha256": "cd213c57a3868b98b8d8e74e2d5e36fc49411e3612bb3dbb7962becb685012d4"
   },
   "android": {
-    "version": "1.66.0",
-    "notes": "• AI 剪片支援指定片段人物去背，可換模糊、純色或自訂圖片背景，未選片段原畫質保留\n• 最近剪輯專案新增垃圾桶刪除與遺失反灰辨識；封面整合至時間軸最左側，字卡雙 AI 同頁編輯並修復按鈕截字",
+    "version": "1.67.0",
+    "notes": "• 補錄配音後按播放就能直接聽見新聲音，前後試聽也可無限次重播，並新增視覺節拍條與聽原音對齊語速\n• 補錄支援前導原音助跑、自動對齊鄰近音量與環境底噪、三版本比較、起訖時間與音量微調，變速預覽同步跟隨",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.54.0/TypelessTW_Android_v1.66.0.apk",
-    "apk_size": 40425227,
-    "apk_sha256": "f1a3e2ad59afa1d77f7625addf88abeff5f7d03a6194b2a0a5a063e2c6416f02"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.55.0/TypelessTW_Android_v1.67.0.apk",
+    "apk_size": 40453323,
+    "apk_sha256": "248168d4b5cd98bfaae495a6a70ef7367b6a3881359aba393a67037968d300be"
   },
-  "signature_ed25519": "b7d4eb3321406f0a41813360343dc2dc078a8868b6c4b3b503aa580cb7588a8763bfcb90423ba692e5b27ead3a67483dc21bdf5c7c71e4dd9b96289094584002",
+  "signature_ed25519": "8853df712f8382ee90a8a95dc5b63045c62b13e44f605d5dcb5a06869dce62e2f3390b36b6966c7ec6ad4291ceee493c74c5cca1ce4e03e29f335190ffedef0a",
   "security_envelope": {
-    "manifest_seq": 2026122601,
+    "manifest_seq": 2026122602,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "0f0a381d8a97ec4d9a70a53c3dcf857ed632a6ad3c0ebf05b80396a8ec6156fa0b86fc07234d38b81b6cd20be0829040500a2b68895236443c260426f1a28b0b"
+    "signature_ed25519": "d67ce871e2ffc46dd025423f7a10196ee9fed42808d8920774c97ff21103974d8a614dad9680bc08e51153425977aab9ffba7a372637045744f1663e10dc7d0a"
   }
 }
