@@ -259,7 +259,7 @@
       "deepgram_live_ws_url": "wss://api.deepgram.com/v1/listen"
     }
   },
-  "updated_at": "2026-12-26T14:34:28+08:00",
+  "updated_at": "2026-12-26T17:10:54+08:00",
   "signature_ed25519": "5513754726b455ae9c79177640fefe8791094f971ad2ca8e8f091a5569535c8982106200aab05547fd5d696d0a670a6d06cede05f671b919f60d7184ebdf3405",
   "signature_v2_ed25519": "aaa82c207ba2d8bd1af6f17db4504c6943de6ff20eff946ec31b0368bb8610bd39ede7da7d8cba444a8d5edb27ff064ca6ba43dee6caa2571038f846bc39ff01"
 }

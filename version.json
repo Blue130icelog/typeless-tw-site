@@ -1,28 +1,28 @@
 {
-  "updated_at": "2026-12-26T14:34:28+08:00",
+  "updated_at": "2026-12-26T17:10:54+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.57.0",
-    "notes": "• 懸浮提詞新增一鍵擬稿、轉口語與限時縮稿，朗讀時支援中文數字跟讀與卡詞重講回退，講稿可直接帶入剪片自動刪重講\n• 剪片字卡支援自由縮放與旋轉、空鏡建議可直接預覽四張候選畫面並挑選替換，去背畫面與長片操作體驗全面更流暢",
+    "version": "2.58.0",
+    "notes": "• 人物去背全面改為單一主畫面即時預覽，開啟面板時不再擋住時間軸，拖動四軌時間軸停下即顯示去背成果\n• 新增去背效果、左右分割對比、原片與黑白遮罩一鍵切換，支援一鍵套用或移除目前這一句並快速跳段檢視",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.57.0/TypelessTW_Setup_v2.57.0.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.57.0/TypelessTW.exe",
-    "installer_sha256": "91aeff175ce41a1aa3d4db0c126f3dbc5ac70207878f695a90af85d267925f83"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.58.0/TypelessTW_Setup_v2.58.0.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.58.0/TypelessTW.exe",
+    "installer_sha256": "3d73ff8d61102fc378b439df25d88d67bd1b0ea3fcbc2e3af7b092d4cff11e2c"
   },
   "android": {
-    "version": "1.69.0",
-    "notes": "• 懸浮提詞新增一鍵擬稿、轉口語與橫向鏡頭靠左／靠右對齊，錄完一鍵帶入剪片自動校對專有名詞並剪除重講片段\n• 剪片字卡支援雙指縮放旋轉、空鏡建議支援四張候選縮圖預覽與大圖挑選，人物去背直接跟隨上方播放畫面選段更直覺",
+    "version": "1.70.0",
+    "notes": "• 人物去背徹底移除下方重複小畫面，拖動上方進度條停下就在最上方主畫面即時顯示去背成果，未套用前也能先看效果\n• 新增去背效果、左右滑動分割對比、原片與黑白遮罩一鍵切換，升級上方高對比進度條與去背區間色段標示，精準度同步提升",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.57.0/TypelessTW_Android_v1.69.0.apk",
-    "apk_size": 40880362,
-    "apk_sha256": "dcd4b848398f86ad2cfb5f4c659271f32d1a0ed844686f0e34e697b8d53be781"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.58.0/TypelessTW_Android_v1.70.0.apk",
+    "apk_size": 40890286,
+    "apk_sha256": "f16afe2671be452b716c96059609126f58cdff949f2bbe1e3028aa53993cc498"
   },
-  "signature_ed25519": "69654c15a285a070f7238b76aa8915bc062948807b61d462de4e110a396f3fb842652f3e6a6c98e4c02d3f83b1f7fbb6f48b2e8c6bfa44fecb2b4d98a166630f",
+  "signature_ed25519": "127ffe05c7bdf289b5ec804d22f0ead2256214461d55ea22438387a3cb82cd0f1559499e3c2311b28b08a0d3e413624be415ba3d1e250e9ed0bda2bac0deef09",
   "security_envelope": {
-    "manifest_seq": 2026122604,
+    "manifest_seq": 2026122605,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "0e417a368ada551b474b5358aa2de0fa73b68e4c3462efa77ccc0bd907c73fd0d49db0cc96d2596ccb404cd88d85a81fa73911af2efba993e68d55d363fa5c0a"
+    "signature_ed25519": "608d33b76ae06673bc3cc6d0f08d956fe605c97e5cdf6ee9249735fecf66d1c816490510c5eef8f6ca7776b53d2e1bb774be2606c1c827e878ceb530980c3203"
   }
 }
