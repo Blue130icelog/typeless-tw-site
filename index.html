@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://github.com https://objects.githubusercontent.com https://raw.githubusercontent.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Typeless TW — 說出口，就是成品｜台灣繁體中文 AI 語音輸入、口譯、影片跟讀與剪片</title>
-  <meta name="description" content="專為台灣繁體中文打造的零月費 AI 語音工具（Windows、Android、Mac 與 iPhone 網頁版）：開口就能打字、潤稿與翻譯，支援台語與 25 種語言口譯、免費雙語影片跟讀、像改文章一樣剪片，以及醫療診斷碼提示。錄音與金鑰加密存在自己的裝置，也能完全離線使用。">
+  <title>Typeless TW — 說出口，就是成品｜台灣繁體中文 AI 語音輸入、口譯、提詞剪片與跟讀</title>
+  <meta name="description" content="專為台灣繁體中文打造的零月費 AI 語音與影音工作台（Windows、Android、Mac 與 iPhone 網頁版）：開口就能打字、潤稿與翻譯，支援台語與 25 種語言口譯、懸浮提詞開拍與七大工作區剪片、免費雙語影片跟讀，以及診斷碼與健保碼提示。錄音與金鑰加密存在自己的裝置，也能完全離線使用。">
+  <link rel="canonical" href="https://blue130icelog.github.io/typeless-tw-site/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:title" content="Typeless TW — 說出口，就是成品｜台灣繁體中文 AI 語音輸入、口譯、跟讀與剪片">
@@ -22,7 +23,8 @@
   <link rel="apple-touch-icon" href="./assets/icon-192.png">
   <meta id="metaThemeColor" name="theme-color" content="#ffffff">
   <script>(function(){try{var s=localStorage.getItem('ttw_web_theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content',d?'#111827':'#ffffff');}catch(_){}})();</script>
-  <link rel="stylesheet" href="./landing.css?v=406">
+  <link rel="stylesheet" href="./landing.css?v=485">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Typeless TW","applicationCategory":"ProductivityApplication","operatingSystem":"Windows 10/11, Android 8+, Web PWA (macOS / iOS)","softwareVersion":"Win v2.59.0 / Android v1.71.0 / Web v3.2.0","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"url":"https://blue130icelog.github.io/typeless-tw-site/"}</script>
 </head>
 <body>
   <header class="topbar">
@@ -31,18 +33,16 @@
         <img src="./assets/favicon.svg" alt="Typeless TW 圖示" width="28" height="28">
         <span>Typeless TW</span>
       </a>
-      <nav class="nav-links" aria-label="頁內導覽">
+      <nav class="nav-links" aria-label="主導覽與頁內跳轉">
         <a href="#sandbox">親手實測</a>
         <a href="#taiwan">台灣工藝</a>
         <a href="#features">核心功能</a>
-        <a href="#compare">優勢對比</a>
         <a href="#platforms">三平台</a>
-        <a href="#security">資安隱私</a>
-        <a href="#specs">技術規格</a>
+        <a href="./pack-studio.html">分享包工坊</a>
+        <a href="./privacy.html">隱私與資安</a>
       </nav>
       <div class="top-actions">
         <button id="themeToggleBtn" type="button" class="pill-btn">深色模式</button>
-        <a class="pill-btn hide-sm" href="./pack-studio.html">分享包工具</a>
         <a class="pill-btn hide-sm" href="./app.html">開啟網頁版</a>
         <a class="pill-btn pill-btn-primary" href="./downloads.html">下載中心</a>
       </div>
@@ -50,7 +50,7 @@
   </header>
 
   <main class="wrap">
-    <!-- 1. Hero 首屏 -->
+    <!-- 1. Hero 首屏（減法聚焦，筆電首屏直接露臉主視覺） -->
     <section id="heroSection" class="hero" aria-label="產品主視覺">
       <div class="hero-top">
         <button id="liveStatusTrigger" type="button" class="live-pill" title="點擊查看最新安裝檔的校驗碼與官方數位簽章">
@@ -60,7 +60,7 @@
 
         <h1>說出口，<span class="grad-text">就是成品。</span></h1>
         <p class="hero-sub">
-          按住說話、放開就是一段通順的台灣繁體文字。同一套工具還能<strong>即時翻譯與口譯、帶您跟著 YouTube 練口說、像改文章一樣剪片</strong>，看診時也能順手提示診斷碼。
+          按住說話、放開就是通順的台灣繁體文字。同一套工具還能<strong>即時雙向口譯、懸浮提詞開拍、七大工作區即時去背剪片、跟著 YouTube 免費練口說</strong>，看診時也能順手提示診斷碼。
           電腦、手機與瀏覽器都能用，<strong>沒有月費、沒有廣告，斷網也能照常工作</strong>。
         </p>
 
@@ -70,20 +70,9 @@
           <button type="button" class="btn btn-ghost" data-open-qr="android">手機掃碼安裝</button>
         </div>
 
-        <div id="osDetectHint" class="os-hint">
-          支援 Windows 10/11、Android 8+，以及 Mac / iPhone / 公用電腦免安裝 PWA 網頁版。
-        </div>
-
-        <p class="privacy-promise">
-          <strong>資料留在您手上：</strong>錄音與金鑰加密存在自己的裝置，沒有任何開發者伺服器經手；需要時也能完全離線使用。
-        </p>
-
-        <div class="persona-bar" aria-label="依身分快速定位">
-          <button type="button" class="persona-chip active" data-persona-target="top">全覽模式</button>
-          <button type="button" class="persona-chip" data-persona-target="#sp-voice">日常辦公寫作</button>
-          <button type="button" class="persona-chip" data-persona-target="#sp-interp">跨國與台語口譯</button>
-          <button type="button" class="persona-chip" data-persona-target="#sp-media">影音剪片／外語跟讀</button>
-          <button type="button" class="persona-chip" data-persona-target="#sp-medical">醫療臨床／純離線</button>
+        <div class="os-hint">
+          <div id="osDetectHint">支援 Windows 10/11、Android 8+，以及 Mac / iPhone / 公用電腦免安裝 PWA 網頁版。</div>
+          <span class="hero-trust-inline">✓ 錄音與金鑰加密存在您自己的裝置，零開發者伺服器經手</span>
         </div>
       </div>
 
@@ -107,6 +96,14 @@
         </div>
       </div>
 
+      <div class="persona-bar" aria-label="依身分快速定位">
+        <button type="button" class="persona-chip active" data-persona-target="top">全覽模式</button>
+        <button type="button" class="persona-chip" data-persona-target="#sp-voice">日常辦公寫作</button>
+        <button type="button" class="persona-chip" data-persona-target="#sp-interp">跨國與台語口譯</button>
+        <button type="button" class="persona-chip" data-persona-target="#sp-media">提詞剪片／外語跟讀</button>
+        <button type="button" class="persona-chip" data-persona-target="#sp-medical">醫療臨床／純離線</button>
+      </div>
+
       <div class="kpi-strip" aria-label="核心數據摘要">
         <div class="kpi-item">
           <div class="kpi-val"><span class="em" data-lang-count>25</span> 語系＋台語</div>
@@ -117,7 +114,7 @@
           <div class="kpi-lbl">沒有廣告、不用綁約；可用免費金鑰，也能完全離線使用</div>
         </div>
         <div class="kpi-item">
-          <div class="kpi-val"><span class="em">450+</span> 次改版</div>
+          <div class="kpi-val"><span class="em">480+</span> 次改版</div>
           <div class="kpi-lbl">每次發布前都通過數百項自動測試，安裝檔皆附官方簽章</div>
         </div>
         <div class="kpi-item">
@@ -129,7 +126,7 @@
       <div class="release-banner" aria-label="最新版本動態">
         <div class="release-banner-text">
           <strong id="liveReleaseLabel">最新動態（Win v2.59.0 / Android v1.71.0）：</strong>
-          <span id="liveReleaseNote">在飛機上或沒有網路的地方，也能照常剪片、上字幕、跟讀與口譯；新增台灣繁中專用的離線辨識模型，電腦顯卡與手機晶片都能加速。</span>
+          <span id="liveReleaseNote">Windows：AI 剪片整合為七大工作區原地調整免開彈窗，支援播放中即時人物去背與全快捷鍵一鍵停用 ｜ Android：導覽列與懸浮球新增檢查更新紅點，剪片支援邊播邊看即時人物去背與景深</span>
         </div>
         <a class="pill-btn" href="./downloads.html">完整更新日誌 →</a>
       </div>
@@ -140,20 +137,20 @@
       <div class="sec-head">
         <div class="sec-kicker">Interactive Live Sandbox</div>
         <h2 class="sec-title">免安裝，直接在瀏覽器即時實測</h2>
-        <p class="sec-desc">完全免 API Key、純本機即時運算——直接改字、試講、點掉口吃片段，或體驗 60fps 靈動島聲波與詞級卡拉 OK。</p>
+        <p class="sec-desc">免填金鑰、純瀏覽器即時體驗——直接改字、試講、點掉口吃片段，或體驗懸浮靈動島聲波與詞級卡拉 OK。</p>
       </div>
 
       <div class="sandbox-shell">
         <div class="sandbox-tabs" role="tablist" aria-label="互動體驗切換">
           <button type="button" class="sb-tab active" role="tab" aria-selected="true" data-sb-tab="panel-polish">① 真實口語潤飾 ＋ 台灣個資脫敏</button>
           <button type="button" class="sb-tab" role="tab" aria-selected="false" data-sb-tab="panel-cut">② 像改 Word 一樣點字剪片</button>
-          <button type="button" class="sb-tab" role="tab" aria-selected="false" data-sb-tab="panel-island">③ 60fps 靈動島 ＋ 影片跟讀卡拉 OK</button>
+          <button type="button" class="sb-tab" role="tab" aria-selected="false" data-sb-tab="panel-island">③ 懸浮靈動島 ＋ 影片跟讀卡拉 OK</button>
         </div>
 
         <!-- Panel 1: Real Local Mod-10 PII + Oral Filler Cleaner -->
         <div id="panel-polish" class="sb-panel active" role="tabpanel">
           <div class="sb-preset-row">
-            <button type="button" class="mini-pill active" data-sb-preset="medical">醫療編碼＋個資脫敏</button>
+            <button type="button" class="mini-pill active" data-sb-preset="medical">診斷碼＋個資脫敏</button>
             <button type="button" class="mini-pill" data-sb-preset="office">日常辦公去贅詞</button>
             <button type="button" class="mini-pill" data-sb-preset="email">商務 Email 潤稿</button>
             <button type="button" class="mini-pill" data-sb-preset="taigi">台語口語對照</button>
@@ -205,7 +202,7 @@
           <div id="cutTranscript" class="cut-transcript" aria-label="可點擊刪字剪片逐字稿"></div>
           <div id="cutTimeline" class="wave-timeline" aria-label="即時聯動聲波剪輯時間軸"></div>
           <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted);">
-            正式版的 Windows 與 Android 剪片工作台還能：自動對準說話的停頓下刀、偵測換氣聲、剪下去前後先試聽、即時預覽調色，並直接輸出不被社群按鈕擋到字幕的直式短片；沒有網路也能剪。
+            正式版的 Windows 與 Android 剪片工作台還能：在播放中即時預覽人物去背與景深、套用超過 20 款封面與人物後方立體標題卡、點選單字原地補錄配音、挑選免費正版空鏡與公版配樂，並直接輸出不被社群按鈕擋到字幕的直式短片。
           </p>
         </div>
 
@@ -214,7 +211,7 @@
           <div class="island-stage">
             <div class="dynamic-island-pill">
               <div id="islandOrb" class="aurora-orb" aria-hidden="true"></div>
-              <canvas id="islandWaveCanvas" width="170" height="32" aria-label="60fps 阻尼正弦聲波動畫"></canvas>
+              <canvas id="islandWaveCanvas" width="170" height="32" aria-label="流體聲波動畫"></canvas>
               <div id="islandTimer" class="island-timer">00:00</div>
               <div id="islandQuickbar" class="island-quickbar">
                 <span class="island-qbtn">重播</span>
@@ -224,7 +221,7 @@
               </div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
-              <button type="button" class="mini-pill active" data-island-mode="recording">錄音中：60fps 流體聲波</button>
+              <button type="button" class="mini-pill active" data-island-mode="recording">錄音中：流體聲波</button>
               <button type="button" class="mini-pill" data-island-mode="thinking">AI 思考：旋轉極光</button>
               <button type="button" class="mini-pill" data-island-mode="done">完成：講完快修列</button>
             </div>
@@ -232,7 +229,7 @@
 
           <div class="karaoke-card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-              <span style="font-size:12px;font-weight:700;color:var(--accent);">0-Token 免費雙語影片跟讀 ・ 點擊任意單字即查語法精講</span>
+              <span style="font-size:12px;font-weight:700;color:var(--accent);">免花 AI 額度的雙語影片跟讀 ・ 點擊任意單字即查語法精講</span>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button type="button" id="karaokePlayBtn" class="pill-btn">播放詞級卡拉 OK 高亮</button>
                 <button type="button" id="karaokeSpeakBtn" class="pill-btn">試聽英語朗讀</button>
@@ -241,7 +238,7 @@
             <div id="karaokeEnBox" class="karaoke-en"></div>
             <div class="karaoke-zh">自然開口說話，就能把每一個轉瞬即逝的靈感化為精煉文字。</div>
             <div id="karaokeTipBox" class="karaoke-tip">
-              點擊上方任何一個英文單字（例如 <strong>fleeting</strong> 或 <strong>polished</strong>），立即體驗按需 AI 單字／片語精講與 SRS 閃卡入庫流程。
+              點擊上方任何一個英文單字（例如 <strong>fleeting</strong> 或 <strong>polished</strong>），立即體驗按需單字／片語解說與自動排程單字卡複習流程。
             </div>
           </div>
         </div>
@@ -269,8 +266,8 @@
         </article>
         <article class="tw-card">
           <div class="tw-num">03 / ZHUYIN &amp; BOSHIAMY</div>
-          <h3>語音、注音、嘸蝦米整合於同一鍵盤</h3>
-          <p>Android 鍵盤把語音、注音、嘸蝦米、英文、數字與符號整合在同一個版面；長按空白鍵就能上下左右移動游標，常用詞一點就輸入。</p>
+          <h3>九頁籤等高鍵盤：語音、注音、嘸蝦米合一</h3>
+          <p>Android 鍵盤將語音、注音、嘸蝦米、英文、數字、符號、剪貼簿與常用片語整合在同一高度版面，平板橫放也不遮擋畫面；另有 <a href="./app.html?tab=zhuyin" style="color:var(--accent);font-weight:700;">9.6 萬字離線查注音 →</a></p>
         </article>
         <article class="tw-card">
           <div class="tw-num">04 / NHI &amp; ICD-10</div>
@@ -314,10 +311,13 @@
             <p>把打字速度解放到說話的速度。無論是在 LINE、Word、Notion、程式碼編輯器或手機任何 App，都能零延遲輸出自然流暢的成品。</p>
             <ul class="sp-list">
               <li><strong>手機邊講邊出字</strong>：Android 語音鍵盤說話的同時就出字；懸浮球則先顯示字幕，說完再一次貼上。</li>
-              <li><strong>用您習慣的按鍵開始</strong>：鍵盤、滑鼠側鍵或軌跡球都能當開關，可選「按住說話」或「按一下開始、再按一下結束」，不同視窗還會記住各自的語氣。</li>
+              <li><strong>八類快捷鍵自由配或一鍵停用</strong>：鍵盤、滑鼠側鍵、雙鍵同時按或軌跡球都能當開關，用不到的快捷鍵可隨時一鍵停用；在設定搜尋「貼不進去」「沒聲音」等口語問題就能直接跳到對應開關。</li>
               <li><strong>手機變成電腦的無線麥克風</strong>：同一個 Wi-Fi 下加密連線，對著手機說話，文字直接出現在電腦游標位置；兩台裝置也能互傳剪貼簿。</li>
               <li><strong>講完還能快速改稿</strong>：說完後可一鍵改成商務語氣、翻譯或轉簡體；手機鍵盤也能一鍵切換雲端或離線辨識。</li>
             </ul>
+            <div class="sp-links">
+              <a class="sp-link" href="./app.html?tab=voice">免安裝開啟網頁版試試語音輸入 →</a>
+            </div>
           </div>
         </article>
 
@@ -326,7 +326,7 @@
           <div class="sp-media">
             <div class="interp-mock" aria-label="面對面雙向口譯微介面示意">
               <div class="interp-head">
-                <span>面對面雙向口譯 ・ 60fps 阻尼聲波</span>
+                <span>面對面雙向口譯 ・ 流體聲波</span>
                 <span style="color:var(--ok);font-weight:700;">● 雙語自由選</span>
               </div>
               <div class="interp-bubble a">
@@ -354,28 +354,62 @@
               <li><strong>長時間會議不漏句，自動分出講者</strong>：長段口述與會議錄音會自動檢查漏句，並標出是哪一位在說話；台語也有真人發音與注音、台羅提示。</li>
               <li><strong>雙語對照自由排序</strong>：「中文在前」或「外語在前」一鍵切換，寫雙語信件或回覆海外客戶都很快。</li>
             </ul>
+            <div class="sp-links">
+              <a class="sp-link" href="./app.html?tab=interp">免安裝開啟網頁版雙向口譯 →</a>
+            </div>
           </div>
         </article>
 
-        <!-- Spotlight C: Video Shadowing + AI Rough-Cut Studio -->
+        <!-- Spotlight C: Teleprompter -> Studio v6 -> Video Shadowing -->
         <article id="sp-media" class="spotlight">
           <div class="sp-media">
             <div class="media-frame" role="button" tabindex="0" aria-label="放大檢視影音剪片與影片跟讀工作台視覺">
-              <img class="theme-img img-light" src="./assets/feat_media_studio_light.webp?v=403" alt="AI 影音粗剪 LUT 調色環、9:16 豎屏預覽與多軌聲學字幕時間軸淺色視覺" width="1440" height="810" loading="lazy">
-              <img class="theme-img img-dark" src="./assets/feat_media_studio.webp?v=400" alt="AI 影音粗剪 LUT 調色環、9:16 豎屏預覽與多軌聲學字幕時間軸深色視覺" width="1440" height="810" loading="lazy">
-              <span class="media-badge">AI 文字改稿剪片 × 0-Token 雙語影片跟讀</span>
+              <img class="theme-img img-light" src="./assets/feat_media_studio_light.webp?v=403" alt="AI 影音剪片調色環、直式短片預覽與多軌字幕時間軸淺色視覺" width="1440" height="810" loading="lazy">
+              <img class="theme-img img-dark" src="./assets/feat_media_studio.webp?v=400" alt="AI 影音剪片調色環、直式短片預覽與多軌字幕時間軸深色視覺" width="1440" height="810" loading="lazy">
+              <span class="media-badge">提詞開拍 × 七大工作區剪片 × 雙語影片跟讀</span>
+            </div>
+            <div class="studio-v6-card" aria-label="AI 剪片七大工作區與三態圖層互動預覽">
+              <div id="v6MicroStage" class="v6-stage" data-layer="behind">
+                <div class="v6-bg-glow" aria-hidden="true"></div>
+                <div class="v6-behind-title" aria-hidden="true">三分鐘看懂重點</div>
+                <svg class="v6-subject" viewBox="0 0 120 150" aria-hidden="true">
+                  <circle cx="60" cy="46" r="26" fill="currentColor"/>
+                  <path d="M14 148 C16 98, 104 98, 106 148 Z" fill="currentColor"/>
+                </svg>
+                <span class="v6-pip-chip">播放中即時去背 ＋ 景深</span>
+                <div class="v6-safe-sub"><span id="v6StageSubText">大標題立體疊在人物後方，前景說話字幕依然清晰</span></div>
+              </div>
+              <div class="v6-layer-row" role="group" aria-label="切換剪片畫面圖層預覽">
+                <button type="button" class="mini-pill" data-v6-layer="sub" aria-pressed="false">一般雙語字幕</button>
+                <button type="button" class="mini-pill active" data-v6-layer="behind" aria-pressed="true">人物後方立體字卡</button>
+                <button type="button" class="mini-pill" data-v6-layer="matting" aria-pressed="false">播放中景深去背</button>
+              </div>
+              <div class="v6-dock-row" role="group" aria-label="點選認識七大剪片工作區">
+                <button type="button" class="mini-pill" data-v6-domain="sub">字幕</button>
+                <button type="button" class="mini-pill active" data-v6-domain="text">文字</button>
+                <button type="button" class="mini-pill" data-v6-domain="broll">空鏡</button>
+                <button type="button" class="mini-pill" data-v6-domain="sticker">貼圖</button>
+                <button type="button" class="mini-pill" data-v6-domain="audio">音訊</button>
+                <button type="button" class="mini-pill" data-v6-domain="frame">畫面</button>
+                <button type="button" class="mini-pill" data-v6-domain="shorts">精華</button>
+              </div>
+              <p id="v6DockHint" class="v6-dock-hint">文字工作區：內建超過 20 款封面與片中動態標題卡，可自由縮放旋轉，也能一鍵放進人物背後營造立體景深。</p>
             </div>
           </div>
           <div class="sp-copy">
-            <span class="sp-tag">03 / AI 影音剪片工作室 &amp; 旗艦雙語影片跟讀</span>
-            <h3>一邊把影片剪成爆款短影音，一邊靠 YouTube 練出母語級口說</h3>
-            <p>整合創作者與外語學習者最耗時的兩大影音工作流，全部在雙平台原生順跑。</p>
+            <span class="sp-tag">03 / 懸浮提詞開拍 ↔ 七大工作區剪片 &amp; 雙語影片跟讀</span>
+            <h3>從寫口播稿、提詞錄影到去背上字卡，一條龍剪完短片</h3>
+            <p>把口播創作者與外語學習者最花時間的步驟全部串在一起，手機拍一半還能透過個人雲端硬碟接力到電腦繼續精修。</p>
             <ul class="sp-list">
-              <li><strong>像改 Word 一樣刪字剪片</strong>：自動分句並找出卡詞、重複與換氣聲，刪掉文字就是剪掉畫面，剪下去前後都能先試聽，刀口自動對準說話的停頓。</li>
-              <li><strong>直接輸出高畫質短片</strong>：即時預覽調色，雙語字幕自動避開 TikTok、Reels 的按鈕區，最高可輸出 4K。</li>
-              <li><strong>免費雙語跟讀</strong>：貼上 YouTube 連結就能逐字跟讀，字幕自動整理成完整句子並配上中文翻譯，不花任何 AI 額度。</li>
-              <li><strong>單字本、發音評分與離線使用</strong>：單句翻譯、AI 文法解說、發音評分與每天 5 分鐘單字複習；剪片、字幕與跟讀在沒有網路時也能使用。</li>
+              <li><strong>提詞寫稿到對稿自動剪 NG</strong>：AI 幫您擬稿、轉成自然口語或濃縮到 30 秒／60 秒；錄影時提詞機跟著聲音捲動（Android 內建提詞錄影相機），拍完對照原稿自動剪掉重唸片段。</li>
+              <li><strong>七大工作區原地調整，邊播邊看去背</strong>：字幕、文字、空鏡、貼圖、音訊、畫面與精華單列排開免開彈窗；播放中就能即時看到人物去背、景深模糊、子母畫面與人物後方立體標題卡。</li>
+              <li><strong>點字補錄、去背貼圖與免費素材庫</strong>：唸錯幾個字只要點選單字就能原地補錄配音；匯入照片一鍵去背做成貼紙，並內建免費正版空鏡、超過 1,300 款貼圖與公版配樂音效。</li>
+              <li><strong>免花 AI 額度的 YouTube 雙語跟讀</strong>：貼上連結自動整理成完整句子並附上中文翻譯，搭配文法解說、發音評分與每天 5 分鐘自動排程單字複習。</li>
             </ul>
+            <div class="sp-links">
+              <a class="sp-link" href="./app.html?tab=prompter">開啟雲端提詞機 →</a>
+              <a class="sp-link" href="./pack-studio.html">打包分享字幕與濾鏡（.ttwpack） →</a>
+            </div>
           </div>
         </article>
 
@@ -398,6 +432,9 @@
               <li><strong>電腦顯卡、手機晶片都能加速</strong>：離線潤稿會自動使用電腦顯卡或手機 AI 晶片，連續口述約半秒就完成潤稿；閒置 5 分鐘自動釋放記憶體。</li>
               <li><strong>新模型自動更新，不必重裝</strong>：支援 Google Gemini、OpenAI、Claude、DeepSeek 與 Groq，一家異常時自動換另一家；有新模型或舊模型停用時會自動更新，且每次更新都經過官方簽章驗證。</li>
             </ul>
+            <div class="sp-links">
+              <a class="sp-link" href="./app.html?tab=med">免安裝離線查 7.8 萬筆診斷碼與健保碼 →</a>
+            </div>
           </div>
         </article>
       </div>
@@ -426,7 +463,7 @@
               <td><strong>年度軟體訂閱成本</strong></td>
               <td>免費</td>
               <td>NT$3,600～$6,000／年</td>
-              <td class="hl"><span class="tag-yes">軟體 NT$0</span>（免費額度 / 0-Token / 純離線）</td>
+              <td class="hl"><span class="tag-yes">軟體 NT$0</span>（免費金鑰額度 / 免額度跟讀 / 純離線）</td>
             </tr>
             <tr>
               <td><strong>繁體組字純字形繁／簡輸出＋台語媠聲</strong></td>
@@ -441,10 +478,10 @@
               <td class="hl"><span class="tag-yes">✓</span> Win + Android 原生 ＋ Mac/iPhone Web v3.2</td>
             </tr>
             <tr>
-              <td><strong>AI 刪字剪片 &amp; 0-Token 影片跟讀</strong></td>
+              <td><strong>提詞開拍、去背剪片 &amp; 免費影片跟讀</strong></td>
               <td class="tag-no">無</td>
               <td class="tag-no">無</td>
-              <td class="hl"><span class="tag-yes">✓</span> 內建完整剪片工作台與 SRS 跟讀工作室</td>
+              <td class="hl"><span class="tag-yes">✓</span> 提詞跟讀對稿剪 NG ＋ 七大工作區即時去背與立體字卡 ＋ YouTube 跟讀</td>
             </tr>
             <tr>
               <td><strong>醫療診斷碼提示 ＋ 病人個資保護</strong></td>
@@ -484,11 +521,10 @@
             <h3>桌面旗艦原生版</h3>
             <p>為重度辦公、診間 HIS 與創作者打造的全能主力。</p>
             <ul class="sp-list">
-              <li>在任何視窗按快捷鍵說話，連醫院系統與管理員視窗都能貼上</li>
-              <li>四種使用模式、設定改完立即生效，右鍵就能繁簡互轉</li>
-              <li>有獨立顯卡的電腦，離線潤稿會自動加速</li>
-              <li>手機可當無線麥克風，設定與詞庫跨裝置自動同步</li>
-              <li>剪片、跟讀與查注音，有沒有網路都能用</li>
+              <li>在任何視窗按快捷鍵說話，八類快捷鍵皆可自訂或一鍵停用，醫院與管理員視窗都能貼上</li>
+              <li>設定支援「貼不進去、沒聲音」口語搜尋直達，改完立即生效、一鍵復原</li>
+              <li>七大工作區零彈窗剪片：播放中即時人物去背、立體字卡、點字補錄與最高 4K 輸出</li>
+              <li>有獨立顯卡自動加速離線潤稿；手機可當無線麥克風並與電腦雲端接力剪片</li>
             </ul>
           </div>
           <div class="plat-foot">
@@ -503,10 +539,9 @@
             <p>徹底取代系統輸入法，單手就能完成口述、翻譯與跟讀。</p>
             <ul class="sp-list">
               <li>語音鍵盤邊講邊出字；懸浮球先顯示字幕、說完再貼上</li>
-              <li>手機 AI 晶片加速離線潤稿，各廠牌手機都能使用</li>
-              <li>語音、注音、嘸蝦米等六種鍵盤整合，長按空白鍵移動游標</li>
-              <li>一鍵切換雲端或離線辨識，常用詞一點就輸入</li>
-              <li>可當電腦無線麥克風，也能跟讀與剪片</li>
+              <li>語音、注音、嘸蝦米、剪貼簿與片語等九種等高鍵盤整合，平板打字不遮擋畫面</li>
+              <li>內建提詞錄影相機與四軌剪片，播放中即時呈現人物去背、景深與立體字卡</li>
+              <li>底部導覽列與懸浮球選單支援紅點一鍵檢查更新；手機晶片加速離線潤稿</li>
             </ul>
           </div>
           <div class="plat-foot">
@@ -521,10 +556,10 @@
             <h3>免安裝 Web v3.2.0 PWA</h3>
             <p>打開瀏覽器即刻開工，加入主畫面宛如原生 App。</p>
             <ul class="sp-list">
-              <li>小視窗懸浮在其他程式上方，繁簡體隨時切換</li>
-              <li>支援六家 AI 服務與 25 種語言雙向口譯</li>
-              <li>近 8 萬筆診斷碼與健保碼可離線查詢，另有 9.6 萬字查注音</li>
-              <li>提詞機跟著您的聲音捲動，掃碼即可把內容傳到手機；診間公用電腦關閉後不留痕跡</li>
+              <li>小視窗懸浮在其他程式上方，繁簡體隨時切換；只填免費 Gemini 金鑰就能產出字幕</li>
+              <li>支援六家 AI 服務、25 種語言雙向口譯，以及口播擬稿／限時縮稿雲端提詞機</li>
+              <li>近 8 萬筆診斷碼與健保碼可離線查詢防核刪，另有 9.6 萬字離線查注音</li>
+              <li>掃碼即可把內容傳到手機；診間公用電腦支援閒置自動上鎖與離開不留痕跡</li>
             </ul>
           </div>
           <div class="plat-foot">
@@ -622,11 +657,12 @@
           </ul>
         </details>
         <details class="faq-item">
-          <summary>剪片、字幕與跟讀</summary>
+          <summary>剪片、提詞、人物去背與影片跟讀</summary>
           <ul class="sp-list">
-            <li>剪片：語意＋聲學微停頓斷句、詞級時間軸、Banded DP 對齊與 20ms VAD 波形吸附。</li>
-            <li>輸出：LUT 調色、ASS 字幕燒錄、9:16 社群安全區（字幕位置 71%）與 2K/4K MP4 硬體加速輸出；輸出後自動檢查畫面、聲音與長度。</li>
-            <li>跟讀：YouTube <code>json3</code> 詞級時間軸與完整語法句重組，雙源免費滑動視窗翻譯與 30 天磁碟快取，SRS 間隔複習。</li>
+            <li>提詞與對稿粗剪：AI 口播擬稿／轉口語／限時縮稿（含本機離線排版退路），語音跟讀對齊搭配原稿重講自動剪除（<code>ScriptAligner</code>）與詞級時間軸、20ms VAD 波形吸附。</li>
+            <li>即時視覺包裝：Windows OpenGL Shader ＋ RVM ONNX 時序人物去背、Android Media3 OpenGL ＋ ML Kit 60fps 播放中即時人物去背／景深／子母畫面、<code>u2netp.onnx</code> 貼圖主體去背，以及 20+ 款四層三明治「人物後方字卡」與點字補錄配音。</li>
+            <li>素材與輸出：常青雙層 Ed25519 簽章媒體型錄（開源繁中字型、多源免費空鏡圖庫、公版配樂音效）、3D LUT（<code>.cube</code>）調色、9:16 社群安全區（字幕位置 71%）與 2K/4K MP4 硬體加速輸出。</li>
+            <li>雙語跟讀：YouTube <code>json3</code> 詞級時間軸與完整語法句重組，雙源免費滑動視窗翻譯與 30 天磁碟快取，SRS 間隔複習。</li>
           </ul>
         </details>
       </div>
@@ -702,7 +738,8 @@
     <footer class="footer">
       <a href="./app.html">跨平台網頁版（Web v3.2.0）</a> ｜
       <a id="idxFooterDl" href="./downloads.html">最新版本下載中心（Win v2.59.0 / Android v1.71.0）</a> ｜
-      <a href="./privacy.html">隱私權政策</a>
+      <a href="./pack-studio.html">分享包工坊</a> ｜
+      <a href="./privacy.html">隱私權與資安中心</a>
     </footer>
   </main>
 
@@ -751,8 +788,9 @@
     </div>
   </div>
 
-  <script src="./web-qr-share.js?v=300" defer></script>
-  <script src="./landing.js?v=406" defer></script>
-  <script src="./rough-cut-audio-demo.js?v=406" defer></script>
+  <script src="./web-qr-share.js?v=485" defer></script>
+  <script src="./landing.js?v=485" defer></script>
+  <script src="./landing-studio-preview.js?v=485" defer></script>
+  <script src="./rough-cut-audio-demo.js?v=485" defer></script>
 </body>
 </html>

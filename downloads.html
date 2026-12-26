@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Typeless TW 官方更新與下載中心｜Windows / Android / Web v3.2.0</title>
   <meta name="description" content="Typeless TW 官方永久直連下載中心：支援 Windows 10/11、Android 8+ 與免安裝 Mac/iPhone Web v3.2.0 PWA。內建瀏覽器即時 Ed25519 清單驗簽、零上傳本機檔案 SHA-256 拖拉驗碼器與完整歷史更新檢索。">
+  <link rel="canonical" href="https://blue130icelog.github.io/typeless-tw-site/downloads.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:title" content="Typeless TW 官方更新與下載中心">
@@ -17,7 +18,8 @@
   <link rel="apple-touch-icon" href="./assets/icon-192.png">
   <meta id="metaThemeColor" name="theme-color" content="#ffffff">
   <script>(function(){try{var s=localStorage.getItem('ttw_web_theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content',d?'#111827':'#ffffff');}catch(_){}})();</script>
-  <link rel="stylesheet" href="./subpages.css?v=400">
+  <link rel="stylesheet" href="./subpages.css?v=485">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Typeless TW","applicationCategory":"ProductivityApplication","operatingSystem":"Windows 10/11, Android 8+, Web PWA","softwareVersion":"Win v2.59.0 / Android v1.71.0 / Web v3.2.0","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"downloadUrl":"https://blue130icelog.github.io/typeless-tw-site/downloads.html"}</script>
 </head>
 <body>
   <header class="topbar">
@@ -29,6 +31,7 @@
       <nav class="nav-links" aria-label="主導覽">
         <a href="./index.html">首頁</a>
         <a class="active" href="./downloads.html">下載中心</a>
+        <a href="./pack-studio.html">分享包工坊</a>
         <a href="./privacy.html">隱私與資安</a>
       </nav>
       <div class="top-actions">
@@ -49,7 +52,7 @@
         </div>
         <h1>Typeless TW 官方更新與下載中心</h1>
         <p class="page-sub">
-          專為台灣繁體中文與 <span data-lang-count>25</span> 語系打造的跨平台 AI 語音輸入、25 語口譯、0-Token 雙語影片跟讀與 AI 剪片工作台。所有檔案皆託管於 GitHub Releases，並支援瀏覽器端即時驗簽與本機零上傳驗碼。
+          專為台灣繁體中文與 <span data-lang-count>25</span> 語系打造的跨平台 AI 語音輸入、雙向口譯、提詞開拍、七大工作區即時去背剪片與免花額度雙語影片跟讀。所有檔案皆公開託管於 GitHub Releases，支援瀏覽器端即時驗簽與本機零上傳驗碼。
         </p>
 
         <div class="os-rec-banner">
@@ -84,7 +87,7 @@
         <h2>Windows 電腦版 <span id="winBadge" class="badge">v2.59.0</span><span class="badge badge-ok">永久直連</span></h2>
         <span class="badge">Windows 10 / 11（64 位元）</span>
       </div>
-      <p class="meta-line">直接覆蓋安裝，既有 API 金鑰、設定與個人詞庫完整保留；內建 UAC 管理員視窗貼上與本機 Breeze-ASR-25 / Qwen3.5 / Breeze 2 顯卡加速離線引擎。</p>
+      <p class="meta-line">直接覆蓋安裝，既有金鑰、設定與個人詞庫完整保留；涵蓋醫院與管理員視窗貼上、八類快捷鍵一鍵停用、提詞寫稿、七大工作區即時去背剪片與顯卡加速離線引擎。</p>
 
       <div class="pick-grid">
         <div class="pick-box">
@@ -104,11 +107,11 @@
 
       <div id="winPostDlAssist" class="post-dl-assist" role="status">
         <div class="post-dl-head">
-          <span class="title">已開始下載 Windows 安裝檔 · 四步安心啟動提示</span>
+          <span class="title">已開始下載 Windows 安裝檔 · 安心啟動提示</span>
           <button type="button" class="copy-btn" data-dismiss-assist>收合</button>
         </div>
         <div>
-          1. 啟動檔案後若出現藍色 SmartScreen 畫面，依序點選 <strong>其他資訊</strong> 與 <strong>仍要執行</strong>。<br>
+          1. 啟動檔案後若出現藍色保護畫面，依序點選 <strong>其他資訊</strong> 與 <strong>仍要執行</strong>（可看下方 <button type="button" class="copy-btn" data-jump-guide="guide-win">四步圖解教學</button>）。<br>
           2. 建議將安裝檔 <button type="button" class="copy-btn" data-jump-card="card-verifier">拖入本機驗碼區</button> 核對官方 SHA-256。
         </div>
       </div>
@@ -138,13 +141,13 @@
 
       <div id="andPostDlAssist" class="post-dl-assist" role="status">
         <div class="post-dl-head">
-          <span class="title">✓ 已開始下載 APK！黃金 10 秒安心安裝提示</span>
+          <span class="title">已開始下載 APK · 安心安裝提示</span>
           <button type="button" class="copy-btn" data-dismiss-assist>收合</button>
         </div>
         <div>
-          1. 首次安裝請點 <strong>「設定 → 允許來自此來源」</strong> 返回安裝。<br>
-          2. <strong>Android 13–15+</strong> 若無障礙開關反灰：至 <strong>系統設定 → 應用程式 → Typeless TW → 右上角 ⋮ → 允許受限設定</strong>。<br>
-          3. 裝好後可於 App 內開啟 <strong>「系統健檢中心」</strong> 一鍵排查三星／小米／OPPO 背景省電限制。
+          1. 首次安裝請點 <strong>設定 → 允許來自此來源</strong> 返回覆蓋安裝。<br>
+          2. <strong>Android 13–15+</strong> 若無障礙開關反灰：至 <strong>系統設定 → 應用程式 → Typeless TW → 右上角選單 → 允許受限設定</strong>（<button type="button" class="copy-btn" data-jump-guide="guide-and">查看權限與省電設定</button>）。<br>
+          3. 裝好後可於 App 底部導覽列隨時一鍵檢查更新，或開啟 <strong>系統健檢中心</strong> 排查廠牌背景省電限制。
         </div>
       </div>
 
@@ -165,7 +168,7 @@
         <button type="button" class="pill-btn" data-open-qr="web">iPhone 掃碼直開</button>
       </div>
       <p class="meta-line">
-        打開瀏覽器即可開工，支援置頂懸浮靈動島（Document PiP）、六大 AI 供應商常青引擎、純字形繁／簡即時切換、0-Token 語音跟讀雲端提詞機、25 語雙向口譯、離線 9.6 萬字查注音、78,839 筆完整離線 ICD 碼／健保碼與三層防核刪檢查，以及診間 7 鑰閒置自動上鎖、臨床個資去識別化與零殘留一鍵抹除。
+        打開瀏覽器即可開工，支援置頂懸浮靈動島（Document PiP）、六大 AI 供應商常青引擎、純字形繁／簡即時切換、單一免費 Gemini 金鑰直出 SRT 字幕、AI 口播擬稿／限時縮稿雲端提詞機、25 語雙向口譯、離線 9.6 萬字查注音、78,839 筆完整離線 ICD 碼／健保碼與三層防核刪檢查，以及診間 7 鑰閒置自動上鎖、臨床個資去識別化與零殘留一鍵抹除。
       </p>
       <div class="btn-row">
         <a class="btn btn-primary" href="./app.html">立即開啟 Web v3.2.0 網頁版</a>
@@ -207,23 +210,30 @@
       <div class="card-head">
         <h2>過往版本更新紀錄庫 <span class="badge">含關鍵字搜尋與升級差異速查</span></h2>
       </div>
-      <p class="meta-line">已將上百條過往紀錄獨立拆檔按需載入，大幅加速首屏開啟速度；支援主題篩選、關鍵字搜尋與「從某舊版升級至今」快速比對。</p>
+      <p class="meta-line">支援「精選重大改版」一鍵篩選、關鍵字搜尋與「從某舊版升級至今」差異比對，3 秒掌握跨版本進化重點。</p>
+
+      <div class="milestone-strip" aria-label="近期重大版本進化速覽">
+        <div class="ms-item"><strong>v2.58–2.59 / v1.70–1.71</strong><span>七大工作區零彈窗剪片、播放中即時人物去背與全快捷鍵一鍵停用、Android 紅點檢查更新</span></div>
+        <div class="ms-item"><strong>v2.55–2.57 / v1.67–1.69</strong><span>提詞 AI 寫稿與對稿剪 NG 閉環、人物後方立體字卡、貼圖去背、點字原地補錄與雲端專案接力</span></div>
+        <div class="ms-item"><strong>v2.48–2.52 / v1.59–1.64</strong><span>四軌時間軸、20 款封面與動態字卡、1,300+ 貼圖與公版配樂、平板三欄剪片與防遮擋九頁籤鍵盤</span></div>
+      </div>
 
       <details id="archiveFold" class="fold">
-        <summary>展開／檢索 Windows（93 筆）與 Android（132 筆）歷史更新紀錄</summary>
+        <summary id="archiveFoldSummary">展開／檢索 Windows（112 筆）與 Android（152 筆）完整歷史更新紀錄</summary>
         <div class="tab-bar" role="tablist">
-          <button type="button" class="tab-btn active" data-cl-platform="windows">Windows 歷史紀錄</button>
-          <button type="button" class="tab-btn" data-cl-platform="android">Android 歷史紀錄</button>
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-cl-platform="windows">Windows 歷史紀錄</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cl-platform="android">Android 歷史紀錄</button>
         </div>
         <div class="cl-controls">
-          <input id="clSearchInput" class="cl-input" type="search" placeholder="搜尋關鍵字，例如：剪片、台語、離線、醫療、鍵盤…" aria-label="搜尋歷史更新紀錄">
+          <input id="clSearchInput" class="cl-input" type="search" placeholder="搜尋關鍵字，例如：去背、字卡、提詞、台語、離線、醫療、鍵盤…" aria-label="搜尋歷史更新紀錄">
           <select id="clSinceSelect" class="cl-select" aria-label="從舊版本比較至今的新增重點">
             <option value="">比較：全部過往版本</option>
           </select>
         </div>
         <div class="chip-row" aria-label="主題篩選">
           <button type="button" class="filter-chip active" data-cl-tag="all">全部</button>
-          <button type="button" class="filter-chip" data-cl-tag="cut">AI 剪片</button>
+          <button type="button" class="filter-chip" data-cl-tag="major">精選重大改版</button>
+          <button type="button" class="filter-chip" data-cl-tag="cut">AI 剪片與提詞</button>
           <button type="button" class="filter-chip" data-cl-tag="voice">語音與鍵盤</button>
           <button type="button" class="filter-chip" data-cl-tag="lang">翻譯與跟讀</button>
           <button type="button" class="filter-chip" data-cl-tag="med">醫療與資安</button>
@@ -259,9 +269,9 @@
       </div>
 
       <div class="tab-bar" role="tablist" aria-label="分平台安裝指南">
-        <button type="button" class="tab-btn active" data-guide-tab="guide-win">Windows SmartScreen</button>
-        <button type="button" class="tab-btn" data-guide-tab="guide-and">Android 權限與防殺省電</button>
-        <button type="button" class="tab-btn" data-guide-tab="guide-obt">Obtainium 自動追蹤</button>
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-guide-tab="guide-win">Windows SmartScreen</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-guide-tab="guide-and">Android 權限與防殺省電</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-guide-tab="guide-obt">Obtainium 自動追蹤</button>
       </div>
 
       <div id="guide-win" class="tab-pane active" data-guide-pane>
@@ -336,6 +346,7 @@
     <footer class="footer">
       <a href="./app.html">跨平台網頁版（Web v3.2.0）</a> ｜
       <a href="./index.html">回首頁</a> ｜
+      <a href="./pack-studio.html">分享包工坊</a> ｜
       <a href="./privacy.html">隱私權與資安中心</a> ｜
       <a href="https://github.com/Blue130icelog/typeless-tw-site/releases" target="_blank" rel="noopener">GitHub Releases</a> ｜
       <a href="./version.json">版本檢查 API</a>
@@ -360,8 +371,8 @@
     </div>
   </div>
 
-  <script src="./shared-spec-data.js?v=312" defer></script>
-  <script src="./web-qr-share.js?v=300" defer></script>
-  <script src="./downloads.js?v=402" defer></script>
+  <script src="./shared-spec-data.js?v=375" defer></script>
+  <script src="./web-qr-share.js?v=485" defer></script>
+  <script src="./downloads.js?v=485" defer></script>
 </body>
 </html>

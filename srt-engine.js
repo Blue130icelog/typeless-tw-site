@@ -21,18 +21,40 @@ function formatWebSrtTime(sec) {
 }
 function formatWebVttTime(sec) { return formatWebSrtTime(sec).replace(',', '.'); }
 function parseWebSrtTime(ts) {
-  const m = String(ts || '').trim().match(/(\d+):(\d+):(\d+)[,.](\d+)/);
-  return m ? (Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]) + Number(m[4].padEnd(3, '0').slice(0, 3)) / 1000) : 0;
+  const s = String(ts || '').trim();
+  const m3 = s.match(/(\d+):(\d+):(\d+)(?:[,.](\d+))?/);
+  if (m3) return Number(m3[1]) * 3600 + Number(m3[2]) * 60 + Number(m3[3]) + Number(String(m3[4] || '0').padEnd(3, '0').slice(0, 3)) / 1000;
+  const m2 = s.match(/(\d+):(\d+)(?:[,.](\d+))?/);
+  if (m2) return Number(m2[1]) * 60 + Number(m2[2]) + Number(String(m2[3] || '0').padEnd(3, '0').slice(0, 3)) / 1000;
+  return 0;
 }
 function parseWebSrtToCues(srtText) {
-  const blocks = String(srtText || '').trim().split(/\r?\n\r?\n+/), cues = [];
-  for (const b of blocks) {
-    const lines = b.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-    const tIdx = lines.findIndex(l => l.includes('-->'));
-    if (tIdx < 0) continue;
-    const parts = lines[tIdx].split('-->');
+  const rawLines = String(srtText || '').replace(/^\uFEFF/, '').split(/\r?\n/);
+  const cues = [];
+  const tsLineIndices = [];
+  for (let i = 0; i < rawLines.length; i++) {
+    const ln = rawLines[i].trim();
+    if (ln.includes('-->') && /\d+:\d+/.test(ln)) tsLineIndices.push(i);
+  }
+  for (let k = 0; k < tsLineIndices.length; k++) {
+    const tIdx = tsLineIndices[k];
+    const nextTIdx = k + 1 < tsLineIndices.length ? tsLineIndices[k + 1] : rawLines.length;
+    const parts = rawLines[tIdx].split('-->');
     if (parts.length < 2) continue;
-    const text = lines.slice(tIdx + 1).join('\n').trim();
+    let endExclusive = nextTIdx;
+    if (k + 1 < tsLineIndices.length && nextTIdx - 1 > tIdx && /^\d+$/.test(rawLines[nextTIdx - 1].trim())) {
+      endExclusive = nextTIdx - 1;
+    }
+    const bodyLines = [];
+    for (let j = tIdx + 1; j < endExclusive; j++) {
+      const s = rawLines[j].trim();
+      if (!s) {
+        if (bodyLines.length > 0) break;
+        continue;
+      }
+      bodyLines.push(s);
+    }
+    const text = bodyLines.join('\n').trim();
     if (text) cues.push({ st: parseWebSrtTime(parts[0]), en: parseWebSrtTime(parts[1]), text });
   }
   return cues;
@@ -190,16 +212,150 @@ async function processAudioFile(mode) {
   }
 }
 
+function detectWebMediaDuration(file) {
+  return new Promise((resolve) => {
+    if (!file || typeof document === 'undefined' || typeof URL === 'undefined' || !URL.createObjectURL) {
+      resolve(0);
+      return;
+    }
+    const el = document.createElement(isWebVideoFile(file) ? 'video' : 'audio');
+    if (!el || !('onloadedmetadata' in el)) { resolve(0); return; }
+    el.preload = 'metadata';
+    el.muted = true;
+    const url = URL.createObjectURL(file);
+    let done = false;
+    const fin = (sec) => {
+      if (done) return;
+      done = true;
+      try { URL.revokeObjectURL(url); } catch {}
+      resolve(Number.isFinite(sec) && sec > 0 ? sec : 0);
+    };
+    const t = setTimeout(() => fin(0), 2500);
+    el.onloadedmetadata = () => { clearTimeout(t); fin(Number(el.duration || 0)); };
+    el.onerror = () => { clearTimeout(t); fin(0); };
+    el.src = url;
+  });
+}
+
+async function callGeminiDirectSrtChunk(audioBlob, mime, gemKey, sysPrompt) {
+  const b64 = (typeof blobToBase64 === 'function')
+    ? await blobToBase64(audioBlob)
+    : Buffer.from(await audioBlob.arrayBuffer()).toString('base64');
+  const baseUrl = (typeof getProviderBaseUrl === 'function')
+    ? getProviderBaseUrl('gemini')
+    : 'https://generativelanguage.googleapis.com';
+  const rawMdl = (typeof getProviderModel === 'function' ? getProviderModel('gemini') : state?.model) || 'gemini-flash-latest';
+  const resolveBalanced = () => (typeof WebModelCatalog !== 'undefined' && WebModelCatalog.resolveTierTargetModel)
+    ? WebModelCatalog.resolveTierTargetModel('gemini', 'balanced', baseUrl)
+    : 'gemini-flash-latest';
+  const effMdl = /^gemini-transcribe/i.test(rawMdl) ? resolveBalanced() : rawMdl;
+
+  const invokeOnce = async (mdl) => {
+    const cleanBase = String(baseUrl || 'https://generativelanguage.googleapis.com').replace(/\/+$/, '');
+    const apiRoot = cleanBase.includes('/v1') ? cleanBase : `${cleanBase}/v1beta`;
+    const url = `${apiRoot}/models/${encodeURIComponent(mdl)}:generateContent`;
+    const resp = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': gemKey },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: sysPrompt }] },
+        contents: [{
+          role: 'user',
+          parts: [
+            { inlineData: { mimeType: mime || 'audio/wav', data: b64 } },
+            { text: '請直接輸出此段音訊的標準 SRT 字幕。' },
+          ],
+        }],
+        generationConfig: { temperature: 0.1 },
+      }),
+    });
+    if (!resp.ok) {
+      const rawErr = await resp.text().catch(() => '');
+      const msg = (typeof formatProviderApiError === 'function')
+        ? formatProviderApiError('Gemini', resp.status, rawErr)
+        : `Gemini API 錯誤（HTTP ${resp.status}）：${rawErr.slice(0, 140)}`;
+      const err = new Error(msg);
+      err.status = resp.status;
+      err.rawBody = rawErr;
+      throw err;
+    }
+    const j = await resp.json();
+    const txt = j?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
+    return (typeof filterHallucination === 'function') ? filterHallucination(txt) : txt.trim();
+  };
+
+  try {
+    return await invokeOnce(effMdl);
+  } catch (err) {
+    if (typeof WebModelCatalog !== 'undefined' && WebModelCatalog.isDeprecatedModelError?.(err?.status, `${err?.rawBody || ''} ${err?.message || ''}`)) {
+      const nextMdl = WebModelCatalog.resolveSuccessorModel?.('gemini', effMdl, baseUrl);
+      if (nextMdl && nextMdl !== effMdl) return await invokeOnce(nextMdl);
+    }
+    throw err;
+  }
+}
+
+function parseGeminiDirectSrtCues(rawText, offsetSec, minPrevEnd, fallbackDurationSec) {
+  const off = Math.max(0, Number(offsetSec) || 0);
+  let prevEnd = Math.max(off, Number(minPrevEnd) || 0);
+  const cleaned = String(rawText || '').replace(/```[a-zA-Z]*\r?\n?/g, '').replace(/```/g, '').trim();
+  if (!cleaned) return [];
+
+  const parsed = parseWebSrtToCues(cleaned);
+  if (parsed.length > 0) {
+    const out = [];
+    for (const c of parsed) {
+      let st = Math.max(prevEnd, c.st + off);
+      let en = Math.max(st + 0.75, c.en + off);
+      out.push({ st, en, text: c.text });
+      prevEnd = en;
+    }
+    return out;
+  }
+
+  // 相容 [MM:SS.mm] 或純行輸出退路
+  const lines = cleaned.split(/\r?\n/).map(s => s.trim().replace(/^\d+[.)．、]\s*/, '').trim()).filter(Boolean);
+  if (!lines.length) return [];
+  const bracketed = [];
+  for (const ln of lines) {
+    const m = ln.match(/^\[?(\d{1,2}):(\d{2})(?:[.,](\d{1,3}))?\]?\s*(?:[-–>]+)?\s*(.+)$/);
+    if (m && m[4]) {
+      const sec = Number(m[1]) * 60 + Number(m[2]) + Number(String(m[3] || '0').padEnd(3, '0').slice(0, 3)) / 1000;
+      bracketed.push({ relSt: sec, text: m[4].trim() });
+    }
+  }
+  if (bracketed.length > 0) {
+    return bracketed.map((b, i) => {
+      const nextRel = i + 1 < bracketed.length ? bracketed[i + 1].relSt : b.relSt + 2.4;
+      const st = Math.max(prevEnd, b.relSt + off);
+      const en = Math.max(st + 0.8, nextRel + off - 0.04);
+      prevEnd = en;
+      return { st, en, text: b.text };
+    });
+  }
+
+  const totalDur = Math.max(lines.length * 1.2, Number(fallbackDurationSec) || lines.length * 2.4);
+  const totalChars = Math.max(1, lines.reduce((a, s) => a + Math.max(2, s.length), 0));
+  let acc = 0;
+  return lines.map((ln) => {
+    const w = Math.max(2, ln.length);
+    const st = Math.max(prevEnd, off + totalDur * (acc / totalChars));
+    acc += w;
+    const en = Math.max(st + 0.8, off + totalDur * (acc / totalChars));
+    prevEnd = en;
+    return { st, en, text: ln };
+  });
+}
+
 async function processAudioFileSrt() {
   const f = document.getElementById('audioFileInput')?.files?.[0];
   if (!f) { await TypelessWebModal.alert('尚未選取檔案', '請先選擇音檔或影片檔。'); return; }
-  const hasAny = (typeof hasAnyConfiguredAiKey === 'function') ? hasAnyConfiguredAiKey() : Boolean(state.apiKey || state.groqKey);
-  if (!hasAny) { await TypelessWebModal.alert('需要 API Key', '請先至「同步／設定／紀錄」填入任一 AI API Key。'); return; }
+  const gemKey = (document.getElementById('apiKeyInput')?.value || state.apiKey || '').trim();
   const groqKey = (document.getElementById('webGroqKeyInput')?.value || state.groqKey || '').trim();
   const dgKey = (document.getElementById('webDeepgramKeyInput')?.value || state.deepgramKey || '').trim();
   const oaiKey = (document.getElementById('webOpenaiKeyInput')?.value || state.openaiKey || '').trim();
-  if (!groqKey && !dgKey && !oaiKey) {
-    await TypelessWebModal.alert('需要時間軸 API Key', '請先至「同步／設定／紀錄」填入 Groq Whisper、OpenAI 或 Deepgram API Key。');
+  if (!gemKey && !groqKey && !dgKey && !oaiKey) {
+    await TypelessWebModal.alert('需要 API Key', '請先至「同步／設定／紀錄」填入免費 Google Gemini、Groq、OpenAI 或 Deepgram API Key。');
     return;
   }
   const st = document.getElementById('fileStatus'), out = document.getElementById('fileOutput');
@@ -207,6 +363,7 @@ async function processAudioFileSrt() {
   try {
     st.className = 'status'; st.textContent = `準備音軌切片中（${f.name}）...`;
     const prep = await AudioCompressorWeb.prepareOptimalMediaChunks(f, 120, 12000);
+    const realMediaDur = prep.duration > 0 ? prep.duration : await detectWebMediaDuration(f);
     const saved = await AudioCompressorWeb.ChunkCheckpointStore.load(ckKey);
     const allCues = (saved && Array.isArray(saved.cues) && saved.total === prep.chunks.length) ? saved.cues.slice() : [];
     const startCi = (saved && saved.total === prep.chunks.length) ? Number(saved.nextCi || 0) : 0;
@@ -249,7 +406,7 @@ async function processAudioFileSrt() {
             if (wToks.length) { srcLabel = `Deepgram ${dgMdl}`; break; }
           } catch {}
         }
-        if (!wToks.length && !groqKey && !oaiKey) throw new Error('Deepgram 失敗且未設定 Groq 或 OpenAI 備援金鑰');
+        if (!wToks.length && !groqKey && !oaiKey && !gemKey) throw new Error('Deepgram 失敗且未設定 Groq、OpenAI 或 Gemini 備援金鑰');
       }
       if (!wToks.length && groqKey) {
         st.textContent = `步驟 1/2${tag}：Groq Whisper 詞級時間軸擷取中...`;
@@ -268,7 +425,7 @@ async function processAudioFileSrt() {
           for (const it of (wj.words?.length ? wj.words : (wj.segments || []))) pushTokens(it.word || it.text, Number(it.start || 0) + ck.offsetSec, Math.max(Number(it.start || 0) + 0.05, Number(it.end || 0)) + ck.offsetSec);
           if (wToks.length) { srcLabel = `Groq ${gMdl}`; break; }
         }
-        if (!wToks.length && !oaiKey) throw new Error(`Groq Whisper HTTP ${lastStatus || 500}`);
+        if (!wToks.length && !oaiKey && !gemKey) throw new Error(`Groq Whisper HTTP ${lastStatus || 500}`);
       }
       if (!wToks.length && oaiKey) {
         st.textContent = `步驟 1/2${tag}：OpenAI 詞級時間軸擷取中...`;
@@ -285,7 +442,22 @@ async function processAudioFileSrt() {
           for (const it of (oj.words?.length ? oj.words : (oj.segments || []))) pushTokens(it.word || it.text, Number(it.start || 0) + ck.offsetSec, Math.max(Number(it.start || 0) + 0.05, Number(it.end || 0)) + ck.offsetSec);
           if (wToks.length) { srcLabel = `OpenAI ${oMdl}`; break; }
         }
-        if (!wToks.length) throw new Error(`OpenAI STT HTTP ${lastStatus || 500}`);
+        if (!wToks.length && !gemKey) throw new Error(`OpenAI STT HTTP ${lastStatus || 500}`);
+      }
+      if (!wToks.length && gemKey) {
+        st.textContent = `Gemini 原生音訊時間軸直出字幕中${tag}...`;
+        const gemSrtSys = `你是專業台灣繁體中文影視字幕聽打師。請依此段音訊的真實說話時間（從 00:00:00,000 起算），直接輸出標準 SRT 字幕格式（編號、HH:MM:SS,mmm --> HH:MM:SS,mmm、字幕文字）。中文用台灣繁體中文且每行 <= ${isPort ? 11 : 15} 字，英文保留原文每行 <= ${isPort ? 32 : 52} 字元，移除句中逗號與句號，不要輸出程式碼區塊或額外說明。${buildVocabPrompt()}${buildCustomInst()}`;
+        const rawGemSrt = await callGeminiDirectSrtChunk(ck.blob, ck.mime, gemKey, gemSrtSys);
+        const prevEndGem = allCues.length ? allCues[allCues.length - 1].en : ck.offsetSec;
+        const chunkDur = ck.durationSec > 0 ? ck.durationSec : (prep.chunks.length === 1 ? realMediaDur : 0);
+        const gemCues = parseGeminiDirectSrtCues(rawGemSrt, ck.offsetSec, prevEndGem, chunkDur);
+        if (gemCues.length) {
+          srcLabel = 'Gemini 原生音訊';
+          segEngine = '台灣繁中斷句';
+          gemCues.forEach(c => allCues.push(c));
+        }
+        await AudioCompressorWeb.ChunkCheckpointStore.save(ckKey, { total: prep.chunks.length, nextCi: ci + 1, cues: allCues });
+        continue;
       }
       if (!wToks.length) continue;
 
@@ -356,7 +528,11 @@ async function processAudioFileSrt() {
     }
     if (!allCues.length) throw new Error('未偵測到有效字幕內容。');
     await AudioCompressorWeb.ChunkCheckpointStore.clear(ckKey);
-    const srt = cuesToSrtText(allCues); if (out) out.value = srt;
+    const fmtScript = (typeof formatByOutputChineseScript === 'function')
+      ? (s) => formatByOutputChineseScript(s)
+      : (s) => s;
+    const finalCues = allCues.map(c => ({ st: c.st, en: c.en, text: fmtScript(c.text) }));
+    const srt = cuesToSrtText(finalCues); if (out) out.value = srt;
     loadWebSrtPreview(f, srt);
     st.className = 'status ok';
     st.textContent = `已完成 SRT 字幕（${allCues.length} 條｜${srcLabel || '時間軸'}＋${segEngine} 強制對齊），可翻譯為雙語字幕或匯出 .srt / .vtt。`;
@@ -401,4 +577,16 @@ async function translateWebSrtBilingual() {
   } catch (err) {
     st.className = 'status err'; st.textContent = '雙語翻譯失敗：' + err.message;
   }
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    formatWebSrtTime,
+    parseWebSrtTime,
+    parseWebSrtToCues,
+    cuesToSrtText,
+    cuesToVttText,
+    parseGeminiDirectSrtCues,
+    callGeminiDirectSrtChunk,
+  };
 }

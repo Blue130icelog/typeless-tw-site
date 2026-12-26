@@ -12,19 +12,19 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <script>(function(){try{var s=localStorage.getItem('ttw_web_theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content',d?'#0b0e14':'#f5f7fb');}catch(_){}})();</script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <link rel="stylesheet" href="app.css?v=374">
+  <link rel="stylesheet" href="app.css?v=375">
 </head>
 <body>
   <header class="header">
-    <h1>Typeless TW <span class="ver-pill">Web v3.2.0</span></h1>
+    <h1><a class="brand-home" href="./index.html" target="_blank" rel="noopener" title="開啟官網首頁">Typeless TW</a> <span class="ver-pill">Web v3.2.0</span></h1>
     <div class="header-actions">
-      <button type="button" class="header-btn" onclick="openSpotlightSearch()">搜尋 <span class="kbd">Ctrl+K</span></button>
+      <button type="button" class="header-btn hide-mob-hdr" onclick="openSpotlightSearch()">搜尋 <span class="kbd">Ctrl+K</span></button>
       <button type="button" class="header-btn" onclick="toggleWebPipIsland()" title="浮在 Word / HIS / LINE 最上層">置頂懸浮窗</button>
-      <button type="button" id="hdrUiModeBtn" class="header-btn" onclick="toggleWebUiMode()">進階／醫療</button>
+      <button type="button" id="hdrUiModeBtn" class="header-btn hide-mob-hdr" onclick="toggleWebUiMode()">進階／醫療</button>
       <button type="button" id="hdrThemeBtn" class="header-btn" onclick="toggleWebTheme()">深色模式</button>
-      <button type="button" id="hdrGoogleBtn" class="header-btn" onclick="onHeaderGoogleClick()">Google 同步</button>
+      <button type="button" id="hdrGoogleBtn" class="header-btn hide-mob-hdr" onclick="onHeaderGoogleClick()">Google 同步</button>
       <button type="button" class="header-btn header-btn-danger" onclick="wipeWebKeysAndData()" title="公用電腦離開前立即抹除所有金鑰">清除金鑰</button>
-      <a href="./downloads.html">下載 App</a>
+      <a class="hide-mob-hdr" href="./downloads.html">下載 App</a>
     </div>
   </header>
 
@@ -270,7 +270,19 @@
               <div id="prompterEyeGuide" class="tp-eye-guide" title="上下拖曳調整視線橫線高度"><span class="tp-eye-pill">↕ 視線</span></div>
               <div id="prompterStage" class="tp-stage"><div id="prompterTextFlow" class="tp-flow"></div></div>
             </div>
-            <label style="font-size:12px;font-weight:700;color:var(--muted);display:block;margin:10px 0 4px;">講稿編輯（可用 【重點】 或 **重點** 自動染色高亮）</label>
+            <div class="row" style="margin:10px 0 6px;">
+              <span style="font-size:12px;font-weight:700;color:var(--muted);">講稿編輯與口播寫稿（【重點】自動高亮）</span>
+              <select id="prompterTargetSec" style="width:auto;min-width:118px;margin-left:auto;" onchange="onPrompterTargetSecChanged(this.value)" aria-label="目標口播時長">
+                <option value="0">不限時長</option>
+                <option value="30">目標 30 秒</option>
+                <option value="60">目標 60 秒</option>
+                <option value="180">目標 3 分鐘</option>
+              </select>
+              <button type="button" class="btn btn-sm btn-outline" onclick="runWebPrompterWriter('draft')">AI 擬稿</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="runWebPrompterWriter('spoken')">轉口語</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="runWebPrompterWriter('condense')">限時縮稿</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="insertWebPrompterPauseCue()">插入停頓</button>
+            </div>
             <textarea id="prompterEditor" style="min-height:110px;" oninput="onPrompterEditorInput(this.value)"></textarea>
           </div>
         </div>
@@ -513,42 +525,43 @@
     <button type="button" class="mob-tool-btn" onclick="closeMobileToolbox()">關閉</button>
   </div>
   <nav class="mobile-bottom-nav" aria-label="行動導覽列">
-    <button type="button" class="mbnav-btn active" data-mb-id="voice" onclick="switchTab('voice')"><span class="mbnav-pill">音</span><span>語音</span></button>
-    <button type="button" class="mbnav-btn" data-mb-id="interp" onclick="switchTab('interp')"><span class="mbnav-pill">譯</span><span>口譯</span></button>
-    <button type="button" class="mbnav-btn" data-mb-id="toolbox" onclick="toggleMobileToolbox()"><span class="mbnav-pill">工</span><span>工具箱</span></button>
-    <button type="button" class="mbnav-btn" data-mb-id="vocab" onclick="switchTab('vocab')"><span class="mbnav-pill">詞</span><span>詞庫</span></button>
-    <button type="button" class="mbnav-btn" data-mb-id="sync" onclick="switchTab('sync')"><span class="mbnav-pill">設</span><span>設定</span></button>
+    <button type="button" class="mbnav-btn active" data-mb-id="voice" onclick="switchTab('voice')"><span class="mbnav-pill"><svg class="mbnav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/><path d="M9 21h6"/></svg></span><span>語音</span></button>
+    <button type="button" class="mbnav-btn" data-mb-id="interp" onclick="switchTab('interp')"><span class="mbnav-pill"><svg class="mbnav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10h10l-3-3"/><path d="M17 14H7l3 3"/><rect x="3" y="4" width="18" height="16" rx="4"/></svg></span><span>口譯</span></button>
+    <button type="button" class="mbnav-btn" data-mb-id="toolbox" onclick="toggleMobileToolbox()"><span class="mbnav-pill"><svg class="mbnav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></span><span>工具箱</span></button>
+    <button type="button" class="mbnav-btn" data-mb-id="vocab" onclick="switchTab('vocab')"><span class="mbnav-pill"><svg class="mbnav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12a2 2 0 0 1 2 2v14l-8-4-8 4V6a2 2 0 0 1 2-2z"/></svg></span><span>詞庫</span></button>
+    <button type="button" class="mbnav-btn" data-mb-id="sync" onclick="switchTab('sync')"><span class="mbnav-pill"><svg class="mbnav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h4"/><path d="M12 17h8"/><circle cx="10" cy="17" r="2"/></svg></span><span>設定</span></button>
   </nav>
 
   <div id="toast" class="toast"></div>
 
-  <script src="web-modals-init.js?v=374"></script>
-  <script src="shared-spec-data.js?v=374"></script>
-  <script src="web-pii-redactor.js?v=374"></script>
-  <script src="web-modal-toast.js?v=374"></script>
-  <script src="web-qr-share.js?v=374"></script>
-  <script src="spoken-formatter.js?v=374"></script>
-  <script src="audio-compressor-web.js?v=374"></script>
-  <script src="app-vault-utils.js?v=374"></script>
-  <script src="web-chinese-script.js?v=374"></script>
-  <script src="app-core.js?v=374"></script>
-  <script src="web-model-catalog.js?v=374"></script>
-  <script src="web-evergreen-runtime.js?v=374"></script>
-  <script src="web-ai-providers.js?v=374"></script>
-  <script src="web-provider-ui.js?v=374"></script>
-  <script src="web-coaches.js?v=374"></script>
-  <script src="web-pip-island.js?v=374"></script>
-  <script src="voice-engine.js?v=374"></script>
-  <script src="web-interpreter.js?v=374"></script>
-  <script src="srt-engine.js?v=374"></script>
-  <script src="cloud-sync.js?v=374"></script>
-  <script src="web-teleprompter-aligner.js?v=374"></script>
-  <script src="web-teleprompter-voice.js?v=374"></script>
-  <script src="web-teleprompter.js?v=374"></script>
-  <script src="web-med-catalog.js?v=374"></script>
-  <script src="web-med-full-index.js?v=374"></script>
-  <script src="zhuyin-med-web.js?v=374"></script>
-  <script src="web-pro-modules.js?v=374"></script>
-  <script>if('serviceWorker' in navigator && location.protocol.startsWith('http')){var _hadSw=Boolean(navigator.serviceWorker.controller);navigator.serviceWorker.addEventListener('controllerchange',function(){if(_hadSw && typeof showWebUpdateBanner==='function'){showWebUpdateBanner(function(){if(typeof isVoiceRec==='undefined'||!isVoiceRec)location.reload();});}});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=374').then(function(r){if(r&&r.update)r.update();}).catch(function(){});});}</script>
+  <script src="web-modals-init.js?v=375"></script>
+  <script src="shared-spec-data.js?v=375"></script>
+  <script src="web-pii-redactor.js?v=375"></script>
+  <script src="web-modal-toast.js?v=375"></script>
+  <script src="web-qr-share.js?v=375"></script>
+  <script src="spoken-formatter.js?v=375"></script>
+  <script src="audio-compressor-web.js?v=375"></script>
+  <script src="app-vault-utils.js?v=375"></script>
+  <script src="web-chinese-script.js?v=375"></script>
+  <script src="app-core.js?v=375"></script>
+  <script src="web-model-catalog.js?v=375"></script>
+  <script src="web-evergreen-runtime.js?v=375"></script>
+  <script src="web-ai-providers.js?v=375"></script>
+  <script src="web-provider-ui.js?v=375"></script>
+  <script src="web-coaches.js?v=375"></script>
+  <script src="web-pip-island.js?v=375"></script>
+  <script src="voice-engine.js?v=375"></script>
+  <script src="web-interpreter.js?v=375"></script>
+  <script src="srt-engine.js?v=375"></script>
+  <script src="cloud-sync.js?v=375"></script>
+  <script src="web-teleprompter-aligner.js?v=375"></script>
+  <script src="web-teleprompter-voice.js?v=375"></script>
+  <script src="web-teleprompter.js?v=375"></script>
+  <script src="web-teleprompter-writer.js?v=375"></script>
+  <script src="web-med-catalog.js?v=375"></script>
+  <script src="web-med-full-index.js?v=375"></script>
+  <script src="zhuyin-med-web.js?v=375"></script>
+  <script src="web-pro-modules.js?v=375"></script>
+  <script>if('serviceWorker' in navigator && location.protocol.startsWith('http')){var _hadSw=Boolean(navigator.serviceWorker.controller);navigator.serviceWorker.addEventListener('controllerchange',function(){if(_hadSw && typeof showWebUpdateBanner==='function'){showWebUpdateBanner(function(){if(typeof isVoiceRec==='undefined'||!isVoiceRec)location.reload();});}});window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=375').then(function(r){if(r&&r.update)r.update();}).catch(function(){});});}</script>
 </body>
 </html>

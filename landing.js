@@ -4,7 +4,7 @@
 
   const SITE_BASE = 'https://blue130icelog.github.io/typeless-tw-site/';
   let cachedVersion = null, islandMode = 'recording', islandStartMs = performance.now();
-  let wavePhase = 0, karaokeTimer = null, karaokeIndex = -1;
+  let wavePhase = 0, karaokeTimer = null, karaokeIndex = -1, lastModalTrigger = null;
 
   function escHtml(s) {
     return String(s == null ? '' : s)
@@ -80,14 +80,14 @@
     } else if (os === 'windows' && hint) {
       hint.innerHTML = '已偵測為 Windows 裝置：推薦下載桌面旗艦版（<strong>v' + escHtml(winVer) + '</strong>）或 <button type="button" id="openQrInlineBtn">手機掃碼安裝</button>';
       const qrBtn = document.getElementById('openQrInlineBtn');
-      if (qrBtn) qrBtn.addEventListener('click', function () { openQrModal('android'); });
+      if (qrBtn) qrBtn.addEventListener('click', function () { openQrModal('android', qrBtn); });
     }
   }
 
   // --- 3. Live version.json Sync (Evergreen Architecture) ---
   function loadLiveVersion() {
-    const fallbackWin = '2.47.1';
-    const fallbackAnd = '1.58.1';
+    const fallbackWin = '2.59.0';
+    const fallbackAnd = '1.71.0';
     applySmartOsCta(fallbackWin, fallbackAnd);
 
     fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
@@ -235,7 +235,7 @@
     } else if (activePreset === 'taigi') {
       formatted = text + '\n\n【台語口語對照】\n阿媽，你今仔日血壓量起來真正常喔！藥愛記得飯後食，明仔載愛多啉水、毋通傷忝。\n（台羅提示：A-má, lí kin-á-ji̍t hueh-ap niû--khí-lâi tsin tsìng-siông--ooh!）';
     } else if (activePreset === 'medical') {
-      formatted = '【醫療編碼送前脫敏預覽】\n' + text + '\n\n💡 建議參考碼：O13.3（妊娠高血壓參考）／ Z3A.32（妊娠 32 週）';
+      formatted = '【醫療送前脫敏預覽】\n' + text + '\n\n【建議參考碼】O13.3（妊娠高血壓參考）／ Z3A.32（妊娠 32 週）';
     }
 
     if (sbSimpMode) formatted = toDemoSimp(formatted);
@@ -314,7 +314,7 @@
         inputEl.value = '';
         demoBtn.classList.add('active');
         demoBtn.textContent = '演繹中…（點擊停止）';
-        if (hintEl) hintEl.textContent = '即時模擬口述輸入與同步去贅詞／台灣個資脫敏（實際麥克風辨識請於 App 或 Web v3.0 體驗）。';
+        if (hintEl) hintEl.textContent = '即時模擬口述輸入與同步去贅詞／台灣個資脫敏（實際麥克風辨識請於雙端或 Web v3.2 體驗）。';
         demoTimer = setInterval(function () {
           idx += 2;
           if (idx >= chars.length) {
@@ -325,7 +325,7 @@
           }
           inputEl.value = chars.slice(0, idx).join('');
           runPiiAndPolish(false);
-          if (hintEl) hintEl.textContent = '即時模擬口述輸入與同步去贅詞／台灣個資脫敏（實際麥克風辨識請於 App 或 Web v3.0 體驗）。';
+          if (hintEl) hintEl.textContent = '即時模擬口述輸入與同步去贅詞／台灣個資脫敏（實際麥克風辨識請於雙端或 Web v3.2 體驗）。';
         }, 42);
       });
     }
@@ -580,14 +580,34 @@
   }
 
   // --- 7. Modals: Lightbox, Offline QR Code, Security Verify ---
-  function openLightbox(src, alt) {
+  function showModalWithFocus(box, triggerEl) {
+    if (!box) return;
+    const wasOpen = box.classList.contains('open');
+    if (!wasOpen) lastModalTrigger = triggerEl || document.activeElement;
+    box.classList.add('open');
+    if (!wasOpen) {
+      const closeBtn = box.querySelector('[data-close-modal], button, a');
+      if (closeBtn && typeof closeBtn.focus === 'function') closeBtn.focus();
+    }
+  }
+
+  function closeModalWithFocus(box) {
+    if (!box || !box.classList.contains('open')) return;
+    box.classList.remove('open');
+    if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
+      try { lastModalTrigger.focus(); } catch (_) {}
+      lastModalTrigger = null;
+    }
+  }
+
+  function openLightbox(src, alt, triggerEl) {
     const img = document.getElementById('lightboxImg');
     const box = document.getElementById('lightboxModal');
     if (img) { img.src = src; img.alt = alt || '放大預覽'; }
-    if (box) box.classList.add('open');
+    showModalWithFocus(box, triggerEl);
   }
 
-  function openQrModal(target) {
+  function openQrModal(target, triggerEl) {
     const modal = document.getElementById('qrModal');
     const canvas = document.getElementById('landingQrCanvas');
     const urlLabel = document.getElementById('qrTargetDesc');
@@ -597,16 +617,16 @@
     });
     if (urlLabel) {
       urlLabel.textContent = target === 'web'
-        ? 'iPhone / iPad 掃碼免安裝直開 Web v3.0 PWA'
+        ? 'iPhone / iPad 掃碼免安裝直開 Web v3.2 PWA'
         : 'Android 手機掃碼前往官方下載中心安裝最新 APK';
     }
     if (canvas && typeof window.drawQrToCanvas === 'function') {
       try { window.drawQrToCanvas(canvas, targetUrl, 220); } catch (_) {}
     }
-    if (modal) modal.classList.add('open');
+    showModalWithFocus(modal, triggerEl);
   }
 
-  function openVerifyModal() {
+  function openVerifyModal(ev) {
     const modal = document.getElementById('verifyModal');
     const box = document.getElementById('verifyShaContent');
     if (box) {
@@ -619,7 +639,7 @@
         box.textContent = '請前往下載中心查看完整 SHA-256 與 GitHub Releases 直連資訊。';
       }
     }
-    if (modal) modal.classList.add('open');
+    showModalWithFocus(modal, ev && ev.currentTarget);
   }
 
   // --- 8. Tabs, Persona Jump, Mobile Sticky CTA ---
@@ -657,7 +677,7 @@
       const openFrame = function () {
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
         const img = frame.querySelector(isDark ? 'img.img-dark' : 'img.img-light') || frame.querySelector('img');
-        if (img) openLightbox(img.currentSrc || img.src, img.alt);
+        if (img) openLightbox(img.currentSrc || img.src, img.alt, frame);
       };
       frame.addEventListener('click', openFrame);
       frame.addEventListener('keydown', function (e) {
@@ -669,7 +689,7 @@
     });
 
     document.querySelectorAll('[data-open-qr]').forEach(function (btn) {
-      btn.addEventListener('click', function () { openQrModal(btn.getAttribute('data-open-qr') || 'android'); });
+      btn.addEventListener('click', function () { openQrModal(btn.getAttribute('data-open-qr') || 'android', btn); });
     });
     document.querySelectorAll('[data-qr-tab]').forEach(function (btn) {
       btn.addEventListener('click', function () { openQrModal(btn.getAttribute('data-qr-tab')); });
@@ -680,18 +700,17 @@
 
     document.querySelectorAll('[data-close-modal]').forEach(function (el) {
       el.addEventListener('click', function () {
-        const m = el.closest('.modal-backdrop');
-        if (m) m.classList.remove('open');
+        closeModalWithFocus(el.closest('.modal-backdrop'));
       });
     });
     document.querySelectorAll('.modal-backdrop').forEach(function (backdrop) {
       backdrop.addEventListener('click', function (e) {
-        if (e.target === backdrop) backdrop.classList.remove('open');
+        if (e.target === backdrop) closeModalWithFocus(backdrop);
       });
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
-        document.querySelectorAll('.modal-backdrop.open').forEach(function (m) { m.classList.remove('open'); });
+        document.querySelectorAll('.modal-backdrop.open').forEach(function (m) { closeModalWithFocus(m); });
       }
     });
 

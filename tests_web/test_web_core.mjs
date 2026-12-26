@@ -925,3 +925,118 @@ test('v3.2.0 OpenCC pure-glyph T->S, Evergreen Runtime/Medical Ed25519 verify, r
   assert.equal(syncRes.uploadPayload.shared_settings.translate_target_lang, 'taiwanese');
   assert.equal(syncRes.uploadPayload.shared_settings.output_chinese_script, 'simplified');
 });
+
+test('Teleprompter AI writer offline parity, single-Gemini-key SRT parser & changelog archive freshness', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const { fileURLToPath } = require('node:url');
+  const siteDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+  const writer = require('../web-teleprompter-writer.js');
+  assert.equal(writer.targetPrompterCharBudget(210, 30), 105);
+  assert.ok(writer.computePrompterBudgetHint('', 210, 30).includes('105 字'));
+  const ins = writer.insertPrompterStageCue('大家好今天分享重點', 3, '[停頓]');
+  assert.equal(ins.text, '大家好 [停頓] 今天分享重點');
+  const draft30 = writer.offlineDraftPrompterScript('孕期血壓管理', 30);
+  assert.ok(draft30.includes('【孕期血壓管理】') && draft30.includes('[停頓]'));
+  const spoken = writer.offlineSpokenPrompterScript('成功率高達 95%，**核心關鍵**在於規律作息。');
+  assert.ok(spoken.includes('【95%】') && spoken.includes('【核心關鍵】'));
+  const spokenNested = writer.offlineSpokenPrompterScript('**提升 95% 效率**，而且【穩定度 99% 以上】，整體高達98.5%！');
+  assert.ok(spokenNested.includes('【提升 95% 效率】') && spokenNested.includes('【穩定度 99% 以上】') && spokenNested.includes('【98.5%】'));
+  assert.ok(!/【[^【】]*【/.test(spokenNested), `Must never produce nested highlight brackets: ${spokenNested}`);
+  const condensed = writer.offlineCondensePrompterScript('換句話說，' + '這是一段需要被濃縮成三十秒口播的詳細說明句子。'.repeat(10), 210, 30);
+  assert.ok(!condensed.includes('換句話說，') && condensed.length < 180);
+
+  const srtMod = require('../srt-engine.js');
+  // Compact SRT without blank lines or with whitespace-only blank lines must NOT collapse into cue #1
+  const compactSrt = '1\n00:00:00,400 --> 00:00:02,500\n第一句字幕\nFirst line\n2\n00:00:02,600 --> 00:00:05,000\n2026\n   \n3\n00:00:05,100 --> 00:00:07,000\n第三句結論';
+  const compactParsed = srtMod.parseWebSrtToCues(compactSrt);
+  assert.equal(compactParsed.length, 3, `Expected 3 cues from compact SRT, got ${compactParsed.length}`);
+  assert.equal(compactParsed[0].text, '第一句字幕\nFirst line');
+  assert.equal(compactParsed[1].text, '2026');
+  assert.equal(compactParsed[2].text, '第三句結論');
+  const gemCues1 = srtMod.parseGeminiDirectSrtCues('1\n00:00:00,400 --> 00:00:02,500\n大家好歡迎收看\n\n2\n00:00:02,600 --> 00:00:05,000\n今天分享三個技巧', 120, 120.2);
+  assert.equal(gemCues1.length, 2);
+  assert.ok(Math.abs(gemCues1[0].st - 120.4) < 0.01);
+  assert.ok(Math.abs(gemCues1[1].en - 125.0) < 0.01);
+  const gemCues2 = srtMod.parseGeminiDirectSrtCues('[00:01.20] 第一句重點\n[00:03.80] 第二句結論', 60, 60);
+  assert.equal(gemCues2.length, 2);
+  assert.ok(gemCues2[0].st >= 61.1 && gemCues2[1].st >= 63.7);
+  // Short MM:SS,mmm timestamps without HH: prefix must parse accurately instead of returning 0
+  assert.ok(Math.abs(srtMod.parseWebSrtTime('00:02,400') - 2.4) < 0.001);
+  assert.ok(Math.abs(srtMod.parseWebSrtTime('01:05.250') - 65.25) < 0.001);
+  const gemShortSrt = srtMod.parseGeminiDirectSrtCues('1\n00:02,400 --> 00:05,800\n兩段式時間碼字幕', 10, 10);
+  assert.equal(gemShortSrt.length, 1);
+  assert.ok(Math.abs(gemShortSrt[0].st - 12.4) < 0.01 && Math.abs(gemShortSrt[0].en - 15.8) < 0.01);
+
+  // Stage cue [停頓] must be masked out of spoken alignment & excluded from spoken char counts
+  const { countSpokenUnits } = require('../web-teleprompter.js');
+  const { maskStageCuesPreservingOffsets } = require('../web-teleprompter-aligner.js');
+  const cueScript = '今天看重點。[停頓] 下一步很簡單。';
+  assert.equal(maskStageCuesPreservingOffsets(cueScript).length, cueScript.length);
+  assert.equal(countSpokenUnits('一二三四五 [停頓] [看鏡頭]'), 5);
+  const cueAligner = new WebTeleprompterAligner(cueScript);
+  const rCue1 = cueAligner.feedTranscript('今天看重點');
+  assert.equal(rCue1.matched, true);
+  const rCue2 = cueAligner.feedTranscript('下一步很簡單');
+  assert.equal(rCue2.matched, true);
+  assert.ok(rCue2.charIndex >= cueScript.indexOf('簡單') + 2, `Expected aligner to skip [停頓] cleanly, got ${rCue2.charIndex}`);
+
+  const vj = JSON.parse(fs.readFileSync(path.join(siteDir, 'version.json'), 'utf8'));
+  const archive = JSON.parse(fs.readFileSync(path.join(siteDir, 'data', 'changelog_archive.json'), 'utf8'));
+  assert.equal(archive.windows[0].ver, vj.windows.version, 'Changelog archive latest Windows version must match version.json');
+  assert.equal(archive.android[0].ver, vj.android.version, 'Changelog archive latest Android version must match version.json');
+});
+
+test('callGeminiDirectSrtChunk uses header-only x-goog-api-key, works when aiEngine !== gemini, resolves gemini-transcribe* & auto-heals 404', async () => {
+  const srtMod = require('../srt-engine.js');
+  const prevFetch = globalThis.fetch;
+  const prevState = globalThis.state;
+  const prevGetMdl = globalThis.getProviderModel;
+  const prevCat = globalThis.WebModelCatalog;
+  const seen = [];
+
+  try {
+    globalThis.state = { aiEngine: 'claude', model: 'gemini-transcribe-1', apiKey: '' };
+    globalThis.WebModelCatalog = require('../web-model-catalog.js');
+    globalThis.getProviderModel = () => globalThis.state.model;
+    globalThis.fetch = async (url, init) => {
+      seen.push({ url: String(url), headers: init?.headers || {}, body: JSON.parse(init.body) });
+      if (String(url).includes('gemini-1.5-pro-002')) {
+        return {
+          ok: false,
+          status: 404,
+          text: async () => JSON.stringify({ error: { message: 'models/gemini-1.5-pro-002 is not found or deprecated' } }),
+        };
+      }
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          candidates: [{ content: { parts: [{ text: '1\n00:00:00,300 --> 00:00:02,100\n原生音訊直出字幕' }] } }],
+        }),
+      };
+    };
+
+    const fakeBlob = new Blob([Uint8Array.from([82, 73, 70, 70])], { type: 'audio/wav' });
+    const srtOut = await srtMod.callGeminiDirectSrtChunk(fakeBlob, 'audio/wav', 'AIzaUNSAVED_INPUT_KEY', 'sys');
+    assert.ok(srtOut.includes('原生音訊直出字幕'));
+    assert.equal(seen.length, 1);
+    assert.ok(!seen[0].url.includes('AIzaUNSAVED_INPUT_KEY'), 'API key must never leak into Gemini URL');
+    assert.ok(!seen[0].url.includes('gemini-transcribe'), 'Pseudo transcribe model ID must resolve to real Gemini model');
+    assert.equal(seen[0].headers['x-goog-api-key'], 'AIzaUNSAVED_INPUT_KEY');
+    assert.equal(seen[0].body.contents[0].parts[0].inlineData.mimeType, 'audio/wav');
+
+    // Deprecated pinned Gemini model self-heals on 404
+    globalThis.state.model = 'gemini-1.5-pro-002';
+    const healedSrt = await srtMod.callGeminiDirectSrtChunk(fakeBlob, 'audio/wav', 'AIzaUNSAVED_INPUT_KEY', 'sys');
+    assert.ok(healedSrt.includes('原生音訊直出字幕'));
+    assert.equal(seen.length, 3);
+    assert.ok(seen[2].url.includes('gemini-pro-latest'));
+  } finally {
+    globalThis.fetch = prevFetch;
+    if (prevState === undefined) delete globalThis.state; else globalThis.state = prevState;
+    if (prevGetMdl === undefined) delete globalThis.getProviderModel; else globalThis.getProviderModel = prevGetMdl;
+    if (prevCat === undefined) delete globalThis.WebModelCatalog; else globalThis.WebModelCatalog = prevCat;
+  }
+});

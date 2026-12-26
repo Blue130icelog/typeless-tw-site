@@ -2,38 +2,52 @@
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>分享包打包工具 — Typeless TW</title>
-  <meta name="description" content="完全在您的瀏覽器內打包 Typeless TW 分享包（.ttwpack），把字幕樣式、個人詞庫、調色濾鏡與字型一次整理成單一檔案，全程絕不上傳任何伺服器。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>分享包設計工坊（.ttwpack）— Typeless TW</title>
+  <meta name="description" content="完全在您的瀏覽器本機打包 Typeless TW 分享包（.ttwpack），即時預覽電影極簡、精品膠囊、絲滑逐字與雜誌標題條字幕風格，把個人詞庫、調色濾鏡與字型整理成單一檔案，全程零外網連線。">
+  <link rel="canonical" href="https://blue130icelog.github.io/typeless-tw-site/pack-studio.html">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <meta id="metaThemeColor" name="theme-color" content="#ffffff">
   <script>(function(){try{var s=localStorage.getItem('ttw_web_theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content',d?'#111827':'#ffffff');}catch(_){}})();</script>
   <style>
     :root {
-      --bg: #ffffff;
-      --surface: #f8fafc;
-      --card: #f4f6f9;
-      --border: #e2e8f0;
+      color-scheme: light;
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-glass: rgba(255, 255, 255, 0.86);
+      --card: #ffffff;
+      --sub-bg: #f8fafd;
+      --border: #e3e8f2;
+      --border-strong: #cdd6e6;
       --fg: #0f172a;
-      --muted: #64748b;
+      --muted: #526077;
       --accent: #4f46e5;
-      --accent-soft: #eef2ff;
+      --cta-bg: #4f46e5;
+      --cta-hover: #4338ca;
+      --accent-soft: rgba(79, 70, 229, 0.10);
       --accent-fg: #3730a3;
       --accent-on: #ffffff;
       --ok: #059669;
       --warn: #d97706;
     }
     [data-theme="dark"] {
-      --bg: #0d1117;
-      --surface: #151b23;
-      --card: #1c2333;
-      --border: #263146;
+      color-scheme: dark;
+      --bg: #080c15;
+      --surface: #111827;
+      --surface-glass: rgba(17, 24, 39, 0.84);
+      --card: #111827;
+      --sub-bg: #0d1322;
+      --border: #1e293b;
+      --border-strong: #334155;
       --fg: #f8fafc;
       --muted: #94a3b8;
       --accent: #818cf8;
-      --accent-soft: #232b4a;
+      --cta-bg: #4f46e5;
+      --cta-hover: #5850ec;
+      --accent-soft: rgba(129, 140, 248, 0.15);
       --accent-fg: #c7d2fe;
-      --accent-on: #0b0f1a;
+      --accent-on: #ffffff;
       --ok: #34d399;
       --warn: #fbbf24;
     }
@@ -49,18 +63,34 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: var(--bg);
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
     .topbar {
-      max-width: 960px;
+      max-width: 1060px;
       margin: 0 auto;
-      padding: 12px 18px;
+      padding: 11px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px 12px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a {
+      text-decoration: none; font-size: 13.5px; font-weight: 600; color: var(--muted);
+      padding: 6px 12px; border-radius: 999px;
+    }
+    .nav-links a:hover { color: var(--fg); background: var(--accent-soft); }
+    .nav-links a.active { color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+    @media (max-width: 920px) {
+      .nav-links {
+        order: 3; width: 100%; overflow-x: auto; scrollbar-width: none;
+        padding-top: 6px; border-top: 1px solid var(--border);
+      }
+      .nav-links a { white-space: nowrap; font-size: 12.5px; padding: 5px 10px; }
     }
     .brand {
       display: inline-flex;
@@ -87,14 +117,16 @@
       cursor: pointer;
     }
     .pill-primary {
-      background: var(--accent);
+      background: var(--cta-bg);
       color: var(--accent-on);
-      border-color: transparent;
+      border-color: var(--cta-bg);
+      font-weight: 700;
     }
+    .pill-primary:hover { background: var(--cta-hover); }
     main {
-      max-width: 960px;
+      max-width: 1060px;
       margin: 0 auto;
-      padding: 28px 18px 64px;
+      padding: 28px 20px 64px;
     }
     h1 { margin: 0 0 8px; font-size: clamp(24px, 4vw, 34px); letter-spacing: -0.02em; }
     .sub { margin: 0 0 22px; color: var(--muted); font-size: 15px; }
@@ -203,46 +235,101 @@
       padding: 12px 24px;
       border-radius: 14px;
       border: none;
-      background: var(--accent);
+      background: var(--cta-bg);
       color: var(--accent-on);
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
     }
+    .btn-main:hover { background: var(--cta-hover); }
     .status { font-size: 13.5px; color: var(--ok); font-weight: 600; }
     .inspect-box {
       margin-top: 12px;
       padding: 12px;
       border-radius: 12px;
-      background: var(--bg);
+      background: var(--sub-bg);
+      border: 1px solid var(--border);
       font-size: 13px;
       display: none;
     }
+    .sub-preview-frame {
+      position: relative; height: 118px; border-radius: 13px; overflow: hidden; margin: 4px 0 14px;
+      background: linear-gradient(145deg, #1e293b 0%, #0f172a 55%, #172554 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14); display: flex; flex-direction: column;
+      align-items: center; justify-content: flex-end; padding: 14px 16px;
+    }
+    .sub-preview-scrim {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 64%;
+      background: linear-gradient(180deg, transparent, rgba(2, 6, 23, 0.78)); pointer-events: none;
+    }
+    .sub-preview-tag {
+      position: absolute; top: 9px; left: 11px; font-size: 11px; font-weight: 700;
+      color: #cbd5e1; background: rgba(15, 23, 42, 0.7); padding: 2px 8px; border-radius: 999px;
+    }
+    .sub-preview-caption {
+      position: relative; z-index: 2; text-align: center; padding: 5px 14px;
+      font-size: 15.5px; font-weight: 700; line-height: 1.4; color: #F8FAFC;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85); transition: all 0.18s ease;
+    }
+    .sub-preview-caption[data-tpl="editorial_glass"] {
+      background: rgba(15, 23, 42, 0.82); border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px; backdrop-filter: blur(8px); text-shadow: none;
+    }
+    .sub-preview-caption[data-tpl="editorial_bar"] {
+      text-align: left; border-left: 3px solid #E5C787; padding: 3px 10px 3px 11px;
+      background: rgba(15, 23, 42, 0.52); border-radius: 0 8px 8px 0;
+    }
+    .sub-preview-caption .kw-lit { color: #FACC15; }
+    .sub-preview-sec {
+      display: none; font-size: 12px; font-weight: 600; opacity: 0.86; margin-top: 2px;
+    }
+    .sub-preview-caption.is-bi .sub-preview-sec { display: block; }
+    .footer {
+      margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border);
+      text-align: center; font-size: 13.5px; color: var(--muted);
+    }
+    .footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <header>
     <div class="topbar">
       <a class="brand" href="./index.html">
-        <img src="./assets/favicon.svg" alt="Typeless TW 圖示" width="26" height="26">
-        <span>Typeless TW 分享包工具</span>
+        <img src="./assets/favicon.svg" alt="Typeless TW 圖示" width="28" height="28">
+        <span>Typeless TW</span>
       </a>
+      <nav class="nav-links" aria-label="主導覽">
+        <a href="./index.html">首頁</a>
+        <a href="./downloads.html">下載中心</a>
+        <a class="active" href="./pack-studio.html">分享包工坊</a>
+        <a href="./privacy.html">隱私與資安</a>
+      </nav>
       <div class="nav-actions">
         <button id="themeBtn" type="button" class="pill">切換主題</button>
-        <a class="pill" href="./index.html">回首頁</a>
-        <a class="pill pill-primary" href="./downloads.html">下載中心</a>
+        <a class="pill" href="./app.html">開啟網頁版</a>
+        <a class="pill pill-primary" href="./downloads.html">下載 App</a>
       </div>
     </div>
   </header>
 
   <main>
-    <h1>把您的字幕風格與詞庫，打包成一個檔案分享給朋友</h1>
-    <p class="sub">挑選字幕樣式、貼上常用名詞，或加入本機調色濾鏡與字型，按一下即可產生 <code>.ttwpack</code> 分享包，手機與電腦版都能直接預覽並安全匯入。</p>
-    <div class="privacy-badge">完全在您的瀏覽器本機運算・檔案與詞庫絕不上傳任何伺服器</div>
+    <h1>把您的字幕風格、濾鏡與詞庫，打包成一個檔案分享給團隊或朋友</h1>
+    <p class="sub">挑選與 Windows / Android 版 1:1 對齊的字幕樣式、貼上常用名詞，或加入本機 <code>.cube</code> 調色濾鏡與字型，按一下即可產生 <code>.ttwpack</code> 分享包，手機與電腦版都能直接預覽並安全匯入。</p>
+    <div class="privacy-badge">嚴格鎖定瀏覽器零外網連線（CSP connect-src 'none'）・所有檔案與詞庫 100% 在本機封裝</div>
 
     <div class="grid">
       <section class="card">
-        <h2>1. 基本資訊與字幕樣式</h2>
+        <h2>1. 基本資訊與字幕樣式（即時預覽）</h2>
+        <div class="sub-preview-frame" aria-label="字幕樣式即時預覽畫框">
+          <div class="sub-preview-scrim" aria-hidden="true"></div>
+          <span id="subPreviewTag" class="sub-preview-tag">電影極簡 · 柔霧投影</span>
+          <div id="subPreviewCaption" class="sub-preview-caption" data-tpl="cinema_minimal">
+            <span id="subPreviewPrimary">自然開口說話，講完就是精煉成品</span>
+            <span class="sub-preview-sec">Speak naturally and turn thoughts into polished work</span>
+          </div>
+        </div>
+
         <label for="packName">分享包名稱</label>
         <input id="packName" type="text" value="我的清爽字幕組" placeholder="例如：診間衛教極簡組">
 
@@ -252,12 +339,12 @@
             <input id="packAuthor" type="text" placeholder="例如：藍醫師">
           </div>
           <div>
-            <label for="subTemplate">字幕樣式</label>
+            <label for="subTemplate">字幕樣式（對齊雙端四套官方風格）</label>
             <select id="subTemplate">
-              <option value="cinema_minimal">極簡電影感</option>
-              <option value="editorial_glass">編輯磨砂框</option>
-              <option value="smooth_karaoke">柔順逐字跟讀</option>
-              <option value="editorial_bar">標題橫條</option>
+              <option value="cinema_minimal">電影極簡（柔霧投影・預設）</option>
+              <option value="editorial_glass">精品膠囊（深炭毛玻璃底框）</option>
+              <option value="smooth_karaoke">絲滑逐字（動態詞級點亮）</option>
+              <option value="editorial_bar">雜誌標題條（左側暖金細豎線）</option>
             </select>
           </div>
         </div>
@@ -280,14 +367,20 @@
           <div>
             <label for="subColor">主字幕顏色</label>
             <select id="subColor">
-              <option value="#F8FAFC">柔和純白</option>
+              <option value="#F8FAFC">象牙白（預設）</option>
+              <option value="#FFFFFF">純白</option>
+              <option value="#F6F2E9">暖米白</option>
+              <option value="#E5C787">暖香檳金</option>
               <option value="#FACC15">高亮暖黃</option>
               <option value="#818CF8">品牌靛藍</option>
-              <option value="#E2E8F0">輕灰白</option>
             </select>
           </div>
         </div>
 
+        <label class="check-row">
+          <input id="includeBilingual" type="checkbox">
+          <span>預設開啟雙語對照副字幕</span>
+        </label>
         <label class="check-row">
           <input id="includeStyle" type="checkbox" checked>
           <span>將上述字幕樣式收錄進分享包</span>
@@ -322,10 +415,56 @@
       <button id="btnBuild" type="button" class="btn-main">打包下載分享包</button>
       <span id="statusText" class="status" role="status"></span>
     </div>
+
+    <footer class="footer">
+      <a href="./index.html">回首頁</a> ｜
+      <a href="./downloads.html">官方下載中心</a> ｜
+      <a href="./app.html">跨平台網頁版（Web v3.2.0）</a> ｜
+      <a href="./privacy.html">隱私權與資安中心</a>
+    </footer>
   </main>
 
   <script>
   (function () {
+    const TPL_META = {
+      cinema_minimal: '電影極簡 · 柔霧投影',
+      editorial_glass: '精品膠囊 · 深炭毛玻璃底框',
+      smooth_karaoke: '絲滑逐字 · 動態詞級點亮',
+      editorial_bar: '雜誌標題條 · 左側暖金細豎線'
+    };
+    const FONT_PREVIEW_MAP = {
+      auto: 'inherit',
+      noto_sans_tc: '"Noto Sans TC", "Microsoft JhengHei UI", sans-serif',
+      noto_serif_tc: '"Noto Serif TC", "PMingLiU", Georgia, serif',
+      huninn: '"jf-openhuninn-2.1", "Microsoft JhengHei UI", sans-serif',
+      iansui: '"Iansui", "DFKai-SB", serif',
+      chenyu: '"ChenYuluoyan", "DFKai-SB", cursive'
+    };
+    function updateLiveSubPreview() {
+      const tpl = document.getElementById('subTemplate').value;
+      const col = document.getElementById('subColor').value;
+      const fnt = document.getElementById('subFont').value;
+      const bi = document.getElementById('includeBilingual').checked;
+      const cap = document.getElementById('subPreviewCaption');
+      const pri = document.getElementById('subPreviewPrimary');
+      const tag = document.getElementById('subPreviewTag');
+      if (!cap || !pri) return;
+      cap.setAttribute('data-tpl', tpl);
+      cap.classList.toggle('is-bi', bi);
+      cap.style.color = col;
+      cap.style.fontFamily = FONT_PREVIEW_MAP[fnt] || 'inherit';
+      if (tag) tag.textContent = TPL_META[tpl] || '字幕預覽';
+      if (tpl === 'smooth_karaoke') {
+        pri.innerHTML = '自然開口說話，<span class="kw-lit">講完就是</span>精煉成品';
+      } else {
+        pri.textContent = '自然開口說話，講完就是精煉成品';
+      }
+    }
+    ['subTemplate', 'subColor', 'subFont', 'includeBilingual'].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('change', updateLiveSubPreview);
+    });
+    updateLiveSubPreview();
     const themeBtn = document.getElementById('themeBtn');
     function syncThemeLabel() {
       const dark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -492,6 +631,7 @@
         kind: (includeStyle && !vocab.length && !assets.length) ? 'style' : ((vocab.length && !includeStyle && !assets.length) ? 'vocab' : 'bundle')
       };
       if (includeStyle) {
+        const biOn = document.getElementById('includeBilingual').checked;
         manifest.subtitle_style = {
           template: document.getElementById('subTemplate').value,
           font_family: document.getElementById('subFont').value,
@@ -500,9 +640,9 @@
           color_hex: document.getElementById('subColor').value,
           bottom_scrim: true,
           slide_motion: true,
-          bilingual: false,
+          bilingual: biOn,
           sec_size_pct: 80,
-          sec_color_hex: document.getElementById('subColor').value,
+          sec_color_hex: '#E2E8F0',
           sec_font_family: 'follow',
           sec_order: 'primary_top'
         };

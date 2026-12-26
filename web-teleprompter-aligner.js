@@ -9,7 +9,14 @@
 
   const TOKEN_RE = /[A-Za-z]+(?:['’-][A-Za-z]+)*|\d+|[\u4e00-\u9fff\u3400-\u4dbf]/g;
   const TONE_MARKS_RE = /[ˊˇˋ˙12345\s]/g;
+  const STAGE_CUE_RE = /\[(?:停頓|換氣|微笑|看鏡頭|看鏡頭微笑|切畫面|切空鏡|慢一點|放慢|強調|深呼吸|手勢|轉場|pause|smile|breath|cut)(?:[^\]\n]{0,16})\]/gi;
   const ZH_DIGITS = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+
+  function maskStageCuesPreservingOffsets(text) {
+    const s = String(text || '');
+    if (!s.includes('[')) return s;
+    return s.replace(STAGE_CUE_RE, (m) => ' '.repeat(m.length));
+  }
   const VARIANT_MAP = {
     '臺': '台', '裏': '裡', '里': '裡', '兩': '二', '两': '二',
     '爲': '為', '为': '為', '着': '著', '医': '醫', '周': '週',
@@ -113,7 +120,7 @@
 
   function tokenizeForAlignment(text, zhuyinLookup) {
     const fn = _wrapLookup(zhuyinLookup);
-    const src = String(text || '');
+    const src = maskStageCuesPreservingOffsets(text);
     const tokens = [];
     TOKEN_RE.lastIndex = 0;
     let m;
@@ -454,6 +461,7 @@
     normalizeTwAccentZhuyin,
     normalizeEnStem,
     expandNumberToZhChars,
+    maskStageCuesPreservingOffsets,
     tokenizeForAlignment,
     tokenSimilarity,
     WebTeleprompterAligner,

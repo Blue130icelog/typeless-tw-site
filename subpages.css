@@ -65,9 +65,9 @@
   --warn-soft: rgba(251, 191, 36, 0.14);
   --danger: #f87171;
   --danger-soft: rgba(248, 113, 113, 0.15);
-  --cta-bg: #f8fafc;
-  --cta-hover: #e2e8f0;
-  --cta-fg: #0f172a;
+  --cta-bg: #4f46e5;
+  --cta-hover: #5850ec;
+  --cta-fg: #ffffff;
   --btn-sec-bg: #182133;
   --btn-sec-hover: #222f48;
   --btn-sec-fg: #f1f5f9;
@@ -255,7 +255,7 @@ code {
   background: var(--cta-bg); color: var(--cta-fg); border-color: var(--cta-bg);
   box-shadow: 0 6px 18px rgba(79, 70, 229, 0.20);
 }
-[data-theme="dark"] .btn-primary { box-shadow: 0 6px 18px rgba(248, 250, 252, 0.10); }
+[data-theme="dark"] .btn-primary { box-shadow: 0 6px 20px rgba(79, 70, 229, 0.34); }
 .btn-primary:hover { background: var(--cta-hover); }
 .btn-sec {
   background: var(--btn-sec-bg); color: var(--btn-sec-fg); border-color: var(--border-strong);
@@ -330,7 +330,19 @@ code {
 .verify-result.info { background: var(--accent-soft); border-color: rgba(79, 70, 229, 0.35); color: var(--text); }
 .verify-result code { display: block; margin-top: 6px; padding: 6px 8px; }
 
-/* Changelog Filterable Archive */
+/* Changelog Filterable Archive & Milestone Strip */
+.milestone-strip {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 14px;
+}
+.ms-item {
+  background: var(--sub-bg); border: 1px solid var(--border); border-radius: 12px;
+  padding: 11px 13px; font-size: 12.5px; color: var(--muted); line-height: 1.55;
+}
+.ms-item strong {
+  display: block; color: var(--accent); font-size: 12px; margin-bottom: 3px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.ms-item span { color: var(--text-soft); display: block; }
 .cl-controls {
   display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0;
 }
@@ -543,17 +555,35 @@ details.fold[open] summary { color: var(--text); margin-bottom: 10px; }
 
 /* Responsive */
 @media (max-width: 920px) {
-  .nav-links { display: none; }
+  .topbar-inner { flex-wrap: wrap; gap: 8px 12px; }
+  .nav-links {
+    order: 3; width: 100%; overflow-x: auto; scrollbar-width: none;
+    padding-top: 6px; border-top: 1px solid var(--border); gap: 2px;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a { white-space: nowrap; font-size: 12.5px; padding: 5px 10px; }
   .scenario-grid { grid-template-columns: repeat(2, 1fr); }
   .pledge-grid { grid-template-columns: repeat(2, 1fr); }
   .ss-storyboard { grid-template-columns: repeat(2, 1fr); }
-  .flow-detail-grid, .tier-grid, .check-grid { grid-template-columns: 1fr; }
+  .milestone-strip, .flow-detail-grid, .tier-grid, .check-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .wrap { padding: 18px 14px 56px; }
   .page-hero, .card { padding: 20px 18px; }
   .scenario-grid, .pick-grid, .pledge-grid, .ss-storyboard { grid-template-columns: 1fr; }
+  .filter-chip, .tab-btn { min-height: 36px; display: inline-flex; align-items: center; }
   .top-actions .hide-sm { display: none; }
+  .table-wrap { overflow-x: visible; }
+  .data-table { min-width: 0; }
+  .data-table thead { display: none; }
+  .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: 100%; }
+  .data-table tr { padding: 12px 14px; border-bottom: 1px solid var(--border); }
+  .data-table tr:last-child { border-bottom: none; }
+  .data-table td { padding: 3px 0; border-bottom: none; }
+  .data-table td:first-child { font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .data-table td[data-label]::before {
+    content: attr(data-label) "："; color: var(--muted); font-weight: 700;
+  }
 }
 /* SmartScreen 4-Step Storyboard & Install FAQ */
 .ss-storyboard {

@@ -11,10 +11,10 @@
 
   const state = {
     manifest: null,
-    winSha: '07f01228d9a28d90254c10c8058175c193a4ffa8b32e23638c17ac21675da8e1',
-    andSha: 'a37ad5b35a69f12d096331ca3d34a4a790f4799a40119435b0c0c0ee5015c32e',
-    winVer: '2.37.155',
-    andVer: '1.49.285',
+    winSha: '3dde351c0e4b8b2b72de2bcfb306b4965787df316402615699b511776aafa670',
+    andSha: 'de7dea76302585dde2bfb8fa2ddab7541f71e9439bad5c8821c3951b6d35a445',
+    winVer: '2.59.0',
+    andVer: '1.71.0',
     archive: null,
     archiveLoading: false,
     clPlatform: 'windows',
@@ -22,6 +22,7 @@
     clQuery: '',
     clSince: '',
     clShowAll: false,
+    lastTrigger: null,
   };
 
   function hexToBytes(hex) {
@@ -145,8 +146,8 @@
     const map = {
       windows: { card: 'card-windows', text: '已偵測為 <strong>Windows 電腦</strong>：個人電腦推薦「標準安裝版」，公司／醫院無管理員權限電腦可選「免安裝可攜版」。', label: '直達 Windows 下載' },
       android: { card: 'card-android', text: '已偵測為 <strong>Android 裝置</strong>：下載 APK 直接覆蓋安裝，既有設定、金鑰與個人詞庫 100% 完整保留。', label: '直達 Android APK' },
-      ios: { card: 'card-web', text: '已偵測為 <strong>iPhone / iPad</strong>：免安裝直接開啟 Web v3.0 PWA，點 Safari「分享 → 加入主畫面」即可獨立啟動。', label: '前往 Web v3.0' },
-      macos: { card: 'card-web', text: '已偵測為 <strong>Mac 電腦</strong>：推薦免安裝 Web v3.0 PWA（Chrome / Edge 支援置頂懸浮靈動島與 0-Token 雲端提詞機）。', label: '前往 Web v3.0' },
+      ios: { card: 'card-web', text: '已偵測為 <strong>iPhone / iPad</strong>：免安裝直接開啟 Web v3.2 PWA，點 Safari「分享 → 加入主畫面」即可獨立啟動。', label: '前往 Web v3.2' },
+      macos: { card: 'card-web', text: '已偵測為 <strong>Mac 電腦</strong>：推薦免安裝 Web v3.2 PWA（Chrome / Edge 支援置頂懸浮靈動島與口播提詞機）。', label: '前往 Web v3.2' },
     };
     const info = map[os];
     if (!info) return;
@@ -358,8 +359,13 @@
     const list = state.archive[state.clPlatform] || [];
     const q = state.clQuery.trim().toLowerCase();
     return list.filter(function (item) {
-      if (state.clTag !== 'all' && (!item.tags || !item.tags.includes(state.clTag))) return false;
-      if (state.clSince && item.ver && compareSemver(item.ver, state.clSince) <= 0) return false;
+      if (state.clTag === 'major') {
+        const isDotZero = /^\d+\.\d+\.0$/.test(String(item.ver || ''));
+        if (!item.major && !isDotZero) return false;
+      } else if (state.clTag !== 'all' && (!item.tags || !item.tags.includes(state.clTag))) {
+        return false;
+      }
+      if (state.clSince && (!item.ver || compareSemver(item.ver, state.clSince) <= 0)) return false;
       if (q) {
         const hay = (item.title + ' ' + item.desc + ' ' + item.ver).toLowerCase();
         if (!hay.includes(q)) return false;
@@ -436,12 +442,16 @@
     if (state.archive || state.archiveLoading) { renderArchive(); return; }
     state.archiveLoading = true;
     renderArchive();
-    fetch('./data/changelog_archive.json?v=400')
+    fetch('./data/changelog_archive.json?v=485')
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         state.archiveLoading = false;
         if (data && data.windows && data.android) {
           state.archive = data;
+          const sumEl = document.getElementById('archiveFoldSummary');
+          if (sumEl) {
+            sumEl.textContent = '展開／檢索 Windows（' + data.windows.length + ' 筆）與 Android（' + data.android.length + ' 筆）完整歷史更新紀錄';
+          }
           populateSinceSelect();
         }
         renderArchive();
@@ -454,23 +464,40 @@
   }
 
   // --- QR Modal ---
-  function openQrModal(target) {
+  function openQrModal(target, triggerEl) {
     const modal = document.getElementById('qrModal');
     const canvas = document.getElementById('dlQrCanvas');
     const desc = document.getElementById('qrTargetDesc');
     const url = target === 'web' ? (SITE_BASE + 'app.html') : (SITE_BASE + 'downloads.html');
+    if (triggerEl) state.lastTrigger = triggerEl;
     document.querySelectorAll('[data-qr-tab]').forEach(function (b) {
       b.classList.toggle('active', b.getAttribute('data-qr-tab') === target);
     });
     if (desc) {
       desc.textContent = target === 'web'
-        ? 'iPhone / iPad 掃碼免安裝直開 Web v3.0 PWA'
+        ? 'iPhone / iPad 掃碼免安裝直開 Web v3.2 PWA'
         : 'Android 手機掃碼開啟下載中心安裝最新 APK';
     }
     if (canvas && typeof window.drawQrToCanvas === 'function') {
       try { window.drawQrToCanvas(canvas, url, 220); } catch (_) {}
     }
-    if (modal) modal.classList.add('open');
+    if (modal) {
+      const wasOpen = modal.classList.contains('open');
+      modal.classList.add('open');
+      if (!wasOpen) {
+        const closeBtn = modal.querySelector('[data-close-modal]');
+        if (closeBtn) closeBtn.focus();
+      }
+    }
+  }
+
+  function closeQrModal(modal) {
+    if (!modal || !modal.classList.contains('open')) return;
+    modal.classList.remove('open');
+    if (state.lastTrigger && typeof state.lastTrigger.focus === 'function') {
+      try { state.lastTrigger.focus(); } catch (_) {}
+      state.lastTrigger = null;
+    }
   }
 
   function initEvents() {
@@ -540,8 +567,13 @@
     document.querySelectorAll('[data-cl-platform]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         state.clPlatform = btn.getAttribute('data-cl-platform');
+        state.clSince = '';
         state.clShowAll = false;
-        document.querySelectorAll('[data-cl-platform]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        document.querySelectorAll('[data-cl-platform]').forEach(function (b) {
+          const on = b === btn;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
         ensureArchiveLoaded();
         populateSinceSelect();
         renderArchive();
@@ -552,34 +584,63 @@
         state.clTag = chip.getAttribute('data-cl-tag');
         state.clShowAll = false;
         document.querySelectorAll('[data-cl-tag]').forEach(function (c) { c.classList.toggle('active', c === chip); });
-        renderArchive();
+        if (!state.archive) ensureArchiveLoaded(); else renderArchive();
       });
     });
     const clSearch = document.getElementById('clSearchInput');
-    if (clSearch) clSearch.addEventListener('input', function () { state.clQuery = clSearch.value; state.clShowAll = false; renderArchive(); });
+    if (clSearch) clSearch.addEventListener('input', function () {
+      state.clQuery = clSearch.value;
+      state.clShowAll = false;
+      if (!state.archive) ensureArchiveLoaded(); else renderArchive();
+    });
     const clSince = document.getElementById('clSinceSelect');
     if (clSince) clSince.addEventListener('change', function () { state.clSince = clSince.value; state.clShowAll = false; renderArchive(); });
     const clMore = document.getElementById('clLoadMoreBtn');
     if (clMore) clMore.addEventListener('click', function () { state.clShowAll = true; renderArchive(); });
 
-    // QR Modal
+    document.querySelectorAll('[data-jump-guide]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const gid = btn.getAttribute('data-jump-guide');
+        const gbtn = document.querySelector('[data-guide-tab="' + gid + '"]');
+        if (gbtn) gbtn.click();
+        focusCard('card-guides');
+      });
+    });
+
+    // QR Modal & Accessible Tablist Arrow Navigation
+    document.querySelectorAll('[role="tablist"]').forEach(function (tl) {
+      tl.addEventListener('keydown', function (e) {
+        if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return;
+        const tabs = Array.from(tl.querySelectorAll('[role="tab"], .tab-btn'));
+        const idx = tabs.indexOf(document.activeElement);
+        if (idx < 0 || tabs.length < 2) return;
+        e.preventDefault();
+        let next = idx;
+        if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = tabs.length - 1;
+        tabs[next].focus();
+        tabs[next].click();
+      });
+    });
+
     document.querySelectorAll('[data-open-qr]').forEach(function (b) {
-      b.addEventListener('click', function () { openQrModal(b.getAttribute('data-open-qr') || 'android'); });
+      b.addEventListener('click', function () { openQrModal(b.getAttribute('data-open-qr') || 'android', b); });
     });
     document.querySelectorAll('[data-qr-tab]').forEach(function (b) {
       b.addEventListener('click', function () { openQrModal(b.getAttribute('data-qr-tab')); });
     });
     document.querySelectorAll('[data-close-modal]').forEach(function (b) {
       b.addEventListener('click', function () {
-        const m = b.closest('.modal-backdrop');
-        if (m) m.classList.remove('open');
+        closeQrModal(b.closest('.modal-backdrop'));
       });
     });
     document.querySelectorAll('.modal-backdrop').forEach(function (bd) {
-      bd.addEventListener('click', function (e) { if (e.target === bd) bd.classList.remove('open'); });
+      bd.addEventListener('click', function (e) { if (e.target === bd) closeQrModal(bd); });
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach(function (m) { m.classList.remove('open'); });
+      if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach(function (m) { closeQrModal(m); });
     });
   }
 
@@ -599,5 +660,7 @@
     initDropzone();
     applyOsRecommendation();
     loadLiveManifest();
+    const af = document.getElementById('archiveFold');
+    if (af && af.open) ensureArchiveLoaded();
   });
 })();

@@ -5,7 +5,7 @@
   "display": "standalone",
   "background_color": "#0b0e14",
   "theme_color": "#0b0e14",
-  "description": "專為台灣繁體中文與 25 語系打造的免安裝跨平台 AI 語音輸入、純字形繁簡切換、置頂懸浮靈動島、雙向自由選口譯、離線查注音、ICD 碼防核刪與雲端提詞機。",
+  "description": "專為台灣繁體中文與 25 語系打造的免安裝跨平台 AI 語音輸入、純字形繁簡切換、置頂懸浮靈動島、雙向自由選口譯、單金鑰直出 SRT 字幕、離線查注音、ICD 碼防核刪與口播寫稿雲端提詞機。",
   "icons": [
     { "src": "./assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
     { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },

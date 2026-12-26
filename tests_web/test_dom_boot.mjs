@@ -332,6 +332,17 @@ test('app.html sequential VM boot loads all local scripts with zero errors and e
   assert.equal(parseFloat(flowEl.style.width), 82);
   assert.equal(parseFloat(flowEl.style.marginLeft), 9);
 
+  // Verify Teleprompter AI Writer offline mode, budget badge persistence & pause cue insertion + crisp vector SVG mobile nav
+  assert.ok(html.includes('class="mbnav-svg"') && !html.includes('<span class="mbnav-pill">音</span>'), 'Mobile bottom nav must use vector SVG icons');
+  byId.get('prompterEditor').value = '換句話說，今天成功率達到 92%，**核心原則**非常清楚。';
+  ctx.onPrompterTargetSecChanged(30);
+  await ctx.runWebPrompterWriter('spoken');
+  assert.ok(byId.get('prompterEditor').value.includes('【92%】') && byId.get('prompterEditor').value.includes('【核心原則】'));
+  assert.ok(byId.get('prompterDurationLbl').textContent.includes('30 秒'), `Budget badge was overwritten: ${byId.get('prompterDurationLbl').textContent}`);
+  ctx.insertWebPrompterPauseCue();
+  assert.ok(byId.get('prompterEditor').value.includes('[停頓]'));
+  assert.ok(byId.get('prompterDurationLbl').textContent.includes('30 秒'), 'Budget badge must persist after editor input');
+
   ctx.switchTab('voice');
   ctx.toggleWebTheme();
 });

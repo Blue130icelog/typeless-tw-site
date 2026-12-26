@@ -14,6 +14,8 @@
 
   const STORE_KEY = 'ttw_teleprompter_store_v1';
   const HL_RE = /【([^【】\n]{1,40})】|\*\*([^*\n]{1,40})\*\*/g;
+  const STAGE_CUE_RE = /\[(?:停頓|換氣|微笑|看鏡頭|看鏡頭微笑|切畫面|切空鏡|慢一點|放慢|強調|深呼吸|手勢|轉場|pause|smile|breath|cut)(?:[^\]\n]{0,16})\]/gi;
+  const STAGE_CUE_HEAD_RE = /^\[(?:停頓|換氣|微笑|看鏡頭|看鏡頭微笑|切畫面|切空鏡|慢一點|放慢|強調|深呼吸|手勢|轉場|pause|smile|breath|cut)(?:[^\]\n]{0,16})\]/i;
   const CJK_RE = /[\u4e00-\u9fff\u3400-\u4dbf]/g;
   const WORD_RE = /[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g;
   const TRAILING_PUNCT_RE = /[\s，。！？、；：,.!?;:」』）》”’—…]/;
@@ -49,12 +51,27 @@
         }
       }
     }
-    while (curIdx < raw.length && TRAILING_PUNCT_RE.test(raw[curIdx])) curIdx++;
+    while (curIdx < raw.length) {
+      if (TRAILING_PUNCT_RE.test(raw[curIdx])) {
+        curIdx++;
+        continue;
+      }
+      if (raw[curIdx] === '[') {
+        const mCue = raw.slice(curIdx).match(STAGE_CUE_HEAD_RE);
+        if (mCue) {
+          curIdx += mCue[0].length;
+          continue;
+        }
+      }
+      break;
+    }
     return curIdx;
   }
 
   function countSpokenUnits(text) {
-    const cleaned = String(text || '').replace(HL_RE, (_, a, b) => a || b || '');
+    const cleaned = String(text || '')
+      .replace(STAGE_CUE_RE, '')
+      .replace(HL_RE, (_, a, b) => a || b || '');
     return (cleaned.match(CJK_RE) || []).length + (cleaned.match(WORD_RE) || []).length * 2;
   }
 
@@ -225,7 +242,8 @@
     const ed = document.getElementById('prompterEditor');
     if (ed && cur && document.activeElement !== ed) ed.value = cur.content || '';
     const dur = document.getElementById('prompterDurationLbl');
-    if (dur && cur) dur.textContent = `預估口播時長：${formatReadingDuration(cur.content)}`;
+    if (typeof updatePrompterBudgetBadge === 'function') updatePrompterBudgetBadge();
+    else if (dur && cur) dur.textContent = `預估口播時長：${formatReadingDuration(cur.content)}`;
   }
 
   function _spanHtml(slice, cls, rawPos, idAttr = '') {
@@ -310,7 +328,9 @@
 
     _updateScrollTargetFromAnchor(snapScroll);
     const fLbl = document.getElementById('prompterFontLbl'); if (fLbl) fLbl.textContent = `${_tpFontPx}px`;
-    const dur = document.getElementById('prompterDurationLbl'); if (dur) dur.textContent = `預估口播時長：${formatReadingDuration(raw)}`;
+    const dur = document.getElementById('prompterDurationLbl');
+    if (typeof updatePrompterBudgetBadge === 'function') updatePrompterBudgetBadge();
+    else if (dur) dur.textContent = `預估口播時長：${formatReadingDuration(raw)}`;
     _bindStageEvents(stage, contentEl);
   }
 
@@ -481,8 +501,8 @@
       getScriptHint: () => {
         const cur = _activeScript();
         if (!cur) return '';
-        const raw = String(cur.content || '').replace(/[【】*]/g, '');
-        return raw.slice(Math.max(0, _tpCursor - 6), _tpCursor + 48);
+        const win = String(cur.content || '').slice(Math.max(0, _tpCursor - 6), _tpCursor + 64);
+        return win.replace(STAGE_CUE_RE, ' ').replace(/[【】*]/g, '').replace(/\s+/g, ' ').trim();
       },
       onStatus: (msg, kind) => _setVoiceStatus(msg, kind || ''),
       onHeardAlternatives: (alts, label) => _consumeHeardAlternatives(alts, label),
