@@ -455,6 +455,65 @@ def build_media_production_payload(doc: dict[str, Any]) -> bytes:
     return "\n".join(lines).encode("utf-8")
 
 
+_ALLOWED_MEDIA_ASSET_HOSTS = frozenset(
+    {
+        "github.com",
+        "raw.githubusercontent.com",
+        "objects.githubusercontent.com",
+        "release-assets.githubusercontent.com",
+        "cdn.jsdelivr.net",
+        "huggingface.co",
+        "cdn-lfs.huggingface.co",
+        "cdn-lfs-us-1.huggingface.co",
+        "cas-bridge.xethub.hf.co",
+        "blue130icelog.github.io",
+    }
+)
+
+
+def _is_allowed_media_asset_url(raw_url: str) -> bool:
+    from urllib.parse import urlparse
+
+    clean = str(raw_url or "").strip()
+    if not clean.startswith("https://"):
+        return False
+    try:
+        pu = urlparse(clean)
+        return pu.scheme == "https" and (pu.hostname or "").lower() in _ALLOWED_MEDIA_ASSET_HOSTS
+    except ValueError:
+        return False
+
+
+def build_media_production_v2_payload(doc: dict[str, Any]) -> bytes:
+    """與 Windows media_catalog_service.build_media_catalog_v2_signing_payload / Kotlin 逐位元組一致。"""
+    base_v1 = build_media_production_payload(doc).decode("utf-8")
+    ea = doc.get("external_assets") if isinstance(doc.get("external_assets"), dict) else {}
+    disabled = sorted(
+        {str(x).strip().lower() for x in (ea.get("disabled_stock_providers") or []) if str(x).strip()}
+    )
+    cc0 = [str(x).strip() for x in (ea.get("cc0_music_prefixes") or []) if str(x).strip()]
+    ce = ea.get("cloud_endpoints") if isinstance(ea.get("cloud_endpoints"), dict) else {}
+
+    ext_lines = [
+        base_v1,
+        "typeless-tw-media-catalog-v2-ext",
+        f"ea.disabled_providers={','.join(disabled)}",
+        f"ea.cc0_prefixes={'|'.join(cc0)}",
+        f"ea.ep.dg_ws={str(ce.get('deepgram_live_ws_url') or '').strip()}",
+        f"ea.ep.gem_interactions={str(ce.get('gemini_interactions_path') or '').strip()}",
+        f"ea.ep.gem_ws={str(ce.get('gemini_live_ws_url') or '').strip()}",
+    ]
+    fonts = ea.get("fonts") if isinstance(ea.get("fonts"), dict) else {}
+    for fid in sorted(fonts):
+        urls = [str(u).strip() for u in (fonts.get(fid) or []) if str(u).strip()]
+        ext_lines.append(f"ea.font.{str(fid).strip()}={'|'.join(urls)}")
+    onnx_m = ea.get("onnx_models") if isinstance(ea.get("onnx_models"), dict) else {}
+    for mid in sorted(onnx_m):
+        urls = [str(u).strip() for u in (onnx_m.get(mid) or []) if str(u).strip()]
+        ext_lines.append(f"ea.onnx.{str(mid).strip()}={'|'.join(urls)}")
+    return "\n".join(ext_lines).encode("utf-8")
+
+
 _MEDIA_PROTECTED_SENTENCES = (
     "第一個重點是睡眠",
     "第二個重點是飲食",
@@ -481,13 +540,66 @@ def verify_media_golden_corpus_gate(doc: dict[str, Any], alerts: list[str]) -> b
         if sent.lower() in fillers:
             alerts.append(f"[Bot 5] 黃金語料誤殺保護失敗：{sent} 不可列為純贅詞，已阻斷更新。")
             return False
+    ea = doc.get("external_assets")
+    if isinstance(ea, dict):
+        for sec_k in ("fonts", "onnx_models"):
+            sec_map = ea.get(sec_k)
+            if isinstance(sec_map, dict):
+                for aid, urls in sec_map.items():
+                    if not isinstance(urls, list) or not urls or any(not _is_allowed_media_asset_url(str(u)) for u in urls):
+                        alerts.append(f"[Bot 5] external_assets.{sec_k}.{aid} URL 未通過白名單，已阻斷更新。")
+                        return False
     return True
 
 
+def _probe_asset_mirror_alive(url: str) -> bool:
+    from urllib.parse import urljoin
+
+    cur = url
+    for _ in range(6):
+        if not _is_allowed_media_asset_url(cur):
+            return False
+        try:
+            r = requests.head(
+                cur,
+                headers={"User-Agent": "TypelessTW-EvergreenBot/3.0"},
+                allow_redirects=False,
+                timeout=12,
+            )
+            if r.status_code in (301, 302, 303, 307, 308):
+                loc = (r.headers.get("Location") or "").strip()
+                if not loc:
+                    return False
+                cur = urljoin(cur, loc)
+                continue
+            if 200 <= r.status_code < 300:
+                return True
+            if r.status_code in (403, 405):
+                rg = requests.get(
+                    cur,
+                    headers={"User-Agent": "TypelessTW-EvergreenBot/3.0", "Range": "bytes=0-31"},
+                    stream=True,
+                    allow_redirects=False,
+                    timeout=12,
+                )
+                status = rg.status_code
+                loc2 = (rg.headers.get("Location") or "").strip()
+                rg.close()
+                if status in (301, 302, 303, 307, 308) and loc2:
+                    cur = urljoin(cur, loc2)
+                    continue
+                return 200 <= status < 300
+            return False
+        except Exception:
+            return False
+    return False
+
+
 def bot_media_production(doc: dict[str, Any], alerts: list[str]) -> bool:
-    """Bot 5：零金鑰探測 Fish Audio TTS 端點存活性並驗證黃金語料閘門。"""
+    """Bot 5：零金鑰探測 Fish Audio TTS、5 套開源字型鏡像、2 款 ONNX 去背鏡像與免費圖庫存活性。"""
     if not verify_media_golden_corpus_gate(doc, alerts):
         return False
+    changed = False
     vp = doc.get("voice_patch_tts") if isinstance(doc.get("voice_patch_tts"), dict) else {}
     fish = ((vp.get("profiles") or {}).get("fish_audio") or {}) if isinstance(vp.get("profiles"), dict) else {}
     ep = str(fish.get("endpoint_url") or "https://api.fish.audio/v1/tts").strip()
@@ -500,13 +612,37 @@ def bot_media_production(doc: dict[str, Any], alerts: list[str]) -> bool:
             if str(vp.get("status_notice_tw") or "") != new_notice:
                 vp["status_notice_tw"] = new_notice
                 alerts.append(f"[Bot 5] Fish Audio 端點回傳 HTTP {resp.status_code}")
-                return True
+                changed = True
         elif resp.status_code in (200, 400, 401, 402, 403, 422) and vp.get("status_notice_tw"):
             vp["status_notice_tw"] = ""
-            return True
+            changed = True
     except Exception as exc:
         alerts.append(f"[Bot 5] Fish Audio 零金鑰路由探測略過：{exc}")
-    return False
+
+    # 自動巡檢字型與 ONNX 模型主備鏡像：若主鏡像失效而備援鏡像存活，自動將存活鏡像晉升為第一順位
+    ea = doc.get("external_assets")
+    if isinstance(ea, dict):
+        for sec_k in ("fonts", "onnx_models"):
+            sec_map = ea.get(sec_k)
+            if not isinstance(sec_map, dict):
+                continue
+            for aid, urls in list(sec_map.items()):
+                if not isinstance(urls, list) or not urls:
+                    continue
+                if _probe_asset_mirror_alive(str(urls[0])):
+                    continue
+                promoted = False
+                for idx in range(1, len(urls)):
+                    if _probe_asset_mirror_alive(str(urls[idx])):
+                        healthy = urls[idx]
+                        sec_map[aid] = [healthy] + [u for j, u in enumerate(urls) if j != idx]
+                        alerts.append(f"[Bot 5] {sec_k}.{aid} 主網址失效，已自動晉升備援鏡像 {healthy} 為第一順位。")
+                        changed = True
+                        promoted = True
+                        break
+                if not promoted:
+                    alerts.append(f"[Bot 5] 警告：{sec_k}.{aid} 所有鏡像探測皆異常，請人工檢查補充新鏡像。")
+    return changed
 
 
 def main() -> int:
@@ -545,6 +681,8 @@ def main() -> int:
                     alerts.append("缺少環境變數 EVERGREEN_BOT_ED25519_KEY，無法簽署型錄。")
                     break
                 doc["signature_ed25519"] = sign_and_verify(doc, payload_fn, key_pem, allowed_pubs)
+                if fname == "media_production_catalog.json" and ("external_assets" in doc or int(doc.get("schema_version") or 1) >= 2):
+                    doc["signature_v2_ed25519"] = sign_and_verify(doc, build_media_production_v2_payload, key_pem, allowed_pubs)
                 path.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
             updated_files.append(fname)
 

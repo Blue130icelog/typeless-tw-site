@@ -25,6 +25,12 @@ jobs:
                   for f in item.get("files") or []:
                       for u in f.get("urls") or []:
                           urls.append((f"{sec}:{mid}:{f.get('local_name','')}", u))
+          media_doc = json.load(open("data/media_production_catalog.json", encoding="utf-8"))
+          ea = media_doc.get("external_assets") or {}
+          for sec_k in ("fonts", "onnx_models"):
+              for aid, m_urls in (ea.get(sec_k) or {}).items():
+                  if m_urls:
+                      urls.append((f"media:{sec_k}:{aid}:primary", m_urls[0]))
           failed = []
           for label, u in urls:
               req = urllib.request.Request(u, method="HEAD", headers={"User-Agent": "TypelessTW-LinkGuard/1.0"})
