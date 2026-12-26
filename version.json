@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T22:20:03+08:00",
+  "updated_at": "2026-12-27T03:56:59+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,18 +11,18 @@
     "installer_sha256": "3dde351c0e4b8b2b72de2bcfb306b4965787df316402615699b511776aafa670"
   },
   "android": {
-    "version": "1.71.0",
-    "notes": "• 主畫面底部導覽列與懸浮球快捷選單新增檢查更新入口，有新版時自動亮起紅點並可一鍵下載安裝\n• AI 剪片支援影片播放中即時呈現人物去背、景深模糊、自選背景與子母畫面效果，邊播邊看免暫停等待",
+    "version": "1.71.1",
+    "notes": "• 製作影片封面時可直接滑到底部點選所有按鈕，並新增右上角關閉鈕與主標題一鍵重點標色按鈕\n• 全系統彈出視窗升級自適應滑動排版，開啟大字體或彈出鍵盤時底部確認按鈕依然完整顯示",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.59.0/TypelessTW_Android_v1.71.0.apk",
-    "apk_size": 40900954,
-    "apk_sha256": "de7dea76302585dde2bfb8fa2ddab7541f71e9439bad5c8821c3951b6d35a445"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.71.1/TypelessTW_Android_v1.71.1.apk",
+    "apk_size": 40906306,
+    "apk_sha256": "e0c8e548d543c7e19f33bdee1426abf7fa1b1099ad8f57111691b3e86677a59d"
   },
-  "signature_ed25519": "c11571fd66bf8e0ad575c503061551b7fa0c46660dee6a02daf86d9f988fe24cf651c942c68260fa4716b8b805abd16267795ac8c491e03f37a5f9a583ac0401",
+  "signature_ed25519": "41482dfc09a845e9a3e844d2c448a18f60de638107c30ebbda5d6fedfd9c268aa04ce738196aef75fdb493837701cb012bc7ddd85963dab9e100af8516e2de0c",
   "security_envelope": {
-    "manifest_seq": 2026122606,
+    "manifest_seq": 2026122701,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "fd1dc63c5155209a13e8516da80d47612bfd9fdcf4aab18a1179aa7ceb0068c3bb647c9826df85a4d772c46ecee38582dc9a20b9cd780bf92cfcace531427d0c"
+    "signature_ed25519": "0029d9f2130f1d4addf95d98cb9ef3725ef6e855e49cd95fed791204c5bf449e689ec945547fa95fce725f9ef5388b1bf97d57c77bd7485e32c5a3565f0d990e"
   }
 }
