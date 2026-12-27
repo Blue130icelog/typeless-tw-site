@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-27T20:52:30+08:00",
+  "updated_at": "2026-12-27T23:16:35+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.62.1",
-    "notes": "• 字卡配色區新增透明底框與透明外框切換鈕，一鍵移除長方形底框並保持純淨懸浮文字\n• 電影字距改為寬距水平聚攏，數字滾動改為逐字垂直機械滾輪，兩款進場動效一眼分明\n• 合併重複的已加字卡分頁至置頂共用切換與可展開清單，精簡版面並保留進場輕音效與無框極性",
+    "version": "2.62.2",
+    "notes": "• 修復 AI 剪片在切換視窗大小、全螢幕或螢幕縮放時偶發閃退，畫面預覽重建後可平順銜接\n• 修復時間軸膠捲縮圖、近期專案封面與雙機位圓窗載入縮圖時的異常錯誤，開啟長影片更穩定",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.62.1/TypelessTW_Setup_v2.62.1.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.62.1/TypelessTW.exe",
-    "installer_sha256": "8e01d069fbee32d2128840c61231015e6072333536d5b7f7c413c618f334907a"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.62.2/TypelessTW_Setup_v2.62.2.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.62.2/TypelessTW.exe",
+    "installer_sha256": "ace4d33233acfc40604175fe755088dc428e35a3e8f68479c00e3866cbc1ab7c"
   },
   "android": {
     "version": "1.74.1",
@@ -18,11 +18,11 @@
     "apk_size": 41071938,
     "apk_sha256": "6f8e89843fd58f41a28b5bae15654bbb932ac805936cb566cab4f596097c9062"
   },
-  "signature_ed25519": "d1084d4ed5dbc6151097faaf5010f6549b5d49d546bdc955171bbc3ee936c9a9dd32043dafa98481ae79a4bbbd5120ce93e47c4ac90612ea86dd50a92984ef01",
+  "signature_ed25519": "c29e582370840e9c7acbd1bd6da181b2ef6d791e9b5ca585aec7fa5c1d9d794b21b2d2d89d4488489dc3aea3195a6eb11b67ac61e681fa1a934061f90ad70e01",
   "security_envelope": {
-    "manifest_seq": 2026122705,
+    "manifest_seq": 2026122706,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "d056aea1f8bd841825123f4778c5f5aaecd3c4c9ca973de0422264850b642f22ac9c794a4c49917001a523226795e71e9db8c620a7f24c6d1b8491368905f107"
+    "signature_ed25519": "51b1a9d1e2a484b2d90bdc2eb977a6b2bee8e5c81661b2da934a72b5acf92acf6404d4e5b09716a5c95b918fb273e46f95d53ef7cb360daebc6b32503483c303"
   }
 }
