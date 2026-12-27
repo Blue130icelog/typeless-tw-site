@@ -514,6 +514,56 @@ def build_media_production_v2_payload(doc: dict[str, Any]) -> bytes:
     return "\n".join(ext_lines).encode("utf-8")
 
 
+def _sf_v3(val: Any, default: float = 0.0) -> float:
+    try:
+        v = float(val)
+    except (TypeError, ValueError):
+        return default
+    return 0.0 if (v != v or abs(v) < 1e-9) else v
+
+
+def build_media_production_v3_payload(doc: dict[str, Any]) -> bytes:
+    """組合三層信封 v3 簽章訊息（涵蓋 v2 全欄位 ＋ `v6_studio_pack` 熱更新資產，與 Windows/Android 逐位元組一致）。"""
+    base_v2 = build_media_production_v2_payload(doc).decode("utf-8")
+    vp = doc.get("v6_studio_pack") if isinstance(doc.get("v6_studio_pack"), dict) else {}
+    dc = vp.get("director_cooldowns") if isinstance(vp.get("director_cooldowns"), dict) else {}
+    hooks = sorted({str(x).strip().lower() for x in (vp.get("viral_hook_keywords") or []) if str(x).strip()})
+    lines = [
+        base_v2,
+        "typeless-tw-media-catalog-v3-v6pack",
+        f"v6.pack_version={int(vp.get('pack_version') or 1)}",
+        f"v6.cooldowns={_sf_v3(dc.get('zoom_sec'), 12.0):.2f}|{_sf_v3(dc.get('card_sec'), 18.0):.2f}|{_sf_v3(dc.get('broll_sec'), 20.0):.2f}",
+        f"v6.hooks={'|'.join(hooks)}",
+    ]
+    looks = [it for it in (vp.get("extra_color_looks") or []) if isinstance(it, dict) and str(it.get("key") or "").strip()]
+    for it in sorted(looks, key=lambda x: str(x.get("key") or "").strip()):
+        key = str(it.get("key") or "").strip()
+        lines.append(
+            f"v6.look.{key}={str(it.get('category_id') or 'cinema').strip()}|{str(it.get('title') or '').strip()}|"
+            f"{str(it.get('swatch_start') or '#334155').strip()}|{str(it.get('swatch_end') or '#94A3B8').strip()}|"
+            f"{_sf_v3(it.get('exp_ev'), 0.0):.3f}|{_sf_v3(it.get('contrast_s'), 0.0):.3f}|"
+            f"{_sf_v3(it.get('matte_lift'), 0.0):.3f}|{_sf_v3(it.get('hi_rolloff'), 0.0):.3f}|"
+            f"{_sf_v3(it.get('shadow_a'), 0.0):.4f}|{_sf_v3(it.get('shadow_b'), 0.0):.4f}|"
+            f"{_sf_v3(it.get('highlight_a'), 0.0):.4f}|{_sf_v3(it.get('highlight_b'), 0.0):.4f}|"
+            f"{_sf_v3(it.get('sat_scale'), 1.0):.3f}|{_sf_v3(it.get('vibrance'), 0.0):.3f}|"
+            f"{_sf_v3(it.get('skin_protect'), 0.75):.3f}|{_sf_v3(it.get('mono_mix'), 0.0):.3f}"
+        )
+    cards = [it for it in (vp.get("extra_lottie_cards") or []) if isinstance(it, dict) and str(it.get("style_id") or "").strip()]
+    for it in sorted(cards, key=lambda x: str(x.get("style_id") or "").strip()):
+        sid = str(it.get("style_id") or "").strip()
+        nstrs = [",".join(f"{_sf_v3(n[i], 0.0):.4f}" for i in range(6)) for n in (it.get("nodes") or []) if isinstance(n, (list, tuple)) and len(n) >= 6]
+        lines.append(
+            f"v6.lottie.{sid}={str(it.get('title') or '').strip()}|{str(it.get('accent_hex') or '#38BDF8').strip()}|"
+            f"{1 if bool(it.get('closed', False)) else 0}|{_sf_v3(it.get('stroke_w_frac'), 0.012):.4f}|"
+            f"{_sf_v3(it.get('fill_alpha'), 0.18):.3f}|{';'.join(nstrs)}"
+        )
+    em_map = vp.get("extra_emoji_rules") if isinstance(vp.get("extra_emoji_rules"), dict) else {}
+    for em in sorted(str(k).strip() for k in em_map if str(k).strip()):
+        kws = sorted({str(w).strip() for w in (em_map.get(em) or []) if str(w).strip()})
+        lines.append(f"v6.emoji.{em}={'|'.join(kws)}")
+    return "\n".join(lines).encode("utf-8")
+
+
 _MEDIA_PROTECTED_SENTENCES = (
     "第一個重點是睡眠",
     "第二個重點是飲食",
@@ -549,6 +599,44 @@ def verify_media_golden_corpus_gate(doc: dict[str, Any], alerts: list[str]) -> b
                     if not isinstance(urls, list) or not urls or any(not _is_allowed_media_asset_url(str(u)) for u in urls):
                         alerts.append(f"[Bot 5] external_assets.{sec_k}.{aid} URL 未通過白名單，已阻斷更新。")
                         return False
+    vp_pack = doc.get("v6_studio_pack")
+    if vp_pack is not None:
+        if not isinstance(vp_pack, dict):
+            alerts.append("[Bot 5] v6_studio_pack 格式無效，已阻斷更新。")
+            return False
+        for lk in (vp_pack.get("extra_color_looks") or []):
+            if not isinstance(lk, dict) or not str(lk.get("key") or "").startswith("look:"):
+                alerts.append("[Bot 5] v6_studio_pack.extra_color_looks 格式無效，已阻斷更新。")
+                return False
+        for cd in (vp_pack.get("extra_lottie_cards") or []):
+            nds = cd.get("nodes") if isinstance(cd, dict) else None
+            if not isinstance(cd, dict) or not str(cd.get("style_id") or "").startswith("lottie_") or not isinstance(nds, list) or not (2 <= len(nds) <= 64):
+                alerts.append("[Bot 5] v6_studio_pack.extra_lottie_cards 格式無效，已阻斷更新。")
+                return False
+        em_rules = vp_pack.get("extra_emoji_rules")
+        if isinstance(em_rules, dict):
+            for em_k, words in em_rules.items():
+                if not str(em_k).strip() or len(str(em_k).strip()) > 16 or not isinstance(words, list):
+                    alerts.append("[Bot 5] v6_studio_pack.extra_emoji_rules 格式無效，已阻斷更新。")
+                    return False
+                if any(len(str(w).strip()) < 2 for w in words):
+                    alerts.append(f"[Bot 5] v6_studio_pack.extra_emoji_rules[{em_k}] 含單字元泛用詞風險，已阻斷更新。")
+                    return False
+    return True
+
+
+def _ensure_v6_speech_onnx_mirrors_seeded(doc: dict[str, Any], alerts: list[str]) -> bool:
+    ea = doc.get("external_assets")
+    if not isinstance(ea, dict):
+        return False
+    onnx_m = ea.get("onnx_models")
+    if not isinstance(onnx_m, dict) or "gtcrn_simple" in onnx_m:
+        return False
+    onnx_m["gtcrn_simple"] = [
+        "https://github.com/k2-fsa/sherpa-onnx/releases/download/speech-enhancement-models/gtcrn_simple.onnx",
+        "https://huggingface.co/csukuangfj/sherpa-onnx-speech-enhancement-gtcrn/resolve/main/gtcrn_simple.onnx",
+    ]
+    alerts.append("[Bot 5] 已自動登記 gtcrn_simple ONNX 語音增強主備鏡像。")
     return True
 
 
@@ -620,6 +708,8 @@ def bot_media_production(doc: dict[str, Any], alerts: list[str]) -> bool:
         alerts.append(f"[Bot 5] Fish Audio 零金鑰路由探測略過：{exc}")
 
     # 自動巡檢字型與 ONNX 模型主備鏡像：若主鏡像失效而備援鏡像存活，自動將存活鏡像晉升為第一順位
+    if _ensure_v6_speech_onnx_mirrors_seeded(doc, alerts):
+        changed = True
     ea = doc.get("external_assets")
     if isinstance(ea, dict):
         for sec_k in ("fonts", "onnx_models"):
@@ -683,6 +773,8 @@ def main() -> int:
                 doc["signature_ed25519"] = sign_and_verify(doc, payload_fn, key_pem, allowed_pubs)
                 if fname == "media_production_catalog.json" and ("external_assets" in doc or int(doc.get("schema_version") or 1) >= 2):
                     doc["signature_v2_ed25519"] = sign_and_verify(doc, build_media_production_v2_payload, key_pem, allowed_pubs)
+                if fname == "media_production_catalog.json" and "v6_studio_pack" in doc:
+                    doc["signature_v3_ed25519"] = sign_and_verify(doc, build_media_production_v3_payload, key_pem, allowed_pubs)
                 path.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
             updated_files.append(fname)
 

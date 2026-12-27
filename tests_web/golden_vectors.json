@@ -378,5 +378,39 @@
       "expected_cut_indices": [0, 2],
       "expected_kept_indices": [1, 3, 4, 5]
     }
+  },
+  "v6_flagship_video_contracts": {
+    "creative_look_count": 16,
+    "lottie_card_count": 12,
+    "zero_drift_transition_ids": [
+      "none",
+      "crossfade",
+      "smooth_zoom",
+      "whip_pan",
+      "film_burn",
+      "directional_wipe",
+      "soft_glow",
+      "zoom_out"
+    ],
+    "reframe_mode_ids": ["center_lock", "track_speaker", "dual_split"],
+    "studio_tone_ids": ["natural", "podcast_warm"],
+    "multicam_pip_ids": ["none", "circle_br", "rounded_bl", "cutout_br", "auto_chapter"],
+    "director_style_ids": ["edu_authority", "viral_rhythm", "calm_interview"],
+    "semantic_emoji_cases": [
+      {"text": "建議 20 週安排高層次超音波檢查", "expected": "🧬"},
+      {"text": "今年整體翻倍成長表現亮眼", "expected": "📈"},
+      {"text": "掌握三個核心關鍵就能穩定發揮", "expected": "🔑"},
+      {"text": "千萬小心這個健康警訊", "expected": "⚠️"}
+    ],
+    "pip_auto_dodge_cases": [
+      {"pip_x": 0.82, "pip_y": 0.76, "pip_scale": 100, "style": "circle_br", "has_sub": true, "expect_dodged": true, "max_safe_y": 0.60},
+      {"pip_x": 0.82, "pip_y": 0.24, "pip_scale": 100, "style": "circle_br", "has_sub": true, "expect_dodged": false, "max_safe_y": 0.30}
+    ],
+    "reframe_deadzone_case": {
+      "samples": [[0.0, 0.50], [0.5, 0.52], [1.0, 0.49], [1.5, 0.53]],
+      "deadzone_norm": 0.04,
+      "expect_locked_cx": 0.50,
+      "tolerance": 0.005
+    }
   }
 }
