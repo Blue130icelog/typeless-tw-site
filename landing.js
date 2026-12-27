@@ -86,8 +86,8 @@
 
   // --- 3. Live version.json Sync (Evergreen Architecture) ---
   function loadLiveVersion() {
-    const fallbackWin = '2.61.0';
-    const fallbackAnd = '1.73.0';
+    const fallbackWin = '2.62.0';
+    const fallbackAnd = '1.74.0';
     applySmartOsCta(fallbackWin, fallbackAnd);
 
     fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
