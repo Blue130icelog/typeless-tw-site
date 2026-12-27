@@ -356,7 +356,7 @@ function _buildVoiceModePrompt(mode) {
       : `你是中英雙語原語言忠實轉錄引擎。嚴格依說話語言輸出（說中文用台灣繁體中文，說英文保留英文原文絕不翻譯）。講到一半反悔只留最終定案；列舉自動換行條列。只輸出最終文字。語氣：${styleDesc} ${PM[polishId] || PM.medium} ${antiAi}${buildVocabPrompt()}${buildContextPrompt()}${buildCustomInst()}`;
     userTxt = '請從頭到尾完整轉錄這段語音。';
   } else if (mode === 'translate') {
-    sys = `Translate spoken input directly into ${lang.prompt}. Strip fillers and discarded self-corrections. Apply tone: ${styleDesc} ${PM[polishId] || PM.medium} ${bi ? 'Output cleaned Traditional Chinese (Taiwan) first, then a newline, then the translation.' : 'Output ONLY the translation.'}${buildVocabPrompt()}${buildCustomInst()}`;
+    sys = `Translate spoken input directly into ${lang.prompt}. Strip fillers and discarded self-corrections. Apply tone: ${styleDesc} ${PM[polishId] || PM.medium} ${bi ? 'Output cleaned Traditional Chinese (Taiwan) first, then a newline, then the translation.' : 'Output ONLY the translation.'}${buildVocabPrompt()}${typeof buildGlossaryPrompt === 'function' ? buildGlossaryPrompt(lang.id) : ''}${buildCustomInst()}`;
     userTxt = 'Translate and polish this speech.';
   } else if (mode === 'edit') {
     const safeEditSrc = (editSourceText && typeof applyClinicalPiiShield === 'function')

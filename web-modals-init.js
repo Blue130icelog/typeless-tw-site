@@ -55,6 +55,13 @@
       <div class="row" style="justify-content:flex-end;margin:0;"><button type="button" class="btn btn-sm btn-outline" onclick="closeBatchVocabModal()">取消</button><button type="button" class="btn btn-sm btn-primary" onclick="applyBatchVocab()">批次加入</button></div>
     </div>
   </div>
+  <div id="batchGlossaryModal" class="modal-backdrop" onclick="if(event.target===this)closeBatchGlossaryModal()">
+    <div class="modal-card"><div class="ttw-modal-hdr"><h3>批次貼上自訂翻譯</h3><button type="button" class="chip-x" onclick="closeBatchGlossaryModal()">×</button></div>
+      <select id="batchGlossaryLang" style="margin-bottom:8px;" aria-label="預設目標語言"></select>
+      <textarea id="batchGlossaryText" style="min-height:130px;margin-bottom:10px;" placeholder="每行一筆，支援「＝」「=」「→」「|」或 Tab，例如：* 蛋餅＝dan bing"></textarea>
+      <div class="row" style="justify-content:flex-end;margin:0;"><button type="button" class="btn btn-sm btn-outline" onclick="closeBatchGlossaryModal()">取消</button><button type="button" class="btn btn-sm btn-primary" onclick="applyBatchGlossary()">批次加入</button></div>
+    </div>
+  </div>
   <div id="aiVocabModal" class="modal-backdrop" onclick="if(event.target===this)closeAiVocabModal()">
     <div class="modal-card"><div class="ttw-modal-hdr"><h3>AI 智慧推薦詞彙</h3><button type="button" class="chip-x" onclick="closeAiVocabModal()">×</button></div>
       <div id="aiVocabStatus" class="hint" style="margin-bottom:8px;"></div>

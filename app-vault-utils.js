@@ -5,7 +5,7 @@ const _WIPE_SENSITIVE_LS_KEYS = [
   'ttw_web_snapshots_v1', 'ttw_teleprompter_store_v1',
   'ttw_last_sent_relay_txt', 'ttw_last_sent_relay_ts',
   'ttw_last_recv_relay_txt', 'ttw_last_recv_relay_ts', 'ttw_seen_relay_ids',
-  'ttw_custom_inst', 'ttw_vocab_v2', 'ttw_snippets_v2',
+  'ttw_custom_inst', 'ttw_vocab_v2', 'ttw_snippets_v2', 'ttw_glossary_v1', 'ttw_glossary_tombs_v1',
 ];
 const PII_SHIELD_STORAGE_KEY = 'ttw_web_pii_shield';
 
@@ -151,6 +151,8 @@ function performZeroResidueWebWipe() {
     st.history = [];
     st.vocab = [];
     st.snippets = [];
+    st.translationGlossary = [];
+    st.translationGlossaryTombstones = {};
     st.customInst = '';
     st.lastOutput = '';
     st.prevOutput = '';
@@ -300,6 +302,8 @@ function buildWebBackupPayload() {
     custom_instruction: state.customInst,
     vocab: state.vocab,
     snippets: state.snippets,
+    translation_glossary: state.translationGlossary || [],
+    translation_glossary_tombstones: state.translationGlossaryTombstones || {},
     med_code_pinned: typeof window.getWebMedFavorites === 'function' ? window.getWebMedFavorites() : [],
     teleprompter_store: typeof window.exportWebTeleprompterStore === 'function' ? window.exportWebTeleprompterStore() : null,
   };
@@ -341,10 +345,38 @@ function applyWebBackupObject(obj) {
   }
   if (ss.translate_target_lang) state.targetLang = ss.translate_target_lang === 'taiwanese' ? 'nan_tw' : ss.translate_target_lang;
   if (typeof ss.custom_instruction === 'string') state.customInst = ss.custom_instruction;
+  const restoreNow = Date.now();
   if (Array.isArray(obj.vocab)) obj.vocab.forEach(v => upsertVocab(v.term || '', v.aliases || '', v.category || ''));
   if (Array.isArray(obj.snippets)) {
-    const ex = new Set(state.snippets.map(s => s.trigger));
-    obj.snippets.forEach(s => { if (s.trigger && !ex.has(s.trigger)) state.snippets.push(s); });
+    if (!state.snippetTombstones || typeof state.snippetTombstones !== 'object') state.snippetTombstones = {};
+    const ex = new Set(state.snippets.map(s => String(s.trigger || '').trim().toLowerCase()));
+    obj.snippets.forEach((s) => {
+      const trg = String(s?.trigger || '').trim();
+      const sKey = trg.toLowerCase();
+      if (!trg) return;
+      delete state.snippetTombstones[sKey];
+      if (!ex.has(sKey)) {
+        ex.add(sKey);
+        state.snippets.push({ ...s, trigger: trg, updated_at: Math.max(Number(s?.updated_at || 0), restoreNow) });
+      }
+    });
+  }
+  if (Array.isArray(obj.translation_glossary)) {
+    if (!Array.isArray(state.translationGlossary)) state.translationGlossary = [];
+    if (!state.translationGlossaryTombstones || typeof state.translationGlossaryTombstones !== 'object') state.translationGlossaryTombstones = {};
+    const seenG = new Set(state.translationGlossary.map(g => normalizeGlossaryKey(g.target_lang, g.source)));
+    obj.translation_glossary.forEach((g) => {
+      const src = String(g?.source || '').trim(), tgt = String(g?.target || '').trim();
+      const lang = normalizeGlossaryLang(g?.target_lang);
+      const k = normalizeGlossaryKey(lang, src);
+      if (src && tgt && k) {
+        delete state.translationGlossaryTombstones[k];
+        if (!seenG.has(k)) {
+          seenG.add(k);
+          state.translationGlossary.push({ source: src, target: tgt, target_lang: lang, aliases: String(g?.aliases || '').trim(), updated_at: Math.max(Number(g?.updated_at || 0), restoreNow) });
+        }
+      }
+    });
   }
   if (Array.isArray(obj.med_code_pinned) && typeof window.setWebMedFavorites === 'function') {
     const curFavs = typeof window.getWebMedFavorites === 'function' ? window.getWebMedFavorites() : [];
@@ -374,6 +406,131 @@ function importBackupJsonFile(f) {
 }
 function importBackupJson(ev) { importBackupJsonFile(ev?.target?.files?.[0]); }
 
+// ---------- Custom Translation Glossary Core (Shared Golden Vectors Parity) ----------
+const _GL_ZH_LANGS = new Set(['zh_tw', 'zh_cn', 'yue', 'nan_tw', 'taiwanese', 'hak_tw']);
+const _GL_BULLET_RE = /^\s*(?:[*•\-–—]+|\d+[.)、．])\s*/;
+const _GL_COMMENT_RE = /^\s*(?:#|\/\/)/;
+const _GL_ASSIGN_SEPS = ['＝', '=', '→', '->', '=>'];
+
+function normalizeGlossaryLang(langId) {
+  const raw = String(langId || '').trim().toLowerCase();
+  if (!raw || raw === '*' || raw === 'all' || raw === 'any') return 'all';
+  if (raw === 'nan_tw') return 'taiwanese';
+  if (raw === 'zh-tw' || raw === 'zh_tw' || raw === 'zh-hant') return 'zh_tw';
+  if (raw === 'zh-cn' || raw === 'zh_cn' || raw === 'zh-hans') return 'zh_cn';
+  return raw;
+}
+function normalizeGlossaryKey(targetLang, source) {
+  const src = String(source || '').trim().toLowerCase();
+  return src ? `${normalizeGlossaryLang(targetLang)}::${src}` : '';
+}
+function normalizeGlossaryTombstoneKey(rawKey) {
+  const t = String(rawKey || '').trim();
+  if (!t) return '';
+  const idx = t.indexOf('::');
+  return idx >= 0 ? normalizeGlossaryKey(t.slice(0, idx), t.slice(idx + 2)) : normalizeGlossaryKey('all', t);
+}
+function parseBulkGlossaryText(rawText, defaultLangId = 'all', nowMs = Date.now()) {
+  const defLang = normalizeGlossaryLang(defaultLangId);
+  const out = [];
+  for (const rawLine of String(rawText || '').split(/\r?\n/)) {
+    if (_GL_COMMENT_RE.test(rawLine)) continue;
+    const cleaned = rawLine.replace(_GL_BULLET_RE, '').trim();
+    if (!cleaned) continue;
+    let parts = ['', '', '', ''];
+    if (cleaned.includes('|')) parts = cleaned.split('|').map(s => s.trim());
+    else if (cleaned.includes('\t')) parts = cleaned.split('\t').map(s => s.trim());
+    else {
+      let bestPos = -1, bestSep = '';
+      for (const sep of _GL_ASSIGN_SEPS) {
+        const pos = cleaned.indexOf(sep);
+        if (pos > 0 && (bestPos === -1 || pos < bestPos || (pos === bestPos && sep.length > bestSep.length))) {
+          bestPos = pos; bestSep = sep;
+        }
+      }
+      if (bestPos > 0) parts = [cleaned.slice(0, bestPos).trim(), cleaned.slice(bestPos + bestSep.length).trim(), '', ''];
+    }
+    const src = String(parts[0] || '').trim(), tgt = String(parts[1] || '').trim();
+    if (!src || !tgt) continue;
+    const effLang = String(parts[3] || '').trim() ? normalizeGlossaryLang(parts[3]) : defLang;
+    out.push({ source: src, target: tgt, target_lang: effLang, aliases: String(parts[2] || '').trim(), updated_at: Math.max(0, Number(nowMs) || 0) });
+  }
+  return out;
+}
+function filterGlossaryForLang(entries, targetLangId, draftText = '', topK = 80) {
+  if (!Array.isArray(entries) || !entries.length) return [];
+  const effLang = normalizeGlossaryLang(targetLangId);
+  const bySrc = new Map();
+  for (const e of entries) {
+    const src = String(e?.source || '').trim(), tgt = String(e?.target || '').trim();
+    if (!src || !tgt) continue;
+    const el = normalizeGlossaryLang(e?.target_lang);
+    if (effLang !== 'all' && el !== effLang && el !== 'all') continue;
+    const sk = src.toLowerCase(), prev = bySrc.get(sk);
+    const norm = { source: src, target: tgt, target_lang: el, aliases: String(e?.aliases || '').trim(), updated_at: Number(e?.updated_at || 0) };
+    if (!prev || (prev.target_lang === 'all' && el !== 'all') || (prev.target_lang === el && norm.updated_at >= prev.updated_at)) bySrc.set(sk, norm);
+  }
+  const cmp = (a, b) => b.source.length - a.source.length || a.source.toLowerCase().localeCompare(b.source.toLowerCase());
+  let list = Array.from(bySrc.values());
+  if (draftText && topK > 0 && list.length > topK) {
+    const dl = String(draftText).toLowerCase();
+    const hits = [], rest = [];
+    for (const e of list) {
+      const alHit = e.aliases && e.aliases.split(/[,，、；;/]+/).some(a => a.trim() && dl.includes(a.trim().toLowerCase()));
+      (dl.includes(e.source.toLowerCase()) || alHit ? hits : rest).push(e);
+    }
+    list = [...hits.sort(cmp), ...rest.sort(cmp)];
+  } else list.sort(cmp);
+  return topK > 0 ? list.slice(0, topK) : list;
+}
+function findGlossaryMatches(text, entries, targetLangId, reverse = false) {
+  const s = String(text || '');
+  if (!s || !Array.isArray(entries) || !entries.length) return [];
+  const scoped = filterGlossaryForLang(entries, targetLangId, '', 0);
+  const pats = [];
+  for (const e of scoped) {
+    if (reverse) pats.push({ pat: e.target, rep: e.source, ascii: /^[\x00-\x7F]*$/.test(e.target) });
+    else {
+      pats.push({ pat: e.source, rep: e.target, ascii: /^[\x00-\x7F]*$/.test(e.source) });
+      for (const a of String(e.aliases || '').split(/[,，、；;/]+/)) {
+        const ac = a.trim(); if (ac) pats.push({ pat: ac, rep: e.target, ascii: /^[\x00-\x7F]*$/.test(ac) });
+      }
+    }
+  }
+  pats.sort((a, b) => b.pat.length - a.pat.length || a.pat.toLowerCase().localeCompare(b.pat.toLowerCase()));
+  const low = s.toLowerCase(), occ = new Array(s.length).fill(false), hits = [];
+  const isWord = (c) => /[A-Za-z0-9_]/.test(c);
+  for (const p of pats) {
+    const pl = p.pat.toLowerCase();
+    if (!pl) continue;
+    let pos = 0;
+    while (pos <= low.length - pl.length) {
+      const idx = low.indexOf(pl, pos);
+      if (idx < 0) break;
+      const end = idx + pl.length;
+      const boundOk = !p.ascii || ((idx === 0 || !isWord(s[idx - 1])) && (end === s.length || !isWord(s[end])));
+      let free = boundOk;
+      if (free) { for (let k = idx; k < end; k++) { if (occ[k]) { free = false; break; } } }
+      if (free) { for (let k = idx; k < end; k++) occ[k] = true; hits.push([idx, s.slice(idx, end), p.rep]); pos = end; }
+      else pos = idx + 1;
+    }
+  }
+  return hits.sort((a, b) => a[0] - b[0]).map(([, m, r]) => [m, r]);
+}
+function buildGlossaryPrompt(targetLangId, sourceLangId = '', draftText = '') {
+  const entries = (typeof state !== 'undefined' && Array.isArray(state?.translationGlossary)) ? state.translationGlossary : [];
+  if (!entries.length) return '';
+  const tgtL = normalizeGlossaryLang(targetLangId), srcL = sourceLangId ? normalizeGlossaryLang(sourceLangId) : '';
+  const reverse = Boolean(srcL && !_GL_ZH_LANGS.has(srcL) && _GL_ZH_LANGS.has(tgtL));
+  const scoped = filterGlossaryForLang(entries, reverse ? srcL : tgtL, draftText, 80);
+  if (!scoped.length) return '';
+  if (reverse) {
+    const rev = scoped.slice().sort((a, b) => b.target.length - a.target.length || a.target.toLowerCase().localeCompare(b.target.toLowerCase()));
+    return `\nCustom Translation Glossary — Reverse (Whole-Word Match, Longest First):\n${rev.map(e => `- "${e.target}" → ${e.source}`).join('\n')}`;
+  }
+  return `\n【最高優先】自訂翻譯對照表（遇到重疊詞組必須優先匹配較長完整詞組）：\n${scoped.map(e => `- 「${e.source}」${e.aliases ? `（別名：${e.aliases}）` : ''} → ${e.target}`).join('\n')}`;
+}
+
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     _VAULT_KEY_SLOTS,
@@ -388,5 +545,12 @@ if (typeof module !== 'undefined' && module.exports) {
     extractVocabCorrections,
     buildWebBackupPayload,
     applyWebBackupObject,
+    normalizeGlossaryLang,
+    normalizeGlossaryKey,
+    normalizeGlossaryTombstoneKey,
+    parseBulkGlossaryText,
+    filterGlossaryForLang,
+    findGlossaryMatches,
+    buildGlossaryPrompt,
   };
 }

@@ -1040,3 +1040,106 @@ test('callGeminiDirectSrtChunk uses header-only x-goog-api-key, works when aiEng
     if (prevCat === undefined) delete globalThis.WebModelCatalog; else globalThis.WebModelCatalog = prevCat;
   }
 });
+
+test('custom translation glossary satisfies shared golden_vectors.json and composite tombstone sync', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const url = await import('node:url');
+  const dir = path.dirname(url.fileURLToPath(import.meta.url));
+  const contracts = JSON.parse(fs.readFileSync(path.join(dir, 'golden_vectors.json'), 'utf8')).translation_glossary_contracts;
+  const vault = require('../app-vault-utils.js');
+
+  for (const c of contracts.bulk_parse_cases) {
+    const parsed = vault.parseBulkGlossaryText(c.line, 'id', 100);
+    assert.equal(parsed.length, 1, `Expected 1 parsed entry for: ${c.line}`);
+    assert.equal(parsed[0].source, c.expected.source);
+    assert.equal(parsed[0].target, c.expected.target);
+    assert.equal(parsed[0].aliases, c.expected.aliases);
+    assert.equal(parsed[0].target_lang, 'id');
+  }
+
+  const lm = contracts.longest_match_cases;
+  assert.deepEqual(vault.findGlossaryMatches(lm.forward_text, lm.entries, lm.forward_lang, false), lm.expected_forward_matches);
+  assert.deepEqual(vault.findGlossaryMatches(lm.reverse_text, lm.entries, lm.reverse_lang, true), lm.expected_reverse_matches);
+
+  const prevSt = globalThis.state;
+  try {
+    globalThis.state = { translationGlossary: lm.entries };
+    const fwdPrompt = vault.buildGlossaryPrompt('id');
+    assert.ok(fwdPrompt.includes('cong zhua bing dengan telur') && !fwdPrompt.includes('scallion pancake with egg'));
+    const revPrompt = vault.buildGlossaryPrompt('zh_tw', 'id');
+    assert.ok(revPrompt.includes('Reverse') && revPrompt.includes('"dan bing" → 蛋餅'));
+  } finally {
+    if (prevSt === undefined) delete globalThis.state; else globalThis.state = prevSt;
+  }
+
+  const cs = contracts.cloud_sync_composite_tombstone;
+  const merged = mergeCloudSyncPayloads(
+    { vocab: [], snippets: [], history: [], translationGlossary: cs.local_entries, translationGlossaryTombstones: cs.local_tombstones },
+    { translation_glossary: cs.remote_entries, translation_glossary_tombstones: cs.remote_tombstones },
+    { nowMs: 10000 },
+  );
+  const byKey = new Map(merged.nextLocalState.translationGlossary.map(g => [vault.normalizeGlossaryKey(g.target_lang, g.source), g]));
+  for (const k of cs.expect_kept_keys) assert.ok(byKey.has(k), `Expected kept ${k}`);
+  for (const k of cs.expect_deleted_keys) assert.ok(!byKey.has(k), `Expected deleted ${k}`);
+  assert.equal(byKey.get('id::蔥抓餅')?.target, cs.expect_readded_target);
+  assert.equal(vault.normalizeGlossaryLang('nan_tw'), 'taiwanese');
+  assert.equal(vault.normalizeGlossaryLang('zh-tw'), 'zh_tw');
+  assert.equal(merged.uploadPayload.translation_glossary.length, cs.expect_kept_keys.length);
+
+  const zhNormMerged = mergeCloudSyncPayloads(
+    { vocab: [], snippets: [], history: [], translationGlossary: [{ source: 'Hello', target: '你好', target_lang: 'zh-tw', aliases: '', updated_at: 1000 }], translationGlossaryTombstones: {} },
+    { translation_glossary: [{ source: 'Hello', target: '哈囉', target_lang: 'zh_tw', aliases: '', updated_at: 2000 }], translation_glossary_tombstones: {} },
+    { nowMs: 10000 },
+  );
+  assert.equal(zhNormMerged.nextLocalState.translationGlossary.length, 1);
+  assert.equal(zhNormMerged.nextLocalState.translationGlossary[0].target_lang, 'zh_tw');
+  assert.equal(zhNormMerged.nextLocalState.translationGlossary[0].target, '哈囉');
+});
+
+test('applyWebBackupObject clears tombstones and bumps updated_at so restored glossary and snippets survive cloud sync', () => {
+  const vault = require('../app-vault-utils.js');
+  const prevState = globalThis.state;
+  const prevUpsert = globalThis.upsertVocab;
+  const prevNormModel = globalThis.normalizeWebModel;
+  try {
+    globalThis.state = {
+      vocab: [],
+      vocabTombstones: {},
+      snippets: [],
+      snippetTombstones: { '舊片語': 9000, '已刪片語': 9000 },
+      translationGlossary: [],
+      translationGlossaryTombstones: { 'id::蛋餅': 9000, 'id::已刪翻譯': 9000 },
+      history: [],
+    };
+    globalThis.upsertVocab = () => {};
+    globalThis.normalizeWebModel = (m) => m;
+
+    vault.applyWebBackupObject({
+      snippets: [{ trigger: '舊片語', content: '還原片語', updated_at: 1000 }],
+      translation_glossary: [{ source: '蛋餅', target: 'dan bing', target_lang: 'id', updated_at: 1000 }],
+    });
+
+    assert.equal(globalThis.state.snippetTombstones['舊片語'], undefined);
+    assert.equal(globalThis.state.snippetTombstones['已刪片語'], 9000);
+    assert.equal(globalThis.state.translationGlossaryTombstones['id::蛋餅'], undefined);
+    assert.equal(globalThis.state.translationGlossaryTombstones['id::已刪翻譯'], 9000);
+
+    const synced = mergeCloudSyncPayloads(
+      globalThis.state,
+      {
+        snippet_tombstones: { '舊片語': 9000 },
+        translation_glossary_tombstones: { 'id::蛋餅': 9000 },
+      },
+      { nowMs: Date.now() + 5000 },
+    );
+    assert.equal(synced.nextLocalState.snippets.length, 1);
+    assert.equal(synced.nextLocalState.snippets[0].trigger, '舊片語');
+    assert.equal(synced.nextLocalState.translationGlossary.length, 1);
+    assert.equal(synced.nextLocalState.translationGlossary[0].target, 'dan bing');
+  } finally {
+    if (prevState === undefined) delete globalThis.state; else globalThis.state = prevState;
+    if (prevUpsert === undefined) delete globalThis.upsertVocab; else globalThis.upsertVocab = prevUpsert;
+    if (prevNormModel === undefined) delete globalThis.normalizeWebModel; else globalThis.normalizeWebModel = prevNormModel;
+  }
+});

@@ -412,5 +412,72 @@
       "expect_locked_cx": 0.50,
       "tolerance": 0.005
     }
+  },
+  "translation_glossary_contracts": {
+    "bulk_parse_cases": [
+      {
+        "line": "* 蛋餅＝dan bing",
+        "expected": {"source": "蛋餅", "target": "dan bing", "aliases": ""}
+      },
+      {
+        "line": "- 蔥抓餅 = cong zhua bing",
+        "expected": {"source": "蔥抓餅", "target": "cong zhua bing", "aliases": ""}
+      },
+      {
+        "line": "1. 蔥抓餅加蛋 → cong zhua bing dengan telur",
+        "expected": {"source": "蔥抓餅加蛋", "target": "cong zhua bing dengan telur", "aliases": ""}
+      },
+      {
+        "line": "• 蔥抓餅不加蛋\tcong zhua bing tanpa telur",
+        "expected": {"source": "蔥抓餅不加蛋", "target": "cong zhua bing tanpa telur", "aliases": ""}
+      },
+      {
+        "line": "蔥抓餅加蛋 | cong zhua bing dengan telur | 蔥抓餅夾蛋",
+        "expected": {"source": "蔥抓餅加蛋", "target": "cong zhua bing dengan telur", "aliases": "蔥抓餅夾蛋"}
+      }
+    ],
+    "longest_match_cases": {
+      "entries": [
+        {"source": "蛋餅", "target": "dan bing", "target_lang": "id", "aliases": ""},
+        {"source": "蔥抓餅", "target": "cong zhua bing", "target_lang": "id", "aliases": ""},
+        {"source": "蔥抓餅加蛋", "target": "cong zhua bing dengan telur", "target_lang": "id", "aliases": "蔥抓餅夾蛋"},
+        {"source": "蔥抓餅不加蛋", "target": "cong zhua bing tanpa telur", "target_lang": "id", "aliases": ""},
+        {"source": "蔥抓餅加蛋", "target": "scallion pancake with egg", "target_lang": "en", "aliases": ""},
+        {"source": "Typeless TW", "target": "Typeless TW", "target_lang": "all", "aliases": ""}
+      ],
+      "forward_lang": "id",
+      "forward_text": "我要一份蔥抓餅不加蛋、兩份蔥抓餅夾蛋、一份蔥抓餅和蛋餅",
+      "expected_forward_matches": [
+        ["蔥抓餅不加蛋", "cong zhua bing tanpa telur"],
+        ["蔥抓餅夾蛋", "cong zhua bing dengan telur"],
+        ["蔥抓餅", "cong zhua bing"],
+        ["蛋餅", "dan bing"]
+      ],
+      "reverse_lang": "id",
+      "reverse_text": "Saya mau satu dan bing dan cong zhua bing tanpa telur",
+      "expected_reverse_matches": [
+        ["dan bing", "蛋餅"],
+        ["cong zhua bing tanpa telur", "蔥抓餅不加蛋"]
+      ]
+    },
+    "cloud_sync_composite_tombstone": {
+      "local_entries": [
+        {"source": "蛋餅", "target": "dan bing", "target_lang": "id", "aliases": "", "updated_at": 1000},
+        {"source": "蔥抓餅", "target": "cong zhua bing", "target_lang": "id", "aliases": "", "updated_at": 8000}
+      ],
+      "local_tombstones": {
+        "id::蛋餅": 5000,
+        "id::蔥抓餅": 2000
+      },
+      "remote_entries": [
+        {"source": "蛋餅", "target": "dan bing", "target_lang": "id", "aliases": "", "updated_at": 1000},
+        {"source": "蛋餅", "target": "Taiwanese egg crepe", "target_lang": "en", "aliases": "", "updated_at": 1000},
+        {"source": "蔥抓餅", "target": "cong zhua bing old", "target_lang": "id", "aliases": "", "updated_at": 1000}
+      ],
+      "remote_tombstones": {},
+      "expect_kept_keys": ["en::蛋餅", "id::蔥抓餅"],
+      "expect_deleted_keys": ["id::蛋餅"],
+      "expect_readded_target": "cong zhua bing"
+    }
   }
 }

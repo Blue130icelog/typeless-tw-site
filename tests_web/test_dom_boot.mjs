@@ -250,6 +250,17 @@ test('app.html sequential VM boot loads all local scripts with zero errors and e
   ctx.closeBatchVocabModal();
   assert.equal(byId.get('batchVocabModal').classList.contains('show'), false);
 
+  ctx.openBatchGlossaryModal();
+  assert.equal(byId.get('batchGlossaryModal').classList.contains('show'), true);
+  byId.get('batchGlossaryLang').value = 'id';
+  byId.get('batchGlossaryText').value = '* 蛋餅＝dan bing\n* 蔥抓餅加蛋＝cong zhua bing dengan telur';
+  ctx.applyBatchGlossary();
+  assert.equal(byId.get('batchGlossaryModal').classList.contains('show'), false);
+  assert.equal(ctx.state.translationGlossary.length, 2);
+  ctx.deleteGlossaryItem(0);
+  assert.equal(ctx.state.translationGlossary.length, 1);
+  assert.ok(Object.keys(ctx.state.translationGlossaryTombstones).length >= 1);
+
   ctx.state.apiKey = 'AIzaTestModalKey';
   ctx.state.history.unshift({
     id: 'h_modal_test',

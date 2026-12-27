@@ -117,6 +117,8 @@ let state = {
   vocabCategoryTombstones: loadJson('ttw_vocab_cat_tombs_v1', {}),
   snippets: loadJson('ttw_snippets_v2', []),
   snippetTombstones: loadJson('ttw_snippet_tombs_v1', {}),
+  translationGlossary: loadJson('ttw_glossary_v1', []),
+  translationGlossaryTombstones: loadJson('ttw_glossary_tombs_v1', {}),
   history: loadJson('ttw_history_v2', []),
   lastOutput: '', prevOutput: '', pendingLearn: null,
   googleToken: '', googleEmail: '', tokenExpiresAt: 0,
@@ -166,6 +168,8 @@ function saveState() {
   _lsSet('ttw_vocab_cat_tombs_v1', JSON.stringify(state.vocabCategoryTombstones || {}));
   _lsSet('ttw_snippets_v2', JSON.stringify(state.snippets || []));
   _lsSet('ttw_snippet_tombs_v1', JSON.stringify(state.snippetTombstones || {}));
+  _lsSet('ttw_glossary_v1', JSON.stringify(state.translationGlossary || []));
+  _lsSet('ttw_glossary_tombs_v1', JSON.stringify(state.translationGlossaryTombstones || {}));
   _lsSet('ttw_history_v2', JSON.stringify((state.history || []).slice(0, 500)));
   if (typeof WebBus !== 'undefined') WebBus.emit('state_saved', { at: Date.now() });
 }
@@ -396,7 +400,7 @@ function copySnippetContent(i) {
 }
 function updateCloudSummaryCounts() {
   const el = document.getElementById('cloudSummaryCounts');
-  if (el) el.textContent = `詞庫 ${(state.vocab || []).length} 筆 · 片語 ${(state.snippets || []).length} 筆 · 紀錄 ${(state.history || []).length} 筆`;
+  if (el) el.textContent = `詞庫 ${(state.vocab || []).length} 筆 · 片語 ${(state.snippets || []).length} 筆 · 自訂翻譯 ${(state.translationGlossary || []).length} 筆 · 紀錄 ${(state.history || []).length} 筆`;
 }
 function renderVocabAndSnippets() {
   const vl = document.getElementById('vocabList');
@@ -423,6 +427,7 @@ function renderVocabAndSnippets() {
       `<div class="snippet-card"><div class="snippet-body" style="cursor:pointer;" data-snippet-edit="${i}"><div class="snippet-trigger">${esc(s.trigger)}</div><div class="snippet-preview">${esc(s.content)}</div></div><div class="snippet-actions"><button class="btn btn-sm btn-outline" type="button" data-snippet-copy="${i}">複製</button><button class="chip-x" type="button" data-snippet-del="${i}" aria-label="刪除">×</button></div></div>`
     ).join('') : '<span class="hint">尚無常用片語。</span>';
   }
+  if (typeof renderGlossarySection === 'function') renderGlossarySection();
   updateCloudSummaryCounts();
 }
 
@@ -665,6 +670,14 @@ function initGlobalDragAndDrop() {
     });
     srtSel.value = 'en';
   }
+  for (const glSelId of ['glLangSelect', 'batchGlossaryLang']) {
+    const glSel = document.getElementById(glSelId);
+    if (!glSel) continue;
+    glSel.innerHTML = '';
+    const allOpt = document.createElement('option');
+    allOpt.value = 'all'; allOpt.textContent = '全語系通用'; glSel.appendChild(allOpt);
+    LANGUAGES.forEach(l => { const o = document.createElement('option'); o.value = l.id; o.textContent = l.label; glSel.appendChild(o); });
+  }
   const iA = document.getElementById('interpLangA'), iB = document.getElementById('interpLangB');
   if (iA) iA.value = localStorage.getItem('ttw_interp_lang_a') || 'zh_tw';
   if (iB) iB.value = localStorage.getItem('ttw_interp_lang_b') || 'en';
@@ -698,6 +711,8 @@ function initGlobalDragAndDrop() {
       if (msg.type === 'state_saved') {
         state.vocab = loadJson('ttw_vocab_v2', state.vocab);
         state.snippets = loadJson('ttw_snippets_v2', state.snippets);
+        state.translationGlossary = loadJson('ttw_glossary_v1', state.translationGlossary);
+        state.translationGlossaryTombstones = loadJson('ttw_glossary_tombs_v1', state.translationGlossaryTombstones);
         state.history = loadJson('ttw_history_v2', state.history);
         try { renderVocabAndSnippets(); renderHistory(); } catch {}
       }

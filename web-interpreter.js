@@ -62,7 +62,7 @@ async function toggleInterp(side) {
         const lA = LANGUAGES.find(l => l.id === document.getElementById('interpLangA')?.value) || LANGUAGES[24];
         const lB = LANGUAGES.find(l => l.id === document.getElementById('interpLangB')?.value) || LANGUAGES[2];
         const target = side === 'A' ? lB : lA;
-        const sys = `You are a face-to-face interpreter. Output line 1 as cleaned original transcript, line 2 as natural translation into ${target.prompt}. No labels or extra commentary.${buildVocabPrompt()}`;
+        const sys = `You are a face-to-face interpreter. Output line 1 as cleaned original transcript, line 2 as natural translation into ${target.prompt}. No labels or extra commentary.${buildVocabPrompt()}${typeof buildGlossaryPrompt === 'function' ? buildGlossaryPrompt(target.id, (side === 'A' ? lA : lB).id) : ''}`;
         const outEl = document.getElementById('interpOut' + side);
         const res = await callAudioAiWithFallback(new Blob(chunksLocal, { type: mime }), mime, sys, 'Interpret this speech.', p => { if (outEl) outEl.value = p; }, true);
         const lines = res.split('\n').map(s => s.trim()).filter(Boolean);

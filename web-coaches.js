@@ -151,7 +151,7 @@
       if (act === 'translate') {
         const custom = (document.getElementById('rwCustomLangInput')?.value || '').trim();
         const linfo = LANGUAGES.find(l => l.id === document.getElementById('rwLangSelect')?.value) || LANGUAGES[2];
-        sys = `You are a professional translator. Translate directly into ${custom || linfo.prompt}. Output ONLY the translated text.${buildVocabPrompt()}`;
+        sys = `You are a professional translator. Translate directly into ${custom || linfo.prompt}. Output ONLY the translated text.${buildVocabPrompt()}${typeof buildGlossaryPrompt === 'function' ? buildGlossaryPrompt(custom ? 'all' : linfo.id, '', src) : ''}`;
       } else {
         const map = { formal: '禮貌得體的商務正式台灣繁體中文', casual: '親切自然的日常口語', bullets: '條理分明的重點條列', concise: '大幅精簡保留核心重點' };
         sys = `你是台灣繁體中文潤飾助手，請改寫為${map[act] || map.formal}，只輸出最終文字。${buildVocabPrompt()}`;

@@ -18,6 +18,28 @@
     } catch { return fallback; }
   }
   const _normKey = (k) => String(k || '').trim().toLowerCase();
+  const _normGlLang = (l) => { const r = String(l || '').trim().toLowerCase(); if (!r || r === '*' || r === 'all' || r === 'any') return 'all'; if (r === 'nan_tw') return 'taiwanese'; if (r === 'zh-tw' || r === 'zh_tw' || r === 'zh-hant') return 'zh_tw'; if (r === 'zh-cn' || r === 'zh_cn' || r === 'zh-hans') return 'zh_cn'; return r; };
+  const _normGlKey = (l, s) => { const src = String(s || '').trim().toLowerCase(); return src ? `${_normGlLang(l)}::${src}` : ''; };
+  const _normGlTomb = (rk) => { const t = String(rk || '').trim(); if (!t) return ''; const idx = t.indexOf('::'); return idx >= 0 ? _normGlKey(t.slice(0, idx), t.slice(idx + 2)) : _normGlKey('all', t); };
+  function _mergeGlossaryWithTombstones(localList, localTombs, remoteList, remoteTombs, nowMs) {
+    const cutoff = Math.max(0, nowMs - TOMBSTONE_TTL_MS), tombs = {}, map = new Map();
+    for (const src of [localTombs, remoteTombs]) {
+      if (!src || typeof src !== 'object') continue;
+      for (const [rk, rv] of Object.entries(src)) { const k = _normGlTomb(rk), t = Number(rv || 0); if (k && t > 0) tombs[k] = Math.max(tombs[k] || 0, t); }
+    }
+    for (const item of [...(Array.isArray(remoteList) ? remoteList : []), ...(Array.isArray(localList) ? localList : [])]) {
+      if (!item || typeof item !== 'object') continue;
+      const src = String(item.source || '').trim(), tgt = String(item.target || '').trim(), lang = _normGlLang(item.target_lang);
+      const k = _normGlKey(lang, src); if (!k || !tgt) continue;
+      const norm = { source: src, target: tgt, target_lang: lang, aliases: String(item.aliases || '').trim(), updated_at: Number(item.updated_at || 0) };
+      const prev = map.get(k);
+      if (!prev || norm.updated_at > prev.updated_at || (norm.updated_at === prev.updated_at && (norm.aliases.length + norm.target.length) >= (prev.aliases.length + prev.target.length))) map.set(k, norm);
+    }
+    const items = [], finalTombs = {};
+    for (const [k, item] of map.entries()) { const tTs = tombs[k] || 0; if (tTs > 0 && tTs > item.updated_at) finalTombs[k] = tTs; else items.push(item); }
+    for (const [k, t] of Object.entries(tombs)) { if (!map.has(k) && t >= cutoff && !finalTombs[k]) finalTombs[k] = t; }
+    return { items, tombstones: finalTombs };
+  }
   const VALID_POLISH = new Set(['verbatim', 'light', 'medium', 'heavy']);
   const VALID_STYLES = new Set(['natural', 'casual_chat', 'concise_bullets', 'polite_business', 'warm_explain', 'medical_formal', 'formal', 'casual', 'concise', 'medical']);
   const VALID_PROVIDERS = new Set(['gemini', 'groq', 'openai', 'claude', 'openrouter', 'deepseek']);
@@ -179,6 +201,7 @@
 
     const vMerged = _mergeListWithTombstones(localState.vocab, localState.vocabTombstones, remote.vocab, remote.vocab_tombstones, 'term', nowMs);
     const sMerged = _mergeListWithTombstones(localState.snippets, localState.snippetTombstones, remote.snippets, remote.snippet_tombstones, 'trigger', nowMs);
+    const gMerged = _mergeGlossaryWithTombstones(localState.translationGlossary, localState.translationGlossaryTombstones, remote.translation_glossary, remote.translation_glossary_tombstones, nowMs);
     const catTombs = _mergeCatTombstones(localState.vocabCategoryTombstones, remote.vocab_category_tombstones);
 
     // 獨立 api_keys_updated_at 與空白新機防洗空保護
@@ -392,6 +415,8 @@
       vocabCategoryTombstones: catTombs,
       snippets: sMerged.items,
       snippetTombstones: sMerged.tombstones,
+      translationGlossary: gMerged.items,
+      translationGlossaryTombstones: gMerged.tombstones,
       history: mergedHistory,
     };
 
@@ -408,6 +433,8 @@
       vocab_category_tombstones: catTombs,
       snippets: sMerged.items,
       snippet_tombstones: sMerged.tombstones,
+      translation_glossary: gMerged.items,
+      translation_glossary_tombstones: gMerged.tombstones,
       history: mergedHistory.slice(0, syncHistLimit),
       med_code_pinned: medPin.pinnedPayload,
       med_code_history: mergedMedHist.slice(0, 50),
@@ -608,7 +635,7 @@
       saveState(); syncUiFromState(); renderVocabAndSnippets(); renderHistory();
       if (st) {
         st.className = 'status ok';
-        st.textContent = `雲端同步完成：詞庫 ${state.vocab.length} 筆、片語 ${state.snippets.length} 筆、紀錄 ${Math.min(state.history.length, res.syncHistLimit)} 筆、醫療 ${res.medHistory.length} 診、提詞機 ${res.teleprompterStore.scripts.length} 稿已對齊。`;
+        st.textContent = `雲端同步完成：詞庫 ${state.vocab.length} 筆、片語 ${state.snippets.length} 筆、自訂翻譯 ${(state.translationGlossary || []).length} 筆、紀錄 ${Math.min(state.history.length, res.syncHistLimit)} 筆、醫療 ${res.medHistory.length} 診、提詞機 ${res.teleprompterStore.scripts.length} 稿已對齊。`;
       }
       showToast('Google Drive 雲端同步 V2 完成', 'success');
     } catch (err) {

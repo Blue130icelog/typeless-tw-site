@@ -555,7 +555,7 @@ async function translateWebSrtBilingual() {
       const slice = cues.slice(s, s + BATCH);
       st.className = 'status'; st.textContent = `雙語字幕 1-to-1 對齊翻譯中（${Math.min(cues.length, s + BATCH)} / ${cues.length} 條）...`;
       const payload = slice.map((c, idx) => ({ id: s + idx + 1, text: c.text.replace(/\n/g, ' ') }));
-      const sys = `你是專業影視字幕翻譯師。將每條字幕精準翻譯為 ${lang.prompt}。嚴格保持 1-to-1 id 對應，只回傳 JSON 陣列：[{"id":編號,"tr":"譯文"}]，不可合併或漏翻任何條目。${buildVocabPrompt()}`;
+      const sys = `你是專業影視字幕翻譯師。將每條字幕精準翻譯為 ${lang.prompt}。嚴格保持 1-to-1 id 對應，只回傳 JSON 陣列：[{"id":編號,"tr":"譯文"}]，不可合併或漏翻任何條目。${buildVocabPrompt()}${typeof buildGlossaryPrompt === 'function' ? buildGlossaryPrompt(targetLangId, '', slice.map(c => c.text).join('\n')) : ''}`;
       const raw = (typeof callActiveTextStream === 'function')
         ? await callActiveTextStream(JSON.stringify(payload), sys, () => {}, { disableThinking: true })
         : (state.apiKey ? await callGeminiStream([{ text: JSON.stringify(payload) }], sys, () => {}, true) : await callGroqChatStream(JSON.stringify(payload), sys, () => {}));

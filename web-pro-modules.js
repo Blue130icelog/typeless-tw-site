@@ -51,7 +51,109 @@
         `<div class="snippet-card"><div class="snippet-body" style="cursor:pointer;" data-snippet-edit="${i}" title="點擊編輯"><div class="snippet-trigger">${esc(s.trigger)}</div><div class="snippet-preview">${esc(s.content)}</div></div><div class="snippet-actions"><button class="btn btn-sm btn-outline" type="button" data-snippet-copy="${i}">複製</button><button class="chip-x" type="button" data-snippet-del="${i}" aria-label="刪除">×</button></div></div>`
       ).join('') : '<span class="hint">尚無常用片語。</span>';
     }
+    if (typeof renderGlossarySection === 'function') renderGlossarySection();
     if (typeof updateCloudSummaryCounts === 'function') updateCloudSummaryCounts();
+  };
+
+  // ---------- 1b. Custom Translation Glossary UI ----------
+  window._glossaryLangFilter = '';
+  window._editingGlossaryKey = '';
+  window._editingGlossaryAliases = '';
+  const _glLangName = (id) => {
+    const n = normalizeGlossaryLang(id);
+    if (n === 'all') return '全語系';
+    const hit = LANGUAGES.find(l => l.id === n || (n === 'taiwanese' && l.id === 'nan_tw'));
+    return hit ? hit.label.replace(/[（(][^）)]*[）)]/g, '').trim() : n;
+  };
+  window.setGlossaryLangFilter = (langId) => { window._glossaryLangFilter = langId || ''; renderGlossarySection(); };
+  window.renderGlossarySection = () => {
+    if (!Array.isArray(state.translationGlossary)) state.translationGlossary = [];
+    const list = state.translationGlossary;
+    const q = (document.getElementById('glossarySearchInput')?.value || '').trim().toLowerCase();
+    const lf = window._glossaryLangFilter || '';
+    const bar = document.getElementById('glossaryLangFilterBar'), box = document.getElementById('glossaryList');
+    if (bar) {
+      if (!list.length) bar.innerHTML = '';
+      else {
+        const cnts = new Map();
+        list.forEach(g => { const k = normalizeGlossaryLang(g.target_lang); cnts.set(k, (cnts.get(k) || 0) + 1); });
+        const pills = [`<button type="button" class="filter-pill ${!lf ? 'active' : ''}" data-gl-lang="">全部 · ${list.length}</button>`];
+        cnts.forEach((c, k) => pills.push(`<button type="button" class="filter-pill ${lf === k ? 'active' : ''}" data-gl-lang="${esc(k)}">${esc(_glLangName(k))} · ${c}</button>`));
+        bar.innerHTML = pills.join('');
+      }
+    }
+    if (box) {
+      const hits = list.map((g, i) => ({ g, i })).filter(({ g }) =>
+        (!lf || normalizeGlossaryLang(g.target_lang) === lf) &&
+        (!q || (g.source || '').toLowerCase().includes(q) || (g.target || '').toLowerCase().includes(q) || (g.aliases || '').toLowerCase().includes(q))
+      );
+      box.innerHTML = hits.length ? hits.map(({ g, i }) =>
+        `<div class="snippet-card"><div class="snippet-body" style="cursor:pointer;" data-gl-edit="${i}" title="點擊編輯"><div class="snippet-trigger">${esc(g.source)} → ${esc(g.target)}</div><div class="snippet-preview">${esc(_glLangName(g.target_lang))}${g.aliases ? ' · 別名：' + esc(g.aliases) : ''}</div></div><div class="snippet-actions"><button class="btn btn-sm btn-outline" type="button" data-gl-copy="${i}">複製</button><button class="chip-x" type="button" data-gl-del="${i}" aria-label="刪除">×</button></div></div>`
+      ).join('') : `<span class="hint">${list.length ? '找不到符合條件的自訂翻譯。' : '尚無自訂翻譯，可於上方新增或點擊批次貼上。'}</span>`;
+    }
+  };
+  window.addGlossaryItem = () => {
+    const srcEl = document.getElementById('glSource'), tgtEl = document.getElementById('glTarget'), langEl = document.getElementById('glLangSelect');
+    const source = (srcEl?.value || '').trim(), target = (tgtEl?.value || '').trim();
+    const target_lang = normalizeGlossaryLang(langEl?.value || 'all');
+    if (!source || !target) return showToast('請輸入原文詞彙與固定譯文', 'warn');
+    if (!Array.isArray(state.translationGlossary)) state.translationGlossary = [];
+    if (!state.translationGlossaryTombstones) state.translationGlossaryTombstones = {};
+    const now = Date.now(), key = normalizeGlossaryKey(target_lang, source);
+    if (window._editingGlossaryKey && window._editingGlossaryKey !== key) {
+      state.translationGlossaryTombstones[window._editingGlossaryKey] = now;
+      state.translationGlossary = state.translationGlossary.filter(g => normalizeGlossaryKey(g.target_lang, g.source) !== window._editingGlossaryKey);
+    }
+    delete state.translationGlossaryTombstones[key];
+    const exIdx = state.translationGlossary.findIndex(g => normalizeGlossaryKey(g.target_lang, g.source) === key);
+    if (exIdx >= 0) state.translationGlossary[exIdx] = { ...state.translationGlossary[exIdx], source, target, target_lang, updated_at: now };
+    else state.translationGlossary.unshift({ source, target, target_lang, aliases: window._editingGlossaryAliases || '', updated_at: now });
+    window._editingGlossaryKey = ''; window._editingGlossaryAliases = ''; srcEl.value = ''; tgtEl.value = '';
+    saveState(); renderVocabAndSnippets(); showToast('已儲存自訂翻譯', 'success');
+  };
+  window.editGlossaryItem = (i) => {
+    const g = (state.translationGlossary || [])[i]; if (!g) return;
+    document.getElementById('glSource').value = g.source || '';
+    document.getElementById('glTarget').value = g.target || '';
+    const langSel = document.getElementById('glLangSelect');
+    if (langSel) langSel.value = g.target_lang === 'taiwanese' ? 'nan_tw' : normalizeGlossaryLang(g.target_lang);
+    window._editingGlossaryKey = normalizeGlossaryKey(g.target_lang, g.source);
+    window._editingGlossaryAliases = String(g.aliases || '');
+    document.getElementById('glSource').focus();
+    showToast(`已帶入「${g.source}」，修改後按新增即可更新`);
+  };
+  window.deleteGlossaryItem = (i) => {
+    const g = (state.translationGlossary || [])[i]; if (!g) return;
+    const key = normalizeGlossaryKey(g.target_lang, g.source);
+    if (key && key === window._editingGlossaryKey) { window._editingGlossaryKey = ''; window._editingGlossaryAliases = ''; }
+    if (!state.translationGlossaryTombstones) state.translationGlossaryTombstones = {};
+    if (key) state.translationGlossaryTombstones[key] = Date.now();
+    state.translationGlossary.splice(i, 1); saveState(); renderVocabAndSnippets();
+  };
+  window.copyGlossaryTarget = (i) => {
+    const g = (state.translationGlossary || [])[i]; if (!g) return;
+    if (typeof recordWebClipboard === 'function') recordWebClipboard(g.target);
+    navigator.clipboard.writeText(g.target).then(() => showToast('已複製固定譯文', 'success'));
+  };
+  window.openBatchGlossaryModal = () => {
+    const ta = document.getElementById('batchGlossaryText'); if (ta) ta.value = '';
+    const sel = document.getElementById('batchGlossaryLang'), cur = document.getElementById('glLangSelect')?.value || 'all';
+    if (sel) sel.value = cur;
+    document.getElementById('batchGlossaryModal')?.classList.add('show');
+  };
+  window.closeBatchGlossaryModal = () => document.getElementById('batchGlossaryModal')?.classList.remove('show');
+  window.applyBatchGlossary = () => {
+    const raw = (document.getElementById('batchGlossaryText')?.value || '').trim();
+    const defLang = document.getElementById('batchGlossaryLang')?.value || 'all';
+    const parsed = parseBulkGlossaryText(raw, defLang, Date.now());
+    if (!parsed.length) return showToast('未辨識到有效的對照項目', 'warn');
+    if (!Array.isArray(state.translationGlossary)) state.translationGlossary = [];
+    if (!state.translationGlossaryTombstones) state.translationGlossaryTombstones = {};
+    const map = new Map(state.translationGlossary.map(g => [normalizeGlossaryKey(g.target_lang, g.source), g]));
+    parsed.forEach(g => { const k = normalizeGlossaryKey(g.target_lang, g.source); if (k) { map.set(k, g); delete state.translationGlossaryTombstones[k]; } });
+    state.translationGlossary = Array.from(map.values());
+    saveState(); renderVocabAndSnippets(); closeBatchGlossaryModal();
+    showToast(`已批次加入 ${parsed.length} 筆自訂翻譯`, 'success');
   };
 
   window.editSnippetItem = function (i) {
@@ -231,7 +333,7 @@
     const info = LANGUAGES.find(l => l.id === langId) || LANGUAGES[2];
     const sel = document.getElementById('targetLang'); if (sel) sel.value = langId;
     try {
-      await _runQuickAi(`Translate directly into ${info.prompt}.${_biRule()} Output ONLY the final text.${buildVocabPrompt()}`, txt, 'translate:' + langId, `已完成翻譯（${info.label}）。`, false);
+      await _runQuickAi(`Translate directly into ${info.prompt}.${_biRule()} Output ONLY the final text.${buildVocabPrompt()}${typeof buildGlossaryPrompt === 'function' ? buildGlossaryPrompt(langId) : ''}`, txt, 'translate:' + langId, `已完成翻譯（${info.label}）。`, false);
       const vm = document.getElementById('voiceMode'); if (vm && vm.value !== 'translate') { vm.value = 'translate'; window.syncVoiceQuickBarMode(); }
     } catch (e) { document.getElementById('voiceStatus').textContent = '翻譯失敗：' + e.message; }
   };
@@ -241,7 +343,7 @@
     if (!custom || !custom.trim()) return;
     const txt = (document.getElementById('voiceOutput')?.value || '').trim();
     if (!txt) return showToast('目前沒有可翻譯的文字', 'warn');
-    try { await _runQuickAi(`Translate directly into ${custom.trim()}.${_biRule()} Output ONLY the final text.${buildVocabPrompt()}`, txt, 'translate:custom', `已完成翻譯（${custom.trim()}）。`, false); }
+    try { await _runQuickAi(`Translate directly into ${custom.trim()}.${_biRule()} Output ONLY the final text.${buildVocabPrompt()}${typeof buildGlossaryPrompt === 'function' ? buildGlossaryPrompt('all') : ''}`, txt, 'translate:custom', `已完成翻譯（${custom.trim()}）。`, false); }
     catch (e) { document.getElementById('voiceStatus').textContent = '翻譯失敗：' + e.message; }
   };
 
@@ -256,6 +358,7 @@
     const q = (document.getElementById('spotlightInput')?.value || '').trim().toLowerCase(), list = [];
     (state.snippets || []).forEach(s => { if (!q || (s.trigger || '').toLowerCase().includes(q) || (s.content || '').toLowerCase().includes(q)) list.push({ type: '片語', title: s.trigger, copy: expandSnippetVariables(s.content), sub: s.content }); });
     (state.vocab || []).forEach(v => { if (!q || (v.term || '').toLowerCase().includes(q) || (v.aliases || '').toLowerCase().includes(q)) list.push({ type: '詞庫', title: v.term, copy: v.term, sub: v.category || v.aliases || '' }); });
+    (state.translationGlossary || []).forEach(g => { if (!q || (g.source || '').toLowerCase().includes(q) || (g.target || '').toLowerCase().includes(q)) list.push({ type: '翻譯', title: `${g.source} → ${g.target}`, copy: g.target, sub: _glLangName(g.target_lang) }); });
     (state.history || []).slice(0, 60).forEach(h => { const t = h.output_text || ''; if (!q || t.toLowerCase().includes(q)) list.push({ type: '紀錄', title: t.slice(0, 68), copy: t, sub: h.created_at || '' }); });
     window._spotItems = list.slice(0, 24); window._spotIdx = 0;
     const box = document.getElementById('spotlightList'); if (!box) return;
@@ -435,20 +538,33 @@
   const loadSnaps = () => { try { return JSON.parse(localStorage.getItem(SNAP_KEY) || '[]'); } catch { return []; } };
   window.createLocalSnapshot = (reason = '手動建立') => {
     const snaps = loadSnaps();
-    snaps.unshift({ ts: new Date().toLocaleString('zh-TW', { hour12: false }), reason, vocabCount: (state.vocab || []).length, snippetCount: (state.snippets || []).length, data: { model: state.model, style: state.style, polishLevel: state.polishLevel, targetLang: state.targetLang, customInst: state.customInst, vocab: state.vocab, snippets: state.snippets } });
+    snaps.unshift({ ts: new Date().toLocaleString('zh-TW', { hour12: false }), reason, vocabCount: (state.vocab || []).length, snippetCount: (state.snippets || []).length, glossaryCount: (state.translationGlossary || []).length, data: { model: state.model, style: state.style, polishLevel: state.polishLevel, targetLang: state.targetLang, customInst: state.customInst, vocab: state.vocab, snippets: state.snippets, translationGlossary: state.translationGlossary } });
     try { localStorage.setItem(SNAP_KEY, JSON.stringify(snaps.slice(0, 5))); } catch {}
     renderLocalSnapshots();
   };
   window.renderLocalSnapshots = () => {
     const box = document.getElementById('localSnapList'); if (!box) return;
     const snaps = loadSnaps();
-    box.innerHTML = snaps.length ? snaps.map((s, i) => `<div class="snap-row"><div><div style="font-size:13px;font-weight:600;">${esc(s.ts)} · ${esc(s.reason)}</div><div class="hint" style="margin:0;">詞庫 ${Number(s.vocabCount) || 0} 筆 · 片語 ${Number(s.snippetCount) || 0} 筆</div></div><button type="button" class="btn btn-sm btn-outline" data-snap-restore="${i}">還原</button></div>`).join('') : '<p class="hint">尚無本機快照。</p>';
+    box.innerHTML = snaps.length ? snaps.map((s, i) => {
+      const gCnt = Number(s.glossaryCount) || (Array.isArray(s.data?.translationGlossary) ? s.data.translationGlossary.length : 0);
+      return `<div class="snap-row"><div><div style="font-size:13px;font-weight:600;">${esc(s.ts)} · ${esc(s.reason)}</div><div class="hint" style="margin:0;">詞庫 ${Number(s.vocabCount) || 0} 筆 · 片語 ${Number(s.snippetCount) || 0} 筆 · 自訂翻譯 ${gCnt} 筆</div></div><button type="button" class="btn btn-sm btn-outline" data-snap-restore="${i}">還原</button></div>`;
+    }).join('') : '<p class="hint">尚無本機快照。</p>';
   };
   window.restoreLocalSnapshot = async (i) => {
     const s = loadSnaps()[i]; if (!s?.data) return;
-    const ok = await TypelessWebModal.confirm('還原本機快照', `確定還原「${s.ts}」的快照（詞庫 ${s.vocabCount} 筆、片語 ${s.snippetCount} 筆）嗎？`, { confirmText: '立即還原' });
+    const gCnt = Number(s.glossaryCount) || (Array.isArray(s.data?.translationGlossary) ? s.data.translationGlossary.length : 0);
+    const ok = await TypelessWebModal.confirm('還原本機快照', `確定還原「${s.ts}」的快照（詞庫 ${s.vocabCount} 筆、片語 ${s.snippetCount} 筆、自訂翻譯 ${gCnt} 筆）嗎？`, { confirmText: '立即還原' });
     if (!ok) return;
-    Object.assign(state, s.data); saveState(); syncUiFromState(); renderVocabAndSnippets(); showToast('已從本機快照還原', 'success');
+    const keepGl = Array.isArray(s.data.translationGlossary) ? s.data.translationGlossary : (state.translationGlossary || []);
+    const now = Date.now();
+    Object.assign(state, s.data, { translationGlossary: keepGl });
+    if (!state.vocabTombstones) state.vocabTombstones = {};
+    if (!state.snippetTombstones) state.snippetTombstones = {};
+    if (!state.translationGlossaryTombstones) state.translationGlossaryTombstones = {};
+    state.vocab = (state.vocab || []).map((v) => { const k = String(v?.term || '').trim().toLowerCase(); if (k) delete state.vocabTombstones[k]; return { ...v, updated_at: Math.max(Number(v?.updated_at || 0), now) }; });
+    state.snippets = (state.snippets || []).map((sn) => { const k = String(sn?.trigger || '').trim().toLowerCase(); if (k) delete state.snippetTombstones[k]; return { ...sn, updated_at: Math.max(Number(sn?.updated_at || 0), now) }; });
+    state.translationGlossary = (state.translationGlossary || []).map((g) => { const k = normalizeGlossaryKey(g?.target_lang, g?.source); if (k) delete state.translationGlossaryTombstones[k]; return { ...g, updated_at: Math.max(Number(g?.updated_at || 0), now) }; });
+    saveState(); syncUiFromState(); renderVocabAndSnippets(); showToast('已從本機快照還原', 'success');
   };
   window.runWebHealthCheck = async () => {
     const box = document.getElementById('healthList'); document.getElementById('healthModal')?.classList.add('show');
@@ -505,6 +621,10 @@
     const sDel = t.closest('[data-snippet-del]'); if (sDel) { e.stopPropagation(); deleteSnippetItem(Number(sDel.dataset.snippetDel)); return; }
     const sCopy = t.closest('[data-snippet-copy]'); if (sCopy) { e.stopPropagation(); copySnippetContent(Number(sCopy.dataset.snippetCopy)); return; }
     const sEd = t.closest('[data-snippet-edit]'); if (sEd) { editSnippetItem(Number(sEd.dataset.snippetEdit)); return; }
+    const gLang = t.closest('[data-gl-lang]'); if (gLang) { setGlossaryLangFilter(gLang.dataset.glLang); return; }
+    const gDel = t.closest('[data-gl-del]'); if (gDel) { e.stopPropagation(); deleteGlossaryItem(Number(gDel.dataset.glDel)); return; }
+    const gCopy = t.closest('[data-gl-copy]'); if (gCopy) { e.stopPropagation(); copyGlossaryTarget(Number(gCopy.dataset.glCopy)); return; }
+    const gEd = t.closest('[data-gl-edit]'); if (gEd) { editGlossaryItem(Number(gEd.dataset.glEdit)); return; }
     const spIt = t.closest('[data-spot-idx]'); if (spIt) { pickSpotlightItem(Number(spIt.dataset.spotIdx)); return; }
     const mfDel = t.closest('[data-med-fav-del]'); if (mfDel) { e.stopPropagation(); const idx = Number(mfDel.dataset.medFavDel), item = _medFavs[idx]; if (item?.code) { _medFavTombs[_medTombKey(item.type, item.code)] = Date.now(); saveMedFavTombs(); } _medFavs.splice(idx, 1); saveMedFavs(); renderMedFavorites(); return; }
     const snRes = t.closest('[data-snap-restore]'); if (snRes) { restoreLocalSnapshot(Number(snRes.dataset.snapRestore)); return; }
