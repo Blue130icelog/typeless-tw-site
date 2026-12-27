@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "catalog_seq": 2026122601,
+  "catalog_seq": 2026122701,
   "catalog_url": "https://blue130icelog.github.io/typeless-tw-site/data/media_production_catalog.json",
   "catalog_raw_url": "https://raw.githubusercontent.com/Blue130icelog/typeless-tw-site/main/data/media_production_catalog.json",
   "voice_patch_tts": {
@@ -246,6 +246,10 @@
       "u2netp": [
         "https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx",
         "https://huggingface.co/BritishWerewolf/U-2-Net/resolve/main/u2netp.onnx"
+      ],
+      "gtcrn_simple": [
+        "https://github.com/k2-fsa/sherpa-onnx/releases/download/speech-enhancement-models/gtcrn_simple.onnx",
+        "https://huggingface.co/csukuangfj/sherpa-onnx-speech-enhancement-gtcrn/resolve/main/gtcrn_simple.onnx"
       ]
     },
     "cc0_music_prefixes": [
@@ -259,7 +263,7 @@
       "deepgram_live_ws_url": "wss://api.deepgram.com/v1/listen"
     }
   },
-  "updated_at": "2026-12-27T08:59:37+08:00",
-  "signature_ed25519": "5513754726b455ae9c79177640fefe8791094f971ad2ca8e8f091a5569535c8982106200aab05547fd5d696d0a670a6d06cede05f671b919f60d7184ebdf3405",
-  "signature_v2_ed25519": "aaa82c207ba2d8bd1af6f17db4504c6943de6ff20eff946ec31b0368bb8610bd39ede7da7d8cba444a8d5edb27ff064ca6ba43dee6caa2571038f846bc39ff01"
+  "updated_at": "2026-12-27T09:01:54+08:00",
+  "signature_ed25519": "b095aaca2c1ae8e2ee8a616a214daa08f0b6ca943b4c0e781879348990e48608d510c8b2292b9d87ebca5364509d122a68077ece07748c054e9293557827030c",
+  "signature_v2_ed25519": "d25a6b9fa70e9e97fe2999ef5326fd35dc321fd009cb5d40fff0623734a67a5a432927d4c2c65c1663f99aff72a2a107db088345332ba321c7d143c318b6ab01"
 }

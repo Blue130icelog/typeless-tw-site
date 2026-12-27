@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "catalog_seq": 2026122102,
+  "catalog_seq": 2026122701,
   "catalog_url": "https://blue130icelog.github.io/typeless-tw-site/data/runtime_endpoints_catalog.json",
   "catalog_raw_url": "https://raw.githubusercontent.com/Blue130icelog/typeless-tw-site/main/data/runtime_endpoints_catalog.json",
   "youtube": {
@@ -73,29 +73,29 @@
     },
     "deno": {
       "win_x64": {
-        "version": "v2.9.9",
-        "url": "https://github.com/denoland/deno/releases/download/v2.9.9/deno-x86_64-pc-windows-msvc.zip",
-        "sha256": "efdeb5d780faba02b4af2dddaaae6b360c188f97f0e43774df56e0240b7aeade"
+        "version": "v2.9.10",
+        "url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-x86_64-pc-windows-msvc.zip",
+        "sha256": "a450f28de01bcad49005eb4a1963883e871c19a0a1f642292882e5d079f3482d"
       },
       "win_arm64": {
-        "version": "v2.9.9",
-        "url": "https://github.com/denoland/deno/releases/download/v2.9.9/deno-aarch64-pc-windows-msvc.zip",
-        "sha256": "ff26a561821d20dde72a982a69d5db2dfc70cec75abdfdf620666f4f076d9d41"
+        "version": "v2.9.10",
+        "url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-aarch64-pc-windows-msvc.zip",
+        "sha256": "e596785f62cff5b634258f31b09bb13dc4ed5d545e8a6daad387d48821ca009f"
       }
     },
     "ffmpeg": {
       "win_x64": {
         "version": "latest",
         "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip",
-        "sha256": "b3b735c3530d2e05c5bdfca88afe2202a1f55b5df0380950ddec19c14f2353fc"
+        "sha256": "44881748dfbb658d80bbdbbe28bcf9e2335926db50183cb2de6240ba9b7148e5"
       },
       "win_arm64": {
         "version": "latest",
         "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-winarm64-gpl.zip",
-        "sha256": "cc0a8d9f96050b67c16ae8b1e81297b9d8caeeccc708f213d0ffd3bee554c687"
+        "sha256": "c4524902698dd12b579fcc8dc163475d855af37c5e6dafcb1b1c746c7ec922aa"
       }
     }
   },
-  "updated_at": "2026-12-21T20:24:52+08:00",
-  "signature_ed25519": "9860ccc9f1c4bbdb7a6f1a77cec416192d4ab73c95c3708330bd5b04aa350a3d39b66948e2fad6886c6bf234a1870e6d6060cb985a53f3e4c9f8de70978bb604"
+  "updated_at": "2026-12-27T09:01:52+08:00",
+  "signature_ed25519": "21ffbd09fff1eed9b6798483d77ef3c70be014f0a9c1051d49a9dcabcd16cf86fb1e797c6931baaabb607a4f6648ba864325cb49f2295aae14ea77c943595805"
 }
