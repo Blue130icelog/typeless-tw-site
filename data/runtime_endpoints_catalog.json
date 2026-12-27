@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "catalog_seq": 2026122701,
+  "catalog_seq": 2026122801,
   "catalog_url": "https://blue130icelog.github.io/typeless-tw-site/data/runtime_endpoints_catalog.json",
   "catalog_raw_url": "https://raw.githubusercontent.com/Blue130icelog/typeless-tw-site/main/data/runtime_endpoints_catalog.json",
   "youtube": {
@@ -87,15 +87,15 @@
       "win_x64": {
         "version": "latest",
         "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip",
-        "sha256": "44881748dfbb658d80bbdbbe28bcf9e2335926db50183cb2de6240ba9b7148e5"
+        "sha256": "5f47ca20b561750280b8e376b141304587dfe2c36ac5ef6c1b82a49e2f37932e"
       },
       "win_arm64": {
         "version": "latest",
         "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-winarm64-gpl.zip",
-        "sha256": "c4524902698dd12b579fcc8dc163475d855af37c5e6dafcb1b1c746c7ec922aa"
+        "sha256": "34aa1382f9d0cc0049802153c919e0f0c86f81f2478c97c4e1f269543b487777"
       }
     }
   },
-  "updated_at": "2026-12-27T09:01:52+08:00",
-  "signature_ed25519": "21ffbd09fff1eed9b6798483d77ef3c70be014f0a9c1051d49a9dcabcd16cf86fb1e797c6931baaabb607a4f6648ba864325cb49f2295aae14ea77c943595805"
+  "updated_at": "2026-12-28T06:51:58+08:00",
+  "signature_ed25519": "1ed9a7dbeba3f2a1c1f047e3424a4754629288b5914b32f99c60b0f408e84c9e3c52fa7d5b4a80355eab7b3bfc4b251dcdeb14a5c1a22a48e2dbeef77c813c08"
 }
