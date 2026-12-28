@@ -280,8 +280,8 @@
       }
     },
     "video_cover_studio": {
-      "preset_count": 20,
-      "category_count": 5,
+      "preset_count": 39,
+      "category_count": 7,
       "dual_syntax_spans": [
         { "input": "產檢前先看【3個重點】", "expected": [["產檢前先看", false], ["3個重點", true]] },
         { "input": "每天多睡 *90 分鐘*", "expected": [["每天多睡 ", false], ["90 分鐘", true]] },
@@ -301,7 +301,7 @@
         "from_16x9_to_9x16": { "preset_id": "editorial_bar", "x_pct": 34, "y_pct": 82, "expected_y_max": 72, "expected_x": 50 }
       },
       "v5_worldclass": {
-        "shared_card_count": 18,
+        "shared_card_count": 37,
         "rejected_preset_ids": [
           "cinema_serif", "bracket_focus", "magazine", "vogue_frame",
           "swiss_grid", "neon_split", "news_banner", "polaroid_gallery",
