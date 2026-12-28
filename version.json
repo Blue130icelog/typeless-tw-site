@@ -1,28 +1,28 @@
 {
-  "updated_at": "2026-12-28T14:37:39+08:00",
+  "updated_at": "2026-12-28T15:52:16+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.65.4",
-    "notes": "• 調降全螢幕底部浮動播放列高度並精簡間距，播放列貼近螢幕下緣更不遮擋畫面與雙語字幕",
+    "version": "2.65.5",
+    "notes": "• 新增極簡基礎分類與 6 款耐看純色字卡，不用挑花俏模板也能做出乾淨俐落的重點畫面\n• 選用基礎字卡時直接在表單下方一鍵切換 10 組電影感底色，自動配對高對比字色\n• 所有進場、退場與停留動態皆完整支援三段節奏速度調整",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.65.4/TypelessTW_Setup_v2.65.4.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.65.4/TypelessTW.exe",
-    "installer_sha256": "94d4b1926f55bb9b89590039358c1f0fbb4271cfdeeaad0568c7be271c0377a5"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.65.5/TypelessTW_Setup_v2.65.5.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.65.5/TypelessTW.exe",
+    "installer_sha256": "96b5f935f3d3db013f834038775a3f200423dae64e87aee03dfe64d6e84734ac"
   },
   "android": {
-    "version": "1.77.3",
-    "notes": "• 開始語音輸入時立即將背景音樂與影片完全靜音並暫停播放，不再只變小聲而干擾收音\n• 說完或取消錄音後自動恢復原本音量與播放狀態，原本已靜音時亦不會誤開聲音\n• 懸浮提詞與選取文字語音改寫同步支援背景媒體自動靜音與恢復",
+    "version": "1.77.4",
+    "notes": "• 修正套用人物去背後回到主畫面會停在靜止預覽圖的問題，隨時播放都流暢同步\n• 新增極簡基礎分類與 6 款耐看純色字卡，並在表單下方提供 10 組底色快選且自動配字色\n• 所有字卡進場、退場與停留動態皆完整支援三段節奏速度調整",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.77.3/TypelessTW_Android_v1.77.3.apk",
-    "apk_size": 41101726,
-    "apk_sha256": "f48f0f98b7358241abf9f11070d63c513789940dd80ce77b3e652c68d79e4577"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.65.5/TypelessTW_Android_v1.77.4.apk",
+    "apk_size": 41106646,
+    "apk_sha256": "bb89bb23ac72c27c3dc0c75c6b4a1b9556b64e018a4a944d2052013034f6c2f3"
   },
-  "signature_ed25519": "8c0e7ba0db9a53646fccfcadb747b74cfb97ad7690ffe638ce2c380e7d78b23220559de922b3a1e5a157060c2abd114f1a3f3301a4d8e760263c147e99d0f90a",
+  "signature_ed25519": "7a55687c14cfcafecc831f385d774ff915c157922846ade16ae0e51c396335cece98305171458e8dfc8b19e31cb3e5ecca52a65060d43f612e9c13ef38452f0d",
   "security_envelope": {
-    "manifest_seq": 2026122808,
+    "manifest_seq": 2026122809,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "9e6daa385b72e1bb805726410744d84974c8fc58ae16659db1a1a4933a943ec65d38928cf35b1a45d0dfe2cb6f0f9acbf6bf9e18d1e8cfe7ff57a3a9145b980e"
+    "signature_ed25519": "1cc38584420bc6c902c917a67a7417a4344b9b74e623da740482934af2095a0e2bd95a1f67b695d67893c9b0f997603a339bcf455df85a4f68cd670a914b860d"
   }
 }
