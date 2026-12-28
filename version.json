@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-28T10:38:54+08:00",
+  "updated_at": "2026-12-28T12:02:15+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.65.1",
-    "notes": "• 打開設定視窗不再等待全部工具一起載入，首開速度大幅加快三倍以上，點進各工具時再即時開啟\n• 優化軟體冷啟動與系統管理員模式啟動流程，懸浮球與系統匣圖示更快就緒不卡頓\n• 加速 AI 剪片字卡縮圖與窄視窗介面排版反應，操作與切換分頁更流暢",
+    "version": "2.65.2",
+    "notes": "• 桌面快捷鍵全面支援底層自動恢復，就算在系統管理員視窗或休眠喚醒後也能正常觸發錄音與快捷功能\n• 設定視窗最小化時會立即解除快捷鍵暫停狀態，縮到工作列後隨時按快捷鍵都能馬上使用\n• 電腦與手機同時雲端同步時自動偵測最新版並重新合併，重複點擊備份不再重複上傳，資料安全不遺失\n• 設定檔、歷史紀錄與提詞講稿全面改採防中斷安全寫入，啟動時自動清理殘留暫存檔並支援異常自動復原",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.65.1/TypelessTW_Setup_v2.65.1.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.65.1/TypelessTW.exe",
-    "installer_sha256": "c191b31823b886aa46bb6340f08f5f4490e4d94ca7705710225772ed6a37589e"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.65.2/TypelessTW_Setup_v2.65.2.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.65.2/TypelessTW.exe",
+    "installer_sha256": "33211dd0c0f29341710e8b558724f8030f576dede9fb23903677420889500731"
   },
   "android": {
     "version": "1.77.0",
@@ -18,11 +18,11 @@
     "apk_size": 41098702,
     "apk_sha256": "0843584ecedc674a276f2666596c2e57cf7171cf6a0334e8c5b2fe1a6881c68c"
   },
-  "signature_ed25519": "6879c3d54617f920280b5145bbadc35eb94a8da6c4a1fce588978efd0bd70beb4dad6af1cbc053c4c379c97cc4440a4da4e5cc55496436fb46b21296422a1f0c",
+  "signature_ed25519": "f5d0e931531870d788973d53064736fa8a468cf63622b13deed4aa7a71b10b933dbfaf286bf2bf2c92faf312fe0a90335cd8f74332557499c6d5a677a9255e06",
   "security_envelope": {
-    "manifest_seq": 2026122804,
+    "manifest_seq": 2026122805,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "c42417149316db1c95b493d8aeb7cbdc995cc523462edae344e1adf4c0fe7e3fd75ee620c78d22a3d98d86d68fa5627e3107191b411da4de78221b9e3e56a903"
+    "signature_ed25519": "ab13f71e1beb68c690138d03d2c734b20e33dde4c752395ffbf4fcba25bcebcb0698c3f28872b8edbe3cf60f93e4f00814b66d9fb78d88ec880fad0a186c140d"
   }
 }

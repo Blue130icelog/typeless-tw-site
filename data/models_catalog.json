@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "catalog_seq": 2026122146,
+  "catalog_seq": 2026122147,
   "usd_to_twd_rate": 33.11,
   "pricing_hints": {
     "gemini_flash_base_usd": 0.00015,
@@ -498,6 +498,6 @@
     "lyria",
     "rerank"
   ],
-  "updated_at": "2026-12-28T10:38:54+08:00",
-  "signature_ed25519": "e511c3ddc2976c151207ad884126a9fd0f4420ecffafe38ed474772a68817c3553d8dddb8078f4721b18fb4c8563a1118a360b4e4d159876ab5c656b24098101"
+  "updated_at": "2026-12-28T12:02:15+08:00",
+  "signature_ed25519": "f9c6574de61e78c21eb6bd569d277d8355640d2df8a5645cf3b9e9d9f26c950570ceb99d7e905ccbf9978e23b6b350e053d9f02fe715478334a7ecc5003e1f00"
 }
