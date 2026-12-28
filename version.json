@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T18:52:45+08:00",
+  "updated_at": "2026-12-28T20:58:18+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,18 +11,18 @@
     "installer_sha256": "8b1da3bba06e5640f0e831c7324f3fc30ae1833b32e46880475b5a0f118fee22"
   },
   "android": {
-    "version": "1.77.7",
-    "notes": "• 修復平板與手機在播放影片或開啟雙語翻譯時，畫面偶發不顯示字幕的問題\n• 開啟舊專案或產生新字幕時自動保留字幕顯示設定，並在手動關閉字幕時於畫面左上角提示一鍵恢復\n• 同步強化整片播放與單句試播的樣式更新，讓雙語字幕與重點強調效果即時跟著畫面呈現",
+    "version": "1.77.8",
+    "notes": "• 在ㄅㄆㄇ、嘸蝦米、ABC、123 或符號鍵盤按左下角語音鍵，不必切分頁就能原地開始錄音\n• 上方候選列會即時切換為迷你聲波、計時與即時文字，並附上取消與送出按鈕方便單手操作\n• 錄音開口後誤觸鄰近字鍵不會中斷口述內容，點一下即時文字也能無縫切到完整語音畫面",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.77.7/TypelessTW_Android_v1.77.7.apk",
-    "apk_size": 41110310,
-    "apk_sha256": "769647037e7ce79b0f168b9a2646abefe5c5fd38726fe4d049e8c080cbd00e58"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.77.8/TypelessTW_Android_v1.77.8.apk",
+    "apk_size": 41122506,
+    "apk_sha256": "1958722721b4ffc8242230f9f8555c625bb67d296eb79b67457ef593c24de439"
   },
-  "signature_ed25519": "ab213b45fa5556bf04b6dcf591948e02ff3b98ba9578623dbfc5befdbf8b08e2dc606803dd4006509cf21cf5ecf3295a38b47a14187e401dca332303a2a6ba0b",
+  "signature_ed25519": "21a649a3117c5048078c932fd0af8f43a72f2409b6576c4fc37f1814155b249f63e8e85ea8b671d3bf8d53eb88830cf25a9ced4a7f8128e4765231a9067c440a",
   "security_envelope": {
-    "manifest_seq": 2026122812,
+    "manifest_seq": 2026122813,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "e144b00c50c01c2e8b8c41607b7872879f1e659b5bdb0043b28fd803d5389682d4a48e94ee5f8dc6168b176b865d9aa2c99600bb003769b94629f2090f303009"
+    "signature_ed25519": "bb8307d2dcf4faa6035204d9c13865a944bba3a45297f4bfe6e657e0beb0920db9c25c0825fbbc14026de0f8ccddc839e5c6473a940fe11569864fab47c02403"
   }
 }
