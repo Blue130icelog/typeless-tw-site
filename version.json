@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T13:38:41+08:00",
+  "updated_at": "2026-12-28T14:37:39+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,18 +11,18 @@
     "installer_sha256": "94d4b1926f55bb9b89590039358c1f0fbb4271cfdeeaad0568c7be271c0377a5"
   },
   "android": {
-    "version": "1.77.2",
-    "notes": "• 修正橫屏全螢幕時底部播放列浮起過高的問題，改為緊貼螢幕下緣並精簡高度，雙語字幕與播放控制一目了然",
+    "version": "1.77.3",
+    "notes": "• 開始語音輸入時立即將背景音樂與影片完全靜音並暫停播放，不再只變小聲而干擾收音\n• 說完或取消錄音後自動恢復原本音量與播放狀態，原本已靜音時亦不會誤開聲音\n• 懸浮提詞與選取文字語音改寫同步支援背景媒體自動靜音與恢復",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.65.4/TypelessTW_Android_v1.77.2.apk",
-    "apk_size": 41099958,
-    "apk_sha256": "cf099e7f5d9e9a8638c234e1868abb7ebc4dda2ba78b75eb284ed92eebd0900c"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.77.3/TypelessTW_Android_v1.77.3.apk",
+    "apk_size": 41101726,
+    "apk_sha256": "f48f0f98b7358241abf9f11070d63c513789940dd80ce77b3e652c68d79e4577"
   },
-  "signature_ed25519": "6adfd204decc15488f11b961ab1662e12c86cce9a2283f37328ac235897ea37349843cfe15b07284611213fff4a76d2447dd404731fb06aade9c69b88c3fd40a",
+  "signature_ed25519": "8c0e7ba0db9a53646fccfcadb747b74cfb97ad7690ffe638ce2c380e7d78b23220559de922b3a1e5a157060c2abd114f1a3f3301a4d8e760263c147e99d0f90a",
   "security_envelope": {
-    "manifest_seq": 2026122807,
+    "manifest_seq": 2026122808,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "a4f9bb343f38a05cd5bf0d614428585602eed8133836acf69e4445a9e7102ea7eca485e73495d7746ac6b931430fdbe93fe61d680ab872187380185da1dc700d"
+    "signature_ed25519": "9e6daa385b72e1bb805726410744d84974c8fc58ae16659db1a1a4933a943ec65d38928cf35b1a45d0dfe2cb6f0f9acbf6bf9e18d1e8cfe7ff57a3a9145b980e"
   }
 }
