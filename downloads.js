@@ -11,10 +11,10 @@
 
   const state = {
     manifest: null,
-    winSha: '8b1da3bba06e5640f0e831c7324f3fc30ae1833b32e46880475b5a0f118fee22',
-    andSha: '75736a97f5c2b97051e04df350993b169afcdbefd50e8b1a430a2b1641aafeb1',
-    winVer: '2.65.7',
-    andVer: '1.77.9',
+    winSha: '302b0480d35cec8f59c17e01283b7521ff922a949b4f7f47d0a6055059ac289c',
+    andSha: 'a02cb7b14f0c373230ddeaf035e5f2766b163ada689df7bd0906a1922ae2a417',
+    winVer: '2.65.8',
+    andVer: '1.77.10',
     archive: null,
     archiveLoading: false,
     clPlatform: 'windows',
@@ -442,7 +442,7 @@
     if (state.archive || state.archiveLoading) { renderArchive(); return; }
     state.archiveLoading = true;
     renderArchive();
-    fetch('./data/changelog_archive.json?v=505')
+    fetch('./data/changelog_archive.json?v=506')
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         state.archiveLoading = false;

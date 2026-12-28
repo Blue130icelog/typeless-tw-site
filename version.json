@@ -1,28 +1,28 @@
 {
-  "updated_at": "2026-12-28T21:18:23+08:00",
+  "updated_at": "2026-12-28T22:23:07+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.65.7",
-    "notes": "• 莫蘭迪純色卡與極簡淺色色卡改為預設水平置中，全系列極簡色卡視覺更對稱\n• 單行字卡依實際字形上下邊界精準置中，並統一靠右對齊內距，讓四周留白完全均衡\n• 點選字卡編輯時直接跳至進場完成畫面，不再因副標尚未浮現而誤以為外框留白過大",
+    "version": "2.65.8",
+    "notes": "• 修復字卡圓角在高解析度畫面下顯示過小或像直角的問題，調整底框圓角滑桿即可即時看見圓潤弧度\n• 升級所有字卡的預設背後多層柔和陰影，在亮色與深色影片畫面上都能自然浮起、更具立體層次\n• 編輯選取框向外微留白並改為細緻虛線，調整字卡四角與陰影時不再被控點遮擋",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.65.7/TypelessTW_Setup_v2.65.7.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.65.7/TypelessTW.exe",
-    "installer_sha256": "8b1da3bba06e5640f0e831c7324f3fc30ae1833b32e46880475b5a0f118fee22"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.65.8/TypelessTW_Setup_v2.65.8.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.65.8/TypelessTW.exe",
+    "installer_sha256": "302b0480d35cec8f59c17e01283b7521ff922a949b4f7f47d0a6055059ac289c"
   },
   "android": {
-    "version": "1.77.9",
-    "notes": "• 修復手勢導覽手機在鍵盤左下角顯示收起箭頭時，與語音輸入及最底列按鍵重疊的問題\n• 鍵盤自動保留底部系統導覽安全空間並無縫延伸底色，三鍵導覽列機型也不會多出空白\n• 切換淺色或深色鍵盤主題時同步調整底部系統圖示明暗，收起鍵盤箭頭更清晰好辨識",
+    "version": "1.77.10",
+    "notes": "• 修復字卡圓角在高解析度手機畫面與成片輸出時顯示像直角的問題，拉動底框圓角滑桿即可明顯看見弧度變化\n• 升級所有字卡的預設背後多層柔和陰影，在亮色與深色影片畫面上都能自然浮起、不再扁平\n• 編輯選取框向外微留白並改為細緻虛線，調整字卡圓角與陰影時四個角落不再被白點擋住",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.77.9/TypelessTW_Android_v1.77.9.apk",
-    "apk_size": 41123850,
-    "apk_sha256": "75736a97f5c2b97051e04df350993b169afcdbefd50e8b1a430a2b1641aafeb1"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.65.8/TypelessTW_Android_v1.77.10.apk",
+    "apk_size": 41124386,
+    "apk_sha256": "a02cb7b14f0c373230ddeaf035e5f2766b163ada689df7bd0906a1922ae2a417"
   },
-  "signature_ed25519": "27bb29a2b22b75a021f60c9daf128d1b095aff4fb6091f0a1b121c17f1640648c1aaeb4e1d892dc039c1678f0a99ad14f863b4df40ba8746e01b6fc87bc0ac0a",
+  "signature_ed25519": "3df4afddac15356a9e5094b30f67c065a85b2041ac0d9b097db7f5e3bc306112089f10557c44d3dd7d249cef46e9209f5989615f86b18973e94c03e5ceaebf0a",
   "security_envelope": {
-    "manifest_seq": 2026122814,
+    "manifest_seq": 2026122815,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "e734b7d1c95f520032a2a7b5d3eb2fe9c8b261876a6aae3e7e88ca7f7531c94c99da014c5fead2e804f350f5381402658303ca42762e41828e0567ee2243590a"
+    "signature_ed25519": "5d9721b18b7461bc0831c5ea0b4f256cc58fb14ce68e2aab2fa6c2b342fd016c58b703f2cb40dfb916a1d00f7b079830f18b80a774a6d712c56bb196d40db105"
   }
 }
