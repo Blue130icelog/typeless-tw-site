@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-28T09:08:56+08:00",
+  "updated_at": "2026-12-28T10:38:54+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.65.0",
-    "notes": "• 看完整字幕時點一下「標記重點」，即可直接在該句字幕中點詞或拖曳選取重點詞，無須再跳出獨立視窗\n• 文稿清單直接以螢光高亮標出已選重點詞，點選其他句子也能連續標記或一鍵清除本句\n• 優化開案續剪頁面窄視窗排版與過長檔名自動省略，檢視專案與字幕更清晰",
+    "version": "2.65.1",
+    "notes": "• 打開設定視窗不再等待全部工具一起載入，首開速度大幅加快三倍以上，點進各工具時再即時開啟\n• 優化軟體冷啟動與系統管理員模式啟動流程，懸浮球與系統匣圖示更快就緒不卡頓\n• 加速 AI 剪片字卡縮圖與窄視窗介面排版反應，操作與切換分頁更流暢",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.65.0/TypelessTW_Setup_v2.65.0.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.65.0/TypelessTW.exe",
-    "installer_sha256": "f9a83bd7e9baf350fefc73a6e28bc1595877b4e6d42b4d851e96aeeb2573585f"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.65.1/TypelessTW_Setup_v2.65.1.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.65.1/TypelessTW.exe",
+    "installer_sha256": "c191b31823b886aa46bb6340f08f5f4490e4d94ca7705710225772ed6a37589e"
   },
   "android": {
     "version": "1.77.0",
@@ -18,11 +18,11 @@
     "apk_size": 41098702,
     "apk_sha256": "0843584ecedc674a276f2666596c2e57cf7171cf6a0334e8c5b2fe1a6881c68c"
   },
-  "signature_ed25519": "3b3da0d14a6c3c1e08f7c6c2544fd1fbe63f3204af7a399c3d9d046257ffb2840c87213eca2c5175a98f0ad852b70f55c37c3ff9377c1ecbeabc9cb0a242ff09",
+  "signature_ed25519": "6879c3d54617f920280b5145bbadc35eb94a8da6c4a1fce588978efd0bd70beb4dad6af1cbc053c4c379c97cc4440a4da4e5cc55496436fb46b21296422a1f0c",
   "security_envelope": {
-    "manifest_seq": 2026122803,
+    "manifest_seq": 2026122804,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "1216e13cfc1415b31944c289e5b14f2ed1b147272147f18041729404094d74d8561121263bdabcb0d5f0bda1912844ed13ae92d70222582a97e7821e06feb909"
+    "signature_ed25519": "c42417149316db1c95b493d8aeb7cbdc995cc523462edae344e1adf4c0fe7e3fd75ee620c78d22a3d98d86d68fa5627e3107191b411da4de78221b9e3e56a903"
   }
 }
