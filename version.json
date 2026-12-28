@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T04:02:24+08:00",
+  "updated_at": "2026-12-29T04:20:45+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,18 +11,18 @@
     "installer_sha256": "d8183e55a881e5e8d656a0de4d186ba35ddd5f42d7d94d8d78822a8c22e81893"
   },
   "android": {
-    "version": "1.77.12",
-    "notes": "• 製作影片封面時，畫廊全面支援全部、極簡基礎、雜誌排版、動態手繪與我的風格五組分類，可直接套用全部基礎字卡、10 種底色色卡與視覺化個人風格縮圖\n• 外觀與光影分頁與片中字卡完全一致，可自由調整字型、大小、旋轉角度、四通道配色、雙色漸層、底框質感與陰影，並與片中字卡無損雙向同步\n• 預覽畫布新增雙指旋轉與雙擊重設置中手勢，取幀列預設收合為單列節省空間；標題留空時僅在預覽顯示範例效果，匯出時絕不印出範例字",
+    "version": "1.77.13",
+    "notes": "• 開啟影片封面製作時，39 款基礎與雜誌字卡縮圖皆會即時繪製清晰預覽，不再出現全黑空白方塊，並優先顯示目前選中與鄰近樣式\n• 切換五組字卡分類時自動對齊目前選中樣式與滾動位置，於外觀分頁變更重點詞色時同步刷新畫廊縮圖\n• 優化五格分類條間距避免右側「我的風格」貼邊，並將空白範例預覽提示移至左上角避開右側懸浮語音球",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.65.10/TypelessTW_Android_v1.77.12.apk",
-    "apk_size": 41142506,
-    "apk_sha256": "619d0dab01cdb0052b323827d04f5c95024034af0d8988b48249d92da88092d8"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.77.13/TypelessTW_Android_v1.77.13.apk",
+    "apk_size": 41144506,
+    "apk_sha256": "739e0beb00439ad4f07d214e8dc537c3eaf4e832aecc833b65cee00d27fbcf51"
   },
-  "signature_ed25519": "3d58873f4b4d43a649473f188f571303c572aa3043d8cdad376be7d3a5b799c9647971b6c746a186a50924a196e5bcdf21736c69698edf3d5313b36916044706",
+  "signature_ed25519": "70373ca0ea9e0e06d9171234406181b2e87aceadb5144d9307ad96f599f64191a1071b4ecf3c8a1a9c338289539d4ba36ec94d342cf8e34844dba0797948340e",
   "security_envelope": {
-    "manifest_seq": 2026122902,
+    "manifest_seq": 2026122903,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "8e162534e69ebb4e76ac4edd9b0f5c93137318eed29454b40fd07a39f38dec6639e1590b9ff8b869e5b2c93721683d745d8bbe250b7cd044e5950adbc633ed0f"
+    "signature_ed25519": "ef4b3184ae131f1c733dd9ee42761edb0d7e674e548e8b779a19416a866b43fe9c4969d1807e3066e7d62a4cae0b954fbfd29a0a904eed3f7fee738cb7b06c09"
   }
 }
