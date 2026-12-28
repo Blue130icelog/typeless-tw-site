@@ -1,28 +1,28 @@
 {
-  "updated_at": "2026-12-28T12:58:25+08:00",
+  "updated_at": "2026-12-28T13:38:41+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.65.3",
-    "notes": "• 開啟 AI 剪片全螢幕時影片直接鋪滿整個畫面，底部控制列改為播放中自動淡出浮動顯示，不再壓縮畫面高度\n• 全螢幕支援「滿版／原比例」一鍵切換，雙語字幕維持原設定位置並完整顯示不裁切",
+    "version": "2.65.4",
+    "notes": "• 調降全螢幕底部浮動播放列高度並精簡間距，播放列貼近螢幕下緣更不遮擋畫面與雙語字幕",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.65.3/TypelessTW_Setup_v2.65.3.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.65.3/TypelessTW.exe",
-    "installer_sha256": "e8e55244395d0caed3d609de7e78c429a54cc3a7dcdb531fd6110b13f837f729"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.65.4/TypelessTW_Setup_v2.65.4.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.65.4/TypelessTW.exe",
+    "installer_sha256": "94d4b1926f55bb9b89590039358c1f0fbb4271cfdeeaad0568c7be271c0377a5"
   },
   "android": {
-    "version": "1.77.1",
-    "notes": "• 修正 AI 剪片全螢幕影片未放大到全螢幕的問題，橫式影片自動轉橫並隱藏系統列，畫面真正鋪滿螢幕四邊\n• 全螢幕支援「滿版／原比例」一鍵切換，雙語字幕維持原設定高度不跳動，且完整顯示於螢幕可視範圍內不遭底緣或手勢列截切",
+    "version": "1.77.2",
+    "notes": "• 修正橫屏全螢幕時底部播放列浮起過高的問題，改為緊貼螢幕下緣並精簡高度，雙語字幕與播放控制一目了然",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.65.3/TypelessTW_Android_v1.77.1.apk",
-    "apk_size": 41099990,
-    "apk_sha256": "98c20e9b20615736776dd6b87144c63395557b62d5856b472fec93acd64808e2"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.65.4/TypelessTW_Android_v1.77.2.apk",
+    "apk_size": 41099958,
+    "apk_sha256": "cf099e7f5d9e9a8638c234e1868abb7ebc4dda2ba78b75eb284ed92eebd0900c"
   },
-  "signature_ed25519": "ba5879d22b622e4e4e2288ff70078d339591fa9074baaca8aeaa80c51f8b099bbcebcccddffe5b3f9300547c91242c56d28ed0a3b52147b2c13199343d95990b",
+  "signature_ed25519": "6adfd204decc15488f11b961ab1662e12c86cce9a2283f37328ac235897ea37349843cfe15b07284611213fff4a76d2447dd404731fb06aade9c69b88c3fd40a",
   "security_envelope": {
-    "manifest_seq": 2026122806,
+    "manifest_seq": 2026122807,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "e4046d2dc6bb01faa0bab159530abfdb86273dcc0b72ac2f7d7f88766deaeb5c62ab0a2ddce292df4ce5c302dfe8808f9cd76e339fb1ed5fcb9d50061f278d0d"
+    "signature_ed25519": "a4f9bb343f38a05cd5bf0d614428585602eed8133836acf69e4445a9e7102ea7eca485e73495d7746ac6b931430fdbe93fe61d680ab872187380185da1dc700d"
   }
 }
