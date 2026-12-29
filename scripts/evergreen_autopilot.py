@@ -465,7 +465,10 @@ _ALLOWED_MEDIA_ASSET_HOSTS = frozenset(
         "huggingface.co",
         "cdn-lfs.huggingface.co",
         "cdn-lfs-us-1.huggingface.co",
+        "cdn-lfs.hf.co",
         "cas-bridge.xethub.hf.co",
+        "us.aws.cdn.hf.co",
+        "eu.aws.cdn.hf.co",
         "blue130icelog.github.io",
     }
 )
