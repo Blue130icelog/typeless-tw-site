@@ -390,11 +390,7 @@
       "film_burn",
       "directional_wipe",
       "soft_glow",
-      "zoom_out",
-      "iris_reveal",
-      "glass_blinds",
-      "velvet_sweep",
-      "split_curtain"
+      "zoom_out"
     ],
     "reframe_mode_ids": ["center_lock", "track_speaker", "dual_split"],
     "studio_tone_ids": ["natural", "podcast_warm"],
@@ -483,83 +479,5 @@
       "expect_deleted_keys": ["id::蛋餅"],
       "expect_readded_target": "cong zhua bing"
     }
-  },
-  "lottie_optical_motion_contracts": {
-    "progress_cases": [
-      {"elapsed_sec": -0.5, "duration_sec": 2.0, "speed": 1.0, "loop": false, "expected": 0.0},
-      {"elapsed_sec": 1.0, "duration_sec": 2.0, "speed": 1.0, "loop": false, "expected": 0.5},
-      {"elapsed_sec": 2.5, "duration_sec": 2.0, "speed": 1.0, "loop": false, "expected": 1.0},
-      {"elapsed_sec": 2.5, "duration_sec": 2.0, "speed": 1.0, "loop": true, "expected": 0.25},
-      {"elapsed_sec": 0.75, "duration_sec": 2.0, "speed": 2.0, "loop": false, "expected": 0.75},
-      {"elapsed_sec": 1.25, "duration_sec": 2.0, "speed": 2.0, "loop": true, "expected": 0.25},
-      {"elapsed_sec": 1.0, "duration_sec": 0.0, "speed": 1.0, "loop": true, "expected": 0.0}
-    ],
-    "safe_profile_cases": [
-      {
-        "name": "valid_minimal_shape",
-        "doc": {"v": "5.7.4", "fr": 30, "ip": 0, "op": 60, "w": 240, "h": 240, "layers": [{"ty": 4, "nm": "ring", "shapes": []}]},
-        "expect_valid": true
-      },
-      {
-        "name": "reject_missing_layers",
-        "doc": {"v": "5.7.4", "fr": 30, "ip": 0, "op": 60, "w": 240, "h": 240, "layers": []},
-        "expect_valid": false
-      },
-      {
-        "name": "reject_expression_script",
-        "doc": {"v": "5.7.4", "fr": 30, "ip": 0, "op": 60, "w": 240, "h": 240, "layers": [{"ty": 4, "ks": {"o": {"a": 0, "k": 100, "x": "wiggle(2,30)"}}}]},
-        "expect_valid": false
-      },
-      {
-        "name": "reject_external_unembedded_image",
-        "doc": {"v": "5.7.4", "fr": 30, "ip": 0, "op": 60, "w": 240, "h": 240, "assets": [{"id": "img_0", "p": "photo.png", "e": 0}], "layers": [{"ty": 2}]},
-        "expect_valid": false
-      }
-    ],
-    "track_packing_cases": [
-      {
-        "gap_sec": 0.04,
-        "intervals": [[0.0, 2.0], [2.1, 4.0], [4.1, 6.0], [1.0, 3.0], [3.2, 5.0]],
-        "expect_track_count": 2
-      },
-      {
-        "gap_sec": 0.04,
-        "intervals": [[0.0, 3.0], [0.5, 2.5], [1.0, 2.0]],
-        "expect_track_count": 3
-      }
-    ]
-  },
-  "clinical_motion_contracts": {
-    "extract_metrics_cases": [
-      {
-        "transcript": "懷孕24週建議篩檢，空腹血糖應低於95mg/dL，控制達標率94.2%",
-        "expected_displays": ["24週", "95 mg/dL", "94.2%"]
-      },
-      {
-        "transcript": "這是一段沒有任何具體數字或單位的口白衛教內容",
-        "expected_displays": []
-      },
-      {
-        "transcript": "妊娠血壓理想範圍約120/80mmHg，超過140/90mmHg需進一步評估",
-        "expected_displays": ["120/80 mmHg", "140/90 mmHg"]
-      }
-    ],
-    "sanitize_clinical_copy_cases": [
-      {
-        "input": "這個方法保證治癒且零風險，百分之百有效",
-        "expect_not_contains": ["保證治癒", "零風險", "百分之百有效"],
-        "expect_contains": ["協助改善與追蹤", "風險相對較低", "具備良好臨床實證"]
-      },
-      {
-        "input": "定期產檢與飲食管理有助於穩定血糖",
-        "expect_exact": "定期產檢與飲食管理有助於穩定血糖"
-      }
-    ],
-    "optical_transition_ids": [
-      "iris_reveal",
-      "glass_blinds",
-      "velvet_sweep",
-      "split_curtain"
-    ]
   }
 }
