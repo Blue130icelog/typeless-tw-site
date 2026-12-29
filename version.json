@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-29T19:49:13+08:00",
+  "updated_at": "2026-12-29T21:30:51+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.66.7",
-    "notes": "• 在開發工具或瀏覽器按下 Ctrl+1 等自訂組合快捷鍵開始說話時，完整攔截觸發鍵不外洩，避免誤切對話視窗或分頁\n• 精準區分額外修飾鍵組合，複製貼上與其他常用系統快捷鍵維持原樣正常運作",
+    "version": "2.66.8",
+    "notes": "• 在展望等傳統醫療系統或由網路磁碟開啟的軟體口述病歷時，開啟自動還原剪貼簿也能穩定自動貼上\n• 自動辨識舊版桌面與網路磁碟視窗並改用純淨剪貼簿格式與充裕緩衝，同時維持密碼管理員剪貼簿隱私保護",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.66.7/TypelessTW_Setup_v2.66.7.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.66.7/TypelessTW.exe",
-    "installer_sha256": "0cf172c05cc38dfd3c12bea46635c364a3f61d78a442e1afde4a39718614b069"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.66.8/TypelessTW_Setup_v2.66.8.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.66.8/TypelessTW.exe",
+    "installer_sha256": "f3bfe8d521a6bc6a16b4ad2db1d2401132c2cee39347e26964c33dd19387a3a9"
   },
   "android": {
     "version": "1.78.8",
@@ -18,11 +18,11 @@
     "apk_size": 41183347,
     "apk_sha256": "070933792ffc7b7818367575c26fa4ad856cb070d494e92f46e4cc5aebc6716f"
   },
-  "signature_ed25519": "94dda3d0eb4453603f7d80f830bf30877690f9d44241bd1cee55d0b7c65d1c6740761c433c93527574a29e07c77423a85bd8231d1e30f2019ba3958bcb00d90e",
+  "signature_ed25519": "0e268239002a273af8fcafcac494cdf361cc4ac1701074fbd058a67b71031de31024970e426792b0cde4d3c43176c699ef95590aa2df93804b6f252f02e9fd03",
   "security_envelope": {
-    "manifest_seq": 2026122914,
+    "manifest_seq": 2026122915,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "197da04ae12594aa17f118e78b5f56b45ae01ad5578a80427ac0983b38583659b18e942cceb39657b35eabf5d0e45dd8c496a6ae5c9cd03f9f01d9c06295d403"
+    "signature_ed25519": "0ad640b7674f13928ba66d6038677f7330047024cab7cf4c7ece53823f038616bcdd980d02f0b670376a356d786fbdb7e231457ee71bba3361281511de67cf05"
   }
 }
