@@ -503,5 +503,24 @@
       {"raw": "unknown_legacy", "expected": "neural_reverb"}
     ],
     "overlap_unity_positions": [0.0, 0.15, 0.25, 0.5, 0.75, 0.9, 1.0]
+  },
+  "desktop_hotkeys_sync": {
+    "sample_payload": {
+      "updated_at": 1735465000000,
+      "trigger_mode": "toggle",
+      "dictate_hotkey": "mouse_middle+mouse_x1",
+      "edit_hotkey": "",
+      "translate_hotkey": "f8",
+      "quick_search_hotkey": "ctrl+shift+f",
+      "zhuyin_lookup_hotkey": "alt+z",
+      "zhuyin_pinned_hotkey": "",
+      "script_convert_hotkey": "alt+s",
+      "teleprompter_hotkey": "ctrl+alt+p",
+      "mouse_chord_buffer_enabled": true,
+      "mouse_right_cancel_enabled": true,
+      "mouse_hold_passthrough_enabled": false,
+      "mouse_gesture_switch_enabled": true,
+      "fullscreen_pause_mouse_enabled": true
+    }
   }
 }

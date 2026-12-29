@@ -268,6 +268,32 @@ test('med_code_pinned tombstones prevent deleted favorites from resurrecting and
   assert.equal(res.medFavoritesFlat[0].code, '19001C');
 });
 
+test('Web cloud sync preserves Windows desktop_hotkeys payload verbatim across round-trip', () => {
+  const desktopHotkeys = {
+    updated_at: 1735465000000,
+    trigger_mode: 'toggle',
+    dictate_hotkey: 'mouse_middle+mouse_x1',
+    edit_hotkey: '',
+    translate_hotkey: 'f8',
+    quick_search_hotkey: 'ctrl+shift+f',
+    zhuyin_lookup_hotkey: 'alt+z',
+    zhuyin_pinned_hotkey: '',
+    script_convert_hotkey: 'alt+s',
+    teleprompter_hotkey: 'ctrl+alt+p',
+    mouse_chord_buffer_enabled: true,
+    mouse_right_cancel_enabled: true,
+    mouse_hold_passthrough_enabled: false,
+    mouse_gesture_switch_enabled: true,
+    fullscreen_pause_mouse_enabled: true,
+  };
+  const res = mergeCloudSyncPayloads(
+    { vocab: [], snippets: [], history: [], settingsUpdatedAt: 1735469999000 },
+    { settings_updated_at: 1735465000000, desktop_hotkeys: desktopHotkeys, shared_settings: {} },
+    { nowMs: 1735470000000 },
+  );
+  assert.deepEqual(res.uploadPayload.desktop_hotkeys, desktopHotkeys);
+});
+
 // 5. web-teleprompter.js
 test('teleprompter highlight parser, duration estimator, and voice cursor advance', () => {
   const txt = '開場【自然朗讀】以及**直視鏡頭**結尾';
