@@ -1,28 +1,28 @@
 {
-  "updated_at": "2026-12-29T19:13:48+08:00",
+  "updated_at": "2026-12-29T19:19:20+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.66.6",
+    "version": "2.66.7",
     "notes": "• 在開發工具或瀏覽器按下 Ctrl+1 等自訂組合快捷鍵開始說話時，完整攔截觸發鍵不外洩，避免誤切對話視窗或分頁\n• 精準區分額外修飾鍵組合，複製貼上與其他常用系統快捷鍵維持原樣正常運作",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.66.6/TypelessTW_Setup_v2.66.6.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.66.6/TypelessTW.exe",
-    "installer_sha256": "3006f03aa815173f3fd74389b6800fb3ef8425d99a1ede421a0f1a1d992f8f15"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.66.7/TypelessTW_Setup_v2.66.7.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.66.7/TypelessTW.exe",
+    "installer_sha256": "0cf172c05cc38dfd3c12bea46635c364a3f61d78a442e1afde4a39718614b069"
   },
   "android": {
-    "version": "1.78.6",
+    "version": "1.78.7",
     "notes": "• 懸浮提詞控制列、提詞管理面板、內建提詞錄影相機與設定頁同步新增收音來源切換，支援外接 Type-C 無線接收器（如 DJI Mic）、藍牙麥克風、有線耳機與手機內建麥克風\n• 預設自動優先採用外接麥克風並支援插拔即時偵測，遠距架設手機錄影時 AI 語速跟讀依然穩定跟著說話捲動\n• 提詞或錄影中途切換麥克風立即無縫生效且保留目前唸稿進度，停止後自動恢復原本媒體音質",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.66.6/TypelessTW_Android_v1.78.6.apk",
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.66.7/TypelessTW_Android_v1.78.7.apk",
     "apk_size": 41167894,
-    "apk_sha256": "2c11f089e5068ecea2dbb2accf8973eefa537e6ebc6e08318da47a2385e4bc94"
+    "apk_sha256": "b9e8118fa5d51a84bd58e22aab04ea7381f00aa4ea186e132e698b957a5f6518"
   },
-  "signature_ed25519": "5233367de6afb05b08522157369e249b8ae00e253a7a6543cb1254f9a5b5cd49a2dbdb45549ad21f0111cf43957b3de05741e4ee187d01f1203fd99cd74bc00d",
+  "signature_ed25519": "18b9c6f6e0bab78e2b6366e56d92e4e0b6267a77492e60c1972f7af77a16374fe4d8f65b75c7c06af50cdc254f30a6f5ad51aacb637d0ad48e934f27f95f6905",
   "security_envelope": {
-    "manifest_seq": 2026122912,
+    "manifest_seq": 2026122913,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "7fc833437ec261f6960f00dce1a7f04cf656d6d4f1aab1e4f3655327ceaa30a38dbaddea87d3cd602bde6112e32460c58e3ef8a07eea862e9e203d294a1e5a02"
+    "signature_ed25519": "bc131382719505e7bd791cc0646294a274c3af170f5c765246f173565cade43459c99366eccb905498b15b2d20fee2de8390e1c3a1c56610f6d2b202118a4006"
   }
 }
