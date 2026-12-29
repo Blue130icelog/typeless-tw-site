@@ -1,28 +1,28 @@
 {
-  "updated_at": "2026-12-29T04:43:53+08:00",
+  "updated_at": "2026-12-29T10:01:17+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.65.11",
-    "notes": "• 影片封面畫廊的 37 款共通字卡與「我的風格」全面升級為滿版特寫預覽，自動裁去四周多餘空白並放大字卡至佔滿約八成縮圖面積\n• 封面畫廊升級為三欄大卡片排版，深淺字卡與無底框文字皆自動配對高對比背景底板，字體與樣式細節一眼看清",
+    "version": "2.66.0",
+    "notes": "• 新增光學動態標註引擎：於貼圖分頁直接套用 8 款高質感動態幾何標線、圓環與核對印記，並可搭配 5 套電影色票與自訂標註文字\n• 新增 4 款琉璃數據圖表與 4 款婦產衛教模板：支援自動擷取口白真實數字、孕期產檢進度軸、安全參考區間尺與迷思正解對照，並內建醫療合規文字把關\n• 新增 7 套雙風格婦產科解剖模型與立體醫學工坊：涵蓋子宮卵巢、骨盆矢狀、胎兒胎盤、排卵濾泡、子宮頸、微創手術與哺乳乳腺，可一鍵切換光學琉璃與溫潤手繪，並支援 360 度立體陶瓷模型旋轉套用\n• 新增 4 款零偏移光學轉場（圓環擴散、琉璃百葉、絲絨橫掃、雙門開合）與一句話動態圖解入口，輸入需求即可自動產生動態圖卡與標註",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.65.11/TypelessTW_Setup_v2.65.11.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.65.11/TypelessTW.exe",
-    "installer_sha256": "a308c329403ae34aafda67924c22e59408e0e2070e8423fdf237b1765e51a845"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.66.0/TypelessTW_Setup_v2.66.0.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.66.0/TypelessTW.exe",
+    "installer_sha256": "292e2fa68a3c89789fb6c15378d8a6ed42a14ab9fb11bb8ca8cf6138935db53a"
   },
   "android": {
-    "version": "1.77.14",
-    "notes": "• 影片封面畫廊的 37 款共通字卡與「我的風格」全面升級為滿版特寫預覽，自動裁去四周多餘空白並放大字卡至佔滿約八成縮圖面積\n• 封面畫廊與我的風格卡片全面放大並加入圓角裁切，深淺字卡與無底框文字皆自動配對高對比底板，不用瞇眼就能清楚挑樣式",
+    "version": "1.78.0",
+    "notes": "• 新增光學動態標註引擎：於貼圖分頁直接套用 8 款高質感動態幾何標線、圓環與核對印記，並可搭配 5 套電影色票與自訂標註文字\n• 新增 4 款琉璃數據圖表與 4 款婦產衛教模板：支援自動擷取口白真實數字、孕期產檢進度軸、安全參考區間尺與迷思正解對照，並內建醫療合規文字把關\n• 新增 7 套雙風格婦產科解剖模型與立體醫學工坊：涵蓋子宮卵巢、骨盆矢狀、胎兒胎盤、排卵濾泡、子宮頸、微創手術與哺乳乳腺，可一鍵切換光學琉璃與溫潤手繪，並支援 360 度立體陶瓷模型旋轉套用\n• 新增 4 款零偏移光學轉場（圓環擴散、琉璃百葉、絲絨橫掃、雙門開合）與一句話動態圖解入口，輸入需求即可自動產生動態圖卡與標註",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.65.11/TypelessTW_Android_v1.77.14.apk",
-    "apk_size": 41143614,
-    "apk_sha256": "8bd41821938b268d2e1963e3fae22ef6a83574b92a8e87d0c839174e45fe1601"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.66.0/TypelessTW_Android_v1.78.0.apk",
+    "apk_size": 41253710,
+    "apk_sha256": "b0aeaf3789345def9ad8857c7138c4d7c3ff1604039a7bc3f0f6db0dc692a95d"
   },
-  "signature_ed25519": "067fa7c982b159da0c1a8d7fc9037185851979226bd631ed2e8c961d8a51a6dddf05adc81dc6323489561d2332757d14ade78d6fb10ace5e47ac79c2b28a3b0a",
+  "signature_ed25519": "e18d8b4d65461e942cb6dae3f36ecfb805678e0e285c4cc9e97c4f6f5be5d78f1ccca8ed27c53fda16cb2a816c7630d6adf23825e14fc1e31c422de321980003",
   "security_envelope": {
-    "manifest_seq": 2026122904,
+    "manifest_seq": 2026122905,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "2f8f3b37e43e0102821148f803cb00b8ac3722b78548df2d4bc175664994e0ee2b61ce1a3d5a3dbc16f057b60d541ca1ceb492ed805f523a5cbac966df87d205"
+    "signature_ed25519": "dbef74a17051ec4620a2d2a735ee8173945e3e7f471bcef3fecdfa08f31c8ebfa7414647cab957dc1881d56cfad412dc80848efd133d909c1a166398bbd2b608"
   }
 }
