@@ -479,5 +479,29 @@
       "expect_deleted_keys": ["id::蛋餅"],
       "expect_readded_target": "cong zhua bing"
     }
+  },
+  "studio_sound_v2_contracts": {
+    "attenuation_limit_db_cases": [
+      {"strength": -5, "expected_db": 0.0},
+      {"strength": 0, "expected_db": 0.0},
+      {"strength": 1, "expected_db": 4.15},
+      {"strength": 10, "expected_db": 6.13},
+      {"strength": 25, "expected_db": 10.19},
+      {"strength": 50, "expected_db": 18.27},
+      {"strength": 65, "expected_db": 23.93},
+      {"strength": 70, "expected_db": 25.96},
+      {"strength": 85, "expected_db": 32.57},
+      {"strength": 100, "expected_db": 40.0},
+      {"strength": 120, "expected_db": 40.0}
+    ],
+    "normalize_engine_cases": [
+      {"raw": "neural_reverb", "expected": "neural_reverb"},
+      {"raw": "  NEURAL_REVERB ", "expected": "neural_reverb"},
+      {"raw": "standard", "expected": "standard"},
+      {"raw": "STANDARD", "expected": "standard"},
+      {"raw": "", "expected": "neural_reverb"},
+      {"raw": "unknown_legacy", "expected": "neural_reverb"}
+    ],
+    "overlap_unity_positions": [0.0, 0.15, 0.25, 0.5, 0.75, 0.9, 1.0]
   }
 }
