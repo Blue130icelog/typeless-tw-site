@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T23:42:37+08:00",
+  "updated_at": "2026-12-30T23:55:04+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,18 +11,18 @@
     "installer_sha256": "3bd4cc1595f032eedc37d2113543a48470e0bc1bd0cc001a455ed9fd1e919409"
   },
   "android": {
-    "version": "1.79.0",
-    "notes": "• 在手機上無須連網或申請金鑰，打開離線模型管理中心就能按需下載 38 個多語包並自動偵測你說的語言\n• 台灣常用的中文、廣東話、英俄、日、韓、越南、印尼與泰語皆已置頂，並可搭配搜尋框快速找到其他全球語言\n• 懸浮球、語音鍵盤、提詞機與影片字幕皆直接共用新引擎，也能搭配本機 AI 潤飾使用",
+    "version": "1.79.1",
+    "notes": "• 修復從官方檔案主機下載 75 語超輕量離線包時重導向遭攔截的問題，現在點選任一語言包皆可順利完成下載與驗證\n• 設定頁離線語音下拉選單直接內建繁簡中文輕量包，並將管理 75 語包按鈕移至語音設定正下方，下載或移除後立即同步狀態",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.67.2/TypelessTW_Android_v1.79.0.apk",
-    "apk_size": 42055560,
-    "apk_sha256": "23a34c7809d504784c6578f94ba036ba8eba7c4eefa074529048cf58c8b89eb4"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.79.1/TypelessTW_Android_v1.79.1.apk",
+    "apk_size": 42056572,
+    "apk_sha256": "9bc7edaf812d7269fe6800410dc4b4391f335fee7de5277ee8db94f6a9db55c4"
   },
-  "signature_ed25519": "83c5d7430cb01aaf76084e82f262c64b2167056b8bb88c96fc1e82104881b7d4f4089000515e1b7138cab43c81779bfab2b519b66f2c0ea36740a705271e3b03",
+  "signature_ed25519": "e9ccfc0d89438e3128f0bec03092e22142bd2df8ab0bb93e68a9fe15d63b1cd52d9ba39c6d3ad8859a873ddf9d84acc5fff3b48348a92e8eea28c7c7c9a46907",
   "security_envelope": {
-    "manifest_seq": 2026123003,
+    "manifest_seq": 2026123004,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "14c11c836e9a92918669428dc5f2c90783236df1af89823133b8231fdfdd04e5bad2f19a170a5afe58d5d06a40ada12c2399c69cc606f3300cc22bde89e8540e"
+    "signature_ed25519": "765f23585fa421d77d9bb40947808b453ba472022784a1b0a46975b362546a0116d76498deac76cc492f5bc5c8ea009ea2762dc7f23adc72821b92589268a302"
   }
 }
