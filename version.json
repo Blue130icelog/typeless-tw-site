@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-30T08:14:27+08:00",
+  "updated_at": "2026-12-30T16:08:25+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.67.0",
-    "notes": "• 粗剪完成後按一下匯出達文西專業分層包，動態字卡、人物後方立體去背、空鏡、貼圖與補錄配樂會自動拆成獨立軌道並直推專案，進達文西後每一層都能自由調色與微調\n• 補錄單句配音時會自動平滑淡出原聲而不破壞原檔，並修復人物後方字卡前景去背偶發略過的問題，同時可在匯出視窗一鍵開啟官網達文西實戰速查工坊",
+    "version": "2.67.1",
+    "notes": "• 開啟設定頁與各類隱私鎖定卡片時，解鎖卡片與全站按鈕高度全面調矮瘦身，版面更清爽精巧且不再顯得厚重\n• 背景自動偵測到新版時會先自動關閉舊版更新視窗，只留下最新版本的一鍵更新視窗，避免多次更新時視窗越開越多",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.67.0/TypelessTW_Setup_v2.67.0.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.67.0/TypelessTW.exe",
-    "installer_sha256": "b01e9ad7fec2bb63c863cd6d1d50476b86f9150e73472b5124e19774ea686d3f"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.67.1/TypelessTW_Setup_v2.67.1.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.67.1/TypelessTW.exe",
+    "installer_sha256": "f9bf02bec888dd1ed65acace07f4be7f221e256faa12a1539168ea53b52e9aa4"
   },
   "android": {
     "version": "1.78.8",
@@ -18,11 +18,11 @@
     "apk_size": 41183347,
     "apk_sha256": "070933792ffc7b7818367575c26fa4ad856cb070d494e92f46e4cc5aebc6716f"
   },
-  "signature_ed25519": "780ad66ff4be9416a71753be255119f8e133b756cb1e85c3f6ce8cf43e990fc80250a20875d67c7407e5ab91e9426b774a29a62fc2923f97c623d7d23c837209",
+  "signature_ed25519": "55119410072775f760b83c944a6b11487c38a7b61485b65c9712d799e89be8c152392fa3558a0932772c62875ffd3bdf189bf1b6f7d421ad1b1aeda7056e9c07",
   "security_envelope": {
-    "manifest_seq": 2026123001,
+    "manifest_seq": 2026123002,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "a4c09d6e3dcdc7ae4c36afbb8ffc6a9eccd2999308399f9e46b5dc4a1c12ceaf25754c299f1fc2e8736d504576f4926435a5aa42e952a6a168558a72e1c0a101"
+    "signature_ed25519": "856e849f32e824494930b6e3d014c25cdd47f851190941d16bf2f2e344dc00b23f2d577c42cdcd7b9c701c58af952fd3a5f692dc2295ea605e7d43ded0dd6e07"
   }
 }
