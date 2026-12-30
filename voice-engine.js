@@ -488,12 +488,33 @@ async function toggleVoiceRecord() {
           const fmt = _formatDictateResult(normalizeCjkSpacing(liveTranscript), mode, polishId, true);
           applyFinalVoiceOutput(fmt, mode, durSec);
           st.className = 'status ok';
-          st.textContent = `瀏覽器免費辨識完成（${durSec}s · 已套用台灣口語改口與排版引擎）。`;
+          st.textContent = `本機／瀏覽器辨識完成（${durSec}s）。`;
         } else {
           st.className = 'status err';
-          st.textContent = '請先至「同步／設定／紀錄」填入 Gemini 或 Groq API Key。';
+          st.textContent = '請先設定雲端 API Key，或點選「本機離線 75 語」下載免金鑰語言包。';
         }
         return;
+      }
+      if (state.sttPreference === 'local:tinyasr' && liveTranscript) {
+        if (mode === 'dictate' && (polishId === 'verbatim' || polishId === 'light')) {
+          const fmt = _formatDictateResult(normalizeCjkSpacing(liveTranscript), mode, polishId, true);
+          applyFinalVoiceOutput(fmt, mode, durSec);
+          st.className = 'status ok';
+          st.textContent = `本機離線辨識完成（${durSec}s · 音訊零上傳）。`;
+          return;
+        }
+        st.className = 'status'; st.textContent = '本機轉寫完成，雲端文字潤飾中...';
+        try {
+          let refined = await (typeof callActiveTextStream === 'function'
+            ? callActiveTextStream(`${userTxt}\n\n原始語音逐字：\n${liveTranscript}`, sys, (p) => {
+              const live = fmtStream(p); out.value = live; syncVoiceOutputView(out, true); _notifyPip({ liveText: live });
+            }, { disableThinking: mode === 'dictate' && polishId !== 'heavy' })
+            : Promise.resolve(liveTranscript));
+          refined = _formatDictateResult(refined || liveTranscript, mode, polishId, true);
+          applyFinalVoiceOutput(refined, mode, durSec);
+          st.className = 'status ok'; st.textContent = `完成（${durSec}s · 本機轉字加雲端潤飾）。`;
+          return;
+        } catch {}
       }
       st.className = 'status'; st.textContent = 'AI 串流精修中...'; _notifyPip({ statusText: 'AI 精修中...' });
       try {
@@ -555,7 +576,27 @@ async function toggleVoiceRecord() {
     drawWave();
 
     const useLiveWs = document.getElementById('chkLiveWs')?.checked;
-    if (useLiveWs && state.apiKey && mode !== 'edit') {
+    const hasAiKey = typeof hasAnyConfiguredAiKey === 'function' ? hasAnyConfiguredAiKey() : Boolean(state.apiKey || state.groqKey);
+    const tinyAsrSession = (typeof WebTinyAsr !== 'undefined' && WebTinyAsr.maybeStartForVoiceDictate)
+      ? await WebTinyAsr.maybeStartForVoiceDictate({
+        hasAiKey, st, out, isActive: () => isVoiceRec && !isPaused,
+        onLiveText: (txt) => { liveTranscript = txt; out.value = txt; syncVoiceOutputView(out, true); const b = document.getElementById('waveBadge'); if (b) b.textContent = '本機離線串流中'; _notifyPip({ liveText: txt }); },
+      })
+      : null;
+    if (tinyAsrSession) {
+      const origOnStop = recInstance.onstop;
+      recInstance.onstop = async () => {
+        if (!isCancelled) { const finTxt = await tinyAsrSession.finish().catch(() => liveTranscript); if (finTxt) liveTranscript = finTxt; }
+        else tinyAsrSession.cancel();
+        await origOnStop();
+      };
+      pcmCaptureHandle = await AudioCompressorWeb.attachPcm16Capture(audioCtx, srcNode, (pcm16) => {
+        if (!isVoiceRec || isPaused) return;
+        pcm16Chunks.push(pcm16); pcm16TotalSamples += pcm16.length;
+        const f32 = new Float32Array(pcm16.length); for (let i = 0; i < pcm16.length; i++) f32[i] = pcm16[i] / 32768;
+        tinyAsrSession.pushPcmFloat32(f32);
+      });
+    } else if (useLiveWs && state.apiKey && mode !== 'edit') {
       liveWs = new WebGeminiLiveClient(state.apiKey, state.vocab.map(v => v.term).filter(Boolean), (txt) => {
         if (!isVoiceRec || isPaused) return;
         liveTranscript = txt; out.value = txt; syncVoiceOutputView(out, true);
@@ -581,7 +622,7 @@ async function toggleVoiceRecord() {
         startSr();
       }
     }
-    if (typeof hasAnyConfiguredAiKey === 'function' ? hasAnyConfiguredAiKey() : (state.apiKey || state.groqKey)) {
+    if (!tinyAsrSession && (typeof hasAnyConfiguredAiKey === 'function' ? hasAnyConfiguredAiKey() : (state.apiKey || state.groqKey))) {
       pcmCaptureHandle = await AudioCompressorWeb.attachPcm16Capture(audioCtx, srcNode, (pcm16) => {
         if (!isVoiceRec || isPaused) return;
         pcm16Chunks.push(pcm16); pcm16TotalSamples += pcm16.length;

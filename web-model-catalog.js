@@ -166,7 +166,10 @@
     const dgChain = getSpecialTrackModels('deepgram_stt_chain', cat);
     const gemFast = WEB_PROVIDERS.gemini.tierTargets?.fast || 'gemini-flash-lite-latest';
     GROQ_STT_MODELS.splice(0, GROQ_STT_MODELS.length, ...groqChain.map(m => [m, STT_LABEL_MAP[m] || `Groq ${m}`]));
-    const sttOpts = [['auto', '自動最佳 STT（Groq → OpenAI → Deepgram → Gemini）']];
+    const sttOpts = [
+      ['auto', '自動最佳 STT（Groq → OpenAI → Deepgram → Gemini）'],
+      ['local:tinyasr', '本機離線 75 語引擎 · 免金鑰零上傳'],
+    ];
     groqChain.forEach(m => sttOpts.push([`groq:${m}`, STT_LABEL_MAP[m] || `Groq ${m}`]));
     openaiChain.forEach(m => sttOpts.push([`openai:${m}`, STT_LABEL_MAP[m] || `OpenAI ${m}`]));
     dgChain.forEach(m => sttOpts.push([`deepgram:${m}`, STT_LABEL_MAP[m] || `Deepgram ${m}`]));

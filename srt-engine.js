@@ -347,6 +347,34 @@ function parseGeminiDirectSrtCues(rawText, offsetSec, minPrevEnd, fallbackDurati
   });
 }
 
+async function _processAudioFileViaTinyAsr(f, st, out) {
+  st.className = 'status';
+  st.textContent = '正在於本機解碼音軌為 16kHz 音訊...';
+  const rawBuf = await f.arrayBuffer();
+  const tmpCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const decoded = await tmpCtx.decodeAudioData(rawBuf.slice(0));
+  await tmpCtx.close().catch(() => {});
+  const targetLen = Math.max(1, Math.ceil(decoded.duration * 16000));
+  const offCtx = new OfflineAudioContext(1, targetLen, 16000);
+  const src = offCtx.createBufferSource();
+  src.buffer = decoded;
+  src.connect(offCtx.destination);
+  src.start(0);
+  const rendered = await offCtx.startRendering();
+  const pcm16k = rendered.getChannelData(0);
+  const vocabTxt = (state.vocab || []).slice(0, 60).map(v => v.term).filter(Boolean).join(', ');
+  const cues = await WebTinyAsr.transcribeFloat32ToCues(pcm16k, {
+    vocabText: vocabTxt,
+    onProgress: (r) => { st.textContent = `本機離線字幕轉寫中（${Math.round(r * 100)}%）...`; },
+  });
+  if (!cues.length) { st.className = 'status err'; st.textContent = '未偵測到有效人聲。'; return; }
+  const srtTxt = cuesToSrtText(cues);
+  if (out) out.value = srtTxt;
+  loadWebSrtPreview(f, srtTxt);
+  st.className = 'status ok';
+  st.textContent = `本機離線轉字幕完成（共 ${cues.length} 句 · 音訊零上傳）。`;
+}
+
 async function processAudioFileSrt() {
   const f = document.getElementById('audioFileInput')?.files?.[0];
   if (!f) { await TypelessWebModal.alert('尚未選取檔案', '請先選擇音檔或影片檔。'); return; }
@@ -354,11 +382,20 @@ async function processAudioFileSrt() {
   const groqKey = (document.getElementById('webGroqKeyInput')?.value || state.groqKey || '').trim();
   const dgKey = (document.getElementById('webDeepgramKeyInput')?.value || state.deepgramKey || '').trim();
   const oaiKey = (document.getElementById('webOpenaiKeyInput')?.value || state.openaiKey || '').trim();
+  const st = document.getElementById('fileStatus'), out = document.getElementById('fileOutput');
+  const preferTiny = typeof WebTinyAsr !== 'undefined' && (state.sttPreference === 'local:tinyasr' || (!gemKey && !groqKey && !dgKey && !oaiKey));
+  if (preferTiny) {
+    const installed = await WebTinyAsr.listInstalledPacks();
+    if (installed.length > 0) {
+      try { await _processAudioFileViaTinyAsr(f, st, out); }
+      catch (err) { st.className = 'status err'; st.textContent = String(err?.message || err); }
+      return;
+    }
+  }
   if (!gemKey && !groqKey && !dgKey && !oaiKey) {
-    await TypelessWebModal.alert('需要 API Key', '請先至「同步／設定／紀錄」填入免費 Google Gemini、Groq、OpenAI 或 Deepgram API Key。');
+    await TypelessWebModal.alert('需要 API Key 或離線模型', '請先至「同步／設定／紀錄」填入 API Key，或點選「本機離線 75 語」下載免金鑰語言包。');
     return;
   }
-  const st = document.getElementById('fileStatus'), out = document.getElementById('fileOutput');
   const ckKey = AudioCompressorWeb.ChunkCheckpointStore.makeKey(f, 'srt_v3');
   try {
     st.className = 'status'; st.textContent = `準備音軌切片中（${f.name}）...`;

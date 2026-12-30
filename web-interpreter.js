@@ -54,6 +54,7 @@ async function toggleInterp(side) {
     const chunksLocal = []; interpSide = side;
     const recLocal = AudioCompressorWeb.createOptimalMediaRecorder(stream); interpRec = recLocal;
     recLocal.ondataavailable = e => { if (e.data.size > 0) chunksLocal.push(e.data); };
+    const langMapTiny = { zh_tw: 'zh-Hant', zh_cn: 'zh-Hans', cantonese: 'yue', en: 'en', ja: 'ja', ko: 'ko', vi: 'vi', id: 'id', ms: 'ms', th: 'th', fr: 'fr', de: 'de', es: 'es', it: 'it', pt: 'pt', ru: 'ru', uk: 'uk', ar: 'ar', hi: 'hi', nl: 'nl', tr: 'tr', pl: 'pl', sv: 'sv' };
     recLocal.onstop = async () => {
       stream.getTracks().forEach(t => t.stop());
       st.textContent = '口譯中...';
@@ -61,10 +62,41 @@ async function toggleInterp(side) {
         const mime = (recLocal.mimeType || 'audio/webm').split(';')[0];
         const lA = LANGUAGES.find(l => l.id === document.getElementById('interpLangA')?.value) || LANGUAGES[24];
         const lB = LANGUAGES.find(l => l.id === document.getElementById('interpLangB')?.value) || LANGUAGES[2];
+        const srcLang = side === 'A' ? lA : lB;
         const target = side === 'A' ? lB : lA;
-        const sys = `You are a face-to-face interpreter. Output line 1 as cleaned original transcript, line 2 as natural translation into ${target.prompt}. No labels or extra commentary.${buildVocabPrompt()}${typeof buildGlossaryPrompt === 'function' ? buildGlossaryPrompt(target.id, (side === 'A' ? lA : lB).id) : ''}`;
         const outEl = document.getElementById('interpOut' + side);
-        const res = await callAudioAiWithFallback(new Blob(chunksLocal, { type: mime }), mime, sys, 'Interpret this speech.', p => { if (outEl) outEl.value = p; }, true);
+        let res = '';
+        const hasCloud = typeof hasAnyConfiguredAiKey === 'function' ? hasAnyConfiguredAiKey() : Boolean(state.apiKey || state.groqKey);
+        const wantTiny = typeof WebTinyAsr !== 'undefined' && (state.sttPreference === 'local:tinyasr' || !hasCloud);
+        if (wantTiny) {
+          const tinyCode = langMapTiny[srcLang.id] || '';
+          const pk = tinyCode ? WebTinyAsr.findPackForLang(tinyCode) : null;
+          if (pk && await WebTinyAsr.isPackInstalled(pk.id)) {
+            const rawBuf = await new Blob(chunksLocal, { type: mime }).arrayBuffer();
+            const tmpCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const dec = await tmpCtx.decodeAudioData(rawBuf.slice(0));
+            await tmpCtx.close().catch(() => {});
+            const offCtx = new OfflineAudioContext(1, Math.max(1, Math.ceil(dec.duration * 16000)), 16000);
+            const srcNode = offCtx.createBufferSource(); srcNode.buffer = dec; srcNode.connect(offCtx.destination); srcNode.start(0);
+            const pcm16k = (await offCtx.startRendering()).getChannelData(0);
+            const cues = await WebTinyAsr.transcribeFloat32ToCues(pcm16k, { lang: tinyCode });
+            const origText = cues.map(c => c.text).join(' ').trim();
+            if (origText) {
+              if (hasCloud && typeof callActiveTextStream === 'function') {
+                const tSys = `Translate the transcript accurately into ${target.prompt}. Output translation only.`;
+                const trText = await callActiveTextStream(origText, tSys, p => { if (outEl) outEl.value = `${origText}\n${p}`; });
+                res = `${origText}\n${trText}`;
+              } else {
+                res = origText;
+              }
+            }
+          }
+        }
+        if (!res) {
+          const sys = `You are a face-to-face interpreter. Output line 1 as cleaned original transcript, line 2 as natural translation into ${target.prompt}. No labels or extra commentary.${buildVocabPrompt()}${typeof buildGlossaryPrompt === 'function' ? buildGlossaryPrompt(target.id, srcLang.id) : ''}`;
+          res = await callAudioAiWithFallback(new Blob(chunksLocal, { type: mime }), mime, sys, 'Interpret this speech.', p => { if (outEl) outEl.value = p; }, true);
+        }
+        if (outEl) outEl.value = res;
         const lines = res.split('\n').map(s => s.trim()).filter(Boolean);
         const trans = (target.id === 'nan_tw') ? (extractTailoForTts(res) || res) : (lines.length >= 2 ? lines.slice(1).join('\n') : res);
         if (outEl) outEl.dataset.trans = trans;

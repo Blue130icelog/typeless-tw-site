@@ -120,7 +120,89 @@ def build_offline_payload(doc: dict[str, Any]) -> bytes:
             for idx, f in enumerate(item.get("files") or []):
                 if isinstance(f, dict):
                     lines.append(f"{sec}.{mid}.f{idx}={str(f.get('local_name') or '').strip()}|{int(f.get('expected_bytes') or 0)}|{str(f.get('sha256') or '').strip().lower()}")
+    ta = doc.get("tinyasr")
+    if isinstance(ta, dict):
+        base_u = str(ta.get("base_url") or "").strip().rstrip("/")
+        min_vc = int(ta.get("min_android_version_code") or 0)
+        min_ram = int(ta.get("min_ram_gb") or 0)
+        lines.append(f"tinyasr.base={base_u}|{min_vc}|{min_ram}")
+        for idx, cf in enumerate(ta.get("core_files") or []):
+            if isinstance(cf, dict):
+                lines.append(
+                    f"tinyasr.core.{idx}={str(cf.get('remote_name') or '').strip()}|"
+                    f"{str(cf.get('local_name') or '').strip()}|{int(cf.get('expected_bytes') or 0)}|"
+                    f"{str(cf.get('sha256') or '').strip().lower()}"
+                )
+        for pk in ta.get("packs") or []:
+            if isinstance(pk, dict):
+                langs_csv = ",".join(str(x).strip() for x in (pk.get("langs") or []))
+                lines.append(
+                    f"tinyasr.pack.{str(pk.get('id') or '').strip()}={str(pk.get('remote_name') or '').strip()}|"
+                    f"{str(pk.get('local_name') or '').strip()}|{int(pk.get('expected_bytes') or 0)}|"
+                    f"{str(pk.get('sha256') or '').strip().lower()}|{langs_csv}"
+                )
     return "\n".join(lines).encode("utf-8")
+
+
+def bot_offline_tinyasr_guard(doc: dict[str, Any], alerts: list[str]) -> bool:
+    """Bot 6：自動巡檢 Hugging Face TelegramMessenger/TinyASR 最新 commit，驗證 gzip 檔頭與 41 檔 SHA-256。"""
+    ta = doc.get("tinyasr")
+    if not isinstance(ta, dict):
+        return False
+    cur_sha = str(ta.get("commit_sha") or "").strip().lower()
+    try:
+        r = requests.get("https://huggingface.co/api/models/TelegramMessenger/TinyASR", timeout=12)
+        if r.status_code != 200:
+            alerts.append(f"[Bot 6] TinyASR API 探測略過（HTTP {r.status_code}）")
+            return False
+        latest_sha = str((r.json() or {}).get("sha") or "").strip().lower()
+        if not latest_sha or not re.fullmatch(r"[0-9a-f]{40}", latest_sha) or latest_sha == cur_sha:
+            return False
+        tr = requests.get(f"https://huggingface.co/api/models/TelegramMessenger/TinyASR/tree/{latest_sha}/models", timeout=15)
+        if tr.status_code != 200:
+            alerts.append(f"[Bot 6] TinyASR models 樹探測失敗（HTTP {tr.status_code}）")
+            return False
+        by_name: dict[str, tuple[int, str]] = {}
+        for item in tr.json() or []:
+            if isinstance(item, dict):
+                rn = str(item.get("path") or "").split("/")[-1]
+                sz = int(item.get("size") or 0)
+                oid = str((item.get("lfs") or {}).get("oid") or "").strip().lower()
+                if rn and sz > 0 and _HEX64_RE.match(oid):
+                    by_name[rn] = (sz, oid)
+        core_files = ta.get("core_files") or []
+        packs = ta.get("packs") or []
+        for entry in list(core_files) + list(packs):
+            if not isinstance(entry, dict) or str(entry.get("remote_name") or "") not in by_name:
+                alerts.append("[Bot 6] TinyASR 上游缺少預期模型檔，已阻斷自動推進。")
+                return False
+        new_base = f"https://huggingface.co/TelegramMessenger/TinyASR/resolve/{latest_sha}/models"
+        # 抽樣驗證核心檔與中文包 GZIP 魔術字元 (1f 8b) 存活
+        for sample in ("tinypar.tpar.gz", "zh.tzf.gz"):
+            rg = requests.get(f"{new_base}/{sample}", headers={"Range": "bytes=0-1"}, timeout=12)
+            head_ok = rg.status_code in (200, 206) and rg.content[:2] == b"\x1f\x8b"
+            rg.close()
+            if not head_ok:
+                alerts.append(f"[Bot 6] TinyASR 上游 {sample} GZIP 檔頭異常，已阻斷自動推進。")
+                return False
+        changed = False
+        for entry in list(core_files) + list(packs):
+            rn = str(entry["remote_name"])
+            sz, oid = by_name[rn]
+            if int(entry.get("expected_bytes") or 0) != sz or str(entry.get("sha256") or "").lower() != oid:
+                entry["expected_bytes"] = sz
+                entry["sha256"] = oid
+                changed = True
+                if "size_desc" in entry:
+                    entry["size_desc"] = f"{sz / (1024 * 1024):.1f} MB"
+        if changed:
+            ta["commit_sha"] = latest_sha
+            ta["base_url"] = new_base
+            alerts.append(f"[Bot 6] 已自動追蹤 TinyASR 新版本 {latest_sha[:10]}。")
+            return True
+    except Exception as exc:
+        alerts.append(f"[Bot 6] TinyASR 巡檢略過：{exc}")
+    return False
 
 
 def build_runtime_endpoints_payload(doc: dict[str, Any]) -> bytes:
@@ -751,7 +833,7 @@ def main() -> int:
 
     targets = [
         ("models_catalog.json", build_models_payload, bot_models_and_fx),
-        ("offline_models_catalog.json", build_offline_payload, lambda _d, _a: False),
+        ("offline_models_catalog.json", build_offline_payload, bot_offline_tinyasr_guard),
         ("runtime_endpoints_catalog.json", build_runtime_endpoints_payload, bot_runtime_endpoints),
         ("medical_coding_catalog.json", build_medical_payload, bot_medical_guard),
         ("media_production_catalog.json", build_media_production_payload, bot_media_production),

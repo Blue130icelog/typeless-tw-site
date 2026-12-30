@@ -1,28 +1,28 @@
 {
-  "updated_at": "2026-12-30T16:08:25+08:00",
+  "updated_at": "2026-12-30T23:42:37+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.67.1",
-    "notes": "• 開啟設定頁與各類隱私鎖定卡片時，解鎖卡片與全站按鈕高度全面調矮瘦身，版面更清爽精巧且不再顯得厚重\n• 背景自動偵測到新版時會先自動關閉舊版更新視窗，只留下最新版本的一鍵更新視窗，避免多次更新時視窗越開越多",
+    "version": "2.67.2",
+    "notes": "• 同步最新 75 種語言超輕量離線清單，讓電腦端與手機端、網頁版維持完全一致的型錄與自動更新能力\n• 強化離線型錄驗證防護與自動巡檢機制，後續新語言包上線時無須手動重裝程式",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.67.1/TypelessTW_Setup_v2.67.1.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.67.1/TypelessTW.exe",
-    "installer_sha256": "f9bf02bec888dd1ed65acace07f4be7f221e256faa12a1539168ea53b52e9aa4"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.67.2/TypelessTW_Setup_v2.67.2.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.67.2/TypelessTW.exe",
+    "installer_sha256": "3bd4cc1595f032eedc37d2113543a48470e0bc1bd0cc001a455ed9fd1e919409"
   },
   "android": {
-    "version": "1.78.8",
-    "notes": "• 內建鍵盤全面支援系統自動填入建議列，系統簡訊驗證碼與密碼管理員帳密直接顯示於候選列，點一下即可快速填入\n• 設定頁新增「自動讀取通知驗證碼」與「驗證碼自動秒傳電腦」選配開關，涵蓋銀行簡訊、電子郵件與推播通知，全程僅於手機記憶體暫存不留紀錄\n• 複製驗證碼或收到通知時，鍵盤同步提供「傳電腦」按鈕，電腦登入網站免低頭逐字抄寫",
+    "version": "1.79.0",
+    "notes": "• 在手機上無須連網或申請金鑰，打開離線模型管理中心就能按需下載 38 個多語包並自動偵測你說的語言\n• 台灣常用的中文、廣東話、英俄、日、韓、越南、印尼與泰語皆已置頂，並可搭配搜尋框快速找到其他全球語言\n• 懸浮球、語音鍵盤、提詞機與影片字幕皆直接共用新引擎，也能搭配本機 AI 潤飾使用",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.78.8/TypelessTW_Android_v1.78.8.apk",
-    "apk_size": 41183347,
-    "apk_sha256": "070933792ffc7b7818367575c26fa4ad856cb070d494e92f46e4cc5aebc6716f"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.67.2/TypelessTW_Android_v1.79.0.apk",
+    "apk_size": 42055560,
+    "apk_sha256": "23a34c7809d504784c6578f94ba036ba8eba7c4eefa074529048cf58c8b89eb4"
   },
-  "signature_ed25519": "55119410072775f760b83c944a6b11487c38a7b61485b65c9712d799e89be8c152392fa3558a0932772c62875ffd3bdf189bf1b6f7d421ad1b1aeda7056e9c07",
+  "signature_ed25519": "83c5d7430cb01aaf76084e82f262c64b2167056b8bb88c96fc1e82104881b7d4f4089000515e1b7138cab43c81779bfab2b519b66f2c0ea36740a705271e3b03",
   "security_envelope": {
-    "manifest_seq": 2026123002,
+    "manifest_seq": 2026123003,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "856e849f32e824494930b6e3d014c25cdd47f851190941d16bf2f2e344dc00b23f2d577c42cdcd7b9c701c58af952fd3a5f692dc2295ea605e7d43ded0dd6e07"
+    "signature_ed25519": "14c11c836e9a92918669428dc5f2c90783236df1af89823133b8231fdfdd04e5bad2f19a170a5afe58d5d06a40ada12c2399c69cc606f3300cc22bde89e8540e"
   }
 }

@@ -427,13 +427,61 @@
       launch();
     }
 
+    let tinySession = null;
+    async function _startTinyAsr(sid) {
+      try {
+        activeTrack = 'tinyasr';
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+        if (!isAlive(sid)) { stream.getTracks().forEach(t => t.stop()); return; }
+        aiStream = stream;
+        aiCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (aiCtx.state === 'suspended') await aiCtx.resume().catch(() => {});
+        const hint = String(hooks.getScriptHint?.() || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+        tinySession = await WebTinyAsr.createLiveSession({
+          vocabText: hint,
+          onPartial: (txt) => {
+            if (!isAlive(sid) || activeTrack !== 'tinyasr') return;
+            hooks.onHeardAlternatives([txt], '本機離線');
+          },
+        });
+        if (!isAlive(sid)) { tinySession.cancel(); tinySession = null; return; }
+        hooks.onStatus?.('本機離線跟讀已啟動（免金鑰零上傳）', 'ok');
+        const src = aiCtx.createMediaStreamSource(stream);
+        aiPcmHandle = await AudioCompressorWeb.attachPcm16Capture(aiCtx, src, (pcm16) => {
+          if (!isAlive(sid) || activeTrack !== 'tinyasr' || !tinySession) return;
+          const f32 = new Float32Array(pcm16.length);
+          for (let i = 0; i < pcm16.length; i++) f32[i] = pcm16[i] / 32768;
+          tinySession.pushPcmFloat32(f32);
+        });
+      } catch {
+        tinySession = null;
+        if (isAlive(sid)) {
+          if (hasAnyKey()) _startAiStream('本機離線啟動失敗，已自動切換 AI 串流');
+          else _startBrowserSr();
+        }
+      }
+    }
+
     function start() {
       if (typeof isVoiceRec !== 'undefined' && isVoiceRec && typeof cancelVoiceRecord === 'function') {
         cancelVoiceRecord();
         if (typeof showToast === 'function') showToast('已停止主頁語音輸入，改由提詞機收音');
       }
+      const sid = ++sessionId;
       const mode = hooks.getEngineMode?.() || 'auto';
       const canAi = Boolean(typeof navigator !== 'undefined' && navigator.mediaDevices?.getUserMedia);
+      const preferTiny = typeof WebTinyAsr !== 'undefined' && canAi && (
+        (typeof state !== 'undefined' && state.sttPreference === 'local:tinyasr') || (mode === 'auto' && !hasAnyKey())
+      );
+      if (preferTiny) {
+        WebTinyAsr.listInstalledPacks().then((arr) => {
+          if (!isAlive(sid)) return;
+          if (arr.length > 0) _startTinyAsr(sid);
+          else if (mode === 'ai_live' || (mode === 'auto' && hasAnyKey())) _startAiStream('');
+          else _startBrowserSr();
+        }).catch(() => _startBrowserSr());
+        return;
+      }
       if (mode === 'ai_live' || (mode === 'auto' && hasAnyKey() && canAi)) {
         _startAiStream('');
       } else {
@@ -443,7 +491,7 @@
 
     return {
       start,
-      stop,
+      stop: () => { if (tinySession) { try { tinySession.cancel(); } catch {} tinySession = null; } stop(); },
       getActiveTrack: () => activeTrack,
     };
   }

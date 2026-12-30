@@ -60,6 +60,8 @@ def main() -> int:
     for rel in (
         "sw.js", "manifest.webmanifest", "assets/favicon.svg", "assets/icon-192.png",
         "assets/icon-512.png", "data/opencc_ts_pure.tsv",
+        "assets/wasm/tinyasr.wasm", "assets/wasm/tinyasr-relaxed.wasm",
+        "web-tinyasr.js", "web-tinyasr-ui.js",
     ):
         if not (SITE_DIR / rel).is_file():
             errors.append(f"缺少必要 PWA／資料檔案：{rel}")
@@ -201,7 +203,7 @@ def main() -> int:
             errors.append("app-core.js LANGUAGES 選單殘留 Emoji，應保持正式書面用語")
 
     # 5. Run Node.js unit & VM boot smoke tests
-    for rel_test in ("tests_web/test_web_core.mjs", "tests_web/test_dom_boot.mjs", "tests_web/test_davinci_guide.mjs"):
+    for rel_test in ("tests_web/test_web_core.mjs", "tests_web/test_dom_boot.mjs", "tests_web/test_davinci_guide.mjs", "tests_web/test_tinyasr.mjs"):
         test_file = SITE_DIR / rel_test
         if not test_file.is_file():
             errors.append(f"缺少 {rel_test}")
