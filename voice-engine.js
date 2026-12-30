@@ -496,7 +496,7 @@ async function toggleVoiceRecord() {
         return;
       }
       if (state.sttPreference === 'local:tinyasr' && liveTranscript) {
-        if (mode === 'dictate' && (polishId === 'verbatim' || polishId === 'light')) {
+        if (mode === 'dictate') {
           const fmt = _formatDictateResult(normalizeCjkSpacing(liveTranscript), mode, polishId, true);
           applyFinalVoiceOutput(fmt, mode, durSec);
           st.className = 'status ok';

@@ -273,9 +273,46 @@
 
   async function _refreshQuickBadge() {
     const btn = document.getElementById('btnOpenTinyAsr');
-    if (!btn || typeof WebTinyAsr === 'undefined') return;
+    const chk = document.getElementById('chkWebOfflineInput');
+    if (typeof WebTinyAsr === 'undefined') return;
     const cnt = (await WebTinyAsr.listInstalledPacks()).length;
-    btn.textContent = cnt > 0 ? `本機離線 75 語 · 已裝 ${cnt} 款` : '本機離線 75 語';
+    if (btn) btn.textContent = cnt > 0 ? `本機離線 75 語 · 已裝 ${cnt} 款` : '本機離線 75 語';
+    if (chk) {
+      const isOff = typeof state !== 'undefined' && state.sttPreference === 'local:tinyasr' && cnt > 0;
+      chk.checked = isOff;
+    }
+  }
+
+  function syncWebOfflineCheckbox() {
+    const chk = document.getElementById('chkWebOfflineInput');
+    if (!chk || typeof state === 'undefined') return;
+    chk.checked = state.sttPreference === 'local:tinyasr';
+  }
+
+  async function _onOfflineToggleChanged(checked) {
+    const chk = document.getElementById('chkWebOfflineInput');
+    const sttSel = document.getElementById('groqSttModelSelect');
+    const stEl = document.getElementById('voiceStatus');
+    if (checked) {
+      const installed = (typeof WebTinyAsr !== 'undefined') ? await WebTinyAsr.listInstalledPacks() : [];
+      if (!installed.length) {
+        if (chk) chk.checked = false;
+        if (typeof showToast === 'function') showToast('請先下載任一本機語言包即可切換為離線輸入', 'warn');
+        openTinyAsrManager();
+        return;
+      }
+      if (typeof state !== 'undefined') state.sttPreference = 'local:tinyasr';
+      if (sttSel) sttSel.value = 'local:tinyasr';
+      if (typeof saveState === 'function') saveState();
+      if (stEl) { stEl.className = 'status ok'; stEl.textContent = '已切換為本機離線輸入，音訊絕不上傳。'; }
+      if (typeof showToast === 'function') showToast('已切換為本機離線輸入', 'success');
+    } else {
+      if (typeof state !== 'undefined') state.sttPreference = 'auto';
+      if (sttSel) sttSel.value = 'auto';
+      if (typeof saveState === 'function') saveState();
+      if (stEl) { stEl.className = 'status'; stEl.textContent = '已切換為線上 AI 輸入。'; }
+      if (typeof showToast === 'function') showToast('已切換為線上 AI 輸入');
+    }
   }
 
   function _injectQuickButton() {
@@ -283,13 +320,27 @@
     _ensureStyles();
     const anchor = document.getElementById('btnToggleChineseScript');
     if (!anchor || !anchor.parentNode) return;
+    const lbl = document.createElement('label');
+    lbl.id = 'lblWebOfflineInput';
+    lbl.className = 'check-lbl';
+    lbl.title = '勾選使用本機離線語音辨識，取消勾選切換為線上 AI 輸入';
+    const chk = document.createElement('input');
+    chk.type = 'checkbox';
+    chk.id = 'chkWebOfflineInput';
+    chk.checked = typeof state !== 'undefined' && state.sttPreference === 'local:tinyasr';
+    chk.onchange = () => _onOfflineToggleChanged(chk.checked);
+    lbl.appendChild(chk);
+    lbl.appendChild(document.createTextNode(' 本機離線輸入'));
+
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.id = 'btnOpenTinyAsr';
     btn.className = 'ta-quick-btn';
     btn.textContent = '本機離線 75 語';
     btn.onclick = openTinyAsrManager;
-    anchor.parentNode.insertBefore(btn, anchor.nextSibling);
+
+    anchor.parentNode.insertBefore(lbl, anchor.nextSibling);
+    anchor.parentNode.insertBefore(btn, lbl.nextSibling);
     _refreshQuickBadge();
   }
 
@@ -298,5 +349,5 @@
     else _injectQuickButton();
   }
 
-  return { openTinyAsrManager, closeTinyAsrManager };
+  return { openTinyAsrManager, closeTinyAsrManager, syncWebOfflineCheckbox };
 });

@@ -81,6 +81,7 @@
         _fillSelectOptions(sttSel, STT_ENGINE_OPTIONS);
       }
       sttSel.value = st.sttPreference || 'auto';
+      if (typeof syncWebOfflineCheckbox === 'function') syncWebOfflineCheckbox();
     }
     const baseWrap = document.getElementById('customBaseUrlWrap'), baseInp = document.getElementById('customBaseUrlInput');
     if (baseWrap && baseInp) {
@@ -112,7 +113,11 @@
       if (bVal !== undefined) st[meta.baseUrlField] = bVal || meta.defaultBaseUrl;
     }
     const sttVal = g('groqSttModelSelect');
-    if (sttVal) { st.sttPreference = sttVal; if (sttVal.startsWith('groq:')) st.groqSttModel = sttVal.slice(5); }
+    if (sttVal) {
+      st.sttPreference = sttVal;
+      if (sttVal.startsWith('groq:')) st.groqSttModel = sttVal.slice(5);
+      if (typeof syncWebOfflineCheckbox === 'function') syncWebOfflineCheckbox();
+    }
     return changed;
   }
 
