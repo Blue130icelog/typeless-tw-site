@@ -209,10 +209,12 @@ test('all three routes produce strictly sequential step numbers 1..N without gap
   assert.ok(!/<section id="automation-vault" class="card detail-only">/.test(html), 'Vault should remain accessible in cheatsheet mode');
 });
 
-test('all sibling pages link to davinci-guide.html cleanly', () => {
-  for (const page of ['index.html', 'downloads.html', 'privacy.html', 'pack-studio.html']) {
+test('all sibling pages link to davinci-guide.html cleanly and pack-studio is removed', () => {
+  assert.equal(fs.existsSync(path.join(SITE_DIR, 'pack-studio.html')), false, 'pack-studio.html should be removed');
+  for (const page of ['index.html', 'downloads.html', 'privacy.html']) {
     const content = fs.readFileSync(path.join(SITE_DIR, page), 'utf8');
     assert.ok(content.includes('./davinci-guide.html'), `${page} should link to ./davinci-guide.html`);
+    assert.ok(!content.includes('pack-studio.html'), `${page} must not link to removed pack-studio.html`);
   }
 });
 

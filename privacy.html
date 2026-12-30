@@ -30,7 +30,6 @@
       <nav class="nav-links" aria-label="主導覽">
         <a href="./index.html">首頁</a>
         <a href="./downloads.html">下載中心</a>
-        <a href="./pack-studio.html">分享包工坊</a>
         <a href="./davinci-guide.html">達文西工作流</a>
         <a class="active" href="./privacy.html">隱私與資安</a>
       </nav>
@@ -160,7 +159,7 @@
         </ul>
 
         <h2>3. 純離線模式與本機零網路運作 <a class="anchor-link" href="#core-principles">#</a></h2>
-        <p>Windows 與 Android 版皆支援一鍵下載 <strong>Whisper.cpp / Sherpa-ONNX（含聯發科 Breeze-ASR-25、FireRedASR2、SenseVoice）</strong> 離線語音與本機 <strong>Breeze 2 (3B) / Qwen3.5 GGUF</strong> 離線潤飾模型（支援電腦獨立顯卡與手機 NPU/GPU 硬體加速）；Web v3.2.0 則內建離線快取之 <strong>96,840 字台灣繁中注音／嘸蝦米字庫</strong>、<strong>78,839 筆離線 ICD-10／健保碼防核刪索引</strong>與純本機演算法產生的離線 QR Code 與 <code>.ttwpack</code> 分享包工坊。在純離線模式下無需任何網路連線即可完成辨識與操作。</p>
+        <p>Windows 與 Android 版皆支援一鍵下載 <strong>Whisper.cpp / Sherpa-ONNX（含聯發科 Breeze-ASR-25、FireRedASR2、SenseVoice）</strong> 離線語音與本機 <strong>Breeze 2 (3B) / Qwen3.5 GGUF</strong> 離線潤飾模型（支援電腦獨立顯卡與手機 NPU/GPU 硬體加速）；Web v3.2.0 則內建離線快取之 <strong>96,840 字台灣繁中注音／嘸蝦米字庫</strong>、<strong>78,839 筆離線 ICD-10／健保碼防核刪索引</strong>與純本機演算法產生的離線 QR Code。在純離線模式下無需任何網路連線即可完成辨識與操作。</p>
       </section>
 
       <!-- Section 4 -->
@@ -234,7 +233,7 @@
               <tr><td><strong>播放中即時人物去背、貼圖主體去背與點字原地補錄</strong></td><td data-label="運算位置">100% 本機裝置即時處理</td><td data-label="傳送範圍">無，照片、影片與補錄聲音皆留在您的裝置</td><td data-label="開發者中繼">無</td></tr>
               <tr><td><strong>按需免費空鏡搜尋與開源字型／公版配樂下載</strong></td><td data-label="運算位置">僅主動搜尋或下載時直連圖庫／開源鏡像（逐跳校驗白名單）</td><td data-label="傳送範圍">僅搜尋關鍵字或靜態素材下載請求（不含任何使用者媒體）</td><td data-label="開發者中繼">無</td></tr>
               <tr><td><strong>Fish Audio BYOK 語音補丁</strong></td><td data-label="運算位置">僅在使用者主動生成並勾選聲音授權時，直連 <code>api.fish.audio</code></td><td data-label="傳送範圍">8–12 秒乾淨參考音與單句目標台詞</td><td data-label="開發者中繼">無</td></tr>
-              <tr><td><strong>雙語影片跟讀與離線查注音／醫療碼／分享包工坊</strong></td><td data-label="運算位置">查注音、7.8 萬筆醫療碼與 <code>.ttwpack</code> 打包 100% 本機離線；免費雙語翻譯直連翻譯端點</td><td data-label="傳送範圍">離線功能為 0；字幕翻譯僅送待翻字幕文字</td><td data-label="開發者中繼">無</td></tr>
+              <tr><td><strong>雙語影片跟讀與離線查注音／醫療碼</strong></td><td data-label="運算位置">查注音與 7.8 萬筆醫療碼 100% 本機離線；免費雙語翻譯直連翻譯端點</td><td data-label="傳送範圍">離線功能為 0；字幕翻譯僅送待翻字幕文字</td><td data-label="開發者中繼">無</td></tr>
               <tr><td><strong>醫療臨床個資脫敏（<code>PiiRedactor</code>）</strong></td><td data-label="運算位置">送交任何雲端 AI 前，100% 於本機先行過濾遮罩</td><td data-label="傳送範圍">姓名、身分證模 10、病歷號、電話與 Email 於本機先脫敏</td><td data-label="開發者中繼">無</td></tr>
               <tr><td><strong>Google Drive 跨裝置同步與剪片專案接力</strong></td><td data-label="運算位置">直連使用者個人隱藏 <code>appDataFolder</code></td><td data-label="傳送範圍">詞庫、片語、提詞稿、接力專案與加密設定（不含其他雲端檔案）</td><td data-label="開發者中繼">無</td></tr>
             </tbody>
@@ -245,7 +244,7 @@
       <!-- Section 7 -->
       <section id="whitelist" class="card policy-text">
         <h2>7. 可自我驗證的外部連線網域白名單 <a class="anchor-link" href="#whitelist">#</a></h2>
-        <p>企業或醫療機構資訊人員可透過防火牆日誌或瀏覽器 DevTools 現場查驗。<strong>Web v3.2.0 網頁版與分享包工坊皆於瀏覽器層以嚴格的 <code>Content-Security-Policy</code> 鎖定連線範圍</strong>（分享包工坊更設為 <code>connect-src 'none'</code> 強制零外連）：</p>
+        <p>企業或醫療機構資訊人員可透過防火牆日誌或瀏覽器 DevTools 現場查驗。<strong>Web v3.2.0 網頁版於瀏覽器層以嚴格的 <code>Content-Security-Policy</code> 鎖定連線範圍</strong>：</p>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
@@ -326,7 +325,7 @@
     <footer class="footer">
       <a href="./index.html">回首頁</a> ｜
       <a href="./downloads.html">官方下載中心</a> ｜
-      <a href="./pack-studio.html">分享包工坊</a> ｜
+      <a href="./davinci-guide.html">達文西工作流</a> ｜
       <a href="./app.html">開啟 Web v3.2.0 網頁版</a>
     </footer>
   </main>

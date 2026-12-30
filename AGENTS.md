@@ -18,7 +18,7 @@
 - **網站網址**：https://blue130icelog.github.io/typeless-tw-site/
 - **姐妹專案**：Windows `../typeless-tw` ｜ Android `../typeless-tw-android`
 - **官網與發佈元資料**：`index.html`、`landing.css`、`landing.js`、`downloads.html`、`downloads.js`、`privacy.html`、`privacy.js`、`version.json`、`data/changelog_archive.json`
-- **跨平台 Web PWA 工作台**：`app.html`、`app.css`、`manifest.webmanifest`、`sw.js`、`app-core.js`、`voice-engine.js`、`web-ai-providers.js`、`web-provider-ui.js`、`web-model-catalog.js`、`web-evergreen-runtime.js`、`web-teleprompter.js`、`web-teleprompter-aligner.js`、`web-teleprompter-voice.js`、`srt-engine.js`、`pack-studio.html`、`cloud-sync.js`、`web-med-catalog.js`、`web-pii-redactor.js`、`spoken-formatter.js`、`web-modal-toast.js`、`shared-spec-data.js`
+- **跨平台 Web PWA 工作台**：`app.html`、`app.css`、`manifest.webmanifest`、`sw.js`、`app-core.js`、`voice-engine.js`、`web-ai-providers.js`、`web-provider-ui.js`、`web-model-catalog.js`、`web-evergreen-runtime.js`、`web-teleprompter.js`、`web-teleprompter-aligner.js`、`web-teleprompter-voice.js`、`srt-engine.js`、`cloud-sync.js`、`web-med-catalog.js`、`web-pii-redactor.js`、`spoken-formatter.js`、`web-modal-toast.js`、`shared-spec-data.js`
 - **五大常青簽章型錄與自動巡檢機器人**：
   - `scripts/evergreen_autopilot.py`（GitHub Actions 每週／每日自動巡檢雲端模型、離線模型鏡像、健保醫療碼、端點健康度、字型／ONNX／圖庫／公版音訊與 TTS 路由並自動重簽）
   - `data/models_catalog.json`、`data/offline_models_catalog.json`、`data/medical_coding_catalog.json`、`data/runtime_endpoints_catalog.json`、`data/media_production_catalog.json`
