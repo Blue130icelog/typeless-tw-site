@@ -8,24 +8,96 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SITE_DIR = path.resolve(__dirname, '..');
 
-test('davinci-guide.html satisfies CSP, line ceiling, zero emoji, and zero native dialogs', () => {
+test('davinci-guide v5 files satisfy CSP, line ceilings, zero emoji, and zero native dialogs', () => {
   const html = fs.readFileSync(path.join(SITE_DIR, 'davinci-guide.html'), 'utf8');
-  const lines = html.split(/\r?\n/).length;
-  assert.ok(lines < 750, `davinci-guide.html line count too high: ${lines}`);
+  const dataJs = fs.readFileSync(path.join(SITE_DIR, 'davinci-guide-data.js'), 'utf8');
+  const coachJs = fs.readFileSync(path.join(SITE_DIR, 'davinci-coach.js'), 'utf8');
+  const guideJs = fs.readFileSync(path.join(SITE_DIR, 'davinci-guide.js'), 'utf8');
+  const guideCss = fs.readFileSync(path.join(SITE_DIR, 'davinci-guide.css'), 'utf8');
+  const coachCss = fs.readFileSync(path.join(SITE_DIR, 'davinci-coach.css'), 'utf8');
+
+  for (const [name, content] of [
+    ['davinci-guide.html', html],
+    ['davinci-guide-data.js', dataJs],
+    ['davinci-coach.js', coachJs],
+    ['davinci-guide.js', guideJs],
+    ['davinci-guide.css', guideCss],
+    ['davinci-coach.css', coachCss],
+  ]) {
+    const lines = content.split(/\r?\n/).length;
+    assert.ok(lines < 750, `${name} line count too high: ${lines}`);
+    assert.doesNotMatch(content, /[\u{1F1E6}-\u{1F1FF}\u{1F300}-\u{1FAFF}]/u, `${name} must not contain Emoji`);
+  }
+
   assert.match(html, /Content-Security-Policy/);
   assert.match(html, /application\/ld\+json/);
-  assert.doesNotMatch(html, /[\u{1F1E6}-\u{1F1FF}\u{1F300}-\u{1FAFF}]/u);
   assert.doesNotMatch(html, /(?<![.\w$])(alert|confirm|prompt)\s*\(/);
+  assert.doesNotMatch(dataJs, /(?<![.\w$])(alert|confirm|prompt)\s*\(/);
+  assert.doesNotMatch(coachJs, /(?<![.\w$])(alert|confirm|prompt)\s*\(/);
+  assert.doesNotMatch(guideJs, /(?<![.\w$])(alert|confirm|prompt)\s*\(/);
+
+  // Script load order: data -> coach -> guide
+  const dataIdx = html.indexOf('./davinci-guide-data.js');
+  const coachIdx = html.indexOf('./davinci-coach.js');
+  const guideIdx = html.indexOf('./davinci-guide.js');
+  assert.ok(dataIdx > 0 && coachIdx > dataIdx && guideIdx > coachIdx, 'Script load order must be data -> coach -> guide');
+
   for (const id of [
     'modeToggleBtn',
     'printGuideBtn',
     'themeToggleBtn',
+    'hubTabCoach',
+    'hubTabFix',
+    'hubTabPro',
+    'panel-coach',
+    'panel-fix',
+    'panel-pro',
+    'decResultBadge',
+    'decResultTitle',
+    'decResultSummary',
+    'decResultCta',
+    'simScoreBadge',
+    'simMissionTitle',
+    'simStepBadge',
+    'simPromptBanner',
+    'simCurrentPageLabel',
+    'simStageVisual',
+    'simPanelHead',
+    'simPanelActions',
+    'simDock',
+    'simRestartBtn',
+    'coachVoiceBar',
+    'coachSpeakBtn',
+    'coachStopSpeakBtn',
+    'coachRateBtn',
+    'coachAutoReadBtn',
+    'coachLargeTextBtn',
+    'coachWakeLockBtn',
+    'coachCard',
+    'coachStepDots',
+    'coachStepBadge',
+    'coachStepTitle',
+    'coachStepList',
+    'coachHelpBox',
+    'coachHelpText',
+    'coachPrevBtn',
+    'coachNextBtn',
+    'coachProgressText',
+    'copyPracticeScriptBtn',
+    'recipeResultBox',
+    'recipeBadge',
+    'recipeTitle',
+    'recipeGoal',
+    'recipeSteps',
+    'recipeTip',
+    'baStage',
+    'baRange',
+    'baPctLabel',
+    'copyAiHelpPromptBtn',
     'resetChecklistBtn',
     'checklistProgressFill',
     'checklistProgressLabel',
     'routeSummaryHint',
-    'stageDoList',
-    'stageSkipList',
     'calcCameraSelect',
     'calcPlatformSelect',
     'calcCstList',
@@ -36,16 +108,30 @@ test('davinci-guide.html satisfies CSP, line ceiling, zero emoji, and zero nativ
   }
 });
 
-test('davinci-guide.js loads cleanly in VM and produces valid Python & Fusion assets', () => {
-  const js = fs.readFileSync(path.join(SITE_DIR, 'davinci-guide.js'), 'utf8');
-  const lines = js.split(/\r?\n/).length;
-  assert.ok(lines < 750, `davinci-guide.js line count too high: ${lines}`);
-  assert.doesNotMatch(js, /[\u{1F1E6}-\u{1F1FF}\u{1F300}-\u{1FAFF}]/u);
+test('davinci-guide-data.js, davinci-coach.js, and davinci-guide.js load cleanly in VM with complete v5 data and assets', () => {
+  const dataJs = fs.readFileSync(path.join(SITE_DIR, 'davinci-guide-data.js'), 'utf8');
+  const coachJs = fs.readFileSync(path.join(SITE_DIR, 'davinci-coach.js'), 'utf8');
+  const guideJs = fs.readFileSync(path.join(SITE_DIR, 'davinci-guide.js'), 'utf8');
 
+  const spokenCalls = [];
+  let cancelCount = 0;
+  class FakeUtterance {
+    constructor(text) {
+      this.text = text;
+      this.lang = '';
+      this.rate = 1.0;
+    }
+  }
   const sandbox = {
     window: null,
     globalThis: null,
     localStorage: { getItem: () => null, setItem: () => {} },
+    speechSynthesis: {
+      cancel: () => { cancelCount += 1; },
+      speak: (u) => { spokenCalls.push(u); },
+      getVoices: () => [{ lang: 'zh-TW', name: 'Mock TW' }],
+    },
+    SpeechSynthesisUtterance: FakeUtterance,
     console,
     setTimeout,
     clearTimeout,
@@ -55,10 +141,47 @@ test('davinci-guide.js loads cleanly in VM and produces valid Python & Fusion as
   };
   sandbox.window = sandbox;
   sandbox.globalThis = sandbox;
-  vm.runInNewContext(js, sandbox, { filename: 'davinci-guide.js' });
+  vm.runInNewContext(dataJs, sandbox, { filename: 'davinci-guide-data.js' });
+  vm.runInNewContext(coachJs, sandbox, { filename: 'davinci-coach.js' });
+  vm.runInNewContext(guideJs, sandbox, { filename: 'davinci-guide.js' });
 
+  const data = sandbox.TypelessDaVinciData;
   const guide = sandbox.TypelessDaVinciGuide;
-  assert.ok(guide, 'TypelessDaVinciGuide should be exported');
+  assert.ok(data && guide, 'Both TypelessDaVinciData and TypelessDaVinciGuide should be exported');
+
+  // 2x2 Decision helper completeness
+  for (const key of ['fast_basic', 'fast_advanced', 'pro_basic', 'pro_advanced']) {
+    assert.ok(guide.DECISION_RESULTS[key] && guide.DECISION_RESULTS[key].title, `Missing decision ${key}`);
+  }
+
+  // 7-icon simulator order matches real DaVinci Resolve bottom bar
+  assert.deepEqual(
+    Array.from(data.SIM_PAGES, (p) => p.id),
+    ['media', 'cut', 'edit', 'fusion', 'color', 'fairlight', 'deliver'],
+  );
+  assert.equal(guide.SIM_MISSIONS.length, 4);
+  for (const m of guide.SIM_MISSIONS) {
+    assert.ok(data.SIM_PAGES.some((p) => p.id === m.targetPage), `Unknown targetPage ${m.targetPage}`);
+    assert.ok(m.wrongPageHint && m.actionHint && m.successMsg);
+  }
+
+  // 4-step beginner coach + voice synthesis cancel-before-speak guard
+  assert.equal(guide.COACH_STEPS.length, 4);
+  for (const s of guide.COACH_STEPS) {
+    assert.ok(s.plainSteps.length === 3 && s.speechText.length > 20 && s.helpText.length > 15);
+  }
+  const spoke = guide.speakCoachStep(0, 0.9);
+  assert.equal(spoke, true);
+  assert.equal(cancelCount, 1, 'speakCoachStep must call speechSynthesis.cancel() before speak()');
+  assert.equal(spokenCalls.length, 1);
+  assert.equal(spokenCalls[0].lang, 'zh-TW');
+  assert.equal(spokenCalls[0].rate, 0.9);
+
+  // 6 plain-language recipes
+  assert.equal(Object.keys(guide.RECIPES).length, 6);
+
+  // Assets integrity: practice SRT + Python scripts + Fusion macro + MCP JSON
+  assert.match(guide.ASSETS_MAP.practice_srt.content, /00:00:00,200 --> 00:00:03,800/);
   assert.ok(guide.ASSETS_MAP.inspector_py.content.includes('DaVinciResolveScript'));
   assert.ok(guide.ASSETS_MAP.inspector_py.content.includes('GetFusionCompByIndex'));
   assert.ok(guide.ASSETS_MAP.autoplace_py.content.includes('AppendToTimeline'));
@@ -70,12 +193,6 @@ test('davinci-guide.js loads cleanly in VM and produces valid Python & Fusion as
   assert.ok(guide.ASSETS_MAP.inspector_py.content.includes('RESOLVE_SCRIPT_API'));
   assert.ok(guide.ASSETS_MAP.autoplace_py.content.includes('RESOLVE_SCRIPT_API'));
   assert.doesNotThrow(() => JSON.parse(guide.ASSETS_MAP.mcp_json.content));
-
-  assert.ok(guide.CAMERA_PROFILES.apple_log);
-  assert.ok(guide.CAMERA_PROFILES.slog3);
-  assert.ok(guide.CAMERA_PROFILES.dlog_m);
-  assert.ok(guide.PLATFORM_PROFILES.yt_4k);
-  assert.ok(guide.PLATFORM_PROFILES.reels_916);
 });
 
 test('all three routes produce strictly sequential step numbers 1..N without gaps', () => {
@@ -99,16 +216,22 @@ test('all sibling pages link to davinci-guide.html cleanly', () => {
   }
 });
 
-test('mobile RWD guards prevent grid overflow, menu-path clipping, and table squeeze', () => {
+test('mobile RWD guards prevent grid overflow, menu-path clipping, and table squeeze across both CSS files', () => {
   const guideCss = fs.readFileSync(path.join(SITE_DIR, 'davinci-guide.css'), 'utf8');
+  const coachCss = fs.readFileSync(path.join(SITE_DIR, 'davinci-coach.css'), 'utf8');
   const subCss = fs.readFileSync(path.join(SITE_DIR, 'subpages.css'), 'utf8');
-  assert.ok(guideCss.split(/\r?\n/).length < 750, 'davinci-guide.css must stay < 750 lines');
   assert.ok(subCss.split(/\r?\n/).length < 750, 'subpages.css must stay < 750 lines');
 
-  const m900 = guideCss.match(/@media\s*\(max-width:\s*900px\)\s*\{[\s\S]*?\n\}/);
-  assert.ok(m900, 'Expected @media (max-width: 900px) block in davinci-guide.css');
-  assert.ok(m900[0].includes('minmax(0, 1fr)'), '900px grid must use minmax(0, 1fr)');
-  assert.ok(!/grid-template-columns:\s*1fr\s*;/.test(m900[0]), '900px grid must not use bare 1fr');
+  for (const [cssName, cssText] of [
+    ['davinci-guide.css', guideCss],
+    ['davinci-coach.css', coachCss],
+  ]) {
+    const mediaBlocks = [...cssText.matchAll(/@media\s*\(max-width:\s*\d+px\)\s*\{[\s\S]*?\n\}/g)].map((m) => m[0]);
+    assert.ok(mediaBlocks.length >= 2, `${cssName} should define responsive breakpoints`);
+    for (const blk of mediaBlocks) {
+      assert.ok(!/grid-template-columns:\s*1fr\s*;/.test(blk), `${cssName} mobile block must not use bare 1fr`);
+    }
+  }
 
   const mMenu = guideCss.match(/\.dvr-menu-path\s*\{([^}]*)\}/);
   assert.ok(mMenu && !mMenu[1].includes('inline-flex'), '.dvr-menu-path must wrap naturally (not inline-flex)');

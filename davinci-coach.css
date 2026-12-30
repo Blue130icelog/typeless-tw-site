@@ -1,0 +1,540 @@
+/* Typeless TW — 新手陪剪教練專屬互動元件樣式（模擬器、語音陪剪卡、滑動對比、看圖急救卡） */
+
+/* 2 題 3 秒決策幫手 */
+.decision-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.decision-q {
+  padding: 14px 15px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--sub-bg);
+  min-width: 0;
+}
+
+.decision-q strong {
+  display: block;
+  font-size: 13.5px;
+  margin-bottom: 8px;
+}
+
+.decision-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.decision-result {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid rgba(79, 70, 229, 0.35);
+  background: var(--accent-soft);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.decision-result h3 { margin: 2px 0 4px; font-size: 15.5px; }
+.decision-result p { margin: 0; font-size: 13px; color: var(--text-soft); max-width: 640px; }
+
+/* 迷你 DaVinci 7 圖示網頁模擬器 */
+.sim-shell {
+  border-radius: var(--radius-lg);
+  border: 1px solid #263147;
+  background: #0d111a;
+  color: #f1f5f9;
+  overflow: hidden;
+}
+
+.sim-topbar {
+  padding: 10px 14px;
+  background: #141a27;
+  border-bottom: 1px solid #222d42;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.sim-mission-title { font-weight: 800; color: #a5b4fc; }
+.sim-step-badge {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.22);
+  color: #c7d2fe;
+  font-weight: 700;
+  font-size: 11.5px;
+}
+
+.sim-prompt-banner {
+  padding: 12px 14px;
+  background: rgba(79, 70, 229, 0.14);
+  border-bottom: 1px solid #222d42;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #e2e8f0;
+}
+
+.sim-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px;
+  min-height: 168px;
+}
+
+.sim-stage-mock {
+  border-radius: 10px;
+  background: linear-gradient(135deg, #182235, #0f172a);
+  border: 1px solid #28354e;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sim-stage-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.sim-stage-feedback {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #f8fafc;
+}
+
+.sim-stage-feedback.is-ok { color: #34d399; font-weight: 700; }
+.sim-stage-feedback.is-warn { color: #fbbf24; }
+
+.sim-panel-mock {
+  border-radius: 10px;
+  background: #131926;
+  border: 1px solid #243047;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sim-panel-head { font-size: 11.5px; font-weight: 700; color: #94a3b8; }
+
+.sim-action-btn {
+  width: 100%;
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #1b2436;
+  color: #f1f5f9;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.sim-action-btn:hover { border-color: #818cf8; }
+.sim-action-btn.is-target {
+  border-color: #6366f1;
+  background: rgba(79, 70, 229, 0.28);
+  box-shadow: 0 0 0 2px rgba(129, 140, 248, 0.45);
+}
+
+.sim-dock {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  padding: 8px 10px;
+  background: #090d14;
+  border-top: 1px solid #222d42;
+}
+
+.sim-dock-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 7px 2px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.sim-dock-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+.sim-dock-btn.active { background: #1e293b; color: #ffffff; border-color: #334155; }
+.sim-dock-btn.is-target {
+  color: #ffffff;
+  background: rgba(79, 70, 229, 0.34);
+  border-color: #818cf8;
+  box-shadow: 0 0 0 2px rgba(129, 140, 248, 0.4);
+}
+
+/* 4 步新手精靈與語音陪剪大卡片 */
+.practice-strip {
+  padding: 13px 15px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-strong);
+  background: var(--sub-bg);
+  margin-bottom: 14px;
+}
+
+.practice-strip h3 { margin: 0 0 6px; font-size: 14px; }
+.practice-lines { margin: 0 0 10px; padding-left: 18px; font-size: 13px; color: var(--text-soft); }
+
+.coach-voice-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--sub-bg);
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+.coach-card {
+  padding: 18px 18px;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+}
+
+.coach-card.is-large-text .coach-title { font-size: 21px; }
+.coach-card.is-large-text .coach-list li { font-size: 15.5px; line-height: 1.7; }
+
+.coach-step-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.coach-dot {
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--sub-bg);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.coach-dot.active { background: var(--cta-bg); color: #ffffff; border-color: var(--cta-bg); }
+.coach-dot.done { background: var(--ok-soft); color: var(--ok); border-color: rgba(5, 150, 105, 0.35); }
+
+.coach-title { margin: 6px 0 10px; font-size: 18px; line-height: 1.35; }
+.coach-list { margin: 0 0 14px; padding-left: 20px; font-size: 14px; color: var(--text-soft); line-height: 1.65; }
+.coach-list li { margin-bottom: 6px; }
+
+.coach-help-box {
+  margin: 12px 0;
+  padding: 10px 13px;
+  border-radius: var(--radius-md);
+  background: var(--sub-bg);
+  border: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.coach-help-box summary { font-weight: 700; cursor: pointer; color: var(--accent); }
+.coach-help-box p { margin: 8px 0 0; color: var(--text-soft); }
+
+.coach-nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.coach-next-btn {
+  padding: 10px 20px;
+  font-size: 14px;
+}
+
+/* 新手 3 枚徽章 */
+.badge-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.ach-badge {
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--sub-bg);
+  font-size: 12.5px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.ach-badge.unlocked {
+  background: var(--ok-soft);
+  border-color: rgba(5, 150, 105, 0.38);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.ach-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  flex: 0 0 auto;
+}
+
+/* 頁籤 2：6 顆點菜、Before/After 滑桿、看圖急救、名詞翻譯 */
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.recipe-btn {
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--sub-bg);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.recipe-btn:hover,
+.recipe-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+.recipe-result {
+  margin-top: 12px;
+  padding: 15px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+}
+
+.recipe-result h3 { margin: 4px 0 6px; font-size: 15.5px; }
+.recipe-result ol { margin: 8px 0; padding-left: 20px; font-size: 13.5px; line-height: 1.65; color: var(--text-soft); }
+.recipe-tip { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
+
+/* Before / After 滑動對比舞台 */
+.ba-stage {
+  --split-pct: 56%;
+  position: relative;
+  height: 210px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  user-select: none;
+}
+
+.ba-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 14px;
+}
+
+.ba-before {
+  background: linear-gradient(135deg, #64748b, #94a3b8);
+  color: #1e293b;
+}
+
+.ba-after {
+  background: radial-gradient(circle at 50% 42%, #312e81 0%, #0f172a 72%);
+  color: #ffffff;
+  clip-path: inset(0 calc(100% - var(--split-pct)) 0 0);
+}
+
+.ba-big-title {
+  position: absolute;
+  top: 24%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(22px, 5vw, 38px);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: rgba(165, 180, 252, 0.92);
+  white-space: nowrap;
+}
+
+.ba-person {
+  position: relative;
+  width: 112px;
+  height: 142px;
+  z-index: 2;
+}
+
+.ba-tag {
+  position: absolute;
+  top: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: rgba(15, 23, 42, 0.72);
+  color: #ffffff;
+}
+
+.ba-tag-left { left: 12px; }
+.ba-tag-right { right: 12px; }
+
+.ba-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split-pct);
+  width: 2px;
+  background: #ffffff;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.ba-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1e293b;
+  border: 2px solid #4f46e5;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.ba-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 5;
+  margin: 0;
+}
+
+.ba-caption { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); text-align: center; }
+
+/* 看圖對號入座急救卡與大白話名詞 */
+.rescue-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.rescue-card {
+  padding: 14px 15px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--sub-bg);
+}
+
+.rescue-visual {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 10px;
+  letter-spacing: 0.04em;
+}
+
+.rescue-visual.red { background: #dc2626; color: #ffffff; }
+.rescue-visual.tofu { background: #1e293b; color: #f8fafc; border: 1px dashed #94a3b8; }
+.rescue-visual.lag { background: #111827; color: #fca5a5; border-top: 4px solid #ef4444; }
+.rescue-visual.mute { background: #1f2937; color: #fecaca; border: 1px solid #ef4444; }
+
+.rescue-card h3 { margin: 0 0 6px; font-size: 14.5px; }
+.rescue-card p { margin: 0 0 6px; font-size: 13px; color: var(--text-soft); line-height: 1.5; }
+
+.ai-help-bar {
+  margin-top: 14px;
+  padding: 13px 15px;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  border: 1px solid rgba(79, 70, 229, 0.28);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.glossary-card {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--sub-bg);
+}
+
+.glossary-card strong { display: block; font-size: 13.5px; color: var(--accent); margin-bottom: 4px; }
+.glossary-card p { margin: 0; font-size: 12.5px; color: var(--text-soft); line-height: 1.5; }
+
+@media (max-width: 900px) {
+  .decision-grid,
+  .sim-workspace,
+  .badge-row,
+  .rescue-grid,
+  .glossary-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .recipe-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .recipe-grid { grid-template-columns: minmax(0, 1fr); }
+  .sim-dock { gap: 2px; padding: 6px 4px; }
+  .sim-dock-btn { font-size: 10px; padding: 6px 1px; }
+  .sim-dock-btn svg { width: 16px; height: 16px; }
+  .coach-card { padding: 14px 14px; }
+}
