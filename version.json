@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T00:09:26+08:00",
+  "updated_at": "2026-12-31T00:20:18+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,18 +11,18 @@
     "installer_sha256": "3bd4cc1595f032eedc37d2113543a48470e0bc1bd0cc001a455ed9fd1e919409"
   },
   "android": {
-    "version": "1.79.2",
-    "notes": "• 語音鍵盤展開「離線語音辨識模型」時現在會完整列出已安裝的 75 語語言包與自動多語偵測，點一下即可快速切換並顯示簡潔名稱\n• 網頁版主頁語音列新增「本機離線輸入」打勾開關，勾選即改用純本機離線辨識、取消勾選即切回線上 AI 輸入",
+    "version": "1.79.3",
+    "notes": "• 語音鍵盤展開離線語音與離線潤飾清單時，直接與設定頁清單完全同步，已下載可直接切換、未下載點一下即可前往安裝\n• 網頁版重新整理主畫面語音選項格線，將本機離線輸入勾選、多語模型與繁簡切換整合為同一列，手機小螢幕也不再折行雜亂",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.79.2/TypelessTW_Android_v1.79.2.apk",
-    "apk_size": 42056724,
-    "apk_sha256": "0c64f5ad93118f027a914fc66cf578784ab7b4c7d3c500499dddbaffd8dca2df"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.79.3/TypelessTW_Android_v1.79.3.apk",
+    "apk_size": 42056592,
+    "apk_sha256": "410236c68bfa865e5ff4e2e6c0fe100f1dc1d2420f9465ef28064a6d33d74aa3"
   },
-  "signature_ed25519": "fe0fedcdd410c71b56838e20935d2a5b01b59346ab07984b53bf8b48693dd5e8917db9edadafd40970d155f55055e1aca02ca0f68e0d36685905f4a10cafde06",
+  "signature_ed25519": "a5ef10536ab9822ffba7f4c049dd5d849a4e598f2af6490b7f20682ef97e34d4a6f56316806f72ff0444378bacdcb1148b413de8ee5aa3e2e4d788b61c65ce0f",
   "security_envelope": {
-    "manifest_seq": 2026123101,
+    "manifest_seq": 2026123102,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "e67ad5889436ebbe8fda71c177276c55fe7ea5b8be20cd1f9a3bc7be97d892cd1a4b4569c89fc6b9c24015f880dc153be18f19a661c1024f9af0130bd064710a"
+    "signature_ed25519": "3f92afcf91f4ca21b1792f0c6c5a99bfa4f9b6ee6f9fbdf14bf69ce0d6a2922b906f27f5cda2469ba0d8b3a8b0b8fbd63291ef838007458ab586cc45b3f50303"
   }
 }

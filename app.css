@@ -316,6 +316,36 @@ textarea { min-height: 155px; resize: vertical; line-height: 1.65; }
 .hint { font-size: 12.5px; color: var(--muted); margin: 4px 0 0; }
 .kbd { background: var(--chip-bg); border: 1px solid var(--border-strong); border-radius: 5px; padding: 1px 6px; font-family: ui-monospace, monospace; font-size: 11.5px; }
 .check-lbl { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; user-select: none; }
+.voice-opts-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px;
+  align-items: center; margin-bottom: 10px;
+}
+.voice-opts-grid .check-lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 420px) {
+  .voice-opts-grid { gap: 8px 8px; }
+  .voice-opts-grid .check-lbl { font-size: 12.5px; gap: 5px; }
+}
+@media (min-width: 760px) {
+  .voice-opts-grid { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 10px; }
+}
+.voice-utility-bar {
+  display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 10px; margin-bottom: 10px; border-radius: 11px;
+  background: var(--sub-bg); border: 1px solid var(--border);
+}
+.voice-offline-chk { white-space: nowrap; flex-shrink: 0; font-weight: 600; font-size: 12.5px; }
+.voice-utility-actions { display: inline-flex; flex-wrap: nowrap; align-items: center; gap: 6px; flex-shrink: 0; }
+.voice-utility-actions .btn { white-space: nowrap; padding: 5px 9px; font-size: 12px; }
+.ta-quick-btn {
+  border: 1px solid rgba(99, 102, 241, .45); background: rgba(88, 80, 236, .12); color: var(--primary); font-weight: 700;
+}
+.ta-quick-btn:hover { background: rgba(88, 80, 236, .2); }
+@media (max-width: 375px) {
+  .voice-utility-bar { padding: 6px 8px; gap: 6px; }
+  .voice-offline-chk { font-size: 12px; gap: 4px; }
+  .voice-utility-actions { gap: 4px; }
+  .voice-utility-actions .btn { padding: 4px 7px; font-size: 11.5px; }
+}
 .health-dot { width: 8px; height: 8px; border-radius: 50%; } .health-ok { background: var(--ok); } .health-warn { background: var(--warn); } .health-err { background: var(--danger); }
 
 /* Evergreen Semantic Model Tier Capsule Bar & Filter Controls */

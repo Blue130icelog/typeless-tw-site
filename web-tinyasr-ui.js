@@ -50,7 +50,6 @@
       #${MODAL_ID} .ta-btn-pri { background:#5850EC; color:#FFFFFF; }
       #${MODAL_ID} .ta-btn-sec { background:transparent; border-color:#475569; color:inherit; }
       #${MODAL_ID} .ta-btn-del { background:transparent; border-color:#f43f5e66; color:#fb7185; }
-      .ta-quick-btn { display:inline-flex; align-items:center; gap:6px; padding:6px 11px; border-radius:999px; font-size:12.5px; font-weight:600; cursor:pointer; border:1px solid rgba(99,102,241,0.45); background:rgba(88,80,236,0.12); color:inherit; }
     `;
     document.head.appendChild(st);
   }
@@ -276,7 +275,10 @@
     const chk = document.getElementById('chkWebOfflineInput');
     if (typeof WebTinyAsr === 'undefined') return;
     const cnt = (await WebTinyAsr.listInstalledPacks()).length;
-    if (btn) btn.textContent = cnt > 0 ? `本機離線 75 語 · 已裝 ${cnt} 款` : '本機離線 75 語';
+    if (btn) {
+      btn.textContent = cnt > 0 ? `75 語 · ${cnt}` : '75 語模型';
+      btn.title = cnt > 0 ? `本機離線 75 語模型中心（已安裝 ${cnt} 款語言包）` : '開啟本機離線 75 語模型中心';
+    }
     if (chk) {
       const isOff = typeof state !== 'undefined' && state.sttPreference === 'local:tinyasr' && cnt > 0;
       chk.checked = isOff;
@@ -316,13 +318,22 @@
   }
 
   function _injectQuickButton() {
-    if (typeof document === 'undefined' || document.getElementById('btnOpenTinyAsr')) return;
+    if (typeof document === 'undefined') return;
     _ensureStyles();
+    const existingChk = document.getElementById('chkWebOfflineInput');
+    const existingBtn = document.getElementById('btnOpenTinyAsr');
+    if (existingChk && existingBtn) {
+      existingChk.checked = typeof state !== 'undefined' && state.sttPreference === 'local:tinyasr';
+      existingChk.onchange = () => _onOfflineToggleChanged(existingChk.checked);
+      existingBtn.onclick = openTinyAsrManager;
+      _refreshQuickBadge();
+      return;
+    }
     const anchor = document.getElementById('btnToggleChineseScript');
     if (!anchor || !anchor.parentNode) return;
     const lbl = document.createElement('label');
     lbl.id = 'lblWebOfflineInput';
-    lbl.className = 'check-lbl';
+    lbl.className = 'check-lbl voice-offline-chk';
     lbl.title = '勾選使用本機離線語音辨識，取消勾選切換為線上 AI 輸入';
     const chk = document.createElement('input');
     chk.type = 'checkbox';
@@ -335,8 +346,8 @@
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.id = 'btnOpenTinyAsr';
-    btn.className = 'ta-quick-btn';
-    btn.textContent = '本機離線 75 語';
+    btn.className = 'btn btn-sm ta-quick-btn';
+    btn.textContent = '75 語模型';
     btn.onclick = openTinyAsrManager;
 
     anchor.parentNode.insertBefore(lbl, anchor.nextSibling);
