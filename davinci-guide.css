@@ -1,5 +1,31 @@
 /* Typeless TW — DaVinci Resolve 旗艦影音實戰工坊專屬樣式（延伸自 subpages.css，深淺雙主題完全相容） */
 
+html, body {
+  overflow-x: clip;
+}
+
+.card,
+.route-card,
+.stage-node,
+.do-box,
+.skip-box,
+.calc-panel,
+.asset-card,
+.check-item,
+.check-body,
+.prompt-card,
+.faq-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.asset-card p,
+.asset-card code,
+.check-desc,
+.faq-card p {
+  overflow-wrap: anywhere;
+}
+
 .guide-controls-bar {
   display: flex;
   flex-wrap: wrap;
@@ -298,8 +324,11 @@
 }
 
 .dvr-menu-path {
-  display: inline-flex;
-  align-items: center;
+  display: inline;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 12px;
   padding: 1px 7px;
@@ -410,7 +439,15 @@
   margin-top: auto;
 }
 
+.asset-actions .pill-btn,
+.asset-actions .copy-btn,
+.prompt-card .copy-btn {
+  white-space: nowrap;
+}
+
 .code-preview {
+  width: 100%;
+  max-width: 100%;
   margin: 10px 0 0;
   padding: 12px 14px;
   border-radius: var(--radius-md);
@@ -515,7 +552,55 @@ body[data-guide-mode="cheatsheet"] .check-desc {
   .calc-controls,
   .calc-results,
   .vault-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .prompt-card {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .prompt-card .copy-btn {
+    align-self: flex-end;
+  }
+  .kv-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .kv-list dd {
+    margin-bottom: 8px;
+  }
+  .track-table thead {
+    display: none;
+  }
+  .track-table,
+  .track-table tbody,
+  .track-table tr,
+  .track-table td {
+    display: block;
+    width: 100%;
+  }
+  .track-table tr {
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--sub-bg);
+  }
+  .track-table td {
+    padding: 3px 0;
+    border-bottom: none;
+  }
+  .track-table td:first-child {
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .track-table td[data-label]::before {
+    content: attr(data-label) "：";
+    color: var(--muted);
+    font-weight: 700;
   }
 }
 

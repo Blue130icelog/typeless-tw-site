@@ -18,8 +18,8 @@
   <link rel="apple-touch-icon" href="./assets/icon-192.png">
   <meta id="metaThemeColor" name="theme-color" content="#ffffff">
   <script>(function(){try{var s=localStorage.getItem('ttw_web_theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content',d?'#111827':'#ffffff');}catch(_){}})();</script>
-  <link rel="stylesheet" href="./subpages.css?v=522">
-  <link rel="stylesheet" href="./davinci-guide.css?v=522">
+  <link rel="stylesheet" href="./subpages.css?v=524">
+  <link rel="stylesheet" href="./davinci-guide.css?v=524">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Typeless TW 與 DaVinci Resolve Studio 雙軟體影音工作流","description":"從懸浮提詞開拍、七大工作區粗剪與三層字幕校稿，到無損分層匯出並直推 DaVinci Resolve Studio 完成調色、聲音 AI 與 MotionVFX 包裝。","step":[{"@type":"HowToStep","name":"開啟 DaVinci Studio 外部腳本權限"},{"@type":"HowToStep","name":"於 Typeless TW 完成提詞、粗剪與字幕校稿"},{"@type":"HowToStep","name":"匯出 DaVinci 專業分層包並直推時間軸"},{"@type":"HowToStep","name":"套用 PowerGrade 調色、Track FX 聲音 AI 與 MotionVFX"},{"@type":"HowToStep","name":"依發布平台參數算圖輸出"}]}</script>
 </head>
 <body data-guide-mode="full">
@@ -138,10 +138,10 @@
           <tr><th>DaVinci 軌道</th><th>自動帶入內容</th><th>檔案與優勢</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>V1 主軌</strong></td><td>原始 4K／1080p 影片、切點、跳切微縮放、局部放大／直式追焦、章節 Marker</td><td>零轉檔原路徑連結，每一刀皆可左右拉長反悔。</td></tr>
-          <tr><td><strong>V2 – V5 疊層軌</strong></td><td>雙機位、B-Roll 空鏡、人物後方字卡、前景透明去背、前置字卡、透明貼圖</td><td>字卡與去背預設 10-bit 透明無損，三明治可分層單獨調光。</td></tr>
-          <tr><td><strong>A1 – A4 音軌</strong></td><td>A1 原音（單句補錄處自動平滑淡出）、A2 補錄與旁白、A3 音效、A4 配樂</td><td>非破壞式音量關鍵幀，進 Fairlight 獨立調整不傷原音。</td></tr>
-          <tr><td><strong>字幕軌（SRT）</strong></td><td>校對完成之台灣繁中字幕與選配雙語副語字幕</td><td>已隨剪後時間軸重映射，拖入套個人字幕預設即可。</td></tr>
+          <tr><td data-label="DaVinci 軌道"><strong>V1 主軌</strong></td><td data-label="自動帶入內容">原始 4K／1080p 影片、切點、跳切微縮放、局部放大／直式追焦、章節 Marker</td><td data-label="檔案與優勢">零轉檔原路徑連結，每一刀皆可左右拉長反悔。</td></tr>
+          <tr><td data-label="DaVinci 軌道"><strong>V2 – V5 疊層軌</strong></td><td data-label="自動帶入內容">雙機位、B-Roll 空鏡、人物後方字卡、前景透明去背、前置字卡、透明貼圖</td><td data-label="檔案與優勢">字卡與去背預設 10-bit 透明無損，三明治可分層單獨調光。</td></tr>
+          <tr><td data-label="DaVinci 軌道"><strong>A1 – A4 音軌</strong></td><td data-label="自動帶入內容">A1 原音（單句補錄處自動平滑淡出）、A2 補錄與旁白、A3 音效、A4 配樂</td><td data-label="檔案與優勢">非破壞式音量關鍵幀，進 Fairlight 獨立調整不傷原音。</td></tr>
+          <tr><td data-label="DaVinci 軌道"><strong>字幕軌（SRT）</strong></td><td data-label="自動帶入內容">校對完成之台灣繁中字幕與選配雙語副語字幕</td><td data-label="檔案與優勢">已隨剪後時間軸重映射，拖入套個人字幕預設即可。</td></tr>
         </tbody>
       </table>
     </section>
@@ -389,6 +389,6 @@
     </footer>
   </main>
 
-  <script src="./davinci-guide.js?v=522" defer></script>
+  <script src="./davinci-guide.js?v=524" defer></script>
 </body>
 </html>

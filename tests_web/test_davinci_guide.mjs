@@ -98,3 +98,27 @@ test('all sibling pages link to davinci-guide.html cleanly', () => {
     assert.ok(content.includes('./davinci-guide.html'), `${page} should link to ./davinci-guide.html`);
   }
 });
+
+test('mobile RWD guards prevent grid overflow, menu-path clipping, and table squeeze', () => {
+  const guideCss = fs.readFileSync(path.join(SITE_DIR, 'davinci-guide.css'), 'utf8');
+  const subCss = fs.readFileSync(path.join(SITE_DIR, 'subpages.css'), 'utf8');
+  assert.ok(guideCss.split(/\r?\n/).length < 750, 'davinci-guide.css must stay < 750 lines');
+  assert.ok(subCss.split(/\r?\n/).length < 750, 'subpages.css must stay < 750 lines');
+
+  const m900 = guideCss.match(/@media\s*\(max-width:\s*900px\)\s*\{[\s\S]*?\n\}/);
+  assert.ok(m900, 'Expected @media (max-width: 900px) block in davinci-guide.css');
+  assert.ok(m900[0].includes('minmax(0, 1fr)'), '900px grid must use minmax(0, 1fr)');
+  assert.ok(!/grid-template-columns:\s*1fr\s*;/.test(m900[0]), '900px grid must not use bare 1fr');
+
+  const mMenu = guideCss.match(/\.dvr-menu-path\s*\{([^}]*)\}/);
+  assert.ok(mMenu && !mMenu[1].includes('inline-flex'), '.dvr-menu-path must wrap naturally (not inline-flex)');
+
+  const html = fs.readFileSync(path.join(SITE_DIR, 'davinci-guide.html'), 'utf8');
+  const tbody = html.match(/<table class="track-table"[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/);
+  assert.ok(tbody, 'Expected .track-table tbody');
+  const tds = [...tbody[1].matchAll(/<td\b[^>]*>/g)].map((m) => m[0]);
+  assert.ok(tds.length >= 12);
+  for (const td of tds) {
+    assert.ok(td.includes('data-label='), `Missing data-label on ${td}`);
+  }
+});
