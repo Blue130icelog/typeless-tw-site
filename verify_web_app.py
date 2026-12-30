@@ -201,7 +201,7 @@ def main() -> int:
             errors.append("app-core.js LANGUAGES 選單殘留 Emoji，應保持正式書面用語")
 
     # 5. Run Node.js unit & VM boot smoke tests
-    for rel_test in ("tests_web/test_web_core.mjs", "tests_web/test_dom_boot.mjs"):
+    for rel_test in ("tests_web/test_web_core.mjs", "tests_web/test_dom_boot.mjs", "tests_web/test_davinci_guide.mjs"):
         test_file = SITE_DIR / rel_test
         if not test_file.is_file():
             errors.append(f"缺少 {rel_test}")

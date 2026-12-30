@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://github.com https://objects.githubusercontent.com https://raw.githubusercontent.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Typeless TW × DaVinci Resolve 旗艦影音實戰工坊</title>
+  <meta name="description" content="專為台灣口播創作者打造的 Typeless TW 與 DaVinci Resolve Studio 雙軟體協作手冊：分層透明字卡 ProRes 4444、人物後方去背三明治、聲音 AI 甜蜜點、器材 Log 色彩與輸出參數產生器，以及 MotionVFX 自動化腳本與原生 Fusion 標題模板下載。">
+  <link rel="canonical" href="https://blue130icelog.github.io/typeless-tw-site/davinci-guide.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="Typeless TW × DaVinci Resolve 旗艦影音實戰工坊">
+  <meta property="og:description" content="用 Typeless TW 完成前八成提詞、粗剪與字幕，再無損分層直推 DaVinci Resolve Studio 精修調色與音效，附可打勾清單與一鍵下載自動化腳本。">
+  <meta property="og:url" content="https://blue130icelog.github.io/typeless-tw-site/davinci-guide.html">
+  <meta property="og:image" content="https://blue130icelog.github.io/typeless-tw-site/assets/og_cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <meta id="metaThemeColor" name="theme-color" content="#ffffff">
+  <script>(function(){try{var s=localStorage.getItem('ttw_web_theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content',d?'#111827':'#ffffff');}catch(_){}})();</script>
+  <link rel="stylesheet" href="./subpages.css?v=522">
+  <link rel="stylesheet" href="./davinci-guide.css?v=522">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Typeless TW 與 DaVinci Resolve Studio 雙軟體影音工作流","description":"從懸浮提詞開拍、七大工作區粗剪與三層字幕校稿，到無損分層匯出並直推 DaVinci Resolve Studio 完成調色、聲音 AI 與 MotionVFX 包裝。","step":[{"@type":"HowToStep","name":"開啟 DaVinci Studio 外部腳本權限"},{"@type":"HowToStep","name":"於 Typeless TW 完成提詞、粗剪與字幕校稿"},{"@type":"HowToStep","name":"匯出 DaVinci 專業分層包並直推時間軸"},{"@type":"HowToStep","name":"套用 PowerGrade 調色、Track FX 聲音 AI 與 MotionVFX"},{"@type":"HowToStep","name":"依發布平台參數算圖輸出"}]}</script>
+</head>
+<body data-guide-mode="full">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/favicon.svg" alt="Typeless TW 圖示" width="28" height="28">
+        <span>Typeless TW</span>
+      </a>
+      <nav class="nav-links" aria-label="主導覽">
+        <a href="./index.html">首頁</a>
+        <a href="./downloads.html">下載中心</a>
+        <a href="./pack-studio.html">分享包工坊</a>
+        <a class="active" href="./davinci-guide.html">達文西工作流</a>
+        <a href="./privacy.html">隱私與資安</a>
+      </nav>
+      <div class="top-actions">
+        <button id="modeToggleBtn" type="button" class="pill-btn">極簡速查模式</button>
+        <button id="printGuideBtn" type="button" class="pill-btn hide-sm">列印／存 PDF</button>
+        <button id="themeToggleBtn" type="button" class="pill-btn">深色模式</button>
+        <a class="pill-btn pill-btn-primary hide-sm" href="./app.html">開啟網頁版</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 1. Hero & Route Selector -->
+    <section class="page-hero">
+      <div class="page-hero-inner">
+        <div class="status-row">
+          <span class="status-pill ok"><span class="pulse-dot" aria-hidden="true"></span>雙軟體無損分層工作流</span>
+          <span class="status-pill">適用 Windows / Android + DaVinci Resolve Studio</span>
+          <span class="status-pill">本機零上傳・斷網可用</span>
+        </div>
+        <h1>Typeless TW × DaVinci Resolve 旗艦影音實戰工坊</h1>
+        <p class="page-sub detail-only">
+          把提詞開拍、台灣繁中粗剪與字幕校稿留在最省時的 Typeless TW，再將透明動態字卡、人物後方去背三明治、空鏡與補錄音軌分層直推 DaVinci Resolve Studio 精修調色與音效。拍完片打開本頁，選好片型就能照著打勾完成。
+        </p>
+
+        <div class="guide-controls-bar no-print" role="region" aria-label="檢視模式與介面語系設定">
+          <div class="ctrl-group">
+            <span class="ctrl-label">檢視模式（按 C 切換）</span>
+            <button type="button" class="filter-chip active" data-mode-btn="full" aria-pressed="true">完整教學</button>
+            <button type="button" class="filter-chip" data-mode-btn="cheatsheet" aria-pressed="false">一頁極簡速查</button>
+          </div>
+          <div class="ctrl-group">
+            <span class="ctrl-label">DaVinci 選單語系</span>
+            <button type="button" class="filter-chip active" data-ui-lang-btn="dual" aria-pressed="true">中英對照</button>
+            <button type="button" class="filter-chip" data-ui-lang-btn="zh" aria-pressed="false">繁中介面</button>
+            <button type="button" class="filter-chip" data-ui-lang-btn="en" aria-pressed="false">英文介面</button>
+          </div>
+        </div>
+
+        <div class="route-grid" role="group" aria-label="選擇本次出片路線">
+          <button type="button" class="route-card" data-route-btn="express" aria-pressed="false">
+            <div class="route-meta"><span>路線一</span><span class="route-time">約 5 分鐘</span></div>
+            <strong>日常快出片</strong>
+            <p>短影音與每週口播：在 Typeless TW 完成七大工作區包裝與一鍵視覺總監後直接輸出。</p>
+          </button>
+          <button type="button" class="route-card active" data-route-btn="flagship" aria-pressed="true">
+            <div class="route-meta"><span>路線二（推薦預設）</span><span class="route-time">約 15 分鐘</span></div>
+            <strong>達文西分層精修</strong>
+            <p>旗艦長片：Typeless TW 分層直推 DaVinci Studio，套用調色預設與聲音 AI。</p>
+          </button>
+          <button type="button" class="route-card" data-route-btn="autopilot" aria-pressed="false">
+            <div class="route-meta"><span>路線三（進階）</span><span class="route-time">約 20 分鐘</span></div>
+            <strong>AI 自動化 ＋ MotionVFX</strong>
+            <p>結合 MCP 自然語言控制與 Power Bin 模板庫，批次排入字卡並自動填寫繁中標題。</p>
+          </button>
+        </div>
+        <p id="routeSummaryHint" class="meta-line" style="margin-top:12px;">達文西分層精修路線（預估約 15 分鐘）：適合旗艦長片與品牌片。</p>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Division of Labor Map -->
+    <section id="division-map" class="card detail-only">
+      <div class="card-head">
+        <h2>雙軟體與跨裝置分工地圖</h2>
+        <span class="badge">點選階段檢視原則</span>
+      </div>
+      <div class="stage-map-grid" role="group" aria-label="選擇製作階段">
+        <button type="button" class="stage-node active" data-stage-btn="capture" aria-pressed="true">
+          <div class="step-idx">STAGE 01</div>
+          <strong>提詞寫稿與開拍</strong>
+          <span>Windows / Android 相機</span>
+        </button>
+        <button type="button" class="stage-node" data-stage-btn="roughcut" aria-pressed="false">
+          <div class="step-idx">STAGE 02</div>
+          <strong>七大工作區粗剪校稿</strong>
+          <span>省下 80% 體力活</span>
+        </button>
+        <button type="button" class="stage-node" data-stage-btn="handoff" aria-pressed="false">
+          <div class="step-idx">STAGE 03</div>
+          <strong>專業分層無損交接</strong>
+          <span>ProRes 4444 多軌直推</span>
+        </button>
+        <button type="button" class="stage-node" data-stage-btn="resolve" aria-pressed="false">
+          <div class="step-idx">STAGE 04</div>
+          <strong>達文西精修與自動化</strong>
+          <span>調色・聲音 AI・MotionVFX</span>
+        </button>
+      </div>
+      <div class="stage-detail-box">
+        <div class="do-box">
+          <h3>這個階段該做的事</h3>
+          <ul id="stageDoList"></ul>
+        </div>
+        <div class="skip-box">
+          <h3>避免重複做工（先別做）</h3>
+          <ul id="stageSkipList"></ul>
+        </div>
+      </div>
+
+      <table class="track-table" aria-label="DaVinci 專業分層包軌道對照表">
+        <thead>
+          <tr><th>DaVinci 軌道</th><th>自動帶入內容</th><th>檔案與優勢</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>V1 主軌</strong></td><td>原始 4K／1080p 影片、切點、跳切微縮放、局部放大／直式追焦、章節 Marker</td><td>零轉檔原路徑連結，每一刀皆可左右拉長反悔。</td></tr>
+          <tr><td><strong>V2 – V5 疊層軌</strong></td><td>雙機位、B-Roll 空鏡、人物後方字卡、前景透明去背、前置字卡、透明貼圖</td><td>字卡與去背預設 10-bit 透明無損，三明治可分層單獨調光。</td></tr>
+          <tr><td><strong>A1 – A4 音軌</strong></td><td>A1 原音（單句補錄處自動平滑淡出）、A2 補錄與旁白、A3 音效、A4 配樂</td><td>非破壞式音量關鍵幀，進 Fairlight 獨立調整不傷原音。</td></tr>
+          <tr><td><strong>字幕軌（SRT）</strong></td><td>校對完成之台灣繁中字幕與選配雙語副語字幕</td><td>已隨剪後時間軸重映射，拖入套個人字幕預設即可。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 3. One-time Setup -->
+    <section id="one-time-setup" class="card detail-only">
+      <div class="card-head">
+        <h2>一次性 10 分鐘地基設定（只需設定一次）</h2>
+        <span class="badge badge-ok">跨專案終身共用</span>
+      </div>
+      <div class="vault-grid">
+        <div class="asset-card">
+          <h3>01. 開啟外部腳本權限（直推與 MCP 必備）</h3>
+          <p>開啟 <span class="dvr-menu-path" data-dvr-en="Preferences > System > General" data-dvr-zh="偏好設定 > 系統 > 一般">偏好設定 &gt; 系統 &gt; 一般</span>，將 <code>External scripting using</code> 設為 <code>Local</code>，儲存並完全重啟 DaVinci Resolve Studio。</p>
+        </div>
+        <div class="asset-card">
+          <h3>02. 存一組跨專案 PowerGrade 調色預設</h3>
+          <p>在 <span class="dvr-menu-path" data-dvr-en="Color" data-dvr-zh="調色頁">調色頁</span> 排好 LUT／CST、曝光與微美顏節點，畫面按右鍵 <span class="dvr-menu-path" data-dvr-en="Grab Still" data-dvr-zh="擷取靜幀">擷取靜幀</span>，拖進 <code>PowerGrade 1</code> 資料夾即可跨專案一鍵套用。</p>
+        </div>
+        <div class="asset-card">
+          <h3>03. 建立 AI_MotionVFX Power Bin 模板庫</h3>
+          <p>勾選 <span class="dvr-menu-path" data-dvr-en="View > Show Power Bins" data-dvr-zh="檢視 > 顯示電源媒體庫">檢視 &gt; 顯示電源媒體庫</span>，新建資料夾 <code>AI_MotionVFX</code>，把最常用的 MotionVFX 標題先拖上時間軸一次再拖回該資料夾並改為清楚中文名；每開新專案時將該資料夾拖進專案 Media Pool 即可讓腳本與 AI 直接取用。</p>
+        </div>
+        <div class="asset-card">
+          <h3>04. 存好個人台灣繁中字幕樣式預設</h3>
+          <p>將任意同步 <code>.srt</code> 拖上字幕軌，設定慣用字型（例如 Noto Sans TC Bold）、微陰影與安全邊距，於 Track 樣式儲存為個人預設，以後新片一鍵切換。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Interactive Persistent Checklist -->
+    <section id="sop-checklist" class="card">
+      <div class="card-head">
+        <h2>每支新片跟做清單（自動記住打勾進度）</h2>
+        <button id="resetChecklistBtn" type="button" class="copy-btn no-print">新開一支片（重設打勾）</button>
+      </div>
+      <div class="progress-head">
+        <div class="progress-track" aria-hidden="true"><div id="checklistProgressFill" class="progress-fill"></div></div>
+        <span id="checklistProgressLabel" class="progress-label">已完成 0 / 0 步（0%）</span>
+      </div>
+      <div class="check-list">
+        <label class="check-item" data-routes="express flagship autopilot">
+          <div class="check-box-wrap"><input type="checkbox" data-check-id="s1_prompt"></div>
+          <div class="check-body">
+            <div class="check-top"><span class="phase-badge">Typeless TW</span><span class="step-title"><span class="step-num"></span>AI 擬口播稿並以懸浮提詞開拍</span><span class="sweet-badge">Android 外拍支援</span></div>
+            <p class="check-desc">電腦端用懸浮提詞或外出用 Android 內建提詞錄影相機錄製；唸錯停頓一秒直接重唸，不必停機重來。</p>
+          </div>
+        </label>
+        <label class="check-item" data-routes="express flagship autopilot">
+          <div class="check-box-wrap"><input type="checkbox" data-check-id="s2_rough"></div>
+          <div class="check-body">
+            <div class="check-top"><span class="phase-badge">Typeless TW</span><span class="step-title"><span class="step-num"></span>講稿對齊粗剪與三層台灣繁中校稿</span><span class="sweet-badge">雲端接力續剪</span></div>
+            <p class="check-desc">對照原稿自動刪除 NG 與氣口，校正專有名詞並完成斷句；雙機位畫面與章節標記可一併確認。</p>
+          </div>
+        </label>
+        <label class="check-item" data-routes="express">
+          <div class="check-box-wrap"><input type="checkbox" data-check-id="s3_express_out"></div>
+          <div class="check-body">
+            <div class="check-top"><span class="phase-badge">Typeless TW</span><span class="step-title"><span class="step-num"></span>一鍵視覺總監與直出 MP4 成片</span><span class="sweet-badge">5 分鐘完工</span></div>
+            <p class="check-desc">套用自然膚色調色、37 款動態字卡與錄音棚人聲淨化，於輸出視窗選對應平台預設直接輸出。</p>
+          </div>
+        </label>
+        <label class="check-item" data-routes="flagship autopilot">
+          <div class="check-box-wrap"><input type="checkbox" data-check-id="s3_export_bundle"></div>
+          <div class="check-body">
+            <div class="check-top"><span class="phase-badge">Typeless TW</span><span class="step-title"><span class="step-num"></span>匯出「DaVinci 專業分層包」並直推 Studio</span><span class="sweet-badge">ProRes 4444 透明無損</span></div>
+            <p class="check-desc">勾選字卡、人物後方去背三明治、空鏡與補錄音軌，預設複製輕量素材至分層包資料夾，按「匯出並直推 Resolve」自動建立時間軸。</p>
+          </div>
+        </label>
+        <label class="check-item" data-routes="flagship autopilot">
+          <div class="check-box-wrap"><input type="checkbox" data-check-id="s4_fairlight"></div>
+          <div class="check-body">
+            <div class="check-top"><span class="phase-badge">Fairlight 音訊</span><span class="step-title"><span class="step-num"></span>A1 整軌掛載聲音 AI 與自動混音</span><span class="sweet-badge">Voice Isolation 45–60%</span></div>
+            <p class="check-desc">開啟 <span class="dvr-menu-path" data-dvr-en="Fairlight > Mixer > Track FX" data-dvr-zh="Fairlight 混音頁 > 混音器 > 軌道特效">Fairlight 混音頁 &gt; 混音器 &gt; 軌道特效</span>，在 A1 整軌掛載 <code>Voice Isolation</code> 與 <code>Dialogue Leveler</code>；配樂軌可開 <code>Music Remixer</code> 移除背景歌聲，或執行 <span class="dvr-menu-path" data-dvr-en="Timeline > AI Audio Assistant" data-dvr-zh="時間軸 > AI 音訊助理">時間軸 &gt; AI 音訊助理</span>。</p>
+          </div>
+        </label>
+        <label class="check-item" data-routes="flagship autopilot">
+          <div class="check-box-wrap"><input type="checkbox" data-check-id="s5_color"></div>
+          <div class="check-body">
+            <div class="check-top"><span class="phase-badge">Color 調色</span><span class="step-title"><span class="step-num"></span>全選套用 PowerGrade 與 AI 景深／人臉微修</span><span class="sweet-badge">Skin Smooth 0.15–0.25</span></div>
+            <p class="check-desc">於 <span class="dvr-menu-path" data-dvr-en="Color" data-dvr-zh="調色頁">調色頁</span> 按 <code>Ctrl+A</code> 全選主軌片段，中鍵點選 PowerGrade 一次套用；重點段落可加掛 <code>Magic Mask</code>、<code>Depth Map</code> 或 <code>Relight</code>。</p>
+          </div>
+        </label>
+        <label class="check-item" data-routes="flagship autopilot">
+          <div class="check-box-wrap"><input type="checkbox" data-check-id="s6_srt_fx"></div>
+          <div class="check-body">
+            <div class="check-top"><span class="phase-badge">Edit 剪輯</span><span class="step-title"><span class="step-num"></span>拖入同步字幕並微調疊層與轉場</span><span class="sweet-badge">Smart Cache 防卡頓</span></div>
+            <p class="check-desc">將 Media Pool 內同步 <code>.srt</code> 拖上字幕軌套用個人樣式；檢視分層字卡與去背三明治，直式短片可啟用 <code>Smart Reframe</code>。建議開啟 <span class="dvr-menu-path" data-dvr-en="Playback > Render Cache > Smart" data-dvr-zh="播放 > 算圖快取 > 智慧">播放 &gt; 算圖快取 &gt; 智慧</span>。</p>
+          </div>
+        </label>
+        <label class="check-item" data-routes="autopilot">
+          <div class="check-box-wrap"><input type="checkbox" data-check-id="s6b_mcp_mvfx"></div>
+          <div class="check-body">
+            <div class="check-top"><span class="phase-badge">AI 自動化</span><span class="step-title"><span class="step-num"></span>透過 MCP 或自動腳本批次排入 MotionVFX 字卡</span><span class="sweet-badge">Power Bin AI_MotionVFX</span></div>
+            <p class="check-desc">依逐字稿重點時間碼從 <code>AI_MotionVFX</code> 排入模板至 V2 並自動填寫繁體中文；章節轉場處插上藍色 Marker 以便 1 分鐘內拖完轉場。</p>
+          </div>
+        </label>
+        <label class="check-item" data-routes="flagship autopilot">
+          <div class="check-box-wrap"><input type="checkbox" data-check-id="s7_deliver"></div>
+          <div class="check-body">
+            <div class="check-top"><span class="phase-badge">Deliver 交付</span><span class="step-title"><span class="step-num"></span>核對色彩標籤與響度後單次算圖輸出</span><span class="sweet-badge">-14 LUFS 標準響度</span></div>
+            <p class="check-desc">對照下方產生器的碼率與色彩標籤設定，全程僅進行一次最終編碼壓縮，保留最高畫質。</p>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <!-- 5. Interactive Camera Log & Deliver Parameter Calculator -->
+    <section id="param-calculator" class="card">
+      <div class="card-head">
+        <h2>拍攝器材 Log 色彩 ＆ Deliver 輸出黃金參數產生器</h2>
+        <span class="badge">自動記住常用器材</span>
+      </div>
+      <div class="calc-controls">
+        <div class="calc-field">
+          <label for="calcCameraSelect">拍攝器材與色彩設定</label>
+          <select id="calcCameraSelect" class="calc-select">
+            <option value="rec709">一般相機／手機直出 (Rec.709)</option>
+            <option value="apple_log">iPhone Apple Log</option>
+            <option value="slog3">Sony S-Log3 / S-Gamut3.Cine</option>
+            <option value="dlog_m">DJI D-Log M</option>
+          </select>
+        </div>
+        <div class="calc-field">
+          <label for="calcPlatformSelect">本次發布目標平台</label>
+          <select id="calcPlatformSelect" class="calc-select">
+            <option value="yt_4k">YouTube 4K 橫片 (16:9)</option>
+            <option value="reels_916">IG Reels / YouTube Shorts (9:16)</option>
+            <option value="master_prores">高畫質母帶歸檔（ProRes 422 HQ）</option>
+          </select>
+        </div>
+      </div>
+      <div class="calc-results">
+        <div class="calc-panel">
+          <h3>Color 頁 Color Space Transform 建議</h3>
+          <dl id="calcCstList" class="kv-list"></dl>
+        </div>
+        <div class="calc-panel">
+          <h3>Deliver 頁輸出與音訊響度建議</h3>
+          <dl id="calcDeliverList" class="kv-list"></dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Automation & Download Vault -->
+    <section id="automation-vault" class="card">
+      <div class="card-head">
+        <h2>AI 控制達芬奇與 MotionVFX 檔案下載武器庫</h2>
+        <span class="badge badge-ok">瀏覽器本機生成・零上傳</span>
+      </div>
+      <p class="meta-line detail-only">所有腳本與 Fusion 標題檔皆完全於您的瀏覽器本機組裝下載，不含任何外網請求或遙測。</p>
+
+      <div class="vault-grid">
+        <div class="asset-card">
+          <h3>MotionVFX 內部文字參數探測器</h3>
+          <p>下載後放入 <code>Fusion/Scripts/Edit/</code>，於 Resolve 執行即可列出選中 MotionVFX 字卡的所有文字欄位名稱。</p>
+          <div class="asset-actions">
+            <button type="button" class="pill-btn pill-btn-primary" data-download-asset="inspector_py">下載 .py 腳本</button>
+            <button type="button" class="copy-btn" data-copy-asset="inspector_py">複製程式碼</button>
+          </div>
+        </div>
+        <div class="asset-card">
+          <h3>Power Bin 批次排卡與自動填字腳本</h3>
+          <p>不裝 MCP 也能用：讀取 <code>AI_MotionVFX</code> Power Bin 模板，依秒數排上 V2 軌並填入繁體中文標題。</p>
+          <div class="asset-actions">
+            <button type="button" class="pill-btn pill-btn-primary" data-download-asset="autoplace_py">下載 .py 腳本</button>
+            <button type="button" class="copy-btn" data-copy-asset="autoplace_py">複製程式碼</button>
+          </div>
+        </div>
+        <div class="asset-card">
+          <h3>Typeless 風格原生 Fusion 動態字卡模板</h3>
+          <p>放入 <code>Fusion/Templates/Edit/Titles/</code>，DaVinci 左側標題庫即可直接拖出靜謐石墨底板與品牌靛藍飾條標題卡。</p>
+          <div class="asset-actions">
+            <button type="button" class="pill-btn pill-btn-primary" data-download-asset="fusion_setting">下載 .setting 模板</button>
+            <button type="button" class="copy-btn" data-copy-asset="fusion_setting">複製節點</button>
+          </div>
+        </div>
+        <div class="asset-card">
+          <h3>開源 davinci-resolve-mcp 設定檔（MIT）</h3>
+          <p>掛載於支援 MCP 之 AI 工具（如 Claude Desktop、Cursor），即可用自然語言本機指揮 DaVinci Studio。</p>
+          <div class="asset-actions">
+            <button type="button" class="pill-btn pill-btn-primary" data-download-asset="mcp_json">下載設定 JSON</button>
+            <button type="button" class="copy-btn" data-copy-asset="mcp_json">複製 JSON</button>
+          </div>
+          <pre id="mcpConfigPreview" class="code-preview detail-only"></pre>
+        </div>
+      </div>
+
+      <h3 style="margin:18px 0 10px;font-size:15px;">一鍵複製：指揮 DaVinci 的 5 組常用中文指令</h3>
+      <div class="faq-stack">
+        <div class="prompt-card">
+          <p>請連線目前的 DaVinci Resolve 專案，建立 Video、B-Roll、Audio、Subtitle 四個 Bins，並確認目前時間軸的幀率與解析度設定。</p>
+          <button type="button" class="copy-btn" data-copy-text="請連線目前的 DaVinci Resolve 專案，建立 Video、B-Roll、Audio、Subtitle 四個 Bins，並確認目前時間軸的幀率與解析度設定。">複製指令</button>
+        </div>
+        <div class="prompt-card">
+          <p>請讀取這份逐字稿，挑出 5 個核心轉折句，從 Power Bin 的 AI_MotionVFX 資料夾取出「02_重點金句卡」排到 V2 對應秒數並填入繁中摘要。</p>
+          <button type="button" class="copy-btn" data-copy-text="請讀取這份逐字稿，挑出 5 個核心轉折句，從 Power Bin 的 AI_MotionVFX 資料夾取出「02_重點金句卡」排到 V2 對應秒數並填入繁中摘要。">複製指令</button>
+        </div>
+        <div class="prompt-card">
+          <p>請在每個章節開頭的時間點加上藍色 Marker，並於註解欄寫上建議套用的轉場類型（例如推進縮放或交叉淡入）。</p>
+          <button type="button" class="copy-btn" data-copy-text="請在每個章節開頭的時間點加上藍色 Marker，並於註解欄寫上建議套用的轉場類型（例如推進縮放或交叉淡入）。">複製指令</button>
+        </div>
+        <div class="prompt-card">
+          <p>請掃描目前 V2 軌道上所有包含 Fusion Composition 的 MotionVFX 字卡，列出每張卡的名稱與可修改文字的欄位 ID。</p>
+          <button type="button" class="copy-btn" data-copy-text="請掃描目前 V2 軌道上所有包含 Fusion Composition 的 MotionVFX 字卡，列出每張卡的名稱與可修改文字的欄位 ID。">複製指令</button>
+        </div>
+        <div class="prompt-card">
+          <p>請將目前時間軸設定為 YouTube 4K H.265 輸出預設（48kHz 音訊），加入 Render Queue 並回報預估檔案名稱與輸出目錄。</p>
+          <button type="button" class="copy-btn" data-copy-text="請將目前時間軸設定為 YouTube 4K H.265 輸出預設（48kHz 音訊），加入 Render Queue 並回報預估檔案名稱與輸出目錄。">複製指令</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Troubleshooting FAQ -->
+    <section id="troubleshooting" class="card detail-only">
+      <div class="card-head">
+        <h2>常見卡關 10 秒急救包</h2>
+      </div>
+      <div class="faq-stack">
+        <details class="faq-card">
+          <summary>按「匯出並直推 Resolve」顯示未偵測到開啟中的專案怎麼辦？</summary>
+          <p>請先確認兩件事：第一，使用的是 DaVinci Resolve Studio 付費版（免費版不開放外部腳本）；第二，已在偏好設定將 External scripting using 改為 Local 且完全重啟 Resolve，並打開一個空白專案。即使未連線，系統也已先存好完整的 <code>.fcpxml</code> 分層包，可隨時手動由 File → Import → Timeline 載入。</p>
+        </details>
+        <details class="faq-card">
+          <summary>匯入後部分 B-Roll 或字卡顯示 Media Offline 紅框怎麼修？</summary>
+          <p>請於 Media Pool 選取顯示紅框的素材，按右鍵點選 Relink Selected Clips，指定至分層包資料夾底下的 <code>media</code> 子資料夾即可一次重新連結完成。</p>
+        </details>
+        <details class="faq-card">
+          <summary>MotionVFX 字卡輸入繁體中文後變成方塊字（豆腐字）？</summary>
+          <p>這是因為原模板預設使用僅含英文字形的字型。只需選中該字卡，在右側 Inspector 將 Font 改為系統已安裝的台灣繁體字型（例如 Noto Sans TC 或 Microsoft JhengHei）即可立即恢復正常。</p>
+        </details>
+        <details class="faq-card">
+          <summary>加掛 Magic Mask 或 Depth Map 後預覽畫面卡頓掉幀？</summary>
+          <p>請開啟上方選單 Playback → Render Cache → Smart，停下播放幾秒鐘讓時間軸上方的紅線自動算圖成藍線，之後播放就能恢復流暢 60fps。</p>
+        </details>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <a href="./index.html">返回官網首頁</a> ｜
+      <a href="./downloads.html">下載中心</a> ｜
+      <a href="./pack-studio.html">分享包工坊</a> ｜
+      <a href="./privacy.html">隱私與資安中心</a> ｜
+      <a href="./app.html">跨平台網頁版</a>
+    </footer>
+  </main>
+
+  <script src="./davinci-guide.js?v=522" defer></script>
+</body>
+</html>
