@@ -1,28 +1,28 @@
 {
-  "updated_at": "2026-12-31T00:20:18+08:00",
+  "updated_at": "2026-12-31T15:26:51+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.67.2",
-    "notes": "• 同步最新 75 種語言超輕量離線清單，讓電腦端與手機端、網頁版維持完全一致的型錄與自動更新能力\n• 強化離線型錄驗證防護與自動巡檢機制，後續新語言包上線時無須手動重裝程式",
+    "version": "2.67.4",
+    "notes": "• 完整還原至先前穩定版本程式碼，解決前一版異常閃退與畫面版面錯亂問題\n• 透過較新版號推送，已安裝異常版本的電腦可直接於程式內自動覆蓋更新，所有設定與詞庫完整保留",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.67.2/TypelessTW_Setup_v2.67.2.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.67.2/TypelessTW.exe",
-    "installer_sha256": "3bd4cc1595f032eedc37d2113543a48470e0bc1bd0cc001a455ed9fd1e919409"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.67.4/TypelessTW_Setup_v2.67.4.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.67.4/TypelessTW.exe",
+    "installer_sha256": "e3bc4cab835663554c502fd5860414b91b1ddc8f1f0aaa86a96b699426175c7c"
   },
   "android": {
-    "version": "1.79.3",
-    "notes": "• 語音鍵盤展開離線語音與離線潤飾清單時，直接與設定頁清單完全同步，已下載可直接切換、未下載點一下即可前往安裝\n• 網頁版重新整理主畫面語音選項格線，將本機離線輸入勾選、多語模型與繁簡切換整合為同一列，手機小螢幕也不再折行雜亂",
+    "version": "1.79.5",
+    "notes": "• 完整還原至先前穩定版本程式碼，解決前一版閃退與設定頁顯示異常問題\n• 透過較新版號推送，已安裝異常版本的手機免移除即可直接自動更新，完整保留所有設定、金鑰與詞庫",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.79.3/TypelessTW_Android_v1.79.3.apk",
-    "apk_size": 42056592,
-    "apk_sha256": "410236c68bfa865e5ff4e2e6c0fe100f1dc1d2420f9465ef28064a6d33d74aa3"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.67.4/TypelessTW_Android_v1.79.5.apk",
+    "apk_size": 42056612,
+    "apk_sha256": "765d95c0a7e55d413606743529bd94e27768f804532fcbe2d4e621001b5472f9"
   },
-  "signature_ed25519": "a5ef10536ab9822ffba7f4c049dd5d849a4e598f2af6490b7f20682ef97e34d4a6f56316806f72ff0444378bacdcb1148b413de8ee5aa3e2e4d788b61c65ce0f",
+  "signature_ed25519": "0868d668deebc450dd6a2ae59ab5d9245ba1141fb88a973f0acdbba0b65f92c94ceb1b5f80d2ac92569ea2f6a9b0633a4a51f865428359113a4c9103c4711702",
   "security_envelope": {
-    "manifest_seq": 2026123104,
+    "manifest_seq": 2026123105,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "5a714206e3cdc457d2accc157f7285b6b1c7b35cce29cbd48feb40e64f23dbd8c0e30c6d522be12676965060ced73fc04deae73bfcba87dbbc4023c0e4b10406"
+    "signature_ed25519": "d7184e26db03303268a148008ea35558596331c6dd882735e24d0d9fc5c8f63234fa1fa84f67f8b711879ccec47f80828e2f582e4bbecfaa7459a24dea23760b"
   }
 }
