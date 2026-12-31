@@ -1,28 +1,28 @@
 {
-  "updated_at": "2026-12-31T00:20:18+08:00",
+  "updated_at": "2026-12-31T14:57:05+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.67.2",
-    "notes": "• 同步最新 75 種語言超輕量離線清單，讓電腦端與手機端、網頁版維持完全一致的型錄與自動更新能力\n• 強化離線型錄驗證防護與自動巡檢機制，後續新語言包上線時無須手動重裝程式",
+    "version": "2.67.3",
+    "notes": "• 強化錄音、雲端同步、醫療診斷碼與剪片預覽異常紀錄，問題更容易追蹤且更穩定\n• 醫療診斷碼語意比對全面改採安全標頭傳遞金鑰，並修復檢視上次剪片對照報告時的開啟異常\n• 官網下載頁將標準安裝版標為首選推薦，幫助日常使用享有更快的開啟速度與更低防毒誤判",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.67.2/TypelessTW_Setup_v2.67.2.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.67.2/TypelessTW.exe",
-    "installer_sha256": "3bd4cc1595f032eedc37d2113543a48470e0bc1bd0cc001a455ed9fd1e919409"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.67.3/TypelessTW_Setup_v2.67.3.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.67.3/TypelessTW.exe",
+    "installer_sha256": "636021475a506220c4f1a5e91481b35363e13ab9680ee7e895904067c9130d6c"
   },
   "android": {
-    "version": "1.79.3",
-    "notes": "• 語音鍵盤展開離線語音與離線潤飾清單時，直接與設定頁清單完全同步，已下載可直接切換、未下載點一下即可前往安裝\n• 網頁版重新整理主畫面語音選項格線，將本機離線輸入勾選、多語模型與繁簡切換整合為同一列，手機小螢幕也不再折行雜亂",
+    "version": "1.79.4",
+    "notes": "• 重構手機設定分頁與共用語音服務管理，關閉畫面時自動清理延遲排程，長時間使用更省記憶體\n• 整理多處多餘程式碼並強化正式版編譯檢查，整體運作更輕快穩定",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.79.3/TypelessTW_Android_v1.79.3.apk",
-    "apk_size": 42056592,
-    "apk_sha256": "410236c68bfa865e5ff4e2e6c0fe100f1dc1d2420f9465ef28064a6d33d74aa3"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.67.3/TypelessTW_Android_v1.79.4.apk",
+    "apk_size": 42057120,
+    "apk_sha256": "ce48b0cad88d177b24087e927c2506f91569aa85f44fe5fc4b556a98f83de7a8"
   },
-  "signature_ed25519": "a5ef10536ab9822ffba7f4c049dd5d849a4e598f2af6490b7f20682ef97e34d4a6f56316806f72ff0444378bacdcb1148b413de8ee5aa3e2e4d788b61c65ce0f",
+  "signature_ed25519": "cf0c707d46c4daccac0217879e737973cbd87d02f45bbba2a0b37b50c0300737d3e146baa92029e4e1de4ff28e4a849a5be38a3e927faa10bba3b1627788cd03",
   "security_envelope": {
-    "manifest_seq": 2026123102,
+    "manifest_seq": 2026123103,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "3f92afcf91f4ca21b1792f0c6c5a99bfa4f9b6ee6f9fbdf14bf69ce0d6a2922b906f27f5cda2469ba0d8b3a8b0b8fbd63291ef838007458ab586cc45b3f50303"
+    "signature_ed25519": "f0c4e5508783aca0177b113dc35a61d34fe83cbaea048f24ab32904a77193a688ae071b5fa1fcf331a6d0457c02d43683d1fa4f42843034bfbd5f9349d87c107"
   }
 }
