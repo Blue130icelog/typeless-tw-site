@@ -13,8 +13,10 @@
     manifest: null,
     winSha: '3ed355f56bdc6bb83d57135987daf0931e246cc84fdf938e90fc7b3f5f089b6f',
     andSha: '765d95c0a7e55d413606743529bd94e27768f804532fcbe2d4e621001b5472f9',
+    ttsSha: '1340a3065aa4372dc66819aa77c2812b321679d50b3eb0639b9c568c4e5da580',
     winVer: '2.68.1',
     andVer: '1.79.5',
+    ttsVer: '2.11.1',
     archive: null,
     archiveLoading: false,
     clPlatform: 'windows',
@@ -261,6 +263,11 @@
     } else if (clean === state.andSha) {
       resEl.className = 'verify-result show ok';
       resEl.innerHTML = '<strong>✓ 驗證通過：100% 官方原版檔案（Android APK v' + escapeHtml(state.andVer) + '）</strong>'
+        + '<div>檔案：' + escapeHtml(fileName) + '（完全於本機計算，未上傳至任何伺服器）</div>'
+        + '<code>' + escapeHtml(clean) + '</code>';
+    } else if (state.ttsSha && clean === state.ttsSha) {
+      resEl.className = 'verify-result show ok';
+      resEl.innerHTML = '<strong>✓ 驗證通過：100% 官方原版檔案（TTS TW Setup v' + escapeHtml(state.ttsVer) + '）</strong>'
         + '<div>檔案：' + escapeHtml(fileName) + '（完全於本機計算，未上傳至任何伺服器）</div>'
         + '<code>' + escapeHtml(clean) + '</code>';
     } else {

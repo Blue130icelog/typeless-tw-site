@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="./assets/icon-192.png">
   <meta id="metaThemeColor" name="theme-color" content="#ffffff">
   <script>(function(){try{var s=localStorage.getItem('ttw_web_theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content',d?'#111827':'#ffffff');}catch(_){}})();</script>
-  <link rel="stylesheet" href="./subpages.css?v=533">
+  <link rel="stylesheet" href="./subpages.css?v=534">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Typeless TW","applicationCategory":"ProductivityApplication","operatingSystem":"Windows 10/11, Android 8+, Web PWA","softwareVersion":"Win v2.68.1 / Android v1.79.5 / Web v3.3.0","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"downloadUrl":"https://blue130icelog.github.io/typeless-tw-site/downloads.html"}</script>
 </head>
 <body>
@@ -76,6 +76,10 @@
           <button type="button" class="scenario-btn" data-jump-card="card-web">
             <strong>Mac / iPhone / 公用電腦</strong>
             <span>免安裝 Web v3.3.0 PWA</span>
+          </button>
+          <button type="button" class="scenario-btn scenario-tts" data-jump-card="card-tts-tw">
+            <strong>本機 AI 配音／聲音複製</strong>
+            <span>TTS TW 伴侶・48 kHz 零月費</span>
           </button>
         </div>
       </div>
@@ -179,15 +183,62 @@
       </div>
     </section>
 
+    <!-- 4b. TTS TW Twin-Star Companion (Windows Local AI Voice Studio) -->
+    <section id="card-tts-tw" class="card tts-card">
+      <div class="card-head">
+        <h2>TTS TW 本機離線 AI 配音（雙星伴侶） <span id="ttsBadge" class="badge badge-ok">v2.11.1</span><span class="badge badge-ok">永久直連</span></h2>
+        <span id="ttsUpdatedBadge" class="badge">Windows 10 / 11（推薦 NVIDIA GPU）</span>
+      </div>
+      <p class="meta-line">
+        與 Typeless TW 共用品牌設計的獨立雙星軟體：本機顯卡離線運行 VoxCPM2 48 kHz、藍鵲台灣旗艦與個人聲音錄製 LoRA，內建 Breeze-ASR 零錯詞品管與台灣醫療／日常破音字詞庫。與 Typeless TW v2.68.1+ 自動背景靜默喚醒聯動，剪片補音與提詞送配音完全零月費。
+      </p>
+
+      <div class="pick-grid">
+        <div class="pick-box">
+          <strong>獨立配音與個人聲音複製工作室</strong>
+          支援單段／多段腳本批次配音、自錄國英語音料建立專屬人聲，並透過個人 Google Drive 加密同步至多台電腦。
+        </div>
+        <div class="pick-box">
+          <strong>Typeless TW 自動背景喚醒聯動</strong>
+          安裝後免手動另開視窗——在 Typeless TW 剪片點選「TTS TW 本機離線」補音或提詞點「送配音」，即自動於背景靜默喚醒完成。
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <a id="ttsSetupBtn" class="btn btn-tts" href="https://github.com/Blue130icelog/typeless-voice-releases/releases/download/v2.11.1/TypelessVoice_Setup_v2.11.1.exe">下載 TTS TW 安裝檔（v2.11.1）</a>
+        <a class="btn btn-sec" href="https://github.com/Blue130icelog/typeless-voice-releases/releases" target="_blank" rel="noopener">查看 TTS TW 全部版本</a>
+      </div>
+
+      <div id="ttsPostDlAssist" class="post-dl-assist" role="status">
+        <div class="post-dl-head">
+          <span class="title">已開始下載 TTS TW 安裝檔 · 安心啟動提示</span>
+          <button type="button" class="copy-btn" data-dismiss-assist>收合</button>
+        </div>
+        <div>
+          1. 啟動後若出現藍色保護畫面，依序點選 <strong>其他資訊</strong> 與 <strong>仍要執行</strong>（<button type="button" class="copy-btn" data-jump-guide="guide-win">四步圖解教學</button>）。<br>
+          2. 可將 <code>TypelessVoice_Setup_*.exe</code> <button type="button" class="copy-btn" data-jump-card="card-verifier">拖入下方本機驗碼區</button> 立即比對官方 SHA-256。
+        </div>
+      </div>
+
+      <ul id="ttsLatestList">
+        <li><strong>最新更新（v2.11.1）</strong>：支援 --background 靜默背景啟動模式，配合 Typeless TW v2.68.1 自動喚醒聯動不搶前景視窗焦點。</li>
+      </ul>
+
+      <div class="hash-box">
+        <span>TTS TW Setup SHA-256：<code id="ttsShaCode">1340a3065aa4372dc66819aa77c2812b321679d50b3eb0639b9c568c4e5da580</code></span>
+        <button type="button" class="copy-btn" data-copy-target="ttsShaCode">複製 SHA-256</button>
+      </div>
+    </section>
+
     <!-- 5. Browser-Local Drag & Drop SHA-256 Verifier -->
     <section id="card-verifier" class="card">
       <div class="card-head">
         <h2>本機檔案 SHA-256 拖拉驗碼器 <span class="badge badge-ok">100% 離線計算・絕不上傳</span></h2>
       </div>
-      <p class="meta-line">把剛下載的 Windows 安裝檔（<code>.exe</code>）或 Android <code>.apk</code> 拖進下方虛線框，瀏覽器立即在本機比對官方簽章清單內的雜湊值，1 秒確認檔案原封不動。</p>
+      <p class="meta-line">把剛下載的 Typeless TW／TTS TW Windows 安裝檔（<code>.exe</code>）或 Android <code>.apk</code> 拖進下方虛線框，瀏覽器立即在本機比對官方清單內的雜湊值，1 秒確認檔案原封不動。</p>
 
       <div id="shaDropzone" class="dropzone" role="button" tabindex="0" aria-label="拖拉檔案或點擊選擇安裝檔進行 SHA-256 驗證">
-        <div class="dropzone-title">拖拉 <code>TypelessTW_Setup_*.exe</code> 或 <code>.apk</code> 到這裡</div>
+        <div class="dropzone-title">拖拉 <code>TypelessTW_Setup_*.exe</code>、<code>TypelessVoice_Setup_*.exe</code> 或 <code>.apk</code> 到這裡</div>
         <div class="dropzone-sub">或點擊此區域從電腦／手機選取檔案（使用 Web Crypto API 於本機運算，零上傳）</div>
         <span class="pill-btn">選取檔案並驗證</span>
         <input id="shaFileInput" type="file" accept=".exe,.apk,application/octet-stream" hidden>
@@ -373,6 +424,7 @@
 
   <script src="./shared-spec-data.js?v=423" defer></script>
   <script src="./web-qr-share.js?v=532" defer></script>
-  <script src="./downloads.js?v=532" defer></script>
+  <script src="./downloads.js?v=534" defer></script>
+  <script src="./tts-tw-sync.js?v=534" defer></script>
 </body>
 </html>

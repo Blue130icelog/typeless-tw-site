@@ -198,7 +198,10 @@ code {
 
 /* 3-Second Scenario Picker */
 .scenario-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 16px;
+}
+.scenario-btn.scenario-tts:hover, .scenario-btn.scenario-tts.active {
+  border-color: var(--ok); background: var(--ok-soft);
 }
 .scenario-btn {
   text-align: left; background: var(--sub-bg); border: 1px solid var(--border);
@@ -220,6 +223,21 @@ code {
   scroll-margin-top: 78px; transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .card.featured { border-color: var(--accent); }
+.card.tts-card {
+  border-color: rgba(5, 150, 105, 0.42);
+  background-image: radial-gradient(460px 180px at 0% 0%, var(--ok-soft), transparent 72%);
+}
+[data-theme="dark"] .card.tts-card { border-color: rgba(52, 211, 153, 0.38); }
+.btn-tts {
+  background: #059669; color: #ffffff; border-color: #059669;
+  box-shadow: 0 6px 18px rgba(5, 150, 105, 0.22);
+}
+.btn-tts:hover { background: #047857; border-color: #047857; color: #ffffff; }
+[data-theme="dark"] .btn-tts {
+  background: #10b981; border-color: #10b981; color: #052e16;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.30);
+}
+[data-theme="dark"] .btn-tts:hover { background: #34d399; border-color: #34d399; color: #052e16; }
 .card.focused {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-md);

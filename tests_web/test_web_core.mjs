@@ -1169,3 +1169,40 @@ test('applyWebBackupObject clears tombstones and bumps updated_at so restored gl
     if (prevNormModel === undefined) delete globalThis.normalizeWebModel; else globalThis.normalizeWebModel = prevNormModel;
   }
 });
+
+test('tts-tw-sync applies live TTS TW manifest to homepage & download center elements safely', () => {
+  const { applyTtsManifest, normalizeSha256 } = require('../tts-tw-sync.js');
+  const validSha = '1340a3065aa4372dc66819aa77c2812b321679d50b3eb0639b9c568c4e5da580';
+  assert.equal(normalizeSha256(validSha.toUpperCase()), validSha);
+  assert.equal(normalizeSha256('not-a-hash'), '');
+
+  const els = {
+    ttsHomeVerBadge: { textContent: '' },
+    ttsHomeDate: { textContent: '' },
+    ttsHomeDlBtn: { textContent: '' },
+    ttsHomeDirectBtn: { href: '' },
+    ttsHomeLatestNote: { textContent: '' },
+    ttsBadge: { textContent: '' },
+    ttsUpdatedBadge: { textContent: '' },
+    ttsSetupBtn: { textContent: '', href: '' },
+    ttsShaCode: { textContent: '' },
+  };
+  const fakeDoc = { getElementById: (id) => els[id] || null };
+  const res = applyTtsManifest(fakeDoc, {
+    updated_at: '2026-12-31T21:24:26+08:00',
+    windows: {
+      version: '2.12.0',
+      notes: '• 新增自動共用官網下載頁同步\n• 優化發音品質',
+      direct_installer_url: 'https://github.com/Blue130icelog/typeless-voice-releases/releases/download/v2.12.0/TypelessVoice_Setup_v2.12.0.exe',
+      installer_sha256: validSha,
+    },
+  });
+
+  assert.equal(res.version, '2.12.0');
+  assert.equal(els.ttsHomeVerBadge.textContent, 'v2.12.0');
+  assert.equal(els.ttsHomeDlBtn.textContent, '前往下載 TTS TW（v2.12.0）');
+  assert.ok(els.ttsHomeDirectBtn.href.includes('TypelessVoice_Setup_v2.12.0.exe'));
+  assert.equal(els.ttsBadge.textContent, 'v2.12.0');
+  assert.equal(els.ttsSetupBtn.textContent, '下載 TTS TW 安裝檔（v2.12.0）');
+  assert.equal(els.ttsShaCode.textContent, validSha);
+});
