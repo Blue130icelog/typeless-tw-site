@@ -1191,19 +1191,19 @@ test('tts-tw-sync applies live TTS TW manifest to homepage & download center ele
   const res = applyTtsManifest(fakeDoc, {
     updated_at: '2026-12-31T21:24:26+08:00',
     windows: {
-      version: '2.12.0',
+      version: '2.13.0',
       notes: '• 新增自動共用官網下載頁同步\n• 優化發音品質',
-      direct_installer_url: 'https://github.com/Blue130icelog/typeless-voice-releases/releases/download/v2.12.0/TypelessVoice_Setup_v2.12.0.exe',
+      direct_installer_url: 'https://github.com/Blue130icelog/typeless-voice-releases/releases/download/v2.13.0/TTSTW_Setup_v2.13.0.exe',
       installer_sha256: validSha,
     },
   });
 
-  assert.equal(res.version, '2.12.0');
-  assert.equal(els.ttsHomeVerBadge.textContent, 'v2.12.0');
-  assert.equal(els.ttsHomeDlBtn.textContent, '前往下載 TTS TW（v2.12.0）');
-  assert.ok(els.ttsHomeDirectBtn.href.includes('TypelessVoice_Setup_v2.12.0.exe'));
-  assert.equal(els.ttsBadge.textContent, 'v2.12.0');
-  assert.equal(els.ttsSetupBtn.textContent, '下載 TTS TW 安裝檔（v2.12.0）');
+  assert.equal(res.version, '2.13.0');
+  assert.equal(els.ttsHomeVerBadge.textContent, 'v2.13.0');
+  assert.equal(els.ttsHomeDlBtn.textContent, '前往下載 TTS TW（v2.13.0）');
+  assert.ok(els.ttsHomeDirectBtn.href.includes('TTSTW_Setup_v2.13.0.exe'));
+  assert.equal(els.ttsBadge.textContent, 'v2.13.0');
+  assert.equal(els.ttsSetupBtn.textContent, '下載 TTS TW 安裝檔（v2.13.0）');
   assert.equal(els.ttsShaCode.textContent, validSha);
 });
 
