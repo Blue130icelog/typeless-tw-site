@@ -1206,3 +1206,19 @@ test('tts-tw-sync applies live TTS TW manifest to homepage & download center ele
   assert.equal(els.ttsSetupBtn.textContent, '下載 TTS TW 安裝檔（v2.12.0）');
   assert.equal(els.ttsShaCode.textContent, validSha);
 });
+
+test('subpages.css declares .ss-storyboard base grid before @media breakpoints and prevents card overflow', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const { fileURLToPath } = require('node:url');
+  const cssPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'subpages.css');
+  const css = fs.readFileSync(cssPath, 'utf8');
+  const baseIdx = css.indexOf('.ss-storyboard {');
+  const media920Idx = css.indexOf('@media (max-width: 920px)');
+  const media640Idx = css.indexOf('@media (max-width: 640px)');
+  assert.ok(baseIdx > 0 && media920Idx > 0 && media640Idx > 0, 'Missing .ss-storyboard or @media breakpoints');
+  assert.ok(baseIdx < media920Idx, '.ss-storyboard base rule must precede @media (max-width: 920px)');
+  assert.ok(baseIdx < media640Idx, '.ss-storyboard base rule must precede @media (max-width: 640px)');
+  const cardMatch = css.match(/\.ss-card\s*\{([^}]*)\}/);
+  assert.ok(cardMatch && /min-width:\s*0/.test(cardMatch[1]), '.ss-card must include min-width: 0');
+});
