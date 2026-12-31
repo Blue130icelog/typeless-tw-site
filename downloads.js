@@ -11,10 +11,10 @@
 
   const state = {
     manifest: null,
-    winSha: '636021475a506220c4f1a5e91481b35363e13ab9680ee7e895904067c9130d6c',
-    andSha: 'ce48b0cad88d177b24087e927c2506f91569aa85f44fe5fc4b556a98f83de7a8',
-    winVer: '2.67.3',
-    andVer: '1.79.4',
+    winSha: '3bd4cc1595f032eedc37d2113543a48470e0bc1bd0cc001a455ed9fd1e919409',
+    andSha: '410236c68bfa865e5ff4e2e6c0fe100f1dc1d2420f9465ef28064a6d33d74aa3',
+    winVer: '2.67.2',
+    andVer: '1.79.3',
     archive: null,
     archiveLoading: false,
     clPlatform: 'windows',
@@ -144,7 +144,7 @@
     const banner = document.getElementById('osRecText');
     const jump = document.getElementById('osRecBtn');
     const map = {
-      windows: { card: 'card-windows', text: '已偵測為 <strong>Windows 電腦</strong>：首選推薦「標準安裝版」（啟動最快、防毒最不易誤判）；僅限受限公用電腦再選「免安裝可攜版」。', label: '直達 Windows 下載' },
+      windows: { card: 'card-windows', text: '已偵測為 <strong>Windows 電腦</strong>：個人電腦推薦「標準安裝版」，公司／醫院無管理員權限電腦可選「免安裝可攜版」。', label: '直達 Windows 下載' },
       android: { card: 'card-android', text: '已偵測為 <strong>Android 裝置</strong>：下載 APK 直接覆蓋安裝，既有設定、金鑰與個人詞庫 100% 完整保留。', label: '直達 Android APK' },
       ios: { card: 'card-web', text: '已偵測為 <strong>iPhone / iPad</strong>：免安裝直接開啟 Web v3.2 PWA，點 Safari「分享 → 加入主畫面」即可獨立啟動。', label: '前往 Web v3.2' },
       macos: { card: 'card-web', text: '已偵測為 <strong>Mac 電腦</strong>：推薦免安裝 Web v3.2 PWA（Chrome / Edge 支援置頂懸浮靈動島與口播提詞機）。', label: '前往 Web v3.2' },
@@ -442,7 +442,7 @@
     if (state.archive || state.archiveLoading) { renderArchive(); return; }
     state.archiveLoading = true;
     renderArchive();
-    fetch('./data/changelog_archive.json?v=529')
+    fetch('./data/changelog_archive.json?v=528')
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         state.archiveLoading = false;
