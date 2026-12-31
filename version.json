@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-31T15:26:51+08:00",
+  "updated_at": "2026-12-31T15:55:57+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.67.4",
-    "notes": "• 完整還原至先前穩定版本程式碼，解決前一版異常閃退與畫面版面錯亂問題\n• 透過較新版號推送，已安裝異常版本的電腦可直接於程式內自動覆蓋更新，所有設定與詞庫完整保留",
+    "version": "2.67.5",
+    "notes": "• 修復點擊側邊欄進入 AI 剪片時，畫面上下重複載入與頂列狀態按鈕出現兩套的顯示異常\n• 同步強化口譯、提詞機與影片跟讀等重型分頁切換保護，杜絕重複建立畫面造成的卡頓與閃退",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.67.4/TypelessTW_Setup_v2.67.4.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.67.4/TypelessTW.exe",
-    "installer_sha256": "e3bc4cab835663554c502fd5860414b91b1ddc8f1f0aaa86a96b699426175c7c"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.67.5/TypelessTW_Setup_v2.67.5.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.67.5/TypelessTW.exe",
+    "installer_sha256": "44d4e2c86d5354e49dd8ccbf618255246bfed37c3a34f9d1955f41826ad6bdbe"
   },
   "android": {
     "version": "1.79.5",
@@ -18,11 +18,11 @@
     "apk_size": 42056612,
     "apk_sha256": "765d95c0a7e55d413606743529bd94e27768f804532fcbe2d4e621001b5472f9"
   },
-  "signature_ed25519": "0868d668deebc450dd6a2ae59ab5d9245ba1141fb88a973f0acdbba0b65f92c94ceb1b5f80d2ac92569ea2f6a9b0633a4a51f865428359113a4c9103c4711702",
+  "signature_ed25519": "592eca27a8012c2d67ba526136b82acfea618de248ddef5333aa7905dcbdd8e29418e1e3a11301217519e71366741ba2fa950eefd048940855ed7b3b84fce30a",
   "security_envelope": {
-    "manifest_seq": 2026123105,
+    "manifest_seq": 2026123106,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "d7184e26db03303268a148008ea35558596331c6dd882735e24d0d9fc5c8f63234fa1fa84f67f8b711879ccec47f80828e2f582e4bbecfaa7459a24dea23760b"
+    "signature_ed25519": "70495f8a3dc0b7b973d8012fe5e36db1b676db6c9cad111e2c150419251860f3fc90d42ae1515180a23238d6430728adceff66ea1c863df35b0c18da65d59b01"
   }
 }
