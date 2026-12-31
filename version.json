@@ -20,9 +20,9 @@
   },
   "signature_ed25519": "a5ef10536ab9822ffba7f4c049dd5d849a4e598f2af6490b7f20682ef97e34d4a6f56316806f72ff0444378bacdcb1148b413de8ee5aa3e2e4d788b61c65ce0f",
   "security_envelope": {
-    "manifest_seq": 2026123102,
+    "manifest_seq": 2026123104,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "3f92afcf91f4ca21b1792f0c6c5a99bfa4f9b6ee6f9fbdf14bf69ce0d6a2922b906f27f5cda2469ba0d8b3a8b0b8fbd63291ef838007458ab586cc45b3f50303"
+    "signature_ed25519": "5a714206e3cdc457d2accc157f7285b6b1c7b35cce29cbd48feb40e64f23dbd8c0e30c6d522be12676965060ced73fc04deae73bfcba87dbbc4023c0e4b10406"
   }
 }
