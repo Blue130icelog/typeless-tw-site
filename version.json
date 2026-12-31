@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-31T21:06:42+08:00",
+  "updated_at": "2026-12-31T21:31:08+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.68.0",
-    "notes": "• 剪片講錯詞時，語音補丁新增「TTS TW 本機離線」選項，免雲端金鑰即可免費生成自然補音並對齊原句長度\n• 懸浮提詞機新增「送配音」按鈕，寫完口播稿點一下就能直接送入 TTS TW 開始配音\n• 雙向口譯遇到斷網時自動改由本機 TTS TW 朗讀，告別生硬系統語音",
+    "version": "2.68.1",
+    "notes": "• 在剪片點選「TTS TW 本機離線」補音或提詞機點選「送配音」時，若本機 TTS TW 尚未開啟，會自動在背景喚醒並直接接續完成，不再需要手動另開第二個軟體\n• 已安裝 TTS TW 且未填寫雲端金鑰時，剪片語音補丁自動預設選用本機離線配音",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.68.0/TypelessTW_Setup_v2.68.0.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.68.0/TypelessTW.exe",
-    "installer_sha256": "b20f2be4328b0730e6bb52bfed33102c9dcdc49fc885375a23dc4c191286d26f"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.68.1/TypelessTW_Setup_v2.68.1.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.68.1/TypelessTW.exe",
+    "installer_sha256": "3ed355f56bdc6bb83d57135987daf0931e246cc84fdf938e90fc7b3f5f089b6f"
   },
   "android": {
     "version": "1.79.5",
@@ -18,11 +18,11 @@
     "apk_size": 42056612,
     "apk_sha256": "765d95c0a7e55d413606743529bd94e27768f804532fcbe2d4e621001b5472f9"
   },
-  "signature_ed25519": "107569ba3acc7a3d542503f48d49328ffcd6c3c59acf6370b4072ad5316da13317814cc67d1c5bf517361af4a7d7e20ece845c7ea9fe4b1c053d8de8f8209009",
+  "signature_ed25519": "b83ec375a1ce3ed516477836f3fd4d35c81209c75243c58ffba0d3de52d1fbd2ebd1f3a9a24d380910bdbfd398ed1edb93ef68070ca78ed7246c0ee3ab988f08",
   "security_envelope": {
-    "manifest_seq": 2026123107,
+    "manifest_seq": 2026123108,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "d9e18f366a65acf26c0e7b1315162f4241e68ec5392823b1d400f83e2991e467826c120d4e3c57b1e87abd43042ca17ba972698962cfe9057c65070f8cf23903"
+    "signature_ed25519": "4a2ef9b37b5579075821e48ac777887c4b7cfb7515ea198a236fc74551ff3dc0acaa1ea59732be66ec06cfb8efaa6577ecb2e21a54751136169a3d6384249c0f"
   }
 }
