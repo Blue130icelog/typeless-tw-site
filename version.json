@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T00:56:14+08:00",
+  "updated_at": "2027-01-02T06:47:49+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
@@ -11,18 +11,18 @@
     "installer_sha256": "a681d3aa9cb7bb48dbde44390eae1ccca4e0f493a2b7713c3539785cadb61975"
   },
   "android": {
-    "version": "1.79.5",
-    "notes": "• 完整還原至先前穩定版本程式碼，解決前一版閃退與設定頁顯示異常問題\n• 透過較新版號推送，已安裝異常版本的手機免移除即可直接自動更新，完整保留所有設定、金鑰與詞庫",
+    "version": "1.80.0",
+    "notes": "新增同簽章硬體級安全通道（EcosystemContentProvider）與歷史紀錄「送配音」按鈕，可與 TTS TW Android v1.0.0 免貼金鑰安全互通 Fish Audio 金鑰、同詞雙面鏡詞庫、VoiceVault 語音語料與 AI 精剪接力。",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.67.4/TypelessTW_Android_v1.79.5.apk",
-    "apk_size": 42056612,
-    "apk_sha256": "765d95c0a7e55d413606743529bd94e27768f804532fcbe2d4e621001b5472f9"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.80.0/TypelessTW_Android_v1.80.0.apk",
+    "apk_size": 42057844,
+    "apk_sha256": "5902cf94745a6a4d4884db906c0523b3c5b23ae7dcb495a04f8c64b14fe75360"
   },
-  "signature_ed25519": "4434d718d159839ea40efd1d627493b40f1be830903e75cd177c4107de43643630c2056e028681fbc9d7c22d75cdbf7d1515999246cf067dc9b225fe1e8dd403",
+  "signature_ed25519": "86e4a33c52f7859e03f0e805d9da9ea8422b56a1c8f6957e3ab1436070797cf0ff99e42756252b125dbe286847d66353d56cfcaf631d08d4be9beb1d91391e07",
   "security_envelope": {
-    "manifest_seq": 2027010201,
+    "manifest_seq": 2027010202,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "5f462e453b8653a686c1321b7637972b90912b363ed0b66cbb7483af610b3360b12bd9845fb28e8b2f9c687a8975473f573f533e4a55987e675509a5e8c26906"
+    "signature_ed25519": "0ba29806a38c06a827de2716bc09eda0580e43e9265f46ea19955128bb50728000b2ada89e213dd2db667aba7c15a8a1aec6822e7365351233b7e23c5452430c"
   }
 }

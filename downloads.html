@@ -18,8 +18,8 @@
   <link rel="apple-touch-icon" href="./assets/icon-192.png">
   <meta id="metaThemeColor" name="theme-color" content="#ffffff">
   <script>(function(){try{var s=localStorage.getItem('ttw_web_theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content',d?'#111827':'#ffffff');}catch(_){}})();</script>
-  <link rel="stylesheet" href="./subpages.css?v=538">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Typeless TW","applicationCategory":"ProductivityApplication","operatingSystem":"Windows 10/11, Android 8+, Web PWA","softwareVersion":"Win v2.68.4 / Android v1.79.5 / Web v3.3.0","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"downloadUrl":"https://blue130icelog.github.io/typeless-tw-site/downloads.html"}</script>
+  <link rel="stylesheet" href="./subpages.css?v=539">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Typeless TW","applicationCategory":"ProductivityApplication","operatingSystem":"Windows 10/11, Android 8+, Web PWA","softwareVersion":"Win v2.68.4 / Android v1.80.0 / Web v3.3.0","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"downloadUrl":"https://blue130icelog.github.io/typeless-tw-site/downloads.html"}</script>
 </head>
 <body>
   <header class="topbar">
@@ -121,7 +121,7 @@
       </div>
 
       <ul id="winLatestList">
-        <li><strong>最新更新（v2.68.4）</strong>：新增 Chrome 式無感背景自動靜默更新與免 UAC 可寫目錄優先升級</li>
+        <li><strong>最新更新（v2.68.4）</strong>：新增 Chrome 式無感背景自動靜默更新（預設開啟，於「隱私與系統」可隨時開關）：發現新版自動背景驗證簽章與 SHA-256 下載，趁未錄音／閒置時靜默升級並自動重啟</li>
       </ul>
 
       <div class="hash-box">
@@ -133,13 +133,13 @@
     <!-- 3. Android 手機／平板通用版 -->
     <section id="card-android" class="card">
       <div class="card-head">
-        <h2>Android 手機／平板通用版 <span id="andBadge" class="badge">v1.79.5</span><span class="badge badge-ok">永久直連</span></h2>
+        <h2>Android 手機／平板通用版 <span id="andBadge" class="badge">v1.80.0</span><span class="badge badge-ok">永久直連</span></h2>
         <button type="button" class="pill-btn" data-open-qr="android">手機掃碼安裝</button>
       </div>
-      <p id="andMetaLine" class="meta-line">檔案大小：40.1 MB（42,056,612 bytes）｜ 支援 Android 8 以上 ｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
+      <p id="andMetaLine" class="meta-line">檔案大小：40.1 MB（42,057,844 bytes）｜ 支援 Android 8 以上 ｜ 直接覆蓋安裝，原設定與詞庫完整保留。</p>
 
       <div class="btn-row">
-        <a id="andApkBtn" class="btn btn-primary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.67.4/TypelessTW_Android_v1.79.5.apk">下載 Android 通用 APK（GitHub 永久直連）</a>
+        <a id="andApkBtn" class="btn btn-primary" href="https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.80.0/TypelessTW_Android_v1.80.0.apk">下載 Android 通用 APK（GitHub 永久直連）</a>
         <button type="button" class="btn btn-sec" data-open-qr="android">電腦端掃碼轉手機下載</button>
       </div>
 
@@ -156,11 +156,11 @@
       </div>
 
       <ul id="andLatestList">
-        <li><strong>最新更新（v1.79.5）</strong>：完整還原至先前穩定版本程式碼，解決前一版閃退與設定頁顯示異常問題</li>
+        <li><strong>最新更新（v1.80.0）</strong>：新增同簽章硬體級 EcosystemContentProvider 與歷史卡片「送配音」一鍵連動 TTS TW Android v1.0.0。</li>
       </ul>
 
       <div class="hash-box">
-        <span>Android APK SHA-256：<code id="andShaCode">765d95c0a7e55d413606743529bd94e27768f804532fcbe2d4e621001b5472f9</code></span>
+        <span>Android APK SHA-256：<code id="andShaCode">5902cf94745a6a4d4884db906c0523b3c5b23ae7dcb495a04f8c64b14fe75360</code></span>
         <button type="button" class="copy-btn" data-copy-target="andShaCode">複製 SHA-256</button>
       </div>
     </section>
@@ -187,7 +187,7 @@
     <section id="card-tts-tw" class="card tts-card">
       <div class="card-head">
         <h2>TTS TW 本機離線 AI 配音（雙星伴侶） <span id="ttsBadge" class="badge badge-ok">v2.33.3</span><span class="badge badge-ok">永久直連</span></h2>
-        <span id="ttsUpdatedBadge" class="badge">Windows 10/11 ＋ macOS Apple Silicon</span>
+        <span id="ttsUpdatedBadge" class="badge">Windows 10/11 ＋ macOS Apple Silicon ＋ Android</span>
       </div>
       <p class="meta-line">
         與 Typeless TW 共用品牌設計的獨立雙星軟體：本機 5 引擎（VoxCPM2 48 kHz、藍鵲台灣 48 kHz、媠聲台語與個人 LoRA）搭配雲端 3 巨頭（MiniMax 2.8 HD、Fish S3 Pro、ElevenLabs v3），支援 A/B 盲測、雲端自動容錯、Breeze-ASR 品管，以及 10 套原創實景／水彩場景（直＋橫共 20 張）一鍵雙出 9:16＋16:9 衛教 MP4 與同風格封面圖（<code>.jpg</code>）。支援 Windows 10/11、macOS Apple Silicon（<code>.dmg</code>）與區網手機掃碼伴侶。
@@ -207,6 +207,7 @@
       <div class="btn-row">
         <a id="ttsSetupBtn" class="btn btn-tts" href="https://github.com/Blue130icelog/typeless-voice-releases/releases/download/v2.33.3/TTSTW_Setup_v2.33.3.exe">下載 TTS TW 安裝檔（v2.33.3）</a>
         <a id="ttsMacBtn" class="btn btn-sec" href="https://github.com/Blue130icelog/typeless-voice-releases/releases/download/v2.33.3/TTSTW_v2.33.3_macOS_arm64.dmg">下載 macOS Apple Silicon（v2.33.3）</a>
+        <a id="ttsAndroidBtn" class="btn btn-sec" href="https://github.com/Blue130icelog/typeless-voice-releases/releases/download/android-v1.0.0/TTSTW_Android_v1.0.0.apk">下載 Android 版 APK（v1.0.0）</a>
         <a class="btn btn-sec" href="https://github.com/Blue130icelog/typeless-voice-releases/releases" target="_blank" rel="noopener">查看 TTS TW 全部版本</a>
       </div>
 
@@ -423,9 +424,9 @@
     </div>
   </div>
 
-  <script src="./shared-spec-data.js?v=426" defer></script>
-  <script src="./web-qr-share.js?v=535" defer></script>
-  <script src="./downloads.js?v=537" defer></script>
-  <script src="./tts-tw-sync.js?v=537" defer></script>
+  <script src="./shared-spec-data.js?v=427" defer></script>
+  <script src="./web-qr-share.js?v=536" defer></script>
+  <script src="./downloads.js?v=538" defer></script>
+  <script src="./tts-tw-sync.js?v=538" defer></script>
 </body>
 </html>
