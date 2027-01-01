@@ -1,14 +1,14 @@
 {
-  "updated_at": "2027-01-01T23:38:49+08:00",
+  "updated_at": "2027-01-02T00:56:14+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.68.3",
-    "notes": "1. 新增跨軟體安全交換日誌：Fish Audio 金鑰、Google 登入與同詞雙面鏡詞庫自動安全互通（含公用機同步抹除）。2. 歷史紀錄新增一鍵送往 TTS TW 配音／出片，並支援接收 TTS TW 一鍵送入 AI 剪片精剪。3. AI 剪片語音補丁橋接升級支援 TTS TW 可商用雲端／本機引擎與拍完即放防爆顯存護欄。",
+    "version": "2.68.4",
+    "notes": "• 新增 Chrome 式無感背景自動靜默更新（預設開啟，於「隱私與系統」可隨時開關）：發現新版自動背景驗證簽章與 SHA-256 下載，趁未錄音／閒置時靜默升級並自動重啟\n• 可寫入安裝目錄自動優先走免 UAC 靜默覆寫（第 1 次不帶 /ALLUSERS、不跳提權視窗），僅受保護目錄才退回提權重試\n• 發版管線新增本機自動靜默升級同步步驟",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.68.3/TypelessTW_Setup_v2.68.3.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.68.3/TypelessTW.exe",
-    "installer_sha256": "1e658737b2a1778bdb3a92c45941315f4516464210643e7c1c5990b4460c2603"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.68.4/TypelessTW_Setup_v2.68.4.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.68.4/TypelessTW.exe",
+    "installer_sha256": "a681d3aa9cb7bb48dbde44390eae1ccca4e0f493a2b7713c3539785cadb61975"
   },
   "android": {
     "version": "1.79.5",
@@ -18,11 +18,11 @@
     "apk_size": 42056612,
     "apk_sha256": "765d95c0a7e55d413606743529bd94e27768f804532fcbe2d4e621001b5472f9"
   },
-  "signature_ed25519": "6c4270879d2691e2a09a47e128a293f93bc0302bb50fc7fb335d02c6855644f7e3251b1868ee8a14cf3bc3ced400ce8c544bc693e4682f81b0e5245054c4480d",
+  "signature_ed25519": "4434d718d159839ea40efd1d627493b40f1be830903e75cd177c4107de43643630c2056e028681fbc9d7c22d75cdbf7d1515999246cf067dc9b225fe1e8dd403",
   "security_envelope": {
-    "manifest_seq": 2027010102,
+    "manifest_seq": 2027010201,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "f1710202b012efdba2cde0121b95996ca6f7c568e89fe7cbffcc217936e64273b6c129e8f329388699c96c7a5774cfb431efcf9b2072b92bb1bc158abb2a2a08"
+    "signature_ed25519": "5f462e453b8653a686c1321b7637972b90912b363ed0b66cbb7483af610b3360b12bd9845fb28e8b2f9c687a8975473f573f533e4a55987e675509a5e8c26906"
   }
 }
