@@ -23,8 +23,8 @@
   <link rel="apple-touch-icon" href="./assets/icon-192.png">
   <meta id="metaThemeColor" name="theme-color" content="#ffffff">
   <script>(function(){try{var s=localStorage.getItem('ttw_web_theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var m=document.getElementById('metaThemeColor');if(m)m.setAttribute('content',d?'#111827':'#ffffff');}catch(_){}})();</script>
-  <link rel="stylesheet" href="./landing.css?v=534">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Typeless TW","applicationCategory":"ProductivityApplication","operatingSystem":"Windows 10/11, Android 8+, Web PWA (macOS / iOS)","softwareVersion":"Win v2.68.1 / Android v1.79.5 / Web v3.3.0","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"url":"https://blue130icelog.github.io/typeless-tw-site/"}</script>
+  <link rel="stylesheet" href="./landing.css?v=535">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Typeless TW","applicationCategory":"ProductivityApplication","operatingSystem":"Windows 10/11, Android 8+, Web PWA (macOS / iOS)","softwareVersion":"Win v2.68.2 / Android v1.79.5 / Web v3.3.0","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"url":"https://blue130icelog.github.io/typeless-tw-site/"}</script>
 </head>
 <body>
   <header class="topbar">
@@ -49,34 +49,29 @@
       </div>
     </div>
   </header>
-
   <main class="wrap">
     <!-- 1. Hero 首屏（減法聚焦，筆電首屏直接露臉主視覺） -->
     <section id="heroSection" class="hero" aria-label="產品主視覺">
       <div class="hero-top">
         <button id="liveStatusTrigger" type="button" class="live-pill" title="點擊查看最新安裝檔的校驗碼與官方數位簽章">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span id="liveVersionSummary">最新發布 Win v2.68.1 ・ Android v1.79.5 ・ Web v3.3.0 ・ 官方簽章已驗證</span>
+          <span id="liveVersionSummary">最新發布 Win v2.68.2 ・ Android v1.79.5 ・ Web v3.3.0 ・ 官方簽章已驗證</span>
         </button>
-
         <h1>說出口，<span class="grad-text">就是成品。</span></h1>
         <p class="hero-sub">
           按住說話、放開就是通順的台灣繁體文字。同一套工具還能<strong>即時雙向口譯、懸浮提詞開拍、一鍵視覺總監與 37 款字卡即時去背剪片、跟著 YouTube 免費練口說</strong>，看診時也能順手提示診斷碼。
           電腦、手機與瀏覽器都能用，<strong>沒有月費、沒有廣告，斷網也能照常工作</strong>。
         </p>
-
         <div class="cta-row">
-          <a id="idxDownloadCta" class="btn btn-primary" href="./downloads.html">前往下載中心（Win v2.68.1 / Android v1.79.5）</a>
+          <a id="idxDownloadCta" class="btn btn-primary" href="./downloads.html">前往下載中心（Win v2.68.2 / Android v1.79.5）</a>
           <a id="idxWebCta" class="btn btn-sec" href="./app.html">免安裝開啟網頁版（Web v3.3.0）</a>
           <button type="button" class="btn btn-ghost" data-open-qr="android">手機掃碼安裝</button>
         </div>
-
         <div class="os-hint">
           <div id="osDetectHint">支援 Windows 10/11、Android 8+，以及 Mac / iPhone / 公用電腦免安裝 PWA 網頁版。</div>
           <span class="hero-trust-inline">✓ 錄音與金鑰加密存在您自己的裝置，零開發者伺服器經手</span>
         </div>
       </div>
-
       <div class="hero-visual">
         <div class="media-frame" role="button" tabindex="0" aria-label="放大檢視跨平台生態系主視覺">
           <img
@@ -96,7 +91,6 @@
           <span class="media-badge">Windows 11 ＋ Android ＋ Web v3.3 跨裝置無縫連動（點擊放大）</span>
         </div>
       </div>
-
       <div class="persona-bar" aria-label="依身分快速定位">
         <button type="button" class="persona-chip active" data-persona-target="top">全覽模式</button>
         <button type="button" class="persona-chip" data-persona-target="#sp-voice">日常辦公寫作</button>
@@ -104,7 +98,6 @@
         <button type="button" class="persona-chip" data-persona-target="#sp-media">提詞剪片／外語跟讀</button>
         <button type="button" class="persona-chip" data-persona-target="#sp-medical">醫療臨床／純離線</button>
       </div>
-
       <div class="kpi-strip" aria-label="核心數據摘要">
         <div class="kpi-item">
           <div class="kpi-val"><span class="em" data-lang-count>25</span> 語系＋台語</div>
@@ -123,16 +116,14 @@
           <div class="kpi-lbl">同步只經過您自己的 Google 雲端硬碟，別人看不到您的內容</div>
         </div>
       </div>
-
       <div class="release-banner" aria-label="最新版本動態">
         <div class="release-banner-text">
-          <strong id="liveReleaseLabel">最新動態（Win v2.68.1 / Android v1.79.5）：</strong>
+          <strong id="liveReleaseLabel">最新動態（Win v2.68.2 / Android v1.79.5）：</strong>
           <span id="liveReleaseNote">Windows：37 款字卡自適應外框精準置中，新增一鍵視覺總監、原地標記重點與啟動三倍提速 ｜ Android：語音輸入自動靜音背景媒體，剪片升級滿版全螢幕、原地標記重點與 1 秒續剪</span>
         </div>
         <a class="pill-btn" href="./downloads.html">完整更新日誌 →</a>
       </div>
     </section>
-
     <!-- 1b. 最新旗艦功能亮點（v2.60 – v2.65 / Android v1.72 – v1.77） -->
     <section id="whats-new" class="sec">
       <div class="sec-head">
@@ -140,7 +131,6 @@
         <h2 class="sec-title">近期六大旗艦升級，剪片與口述再快一步</h2>
         <p class="sec-desc">從一鍵視覺總監、37 款自適應字卡到原地標記重點與三倍啟動提速，最新實戰能力全面到位。</p>
       </div>
-
       <div class="tw-grid">
         <article class="tw-card">
           <div class="tw-num">NEW 01 / AUTO DIRECTOR</div>
@@ -174,7 +164,6 @@
         </article>
       </div>
     </section>
-
     <!-- 2. 真手實測 3 合 1 互動沙盒 -->
     <section id="sandbox" class="sec">
       <div class="sec-head">
@@ -182,14 +171,12 @@
         <h2 class="sec-title">免安裝，直接在瀏覽器即時實測</h2>
         <p class="sec-desc">免填金鑰、純瀏覽器即時體驗——直接改字、試講、點掉口吃片段，或體驗懸浮靈動島聲波與詞級卡拉 OK。</p>
       </div>
-
       <div class="sandbox-shell">
         <div class="sandbox-tabs" role="tablist" aria-label="互動體驗切換">
           <button type="button" class="sb-tab active" role="tab" aria-selected="true" data-sb-tab="panel-polish">① 真實口語潤飾 ＋ 台灣個資脫敏</button>
           <button type="button" class="sb-tab" role="tab" aria-selected="false" data-sb-tab="panel-cut">② 像改 Word 一樣點字剪片</button>
           <button type="button" class="sb-tab" role="tab" aria-selected="false" data-sb-tab="panel-island">③ 懸浮靈動島 ＋ 影片跟讀卡拉 OK</button>
         </div>
-
         <!-- Panel 1: Real Local Mod-10 PII + Oral Filler Cleaner -->
         <div id="panel-polish" class="sb-panel active" role="tabpanel">
           <div class="sb-preset-row">
@@ -200,7 +187,6 @@
             <button type="button" id="sbTypeDemoBtn" class="mini-pill">播放即時口述演繹</button>
             <button type="button" id="sbScriptToggleBtn" class="mini-pill">輸出字形：繁體中文</button>
           </div>
-
           <div class="sb-dual">
             <div class="sb-box">
               <div class="sb-box-head">
@@ -217,14 +203,12 @@
               <div id="sbScanBeam" class="scan-beam" aria-hidden="true"></div>
             </div>
           </div>
-
           <div class="sb-metrics">
             <span class="metric-badge">已清除口語贅詞：<strong id="sbMetricFiller">0</strong> 處</span>
             <span class="metric-badge ok">送雲端前本機遮罩個資：<strong id="sbMetricPii">0</strong> 筆</span>
             <span id="sbModeHint" style="font-size:12.5px;color:var(--muted);"></span>
           </div>
         </div>
-
         <!-- Panel 2: Interactive Rough-Cut Editor -->
         <div id="panel-cut" class="sb-panel" role="tabpanel">
           <div class="cut-toolbar">
@@ -248,7 +232,6 @@
             正式版的 Windows 與 Android 剪片工作台還能：使用一鍵視覺總監自動調色與錄音棚人聲淨化、在播放中即時預覽人物去背與滿版全螢幕、套用 37 款自適應封面與人物後方立體字卡、原地標記重點套用 6 款關鍵字動畫、點選單字原地補錄配音，並直接批次輸出不被社群按鈕擋到字幕的直式短片與雙人分屏。
           </p>
         </div>
-
         <!-- Panel 3: 60fps Dynamic Island + Karaoke Shadowing -->
         <div id="panel-island" class="sb-panel" role="tabpanel">
           <div class="island-stage">
@@ -269,7 +252,6 @@
               <button type="button" class="mini-pill" data-island-mode="done">完成：講完快修列</button>
             </div>
           </div>
-
           <div class="karaoke-card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
               <span style="font-size:12px;font-weight:700;color:var(--accent);">免花 AI 額度的雙語影片跟讀 ・ 點擊任意單字即查語法精講</span>
@@ -287,7 +269,6 @@
         </div>
       </div>
     </section>
-
     <!-- 3. 專為台灣實戰打磨的 6 個魔鬼細節 -->
     <section id="taiwan" class="sec">
       <div class="sec-head">
@@ -295,7 +276,6 @@
         <h2 class="sec-title">專為台灣實務場景打造的 6 項核心工藝</h2>
         <p class="sec-desc">不是拿海外英文工具硬翻介面，而是從鍵盤、醫療系統到台語發音，每處都為台灣人的真實日常而生。</p>
       </div>
-
       <div class="tw-grid">
         <article class="tw-card">
           <div class="tw-num">01 / TW MANDARIN</div>
@@ -329,7 +309,6 @@
         </article>
       </div>
     </section>
-
     <!-- 4. 四大核心模組全景長展（免折疊下滑全覽） -->
     <section id="features" class="sec">
       <div class="sec-head">
@@ -337,7 +316,6 @@
         <h2 class="sec-title">四大旗艦工作台，整合完整語音與影音流程</h2>
         <p class="sec-desc">依照您的工作選擇「日常辦公」「醫療臨床」「影音外語」或「完整功能」模式，用不到的功能自動收起；設定改完立即生效，不滿意可以一鍵復原。</p>
       </div>
-
       <div class="spotlight-stack">
         <!-- Spotlight A: Voice Input & Dynamic Island -->
         <article id="sp-voice" class="spotlight">
@@ -363,7 +341,6 @@
             </div>
           </div>
         </article>
-
         <!-- Spotlight B: 25 Languages & Face-to-Face Interpreter -->
         <article id="sp-interp" class="spotlight rev">
           <div class="sp-media">
@@ -403,7 +380,6 @@
             </div>
           </div>
         </article>
-
         <!-- Spotlight C: Teleprompter -> Studio v6 -> Video Shadowing -->
         <article id="sp-media" class="spotlight">
           <div class="sp-media">
@@ -456,7 +432,6 @@
             </div>
           </div>
         </article>
-
         <!-- Spotlight D: Medical Coding + Offline & Multi-Engine -->
         <article id="sp-medical" class="spotlight rev">
           <div class="sp-media">
@@ -483,7 +458,6 @@
         </article>
       </div>
     </section>
-
     <!-- 5. 優勢對比與年度成本 -->
     <section id="compare" class="sec">
       <div class="sec-head">
@@ -491,7 +465,6 @@
         <h2 class="sec-title">產品定位與功能規格完整對照</h2>
         <p class="sec-desc">把軟體訂閱費省下來，換取更懂台灣繁體中文、整合影音與醫療、且完全由您掌控隱私的旗艦工具。</p>
       </div>
-
       <div class="table-wrap">
         <table class="cmp-table">
           <thead>
@@ -549,7 +522,6 @@
         </table>
       </div>
     </section>
-
     <!-- 6. 三平台生態系總覽 -->
     <section id="platforms" class="sec">
       <div class="sec-head">
@@ -557,7 +529,6 @@
         <h2 class="sec-title">無論您手上是哪一台裝置，都有最佳專屬版本</h2>
         <p class="sec-desc">透過您自己的 Google Drive 專屬隱藏空間，詞庫、片語與紀錄跨裝置無縫同步。</p>
       </div>
-
       <div class="plat-grid">
         <article class="plat-card">
           <div>
@@ -575,7 +546,6 @@
             <a class="pill-btn pill-btn-primary" href="./downloads.html">下載安裝／免安裝版</a>
           </div>
         </article>
-
         <article class="plat-card">
           <div>
             <span class="sp-tag">ANDROID 8+</span>
@@ -593,7 +563,6 @@
             <button type="button" class="pill-btn" data-open-qr="android">手機掃碼</button>
           </div>
         </article>
-
         <article class="plat-card featured">
           <div>
             <span class="sp-tag">MAC / IPHONE / 公用電腦</span>
@@ -612,7 +581,6 @@
           </div>
         </article>
       </div>
-
       <!-- 雙星伴侶：TTS TW 本機離線 AI 配音工作室 -->
       <article id="tts-companion" class="tts-companion-card" aria-label="TTS TW 雙星伴侶軟體">
         <div class="tts-comp-main">
@@ -638,7 +606,6 @@
         </div>
       </article>
     </section>
-
     <!-- 7. 軍規級安全與零遺失 Bento 盾牌 -->
     <section id="security" class="sec">
       <div class="sec-head">
@@ -646,26 +613,22 @@
         <h2 class="sec-title">您的聲音、金鑰與病歷，只屬於您自己</h2>
         <p class="sec-desc">一句話說明我們的承諾：<strong>錄音與金鑰加密存在自己的裝置，沒有任何開發者伺服器經手；需要時也能完全離線使用。</strong></p>
       </div>
-
       <div class="bento-grid">
         <article class="bento-card">
           <h3>錄音與金鑰只以加密形式保存</h3>
           <p>API 金鑰與錄音使用電腦與手機內建的安全晶片加密。就算加密功能暫時異常，也絕不會把未加密的資料寫到硬碟。</p>
           <span class="trust-pill">✓ 零明文落盤保護</span>
         </article>
-
         <article class="bento-card">
           <h3>同步只存在您自己的 Google 雲端硬碟</h3>
           <p>詞庫、片語與歷史紀錄只存在您 Google 雲端硬碟裡的隱藏專區，不經過任何第三方伺服器；兩台裝置同時修改也不會互相覆蓋。</p>
           <span class="trust-pill">✓ 零第三方中繼伺服器</span>
         </article>
-
         <article class="bento-card">
           <h3>誤刪、換機都能還原</h3>
           <p>自動保留最近 7 天的加密設定備份，單筆紀錄誤刪可以救回；程式異常時也有一鍵健檢幫您找出問題。</p>
           <span class="trust-pill">✓ 防誤刪與自動滾動備份</span>
         </article>
-
         <article class="bento-card">
           <h3>每個安裝檔與更新都經過驗證</h3>
           <p>安裝檔公開放在 GitHub，沒有廣告也不會失效。程式與 AI 模型更新前，都會先確認官方簽章與校驗碼，對不上就不安裝。</p>
@@ -673,7 +636,6 @@
         </article>
       </div>
     </section>
-
     <!-- 7b. 技術規格（給進階使用者與資安稽核，預設折疊） -->
     <section id="specs" class="sec">
       <div class="sec-head">
@@ -681,7 +643,6 @@
         <h2 class="sec-title">技術規格與資安細節</h2>
         <p class="sec-desc">給進階使用者、IT 人員與資安稽核參考，點開各項目即可查看完整規格。</p>
       </div>
-
       <div class="faq-list">
         <details class="faq-item">
           <summary>資安與加密</summary>
@@ -736,14 +697,12 @@
         </details>
       </div>
     </section>
-
     <!-- 8. 3 步驟快速上手 + 精簡 FAQ + 收尾 CTA -->
     <section id="start" class="sec">
       <div class="sec-head">
         <div class="sec-kicker">Get Started in 60 Seconds</div>
         <h2 class="sec-title">3 步驟，1 分鐘開啟極速語音工作流</h2>
       </div>
-
       <div class="steps-grid">
         <div class="step-card">
           <div class="step-idx">1</div>
@@ -761,11 +720,9 @@
           <p>按住右 Alt（或點擊靈動島／語音鍵盤），自動去贅詞、補標點、即時翻譯，講完就是成品。</p>
         </div>
       </div>
-
       <div class="sec-head" style="margin-bottom:20px;">
         <h2 class="sec-title" style="font-size:clamp(20px, 2.8vw, 26px);">下載前常見問題（FAQ）</h2>
       </div>
-
       <div class="faq-list">
         <details class="faq-item">
           <summary>Typeless TW 需要付月費嗎？使用 AI 會花很多錢嗎？</summary>
@@ -792,27 +749,24 @@
           <p>不會。我們沒有任何自己的伺服器：金鑰加密存在您的電腦或手機，語音由您的裝置直接送到您選用的 AI 服務，或完全在本機離線處理；使用醫療功能時，還會在送出前先遮住病人個資。</p>
         </details>
       </div>
-
       <div class="bottom-cta">
         <h2>立即開始高效率語音輸入、翻譯與剪輯體驗</h2>
         <p>立即下載最新版本，或免安裝打開 Web v3.3 親自體驗流體靈動島與 25 語系語音工作流。</p>
         <div class="cta-row" style="margin-bottom:0;">
-          <a id="bottomDownloadCta" class="btn btn-primary" href="./downloads.html">前往下載中心（Win v2.68.1 / Android v1.79.5）</a>
+          <a id="bottomDownloadCta" class="btn btn-primary" href="./downloads.html">前往下載中心（Win v2.68.2 / Android v1.79.5）</a>
           <a class="btn btn-sec" href="./app.html">開啟跨平台網頁版（Web v3.3.0）</a>
           <a class="btn btn-ghost" href="./privacy.html">隱私權與資安白皮書</a>
         </div>
       </div>
     </section>
-
     <footer class="footer">
       <a href="./app.html">跨平台網頁版（Web v3.3.0）</a> ｜
-      <a id="idxFooterDl" href="./downloads.html">最新版本下載中心（Win v2.68.1 / Android v1.79.5）</a> ｜
+      <a id="idxFooterDl" href="./downloads.html">最新版本下載中心（Win v2.68.2 / Android v1.79.5）</a> ｜
       <a href="./downloads.html#card-tts-tw">TTS TW 本機離線配音</a> ｜
       <a href="./davinci-guide.html">達文西工作流</a> ｜
       <a href="./privacy.html">隱私權與資安中心</a>
     </footer>
   </main>
-
   <!-- Mobile Floating Thumb Bar (fades in after scrolling past Hero) -->
   <div id="mobileStickyCta" class="mobile-sticky-cta" aria-label="快速行動列">
     <div class="mobile-sticky-info">
@@ -821,12 +775,10 @@
     </div>
     <a id="mobileStickyBtn" class="pill-btn pill-btn-primary" href="./downloads.html">前往下載</a>
   </div>
-
   <!-- Custom Glass Lightbox Modal -->
   <div id="lightboxModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="圖片放大預覽">
     <img id="lightboxImg" class="lightbox-img" src="" alt="放大預覽" data-close-modal>
   </div>
-
   <!-- Custom Glass Offline QR Code Modal -->
   <div id="qrModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
     <div class="modal-box">
@@ -844,7 +796,6 @@
       </div>
     </div>
   </div>
-
   <!-- Custom Glass Ed25519 / SHA-256 Verify Modal -->
   <div id="verifyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="verifyModalTitle">
     <div class="modal-box">
@@ -857,11 +808,10 @@
       </div>
     </div>
   </div>
-
-  <script src="./web-qr-share.js?v=532" defer></script>
-  <script src="./landing.js?v=532" defer></script>
-  <script src="./landing-studio-preview.js?v=532" defer></script>
-  <script src="./rough-cut-audio-demo.js?v=532" defer></script>
-  <script src="./tts-tw-sync.js?v=534" defer></script>
+  <script src="./web-qr-share.js?v=533" defer></script>
+  <script src="./landing.js?v=533" defer></script>
+  <script src="./landing-studio-preview.js?v=533" defer></script>
+  <script src="./rough-cut-audio-demo.js?v=533" defer></script>
+  <script src="./tts-tw-sync.js?v=535" defer></script>
 </body>
 </html>

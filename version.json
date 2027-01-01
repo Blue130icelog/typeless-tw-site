@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-31T21:31:08+08:00",
+  "updated_at": "2027-01-01T10:39:57+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.68.1",
-    "notes": "• 在剪片點選「TTS TW 本機離線」補音或提詞機點選「送配音」時，若本機 TTS TW 尚未開啟，會自動在背景喚醒並直接接續完成，不再需要手動另開第二個軟體\n• 已安裝 TTS TW 且未填寫雲端金鑰時，剪片語音補丁自動預設選用本機離線配音",
+    "version": "2.68.2",
+    "notes": "• 在展望等傳統醫療系統、網路磁碟開啟的軟體或遠端桌面口述病歷時，即使同時開啟系統管理員模式與自動還原剪貼簿，講完話也能穩定自動貼上不漏字\n• 剪貼簿內含有特殊物件或切換至子視窗時，會維持純淨貼上並延長保護緩衝，貼完後再安全還原原本複製的內容\n• 內建貼上相容性診斷與自動化回歸把關，確保未來版本更新不再影響傳統醫療系統自動貼上",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.68.1/TypelessTW_Setup_v2.68.1.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.68.1/TypelessTW.exe",
-    "installer_sha256": "3ed355f56bdc6bb83d57135987daf0931e246cc84fdf938e90fc7b3f5f089b6f"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.68.2/TypelessTW_Setup_v2.68.2.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.68.2/TypelessTW.exe",
+    "installer_sha256": "91685f22798781bf2f530da24f2de243d26c665f220da65ab2f967f2abafbd93"
   },
   "android": {
     "version": "1.79.5",
@@ -18,11 +18,11 @@
     "apk_size": 42056612,
     "apk_sha256": "765d95c0a7e55d413606743529bd94e27768f804532fcbe2d4e621001b5472f9"
   },
-  "signature_ed25519": "b83ec375a1ce3ed516477836f3fd4d35c81209c75243c58ffba0d3de52d1fbd2ebd1f3a9a24d380910bdbfd398ed1edb93ef68070ca78ed7246c0ee3ab988f08",
+  "signature_ed25519": "2196fad21846b37c0d3cdee1a50d10d8b946b5cd0ed31e870b150f17fcf136d55221d4309d597b336bc85000809d322ba59342cbe72b157c3dd7735202c48508",
   "security_envelope": {
-    "manifest_seq": 2026123108,
+    "manifest_seq": 2027010101,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "4a2ef9b37b5579075821e48ac777887c4b7cfb7515ea198a236fc74551ff3dc0acaa1ea59732be66ec06cfb8efaa6577ecb2e21a54751136169a3d6384249c0f"
+    "signature_ed25519": "65b8ade7a94e423ed3835cd8645137ad8ddcdbaa88e127738ca88ee256ee2273c38c0a5d47b5064ecc57a45f9deb85b490b9961683e4dbac2beeb205039ca501"
   }
 }
