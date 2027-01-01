@@ -5,19 +5,19 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://github.com https://objects.githubusercontent.com https://raw.githubusercontent.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Typeless TW — 說出口，就是成品｜台灣繁體中文 AI 語音輸入、口譯、提詞剪片與跟讀</title>
-  <meta name="description" content="專為台灣繁體中文打造的零月費 AI 語音與影音工作台（Windows、Android、Mac 與 iPhone 網頁版）：開口就能打字、潤稿與翻譯，支援台語與 25 種語言口譯、懸浮提詞開拍、一鍵視覺總監與 37 款動態字卡剪片、免費雙語影片跟讀，以及診斷碼與健保碼提示。錄音與金鑰加密存在自己的裝置，也能完全離線使用。">
+  <meta name="description" content="專為台灣繁體中文打造的零月費 AI 語音與影音雙星工作台（Windows、macOS Apple Silicon、Android 與 iPhone 網頁版）：Typeless TW 開口打字、台語與 25 語口譯、提詞剪片、免費雙語跟讀與診斷碼提示；搭配 TTS TW 本機／雲端台灣腔配音、個人聲紋複製與一鍵直橫雙出衛教 MP4＋封面圖。錄音與金鑰加密留在自己裝置，也能完全離線使用。">
   <link rel="canonical" href="https://blue130icelog.github.io/typeless-tw-site/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:title" content="Typeless TW — 說出口，就是成品｜台灣繁體中文 AI 語音輸入、口譯、跟讀與剪片">
-  <meta property="og:description" content="零月費、無廣告、沒有開發者伺服器經手。Windows 與 Android 原生版加上 Mac、iPhone 免安裝網頁版，開口打字、翻譯、跟讀與剪片一次到位，斷網也能用。">
+  <meta property="og:description" content="零月費、無廣告、零開發者伺服器經手。Typeless TW（Win／Android／Web）× TTS TW 雙星配音（Win／macOS Apple Silicon），開口打字、翻譯、配音、直橫雙出衛教 MP4 與跟讀剪片一次到位，斷網也能用。">
   <meta property="og:url" content="https://blue130icelog.github.io/typeless-tw-site/">
   <meta property="og:image" content="https://blue130icelog.github.io/typeless-tw-site/assets/og_cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Typeless TW — 台灣繁體中文跨平台 AI 語音生產力工作台">
-  <meta name="twitter:description" content="開口就能打字、翻譯與剪片：台灣繁體、台語與 25 種語言口譯、免費雙語影片跟讀，錄音留在自己的裝置，斷網也能用。">
+  <meta name="twitter:description" content="開口打字、翻譯、台灣腔 AI 配音與一鍵直橫雙出衛教 MP4：台灣繁體、台語與 25 語口譯、免費雙語影片跟讀，錄音留在自己裝置，斷網也能用。">
   <meta name="twitter:image" content="https://blue130icelog.github.io/typeless-tw-site/assets/og_cover.jpg">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="apple-touch-icon" href="./assets/icon-192.png">
@@ -39,6 +39,7 @@
         <a href="#taiwan">台灣工藝</a>
         <a href="#features">核心功能</a>
         <a href="#platforms">三平台</a>
+        <a href="#tts-companion">TTS TW 配音</a>
         <a href="./davinci-guide.html">達文西工作流</a>
         <a href="./privacy.html">隱私與資安</a>
       </nav>
@@ -59,8 +60,7 @@
         </button>
         <h1>說出口，<span class="grad-text">就是成品。</span></h1>
         <p class="hero-sub">
-          按住說話、放開就是通順的台灣繁體文字。同一套工具還能<strong>即時雙向口譯、懸浮提詞開拍、一鍵視覺總監與 37 款字卡即時去背剪片、跟著 YouTube 免費練口說</strong>，看診時也能順手提示診斷碼。
-          電腦、手機與瀏覽器都能用，<strong>沒有月費、沒有廣告，斷網也能照常工作</strong>。
+          按住說話、放開就是通順的台灣繁體文字。同一套生態系整合<strong>即時雙向口譯、懸浮提詞開拍、一鍵視覺總監與 37 款字卡即時去背剪片、免費 YouTube 跟讀</strong>與臨床診斷碼提示；搭配 <strong>TTS TW 雙星配音工作室</strong>，還能以台灣腔本機／雲端 AI 配音，<strong>一鍵直橫雙出衛教 MP4 與同風格封面圖</strong>，<strong>沒有月費、沒有廣告，斷網也能照常工作</strong>。
         </p>
         <div class="cta-row">
           <a id="idxDownloadCta" class="btn btn-primary" href="./downloads.html">前往下載中心（Win v2.68.3 / Android v1.79.5）</a>
@@ -119,17 +119,17 @@
       <div class="release-banner" aria-label="最新版本動態">
         <div class="release-banner-text">
           <strong id="liveReleaseLabel">最新動態（Win v2.68.3 / Android v1.79.5）：</strong>
-          <span id="liveReleaseNote">Windows：37 款字卡自適應外框精準置中，新增一鍵視覺總監、原地標記重點與啟動三倍提速 ｜ Android：語音輸入自動靜音背景媒體，剪片升級滿版全螢幕、原地標記重點與 1 秒續剪</span>
+          <span id="liveReleaseNote">Windows v2.68.3：打通與 TTS TW 雙向無縫創作閉環、金鑰與同詞雙面鏡詞庫互通、醫院 HIS／遠端桌面高權限穩定貼上與智慧顯存橋接 ｜ Android v1.79.5：語音輸入自動靜音背景媒體，剪片升級滿版全螢幕、原地標記重點與 1 秒續剪</span>
         </div>
         <a class="pill-btn" href="./downloads.html">完整更新日誌 →</a>
       </div>
     </section>
-    <!-- 1b. 最新旗艦功能亮點（v2.60 – v2.65 / Android v1.72 – v1.77） -->
+    <!-- 1b. 最新旗艦功能亮點（Win v2.60–v2.68.3 / Android v1.72–v1.79.5 / TTS TW v2.33.1） -->
     <section id="whats-new" class="sec">
       <div class="sec-head">
         <div class="sec-kicker">What&rsquo;s New</div>
-        <h2 class="sec-title">近期六大旗艦升級，剪片與口述再快一步</h2>
-        <p class="sec-desc">從一鍵視覺總監、37 款自適應字卡到原地標記重點與三倍啟動提速，最新實戰能力全面到位。</p>
+        <h2 class="sec-title">近期六大旗艦升級，口述、配音到剪片一次打通</h2>
+        <p class="sec-desc">從一鍵視覺總監、37 款自適應字卡到 Typeless TW ↔ TTS TW 雙向創作閉環、直橫雙出衛教 MP4 與 HIS 穩定貼上，最新實戰能力全面到位。</p>
       </div>
       <div class="tw-grid">
         <article class="tw-card">
@@ -158,9 +158,9 @@
           <p>把品牌名、特色菜單或專有名詞加入自訂翻譯並跨裝置同步，面對面口譯、語音翻譯與影片 25 語雙語字幕都會固定採用您指定的譯法，不再每次重改。</p>
         </article>
         <article class="tw-card">
-          <div class="tw-num">NEW 06 / SPEED &amp; ALWAYS-ON-TOP</div>
-          <h3>啟動提速三倍、自動靜音與懸浮球置頂</h3>
-          <p>Windows 首開設定速度提升三倍以上，休眠喚醒後快捷鍵自動恢復；開口語音輸入時自動暫停背景音樂與影片、講完恢復，懸浮球在剪片與置頂視窗上全程常駐最上層。</p>
+          <div class="tw-num">NEW 06 / TWIN-STAR &amp; HIS</div>
+          <h3>雙星雙向閉環、HIS 防漏字與三倍提速</h3>
+          <p>與 TTS TW v2.33.1 互通 Fish 金鑰、Google 登入與「同詞雙面鏡」詞庫，口述歷史一鍵配音出片（含 macOS Apple Silicon 與直橫雙出封面）；醫院 HIS／遠端桌面穩定貼上，首開速度提升三倍。</p>
         </article>
       </div>
     </section>
@@ -540,6 +540,7 @@
               <li>懸浮球在剪片與置頂視窗上全程常駐最上層；開口錄音自動暫停背景音樂與影片，設定支援「貼不進去、沒聲音」口語直達</li>
               <li>七大工作區零彈窗剪片：1 秒續剪中樞、一鍵視覺總監、照片追色、37 款自適應字卡、原地標記重點、即時去背與滿版全螢幕預覽</li>
               <li>有獨立顯卡自動加速離線潤稿；手機可當無線麥克風、跨裝置同步自訂翻譯對照表並雲端接力剪片</li>
+              <li>與 TTS TW 雙向無縫聯動：歷史紀錄一鍵送配音出片、接收 TTS TW 一鍵送入 AI 剪片精修，並安全互通金鑰與同詞雙面鏡詞庫</li>
             </ul>
           </div>
           <div class="plat-foot">
@@ -585,24 +586,26 @@
       <article id="tts-companion" class="tts-companion-card" aria-label="TTS TW 雙星伴侶軟體">
         <div class="tts-comp-main">
           <div class="tts-comp-badges">
-            <span class="tts-tag">TWIN-STAR COMPANION · WINDOWS 本機離線 AI 配音</span>
+            <span class="tts-tag">TWIN-STAR COMPANION · WINDOWS ＋ MACOS APPLE SILICON ＋ 區網手機伴侶</span>
             <span id="ttsHomeVerBadge" class="tts-ver-pill">v2.33.1</span>
-            <span id="ttsHomeDate" class="tts-meta-pill">48 kHz 錄音室・零月費</span>
+            <span id="ttsHomeDate" class="tts-meta-pill">48 kHz 錄音室・直橫雙出 MP4・零月費</span>
           </div>
-          <h3>TTS TW — 台灣腔本機離線 AI 配音與個人聲音複製工作室</h3>
+          <h3>TTS TW — 台灣腔 AI 配音、個人聲紋複製與一鍵衛教 MP4 工作室</h3>
           <p>
-            與 Typeless TW 共用設計語彙的獨立雙星軟體：在個人 NVIDIA 顯卡上直接跑 <strong>VoxCPM2 48 kHz、藍鵲台灣旗艦與個人聲音錄製 LoRA</strong>，並內建 Breeze-ASR 零錯詞品管與台灣醫療／日常破音字詞庫。安裝後與 Typeless TW <strong>自動背景靜默聯動</strong>——剪片補音或提詞送配音免手動開第二個視窗。
+            與 Typeless TW 共用品牌設計與安全同步的獨立雙星軟體：本機免費離線跑 <strong>VoxCPM2 48 kHz、藍鵲台灣 48 kHz、媠聲台語</strong> 與個人 LoRA，無顯卡也能直連三大雲端旗艦配音，並<strong>一鍵輸出 9:16＋16:9 雜誌級衛教 MP4 與同風格封面圖</strong>。
           </p>
           <ul class="sp-list tts-comp-list">
-            <li><strong>與 Typeless TW 無縫協作</strong>：AI 剪片點選「TTS TW 本機離線」補音、提詞機點選「送配音」，未開啟時自動於背景喚醒並同步詞庫</li>
-            <li><strong>個人錄音室＋雲端同步</strong>：內建國／英跟讀錄音室與 Google Drive 加密同步，換機直接延用個人聲音模型與自訂讀音表</li>
-            <li><strong>完全離線・零月費隱私</strong>：所有音檔與本機橋接皆受 Windows DPAPI 保護，不經任何付費語音雲端伺服器</li>
+            <li><strong>本機 5 引擎＋雲端 3 巨頭（商用把關＋自動容錯）</strong>：支援 MiniMax Speech 2.8 HD、Fish Audio S3 Pro、ElevenLabs v3（原廠儲值無抽成），內建 A/B 雙引擎盲測、Breeze-ASR-25 自動品管與雲端異常自動容錯切回本機</li>
+            <li><strong>一鍵雜誌級衛教 MP4＋同風格封面圖（.jpg）</strong>：內建 10 套原創可商用實景攝影／水彩場景（直＋橫共 20 張），支援 9:16 Reels ＋ 16:9 YouTube 同時雙出、三幕動態轉場、台灣開源單字重字型與 -14 LUFS 廣播母帶</li>
+            <li><strong>與 Typeless TW 完全體雙向聯動</strong>：口述歷史紀錄與提詞稿一鍵送 TTS TW 配音出片；配音完一鍵「送精剪」回 Typeless TW AI 剪片；Fish Audio 金鑰、Google 登入與「同詞雙面鏡」詞庫安全互通（含公用機一鍵雙邊抹除），補音自動商用過濾並防爆顯存</li>
+            <li><strong>30 秒新手極簡模式＋跨裝置常駐</strong>：工作室預設極簡模式（一鍵切換專家模式）、30 秒一站式精靈與系統匣常駐；支援 Windows 10/11、macOS Apple Silicon（.dmg）與區網 iPhone／iPad 掃碼伴侶（離線 QR Code＋防暴力試碼鎖定）</li>
           </ul>
           <div id="ttsHomeLatestNote" class="tts-comp-note">最新動態（v2.33.1）：v2.33.1 系統匣常駐修復：1) 預設開啟「關閉視窗 (X) 時縮小至系統匣」（對齊 Typeless TW 常駐體驗，舊版設定自動升級開啟）；2…</div>
         </div>
         <div class="tts-comp-actions">
           <a id="ttsHomeDlBtn" class="pill-btn tts-btn-primary" href="./downloads.html#card-tts-tw">前往下載 TTS TW（v2.33.1）</a>
           <a id="ttsHomeDirectBtn" class="pill-btn" href="https://github.com/Blue130icelog/typeless-voice-releases/releases/download/v2.33.1/TTSTW_Setup_v2.33.1.exe">直接下載 Windows 安裝檔</a>
+          <a id="ttsHomeMacBtn" class="pill-btn" href="https://github.com/Blue130icelog/typeless-voice-releases/releases/download/v2.33.1/TTSTW_v2.33.1_macOS_arm64.dmg">下載 macOS Apple Silicon（v2.33.1）</a>
         </div>
       </article>
     </section>
@@ -695,6 +698,15 @@
             <li>雙語跟讀：YouTube <code>json3</code> 詞級時間軸與完整語法句重組，雙源免費滑動視窗翻譯與 30 天磁碟快取，SRS 間隔複習。</li>
           </ul>
         </details>
+        <details class="faq-item">
+          <summary>TTS TW 雙星配音、一鍵直橫雙出 MP4 與跨軟體安全橋接</summary>
+          <ul class="sp-list">
+            <li>語音引擎：本機 5 引擎隔離環境（VoxCPM2 48 kHz、藍鵲台灣 48 kHz、媠聲台語、CosyVoice 3、Fish S2-Pro）搭配雲端 3 巨頭（MiniMax Speech 2.8 HD、Fish Audio S3 Pro、ElevenLabs v3），支援 A/B 雙引擎盲測、Breeze-ASR-25 自動品管與雲端→本機自動容錯。</li>
+            <li>視覺成片：內建 10 套原創可商用實景攝影／水彩場景（直＋橫共 20 張），支援 9:16＋16:9 同步雙出 MP4、三幕動態轉場、台灣開源單字重字型、<code>-14 LUFS</code> 母帶與同風格 <code>.jpg</code> 封面圖（品質 95），並共用 Typeless TW 自訂字型庫。</li>
+            <li>跨軟體安全橋接（<code>protocol_version=2</code>）：原子交換日誌 <code>shared_bridge_state.json</code>（Windows DPAPI／macOS <code>0600</code> 權限）互通 Fish Audio 金鑰、Google SSO 與「同詞雙面鏡」詞庫（僅同步 <code>written_terms</code> 書面詞，絕不污染打字輸出），並含公用機同步抹除。</li>
+            <li>授權與顯存護欄：本機 <code>/v1/health</code> 與 <code>/v1/synthesize</code> 標示 <code>commercial_safe</code>（剪片補音自動排除研究限定引擎），啟用 <code>ephemeral_vram</code> 低顯存改走雲端並於補音完成後立即釋放顯存；區網手機伴侶內建離線 QR Code 與每 IP 連錯 5 次鎖定 60 秒（<code>HTTP 429</code>）。</li>
+          </ul>
+        </details>
       </div>
     </section>
     <!-- 8. 3 步驟快速上手 + 精簡 FAQ + 收尾 CTA -->
@@ -743,6 +755,10 @@
         <details class="faq-item">
           <summary>我只是想輕鬆語音打字，功能這麼多會不會很複雜？</summary>
           <p>不會。第一次開啟時選擇「日常辦公」「醫療臨床」「影音外語」或「完整功能」模式，用不到的功能就會收起來；設定改完立即生效，不滿意可以一鍵復原。平常只要按住快捷鍵說話就好，需要跟讀、剪片或診斷碼時再切換模式。</p>
+        </details>
+        <details class="faq-item">
+          <summary>Typeless TW 和 TTS TW 有什麼差別？需要兩個都裝嗎？</summary>
+          <p><strong>Typeless TW</strong> 主打「語音輸入打字、25 語與台語口譯、提詞開拍、AI 剪片與影片跟讀」；<strong>TTS TW</strong> 主打「台灣腔本機／雲端 AI 配音、個人聲紋複製與一鍵直橫雙出衛教 MP4＋封面圖」。兩套各自都能獨立運作；同時安裝後會自動打通雙向閉環——口述或提詞完一鍵送 TTS TW 配音出片，配音完也能一鍵送回 Typeless TW 精剪，金鑰與專有名詞詞庫全程安全互通。</p>
         </details>
         <details class="faq-item">
           <summary>我的語音、API 金鑰和病歷文字會被開發者看到嗎？</summary>

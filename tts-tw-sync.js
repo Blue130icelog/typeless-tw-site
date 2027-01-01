@@ -50,6 +50,7 @@
     const dateStr = payload.updated_at ? String(payload.updated_at).slice(0, 10) : '';
 
     // 1. Homepage (index.html) companion card
+    const macUrl = ver ? ('https://github.com/Blue130icelog/typeless-voice-releases/releases/download/v' + ver + '/TTSTW_v' + ver + '_macOS_arm64.dmg') : '';
     const homeVer = doc.getElementById('ttsHomeVerBadge');
     if (homeVer && ver) homeVer.textContent = 'v' + ver;
     const homeDate = doc.getElementById('ttsHomeDate');
@@ -58,6 +59,11 @@
     if (homeDlBtn && ver) homeDlBtn.textContent = '前往下載 TTS TW（v' + ver + '）';
     const homeDirectBtn = doc.getElementById('ttsHomeDirectBtn');
     if (homeDirectBtn && directUrl) homeDirectBtn.href = directUrl;
+    const homeMacBtn = doc.getElementById('ttsHomeMacBtn');
+    if (homeMacBtn && ver) {
+      homeMacBtn.href = macUrl;
+      homeMacBtn.textContent = '下載 macOS Apple Silicon（v' + ver + '）';
+    }
     const homeNote = doc.getElementById('ttsHomeLatestNote');
     const summaryLine = extractFirstNoteLine(notes);
     if (homeNote && ver && summaryLine) {
@@ -73,6 +79,11 @@
     if (dlBtn) {
       if (directUrl) dlBtn.href = directUrl;
       if (ver) dlBtn.textContent = '下載 TTS TW 安裝檔（v' + ver + '）';
+    }
+    const dlMacBtn = doc.getElementById('ttsMacBtn');
+    if (dlMacBtn && ver) {
+      dlMacBtn.href = macUrl;
+      dlMacBtn.textContent = '下載 macOS Apple Silicon（v' + ver + '）';
     }
     const shaEl = doc.getElementById('ttsShaCode');
     if (shaEl && sha) shaEl.textContent = sha;
