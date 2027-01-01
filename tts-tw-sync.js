@@ -90,6 +90,23 @@
     const listEl = doc.getElementById('ttsLatestList');
     if (listEl && ver && notes) renderNotesList(listEl, ver, notes);
 
+    // 2b. Optional Android APK download buttons (preserved independently of desktop releases)
+    const a = payload.android && typeof payload.android === 'object' ? payload.android : null;
+    if (a) {
+      const aVer = String(a.version || '').trim();
+      const aUrl = String(a.direct_apk_url || '').trim();
+      const homeAndBtn = doc.getElementById('ttsHomeAndroidBtn');
+      if (homeAndBtn) {
+        if (aUrl) homeAndBtn.href = aUrl;
+        if (aVer) homeAndBtn.textContent = '下載 Android 版 APK（v' + aVer + '）';
+      }
+      const dlAndBtn = doc.getElementById('ttsAndroidBtn');
+      if (dlAndBtn) {
+        if (aUrl) dlAndBtn.href = aUrl;
+        if (aVer) dlAndBtn.textContent = '下載 Android 版 APK（v' + aVer + '）';
+      }
+    }
+
     // 3. Sync live SHA-256 into downloads.js browser-local verifier
     const summary = { version: ver, sha256: sha, direct_installer_url: directUrl, notes: notes, updated_at: dateStr };
     if (typeof window !== 'undefined') {
