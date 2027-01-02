@@ -502,7 +502,16 @@
       {"raw": "", "expected": "neural_reverb"},
       {"raw": "unknown_legacy", "expected": "neural_reverb"}
     ],
-    "overlap_unity_positions": [0.0, 0.15, 0.25, 0.5, 0.75, 0.9, 1.0]
+    "overlap_unity_positions": [0.0, 0.15, 0.25, 0.5, 0.75, 0.9, 1.0],
+    "bs1770_sine_48k_cases": [
+      {"amplitude": 0.25, "freq_hz": 1000.0, "sample_rate": 48000, "duration_sec": 1.2, "target_lufs": -14.0, "expected_lufs": -15.04, "expected_gain_db": 1.04, "tolerance": 0.35},
+      {"amplitude": 0.10, "freq_hz": 1000.0, "sample_rate": 48000, "duration_sec": 1.2, "target_lufs": -14.0, "expected_lufs": -23.00, "expected_gain_db": 9.00, "tolerance": 0.35}
+    ],
+    "acoustic_advisor_cases": [
+      {"id": "clean_voice", "noise_std": 0.002, "reverb_decay": 0.0, "clip_gain": 1.0, "lowpass_muffled": false, "max_recommended_strength": 35, "expect_clipping": false, "expect_muffled": false},
+      {"id": "noisy_reverb_room", "noise_std": 0.032, "reverb_decay": 0.45, "clip_gain": 1.0, "lowpass_muffled": false, "min_recommended_strength": 70, "expect_engine": "neural_reverb", "expect_clipping": false},
+      {"id": "clipped_peaks", "noise_std": 0.004, "reverb_decay": 0.0, "clip_gain": 3.5, "lowpass_muffled": false, "min_recommended_strength": 60, "expect_clipping": true}
+    ]
   },
   "desktop_hotkeys_sync": {
     "sample_payload": {

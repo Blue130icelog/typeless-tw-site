@@ -1,28 +1,28 @@
 {
-  "updated_at": "2027-01-02T06:47:49+08:00",
+  "updated_at": "2027-01-02T09:54:20+08:00",
   "language_count": 25,
   "web_app_url": "https://blue130icelog.github.io/typeless-tw-site/app.html",
   "windows": {
-    "version": "2.68.4",
-    "notes": "• 新增 Chrome 式無感背景自動靜默更新（預設開啟，於「隱私與系統」可隨時開關）：發現新版自動背景驗證簽章與 SHA-256 下載，趁未錄音／閒置時靜默升級並自動重啟\n• 可寫入安裝目錄自動優先走免 UAC 靜默覆寫（第 1 次不帶 /ALLUSERS、不跳提權視窗），僅受保護目錄才退回提權重試\n• 發版管線新增本機自動靜默升級同步步驟",
+    "version": "2.68.5",
+    "notes": "• 匯入影片或音檔後會自動檢查收音品質並顯示一鍵套用建議，救回手機爆音與藍牙悶音並保留清亮自然人聲\n• 統一試聽預覽、主片匯出與點字補錄的音量與音色處理，改善長母音音量忽大忽小、齒音悶糊與片頭抽吸感\n• 在冷氣、風扇或公共場所等吵雜環境語音輸入時，自動啟動輕量背景雜音過濾，安靜環境維持原音零耗能",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.68.4/TypelessTW_Setup_v2.68.4.exe",
-    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.68.4/TypelessTW.exe",
-    "installer_sha256": "a681d3aa9cb7bb48dbde44390eae1ccca4e0f493a2b7713c3539785cadb61975"
+    "direct_installer_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.68.5/TypelessTW_Setup_v2.68.5.exe",
+    "portable_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.68.5/TypelessTW.exe",
+    "installer_sha256": "7cf3e7dac50b1871b57f5b5a2af877a66befc9cf16d6dea0536c3713419cc2bb"
   },
   "android": {
-    "version": "1.80.0",
-    "notes": "新增同簽章硬體級安全通道（EcosystemContentProvider）與歷史紀錄「送配音」按鈕，可與 TTS TW Android v1.0.0 免貼金鑰安全互通 Fish Audio 金鑰、同詞雙面鏡詞庫、VoiceVault 語音語料與 AI 精剪接力。",
+    "version": "1.80.1",
+    "notes": "• 匯入影片或音檔後會自動檢查收音品質並顯示一鍵套用建議，救回手機爆音與藍牙悶音並保留清亮自然人聲\n• 統一試聽預覽、主片匯出與點字補錄的音量與音色處理，改善長母音音量忽大忽小、齒音悶糊與片頭抽吸感\n• 在冷氣、風扇或公共場所等吵雜環境語音輸入時，自動啟動輕量背景雜音過濾，安靜環境維持原音零耗能",
     "download_url": "https://blue130icelog.github.io/typeless-tw-site/downloads.html",
-    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/android-v1.80.0/TypelessTW_Android_v1.80.0.apk",
-    "apk_size": 42057844,
-    "apk_sha256": "5902cf94745a6a4d4884db906c0523b3c5b23ae7dcb495a04f8c64b14fe75360"
+    "direct_apk_url": "https://github.com/Blue130icelog/typeless-tw-site/releases/download/v2.68.5/TypelessTW_Android_v1.80.1.apk",
+    "apk_size": 42064080,
+    "apk_sha256": "f9d485667870bbfce887788ce9ca7b6b6f250c98adc02c4f0732a7cb87ecdc4c"
   },
-  "signature_ed25519": "86e4a33c52f7859e03f0e805d9da9ea8422b56a1c8f6957e3ab1436070797cf0ff99e42756252b125dbe286847d66353d56cfcaf631d08d4be9beb1d91391e07",
+  "signature_ed25519": "4945953ccf727f3ae762f631c945ec4718502df346b7907c529a0b624c551635b371ca59ac9cae6bb64cc50d268f126cbbaba509e0cd01e62d7c4bc7068d350d",
   "security_envelope": {
-    "manifest_seq": 2027010202,
+    "manifest_seq": 2027010203,
     "revoked_bot_keys": [],
     "next_manifest_pub": "",
-    "signature_ed25519": "0ba29806a38c06a827de2716bc09eda0580e43e9265f46ea19955128bb50728000b2ada89e213dd2db667aba7c15a8a1aec6822e7365351233b7e23c5452430c"
+    "signature_ed25519": "7165b8e525942b84456edd7fa36a6036aba8d2696aa19cb6664d60969925d5f758f4f6fcc1da123fae87212f0e5808c239278aa47f5a42d54495fbafa1974309"
   }
 }
